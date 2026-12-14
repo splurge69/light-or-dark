@@ -1,0 +1,8 @@
+# Light or dark?
+
+Interactive field guides to music: UK dance, rock and hip hop. Each genre is plotted by tempo against how light or dark it feels, with where it came from, what it led to, and a short loop generated in the browser.
+
+- `/` home: the three charts, with a link to every genre
+- `/dance/`, `/rock/`, `/hiphop/`: the charts; `#genre-name` opens one genre (e.g. `rock/#grunge`)
+
+Edit the pages in `src/`, then run `python3 build.py` to rebuild the site (adds the nav, the "Jump to" list and the home page).

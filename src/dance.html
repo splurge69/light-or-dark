@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light or dark? UK dance</title>
+<meta name="claude:search" content="An interactive infographic of UK dance music genres plotted by tempo in BPM against how light or dark they feel. Hover or tap a genre to hear a short generated loop, see where the scene came from and light up the genres it grew from and into. A dark rave-poster style chart covering garage, jungle, drum and bass, dubstep, grime, hardcore and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night-out field guide, playful but accurate
+   IDEA: a rave flyer that doubles as a scene family tree
+   PICTURE: the BPM x light/dark chart itself, with lineage lines
+   COLOUR and TYPE: club black, four family neons; Archivo Black + Space Grotesk
+   LAYOUT: one fixed 1600x1200 poster, scaled to the window */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
+body{overflow-x:auto}
+#wrap{position:relative;margin:0 auto}
+#poster{width:1600px;height:1200px;padding:56px 56px 40px;display:flex;flex-direction:column;gap:28px;transform-origin:0 0;position:absolute;left:0;top:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.kick{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}
+h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-height:.95;text-transform:uppercase}
+.lede{margin:0;font-size:18px;line-height:1.45;color:#B9B7AE;max-width:900px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;font-size:15px;font-weight:500;flex-shrink:0}
+.legend div{display:flex;align-items:center;gap:10px}
+.sw{width:14px;height:14px;border-radius:50%}
+.chart{position:relative;height:840px}
+#plot{position:absolute;left:230px;top:30px;width:1300px;height:740px;border-left:2px solid #F2F0EA;border-bottom:2px solid #F2F0EA}
+.ab{position:absolute}
+.axt{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.g{position:absolute;width:0;height:0;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.g:focus{outline:none}
+.g:focus-visible .lab{outline:2px solid #E3FF4A;outline-offset:4px;border-radius:4px}
+.g:hover .nm{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.dot{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.lab{position:absolute;top:0;white-space:nowrap;line-height:1.15;display:block;padding:4px 0;text-shadow:0 0 4px #0E0E10,0 0 4px #0E0E10,0 0 8px #0E0E10}
+.nm{display:block;font-size:15px;font-weight:600;color:#F2F0EA}
+.rg{display:block;font-size:12px}
+#panel{position:absolute;left:24px;top:20px;width:340px;padding:18px 20px;border:1px solid #2E2E33;border-radius:12px;background:#151518;display:flex;flex-direction:column;gap:10px;z-index:2}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#snd{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #E3FF4A;background:transparent;color:#E3FF4A;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#snd.on{background:#E3FF4A;color:#0E0E10}
+#snd:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.foot{display:flex;justify-content:space-between;gap:40px;font-size:13px;color:#9A988F;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="poster">
+  <div class="top">
+    <div>
+      <div class="kick">A field guide to UK dance music</div>
+      <h1>Light or dark?</h1>
+      <p class="lede">Tempo across the bottom, light to dark up the side. Hover a genre to hear a loop and see where it came from.</p>
+    </div>
+    <div class="legend">
+      <div><span class="sw" style="background:#5CD3FF"></span>House and garage</div>
+      <div><span class="sw" style="background:#B79CFF"></span>140 and bass</div>
+      <div><span class="sw" style="background:#FF9A4D"></span>Breaks, jungle and DnB</div>
+      <div><span class="sw" style="background:#E3FF4A"></span>Rave, hard and techno</div>
+    </div>
+  </div>
+  <div class="chart">
+    <div class="ab axt" style="left:0;top:0">Dark to light</div>
+    <div id="plot">
+      <div id="grid"></div>
+      <div id="links"></div>
+      <div id="panel">
+        <div class="ph"><div id="pk" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A988F;font-weight:600">Listen</div><button type="button" id="snd">Sound on</button></div>
+        <div id="pb" style="font-size:15px;line-height:1.45;color:#B9B7AE">Turn sound on, then hover any genre to hear a short loop made in your browser at that tempo and mood. On a touch screen, tap a genre.</div>
+      </div>
+      <div id="pts"></div>
+    </div>
+    <div class="ab axt" style="left:230px;width:1300px;top:806px;text-align:center">Tempo (BPM): slow to fast</div>
+  </div>
+  <div class="foot">
+    <div>Dots sit at a typical tempo; small print shows the usual range. Halftime DnB runs at 174 but moves like 87, so it sits where your body puts it. Lines show which genre grew out of which; hover one to light up its family.</div>
+    <div style="white-space:nowrap">Loops are generated, not real records.</div>
+  </div>
+</div>
+</div>
+<script>
+{
+const C={house:'#5CD3FF',bass:'#B79CFF',breaks:'#FF9A4D',rave:'#E3FF4A'};
+// name, plotBpm, light, family, side, range, origin, ledTo, drums, bass, lead, playBpm
+const D=[
+['Trip hop',90,3.0,'breaks','R','80–100 BPM','Bristol, early 1990s, out of sound system and hip hop crews','downtempo and a lot of film soundtracks','trip','sub','rhodes',90],
+['Halftime DnB',87,1.4,'breaks','R','174 BPM, feels like 87','drum and bass producers in the 2010s slowing the groove, not the tempo','crossover with 140 and beat music','half','reese','none',174],
+['Broken beat',122,5.6,'house','R','120–130 BPM','West London, late 1990s, jazz and soul heads chopping house rhythms','nu-jazz and later UK jazz-dance crossover','broken','roll','rhodes',124],
+['Acid house',122,7.0,'house','L','118–125 BPM','Chicago records landing in the UK, then the 1988 Second Summer of Love','rave, hardcore and most of what is on this chart','four','acid','none',122],
+['Big beat',127,8.6,'breaks','L','110–140 BPM','Brighton and London, mid 1990s, breakbeats played like rock','festival dance and plenty of adverts','break','off','supersaw',128],
+['UK funky',128,7.8,'house','L','128–132 BPM','London, around 2008, house mixed with soca and Afro rhythms','afroswing and today’s UK Afro house','funky','off','none',130],
+['UK garage',133,8.6,'house','R','130–135 BPM','London, mid 1990s, US garage sped up, with Caribbean sound system roots','2-step, grime, dubstep and bassline','garage4','roll','organ',130],
+['2-step',134,9.4,'house','R','part of garage · 130–138 BPM','garage dropping the four-to-the-floor kick, late 1990s','grime and dubstep rhythms','two','bounce','vox',136],
+['Speed garage',134,6.6,'house','L','130–138 BPM','London, 1996–97, garage with jungle-style bass','bassline','four','reese','none',134],
+['Future garage',132,1.2,'house','R','130–140 BPM','London, mid 2000s, garage rhythms slowed into night-bus moods','ambient bass music','two','sub','pad',132],
+['Trance',138,7.6,'rave','L','135–142 BPM','European import that UK superclubs made huge in the late 1990s','hard trance and festival main stages','four','off','arp',138],
+['Early dubstep',140,2.4,'bass','R','138–142 BPM','Croydon and South London, early 2000s, dark garage and dub','grime crossover, then brostep and tearout','half','sub','none',140],
+['Bassline',140,6.6,'house','R','135–142 BPM','Sheffield and Leeds, early 2000s, out of speed garage','UK bass and 2010s chart house','four','roll','organ',140],
+['UK techno',135,3.0,'rave','L','130–140 BPM','Birmingham, 1990s, hard and stripped back','industrial and modern hard techno','tech','off','none',136],
+['Grime',140,3.6,'bass','R','140 BPM','East London, early 2000s, garage MCs going harder','UK rap','grime','bounce','eski',140],
+['Tearout dubstep',140,0.4,'bass','R','140–150 BPM','dubstep in the 2010s turning the wobble up to maximum','riddim','half','wobble','none',140],
+['Donk / bounce',145,9.0,'house','R','140–155 BPM','the North West, 2000s, from scouse house; Put a Donk on It made it famous','northern bounce nights','four','donk','supersaw',148],
+['Hardcore ’92',148,7.4,'breaks','R','140–155 BPM','UK raves, 1990–92, breakbeats under house pianos','jungle, darkcore and happy hardcore','break','sub','piano',148],
+['Hard house',151,6.0,'rave','R','145–150 BPM','London club nights, mid 1990s','hard dance and hardstyle crossover','four','off','hoover',150],
+['Darkcore',157,0.8,'breaks','R','150–165 BPM','hardcore turning dark, 1993','jungle','break','reese','none',158],
+['Makina',166,7.6,'rave','L','160–170 BPM','from Spain, adopted by the North East of England in the late 1990s','a North East scene that is still going','four','off','squarelead',166],
+['Jungle',164,3.0,'breaks','R','160–170 BPM','London, 1992–94, hardcore meets reggae sound systems','drum and bass','jungle','sub','none',164],
+['Free party tekno',172,2.2,'rave','L','160–180 BPM','UK free parties and squat raves, early 1990s','the European teknival scene','tech','acid','none',172],
+['Neurofunk',175,1.4,'breaks','L','172–176 BPM','drum and bass, late 1990s, tech-step getting angrier','modern heavy DnB','dnb','reese','none',174],
+['Jump-up',174,4.4,'breaks','L','172–176 BPM','drum and bass, late 1990s, built for the rewind','today’s jump-up raves','dnb','wobble','none',174],
+['UK hardcore',177,5.6,'rave','L','170–180 BPM','early 2000s, happy hardcore with harder kicks','freeform and modern hard dance','four','off','supersaw',176],
+['Happy hardcore',176,9.6,'rave','L','165–180 BPM','UK hardcore, 1993–95, pianos and sped-up vocals','UK hardcore','four','off','piano',174],
+['Liquid DnB',174,7.0,'breaks','L','170–176 BPM','London drum and bass, early 2000s, soul and strings','today’s melodic DnB','dnb','sub','rhodes',174]
+];
+const TREE=[['Acid house','Hardcore ’92'],['Acid house','UK techno'],['Acid house','Hard house'],['Acid house','Free party tekno'],['Acid house','Big beat'],['Hardcore ’92','Darkcore'],['Hardcore ’92','Jungle'],['Hardcore ’92','Happy hardcore'],['Darkcore','Jungle'],['Happy hardcore','UK hardcore'],['Jungle','Neurofunk'],['Jungle','Jump-up'],['Jungle','Liquid DnB'],['Jungle','Speed garage'],['Jungle','Broken beat'],['Neurofunk','Halftime DnB'],['UK garage','2-step'],['UK garage','Speed garage'],['UK garage','UK funky'],['Speed garage','Bassline'],['Hard house','Donk / bounce'],['2-step','Grime'],['2-step','Early dubstep'],['Early dubstep','Tearout dubstep'],['Early dubstep','Future garage']];
+const W=1300,H=740,X=b=>Math.round((b-80)/102*W),Y=v=>Math.round((10-v)/10*H);
+const $=id=>document.getElementById(id);
+const idx={};D.forEach((d,i)=>idx[d[0]]=i);
+
+// grid
+const ylab=['Pitch black basement','4am in a warehouse','Moody but moving','Grinning at strangers','Hugging the bouncer','Sunrise in a field'];
+let g='';
+ylab.forEach((l,i)=>{const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #2E2E33"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#9A988F">${i*2} / 10</div></div>`});
+for(let b=80;b<=180;b+=10){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#9A988F;font-weight:500">${b}</div>`}
+g+=`<div class="ab" style="top:0;bottom:0;left:${X(138)}px;width:${X(142)-X(138)}px;background:rgba(183,156,255,.08)"></div><div class="ab" style="top:-26px;left:${X(140)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B79CFF;white-space:nowrap;font-weight:600">The 140 pile-up</div>`;
+$('grid').innerHTML=g;
+
+// points
+$('pts').innerHTML=D.map((d,i)=>{const L=d[4]==='L',c=C[d[3]];return `<button type="button" class="g" data-i="${i}" aria-label="${d[0]}, ${d[5]}. Play a loop and show its origin." style="left:${X(d[1])}px;top:${Y(d[2])}px"><span class="dot" style="background:${c};box-shadow:0 0 0 4px #0E0E10"></span><span class="lab" style="left:${L?-16:16}px;transform:${L?'translate(-100%,-50%)':'translateY(-50%)'};text-align:${L?'right':'left'}"><span class="nm">${d[0]}</span><span class="rg" style="color:${c}">${d[5]}</span></span></button>`}).join('');
+
+// links
+const LK=TREE.map(e=>{const a=idx[e[0]],b=idx[e[1]];return{a,b}});
+$('links').innerHTML=LK.map(l=>{const A=D[l.a],B=D[l.b],ax=X(A[1]),ay=Y(A[2]),dx=X(B[1])-ax,dy=Y(B[2])-ay;return `<div class="ab lk" style="left:${ax}px;top:${ay}px;width:${Math.round(Math.hypot(dx,dy))}px;height:0;transform-origin:0 0;transform:rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)"></div>`}).join('');
+const lkEls=[...document.querySelectorAll('.lk')],dots=[...document.querySelectorAll('.dot')];
+
+let cur=null,sound=false;
+function paint(){
+  lkEls.forEach((el,k)=>{const l=LK[k],lit=cur===l.a||cur===l.b;el.style.borderTop=lit?'2px solid '+C[D[cur===l.a?l.b:l.a][3]]:'1px dashed #5A5A62';el.style.opacity=lit?1:(cur==null?.55:.18)});
+  dots.forEach((el,i)=>el.style.boxShadow=i===cur?`0 0 0 4px #0E0E10,0 0 0 7px ${C[D[i][3]]}`:'0 0 0 4px #0E0E10');
+  const snd=$('snd');snd.textContent=sound?'Sound off':'Sound on';snd.classList.toggle('on',sound);
+  if(cur==null){$('pk').textContent='Listen';return}
+  const d=D[cur];$('pk').textContent=sound?'Now playing':'Sound is off';
+  const pb=$('pb');pb.style.color='#F2F0EA';pb.innerHTML='';
+  const t=document.createElement('div');t.style.cssText=`font-family:'Archivo Black',sans-serif;font-size:26px;line-height:1.05;color:${C[d[3]]};margin-bottom:8px`;t.textContent=d[0];pb.append(t);
+  [['',d[5]],['From ',d[6]],['Led to ',d[7]]].forEach(([k,v],j)=>{const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.4;margin-top:6px;color:'+(j?'#F2F0EA':'#9A988F');if(k){const s=document.createElement('span');s.style.color='#9A988F';s.textContent=k;r.append(s)}r.append(v);pb.append(r)});
+}
+
+// audio engine: drum-machine style voices, groove, space and 4-bar harmony
+let ctx=null,OUT=null,REV=null,DLY=null,noise=null,loop=null,timer=null;const CURVES={};
+// per-genre character: kick type, swing, sidechain, reverb and delay sends, vinyl
+const FX={
+'Trip hop':{kick:'boom',swing:.35,rev:.3,crackle:1},
+'Halftime DnB':{kick:'dnb',rev:.22},
+'Broken beat':{kick:'house',swing:.4,rev:.25},
+'Acid house':{kick:'house',sc:1,rev:.15,dly:.12},
+'Big beat':{kick:'hard',rev:.15},
+'UK funky':{kick:'house',sc:1,swing:.15,rev:.15},
+'UK garage':{kick:'house',sc:1,swing:.55,rev:.18},
+'2-step':{kick:'boom',swing:.65,rev:.3,dly:.18},
+'Speed garage':{kick:'house',sc:1,swing:.25,rev:.15},
+'Future garage':{kick:'boom',swing:.55,rev:.45,dly:.3,crackle:1},
+'Trance':{kick:'house',sc:1,rev:.35,dly:.25,pad:1},
+'Early dubstep':{kick:'boom',rev:.3,dly:.3},
+'Bassline':{kick:'house',sc:1,swing:.2,rev:.15},
+'UK techno':{kick:'hard',rev:.25,dly:.15},
+'Grime':{kick:'boom',rev:.1},
+'Tearout dubstep':{kick:'hard',rev:.15},
+'Donk / bounce':{kick:'hard',sc:1,rev:.12},
+'Hardcore ’92':{kick:'hard',rev:.2},
+'Hard house':{kick:'hard',sc:1,rev:.18,dly:.1},
+'Darkcore':{kick:'hard',rev:.3,dly:.15},
+'Makina':{kick:'hard',sc:1,rev:.15,dly:.22},
+'Jungle':{kick:'dnb',rev:.2},
+'Free party tekno':{kick:'hard',sc:1,rev:.25,dly:.2},
+'Neurofunk':{kick:'dnb',rev:.12},
+'Jump-up':{kick:'dnb',rev:.12},
+'UK hardcore':{kick:'hard',sc:1,rev:.2},
+'Happy hardcore':{kick:'hard',sc:1,rev:.22,dly:.1},
+'Liquid DnB':{kick:'dnb',rev:.35,dly:.15}
+};
+// drum patterns: one character per 16th, digit = velocity
+const DR={
+four:{k:'9...9...9...9...',c:'....8.......8...',o:'..7...7...7...7.',h:'4.3.4.3.4.3.4.3.'},
+tech:{k:'9...9...9...9...',c:'....5.......5...',h:'7477647776477647',o:'..8...8...8...8.',r:'......5.....5..4'},
+garage4:{k:'9...9...9...9...',c:'....8.......8...',h:'..7.5.7...7.5.7.',r:'...4......4..4..',o:'..6...........6.'},
+two:{k:'9.........8.....',s:'....9.......9...',c:'....6.......6...',h:'..7.5.7...7.5.7.',r:'...4......4.....'},
+funky:{k:'9...9...9...9...',s:'....6.......6...',cg:'..6..7.5..6..7..',sh:'4646464646464646',r:'...5...5..5...5.'},
+trip:{k:'9......8..8.....',s:'....9.....2.9..3',h:'6.4.6.4.6.4.6.4.'},
+broken:{k:'9.....8....7....',s:'....9.......9..6',h:'6.5.6.4.6.5.6.4.',r:'..5.....4.......'},
+break:{k:'9.8.......89....',s:'....9..6.6..9..6',h:'7.6.7.6.7.6.7.6.'},
+jungle:{k:'9.8.......8.....',s:'....9..6.6..9.66',h:'6565656565656565'},
+dnb:{k:'9.........8.....',s:'....9.......9...',h:'..6...6...6...6.',sh:'3.3.3.3.3.3.3.3.'},
+half:{k:'9.........7.....',s:'........9.......',h:'..6...6...6..5.6',r:'......4.......4.'},
+grime:{k:'9..7......8.....',s:'........9.......',h:'..6...6...6...6.'}
+};
+// bass rhythms per bass type
+const BP={
+off:{p:'..9...9...9...9.',len:1.5},
+sub:{p:'9.......7.......',len:7},
+bounce:{p:'9.....8...9.....',len:3},
+reese:{p:'9...............',len:15.5},
+wobble:{p:'9.......9.......',len:7.8},
+roll:{p:'9..7..9...7.9...',len:1.6,oct:'......+.....+...'},
+donk:{p:'..9...9...9...9.',len:.9},
+acid:{p:'9797979797979797',len:.9,n:[0,0,12,0,3,0,15,0,0,7,0,12,0,3,10,0]}
+};
+// lead rhythms per lead type
+const LP={hoover:'9.......9...9...',squarelead:'9797979797979797',vox:'..9..7....9.7...',organ:'9..7..9...7.....',supersaw:'9.....8.....9...',eski:'9..8..9...8.....',piano:'9..7..9.7..9..7.',rhodes:'9.........7.....'};
+// 4-bar progressions: light I V vi IV, dark i VI III VII (semitones from A)
+const PROG={light:{r:[0,7,9,5],q:['M','M','m','M']},dark:{r:[0,-4,3,-2],q:['m','M','M','M']}};
+const TONES={M:[0,4,7,11],m:[0,3,7,10]};
+
+function curve(k){if(CURVES[k])return CURVES[k];const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=(1+k)*x/(1+k*Math.abs(x))}return CURVES[k]=c}
+function shaper(k){const s=ctx.createWaveShaper();s.curve=curve(k);s.oversample='2x';return s}
+function osc(type,f,t){const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);return o}
+function filt(type,f,q){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b}
+function gain(v){const g=ctx.createGain();g.gain.value=v;return g}
+function env(g,t,peak,att,dec){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec)}
+function hold(g,t,peak,att,len,rel){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setValueAtTime(peak,t+Math.max(att,len));g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(att,len)+rel)}
+function nsrc(t,len){const n=ctx.createBufferSource();n.buffer=noise;n.start(t,Math.random()*1.5);n.stop(t+len+.05);return n}
+function run(o,t,len){o.start(t);o.stop(t+len+.1)}
+
+function ensure(){
+  if(ctx)return ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.2;
+  const sat=shaper(1.2),master=gain(.5);
+  OUT=gain(1);OUT.connect(sat);sat.connect(comp);comp.connect(master);master.connect(ctx.destination);
+  noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  // generated room: stereo noise with a smooth decay
+  REV=ctx.createConvolver();const len=Math.floor(ctx.sampleRate*2.4),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++){const tt=i/ctx.sampleRate;d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4)*Math.min(1,tt/.012)}}
+  REV.buffer=ir;const rlp=filt('lowpass',5500),rhp=filt('highpass',250);REV.connect(rlp);rlp.connect(rhp);rhp.connect(OUT);
+  // dub-style echo
+  DLY=ctx.createDelay(2);const fb=gain(.38),dlp=filt('lowpass',2800),dhp=filt('highpass',300);DLY.connect(dlp);dlp.connect(dhp);dhp.connect(fb);fb.connect(DLY);dhp.connect(OUT);
+  return ctx}
+
+function start(i){
+  if(!ensure())return;stop();
+  const row=D[i],fx=FX[row[0]]||{},t0=ctx.currentTime;
+  const bus=gain(1);bus.connect(OUT);
+  const drums=gain(.9);drums.connect(bus);
+  const duck=gain(1);duck.connect(bus);const music=gain(1);music.connect(duck);
+  const rs=gain(fx.rev||.15);rs.connect(REV);const ds=gain(fx.dly||0);ds.connect(DLY);
+  DLY.delayTime.setValueAtTime(60/row[11]*.75,t0);
+  loop={row,fx,bus,drums,music,duck,rs,ds,step:0,next:t0+.06,mode:row[2]>=5?'light':'dark',hiss:null};
+  if(fx.crackle){const h=ctx.createBufferSource();h.buffer=noise;h.loop=true;const hp=filt('highpass',3500),g=gain(.012);h.connect(hp);hp.connect(g);g.connect(bus);h.start(t0);loop.hiss=h}
+  timer=setInterval(tick,25);tick()}
+
+function stop(){
+  if(timer){clearInterval(timer);timer=null}
+  if(loop&&ctx){const L=loop,t=ctx.currentTime;[L.bus,L.rs,L.ds].forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.12)});
+    setTimeout(()=>{if(L.hiss){try{L.hiss.stop()}catch(e){}}[L.bus,L.rs,L.ds].forEach(g=>{try{g.disconnect()}catch(e){}})},400)}
+  loop=null}
+
+function tick(){
+  if(!loop)return;const L=loop,dur=60/L.row[11]/4,sw=(L.fx.swing||0)*dur*.66;
+  while(L.next<ctx.currentTime+.15){const t=L.next+(L.step%2?sw:0);step(L,L.step,t,dur);L.next+=dur;L.step=(L.step+1)%64}}
+
+function step(L,st,t,dur){
+  const row=L.row,fx=L.fx,s=st%16,bar=Math.floor(st/16),p=DR[row[8]];
+  const at=str=>{const c=str&&str[s];return c&&c!=='.'?(+c)/9:0};
+  const hum=()=>t+(Math.random()-.5)*.008,vj=v=>v*(.85+Math.random()*.25);
+  let v;
+  if((v=at(p.k))){kick(t,v,fx.kick||'house',L);if(fx.sc){L.duck.gain.cancelScheduledValues(t);L.duck.gain.setValueAtTime(.35,t);L.duck.gain.linearRampToValueAtTime(1,t+dur*3)}}
+  if((v=at(p.s)))snare(hum(),vj(v),row[8]==='dnb'||row[8]==='jungle'||row[8]==='half',L);
+  if((v=at(p.c)))clap(hum(),vj(v),L);
+  if((v=at(p.h)))hat(hum(),vj(v),false,L);
+  if((v=at(p.o)))hat(hum(),vj(v),true,L);
+  if((v=at(p.r)))rim(hum(),vj(v),L);
+  if((v=at(p.sh)))shaker(hum(),vj(v),L);
+  if((v=at(p.cg)))conga(hum(),vj(v),s%3?190:270,L);
+  // a fill at the end of the 4 bars
+  if(bar===3&&s>=13&&['break','jungle','dnb','two','broken'].includes(row[8]))snare(hum(),.45+.15*(s-13),true,L);
+  if(bar===3&&s===14&&['four','tech'].includes(row[8]))hat(t,.9,true,L);
+  if(fx.crackle&&Math.random()<.5)crackle(t+Math.random()*dur,L);
+
+  const pr=PROG[L.mode],r0=pr.r[bar],r=r0>6?r0-12:r0,tones=TONES[pr.q[bar]];
+  const bassHz=55*Math.pow(2,r/12);
+  const chord=tones.map(x=>{let n=r0+x;while(n<-3)n+=12;while(n>=10)n-=12;return 220*Math.pow(2,n/12)}).sort((a,b)=>a-b);
+  const B=BP[row[9]];
+  if(B&&(v=at(B.p))){
+    const oct=B.oct&&B.oct[s]==='+'?2:1,len=B.len*dur;
+    if(row[9]==='acid')acid(t,bassHz*2*Math.pow(2,B.n[s]/12),len,v,s%4===0,L);
+    else bass(row[9],t,bassHz*oct,len,v,dur,L);
+  }
+  const Ld=row[10];
+  if(LP[Ld]&&(v=at(LP[Ld]))){
+    if(Ld==='organ')chord.slice(0,3).forEach(f=>organ(t,f,dur*1.4,v,L));
+    if(Ld==='supersaw')chord.slice(0,3).forEach(f=>saws(t,f,dur*1.3,v*.9,L));
+    if(Ld==='eski')chord.slice(0,2).forEach(f=>eski(t,f*2,v,L));
+    if(Ld==='piano')chord.slice(0,3).forEach(f=>piano(t,f*2,v,L));
+    if(Ld==='rhodes')chord.forEach((f,k)=>rhodes(t+k*.012,f,dur*(s?5:8),v*.9,L));
+  }
+  if((Ld==='pad'||fx.pad)&&s===0)chord.forEach(f=>pad(t,f,dur*16,L));
+  if(LP[Ld]&&(v=at(LP[Ld]))){
+    if(Ld==='hoover')hoover(t,chord[0]*(s===12?1.5:1),dur*(s?3.5:7),v,L);
+    if(Ld==='squarelead'){const mel=[12,7,3,7,12,15,14,12,10,7,10,12,15,19,17,15];sqlead(t,chord[0]*2*Math.pow(2,mel[(s+bar*4)%16]/12),dur*.85,v,L)}
+    if(Ld==='vox')vox(t,chord[(s>>2)%3]*2,dur*(s===2||s===10?2.5:1.2),v,L);
+  }
+  if(Ld==='arp'){const f=chord[s%4]*(Math.floor(s/4)%2?2:1);saws(t,f*2,dur*.8,.75,L,true)}
+}
+
+// drums
+function kick(t,v,kind,L){
+  const K={house:[165,50,.07,.36,0],boom:[125,40,.2,.9,0],hard:[230,48,.05,.3,4],dnb:[165,54,.04,.24,1]}[kind];
+  const o=osc('sine',K[0],t);o.frequency.exponentialRampToValueAtTime(K[1],t+K[2]);
+  const g=gain(0);env(g,t,v,.002,K[3]);
+  if(K[4]){const sh=shaper(K[4]);o.connect(sh);sh.connect(g)}else o.connect(g);
+  g.connect(L.drums);run(o,t,K[3]+.05);
+  const n=nsrc(t,.015),hp=filt('highpass',2500),cg=gain(0);env(cg,t,v*.35,.001,.012);n.connect(hp);hp.connect(cg);cg.connect(L.drums)}
+function snare(t,v,tight,L){
+  [185,330].forEach((f,k)=>{const o=osc('triangle',f,t),g=gain(0);env(g,t,v*(k?.25:.45),.001,.09);o.connect(g);g.connect(L.drums);run(o,t,.12)});
+  const n=nsrc(t,.3),hp=filt('highpass',tight?1800:1200),pk=filt('peaking',5000,1);pk.gain.value=4;const g=gain(0);env(g,t,v*.75,.001,tight?.16:.22);
+  n.connect(hp);hp.connect(pk);pk.connect(g);g.connect(L.drums);const sg=gain(.6);g.connect(sg);sg.connect(L.rs)}
+function clap(t,v,L){
+  const n=nsrc(t,.3),bp=filt('bandpass',1150,.9),g=gain(0);
+  g.gain.setValueAtTime(.0001,t);[0,.011,.022].forEach(d=>{g.gain.setValueAtTime(v*.8,t+d);g.gain.exponentialRampToValueAtTime(v*.15,t+d+.009)});
+  g.gain.setValueAtTime(v*.7,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+  n.connect(bp);bp.connect(g);g.connect(L.drums);const sg=gain(.7);g.connect(sg);sg.connect(L.rs)}
+function hat(t,v,open,L){
+  const bp=filt('bandpass',10000,.8),hp=filt('highpass',7000),g=gain(0);env(g,t,v*.32,.001,open?.3:.045);
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=osc('square',40*r,t);o.connect(bp);run(o,t,open?.32:.06)});
+  bp.connect(hp);hp.connect(g);
+  if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=.25;g.connect(pn);pn.connect(L.drums)}else g.connect(L.drums)}
+function rim(t,v,L){const o=osc('triangle',1700,t),g=gain(0);env(g,t,v*.3,.001,.025);o.connect(g);g.connect(L.drums);run(o,t,.04);
+  const n=nsrc(t,.03),bp=filt('bandpass',2600,2),ng=gain(0);env(ng,t,v*.3,.001,.02);n.connect(bp);bp.connect(ng);ng.connect(L.drums)}
+function shaker(t,v,L){const n=nsrc(t,.1),bp=filt('bandpass',7000,1.5),g=gain(0);env(g,t,v*.22,.008,.05);n.connect(bp);bp.connect(g);
+  if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=-.3;g.connect(pn);pn.connect(L.drums)}else g.connect(L.drums)}
+function conga(t,v,f,L){const o=osc('sine',f*1.35,t);o.frequency.exponentialRampToValueAtTime(f,t+.025);const g=gain(0);env(g,t,v*.45,.002,.22);o.connect(g);g.connect(L.drums);run(o,t,.26)}
+function crackle(t,L){const n=nsrc(t,.004),hp=filt('highpass',2000),g=gain(0);env(g,t,.04+Math.random()*.18,.0005,.003);n.connect(hp);hp.connect(g);g.connect(L.bus)}
+
+// bass
+function bass(kind,t,hz,len,v,dur,L){
+  const out=gain(0),dest=L.music;
+  if(kind==='sub'||kind==='bounce'){
+    const o=osc('sine',hz,t);if(kind==='bounce')o.frequency.exponentialRampToValueAtTime(hz*.94,t+len);
+    const sh=shaper(1.5),lp=filt('lowpass',260);o.connect(sh);sh.connect(lp);lp.connect(out);hold(out,t,v*.6,.006,len,.06);run(o,t,len+.1)}
+  else if(kind==='reese'){
+    const lp=filt('lowpass',420,2),sh=shaper(2.5);
+    [-14,0,11].forEach(c=>{const o=osc('sawtooth',hz,t);o.detune.value=c;o.connect(lp);run(o,t,len+.1)});
+    const lfo=osc('sine',.35,t),lg=gain(280);lfo.connect(lg);lg.connect(lp.frequency);run(lfo,t,len+.1);
+    lp.connect(sh);sh.connect(out);hold(out,t,v*.2,.02,len,.08);
+    const sub=osc('sine',hz,t),sg=gain(0);hold(sg,t,v*.35,.01,len,.08);sub.connect(sg);sg.connect(dest);run(sub,t,len+.1)}
+  else if(kind==='wobble'){
+    const lp=filt('lowpass',220,9),sh=shaper(4);
+    const a=osc('sawtooth',hz,t),b=osc('square',hz*1.005,t);a.connect(lp);b.connect(lp);run(a,t,len+.1);run(b,t,len+.1);
+    const rate=1/(dur*(Math.random()<.5?4:2)),lfo=osc('sine',rate,t),lg=gain(1500);lfo.connect(lg);lg.connect(lp.frequency);run(lfo,t,len+.1);
+    lp.connect(sh);sh.connect(out);hold(out,t,v*.22,.01,len,.05);
+    const sub=osc('sine',hz,t),sg=gain(0);hold(sg,t,v*.35,.01,len,.05);sub.connect(sg);sg.connect(dest);run(sub,t,len+.1)}
+  else if(kind==='roll'){
+    const c=osc('sine',hz*2,t),m=osc('sine',hz*2,t),mg=gain(0);mg.gain.setValueAtTime(hz*2*2.5,t);mg.gain.exponentialRampToValueAtTime(hz*2*.4,t+.15);
+    m.connect(mg);mg.connect(c.frequency);const lp=filt('lowpass',1200);c.connect(lp);lp.connect(out);hold(out,t,v*.4,.004,len,.05);run(c,t,len+.1);run(m,t,len+.1)}
+  else if(kind==='off'){
+    const o=osc('sawtooth',hz*2,t),lp=filt('lowpass',1400,4);lp.frequency.setValueAtTime(1500,t);lp.frequency.exponentialRampToValueAtTime(260,t+.13);
+    o.connect(lp);lp.connect(out);hold(out,t,v*.3,.004,len,.04);run(o,t,len+.1)}
+  else if(kind==='donk'){
+    const f=hz*4,o=osc('sine',f*1.7,t);o.frequency.exponentialRampToValueAtTime(f,t+.025);
+    const o2=osc('triangle',f*2.01,t),g2=gain(.3),bp=filt('bandpass',f*3,1);o.connect(bp);o2.connect(g2);g2.connect(bp);bp.connect(out);
+    env(out,t,v*.6,.002,.13);run(o,t,.2);run(o2,t,.2)}
+  out.connect(dest)}
+function acid(t,hz,len,v,accent,L){
+  const o=osc('sawtooth',hz,t),lp=filt('lowpass',300,15),out=gain(0),sweep=900+700*Math.sin(L.step/64*Math.PI*2);
+  lp.frequency.setValueAtTime(300+sweep+(accent?1500:0),t);lp.frequency.exponentialRampToValueAtTime(280,t+.18);
+  const sh=shaper(2);o.connect(lp);lp.connect(sh);sh.connect(out);hold(out,t,v*(accent?.24:.17),.003,len,.03);out.connect(L.music);run(o,t,len+.05)}
+
+// hard house hoover: detuned saws swooping up into the note
+function hoover(t,f,len,v,L){const lp=filt('lowpass',3800,1),g=gain(0);hold(g,t,v*.05,.01,len,.15);
+  [-25,-9,0,9,25].forEach(c=>{const o=osc('sawtooth',f/2,t);o.detune.setValueAtTime(c-1200,t);o.detune.linearRampToValueAtTime(c,t+.14);o.connect(lp);run(o,t,len+.2)});
+  const pw=osc('square',f,t);pw.detune.setValueAtTime(-1200,t);pw.detune.linearRampToValueAtTime(0,t+.14);const pg=gain(.5);pw.connect(pg);pg.connect(lp);run(pw,t,len+.2);
+  lp.connect(g);toMusic(g,L)}
+// makina lead: bright square riff with a little glide
+function sqlead(t,f,len,v,L){const o=osc('square',f,t),o2=osc('square',f*2.004,t),lp=filt('lowpass',4500,2),g=gain(0),g2=gain(.25);o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);hold(g,t,v*.05,.003,len,.04);toMusic(g,L);run(o,t,len+.05);run(o2,t,len+.05)}
+// 2-step vocal chop: a sung 'ah' made from formant filters, cut short
+function vox(t,f,len,v,L){const o=osc('sawtooth',f,t),vib=osc('sine',5.5,t),vg=gain(f*.012);vib.connect(vg);vg.connect(o.frequency);o.frequency.setValueAtTime(f*.97,t);o.frequency.linearRampToValueAtTime(f,t+.04);
+  const g=gain(0);hold(g,t,v*.11,.01,len,.06);[[800,1,6],[1150,.6,8],[2900,.25,10]].forEach(([fq,a,q])=>{const bp=filt('bandpass',fq,q),ag=gain(a);o.connect(bp);bp.connect(ag);ag.connect(g)});
+  toMusic(g,L);run(o,t,len+.1);run(vib,t,len+.1)}
+
+// chords and leads
+function toMusic(g,L,send){g.connect(L.music);if(send!==false){g.connect(L.rs);g.connect(L.ds)}}
+function organ(t,f,len,v,L){const g=gain(0);hold(g,t,v*.06,.003,len,.08);[[1,1],[2,.5],[3,.28],[4,.12]].forEach(([m,a])=>{const o=osc('sine',f*m,t),ag=gain(a);o.connect(ag);ag.connect(g);run(o,t,len+.1)});toMusic(g,L)}
+function saws(t,f,len,v,L,thin){
+  const lp=filt('lowpass',6000,.7),hp=filt('highpass',180),g=gain(0);lp.frequency.setValueAtTime(6500,t);lp.frequency.exponentialRampToValueAtTime(2400,t+len+.1);
+  (thin?[-9,0,9]:[-16,-8,0,8,16]).forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.15)});
+  lp.connect(hp);hp.connect(g);hold(g,t,v*(thin?.06:.04),.004,len,.12);toMusic(g,L)}
+function eski(t,f,v,L){const o=osc('square',f,t),o2=osc('square',f*2,t),lp=filt('lowpass',3200),g=gain(0),g2=gain(.3);o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);env(g,t,v*.08,.002,.14);toMusic(g,L);run(o,t,.2);run(o2,t,.2)}
+function piano(t,f,v,L){
+  const g=gain(0);env(g,t,v*.11,.002,1.3);
+  [[f,1],[f*2.002,.35]].forEach(([fc,a])=>{const c=osc('sine',fc,t),m=osc('sine',fc,t),mg=gain(0);mg.gain.setValueAtTime(fc*4,t);mg.gain.exponentialRampToValueAtTime(fc*.3,t+.5);m.connect(mg);mg.connect(c.frequency);const ag=gain(a);c.connect(ag);ag.connect(g);run(c,t,1.4);run(m,t,1.4)});
+  toMusic(g,L)}
+function rhodes(t,f,len,v,L){
+  const L2=Math.min(2.6,len+.6),g=gain(0);env(g,t,v*.09,.004,L2);
+  const c=osc('sine',f,t),m=osc('sine',f,t),mg=gain(0);mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.15,t+.8);m.connect(mg);mg.connect(c.frequency);c.connect(g);
+  const tine=osc('sine',f*4,t),tm=osc('sine',f*14,t),tmg=gain(0),tg=gain(0);tmg.gain.setValueAtTime(f*3,t);tmg.gain.exponentialRampToValueAtTime(1,t+.06);tm.connect(tmg);tmg.connect(tine.frequency);env(tg,t,v*.025,.001,.18);tine.connect(tg);tg.connect(L.music);
+  const trem=osc('sine',4.5,t),trg=gain(.012);trem.connect(trg);trg.connect(g.gain);
+  [c,m,tine,tm,trem].forEach(o=>run(o,t,L2));toMusic(g,L)}
+function pad(t,f,len,L){
+  const lp=filt('lowpass',800,.8),g=gain(0);lp.frequency.setValueAtTime(700,t);lp.frequency.linearRampToValueAtTime(1700,t+len*.6);lp.frequency.linearRampToValueAtTime(900,t+len);
+  [-8,7].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.8)});
+  lp.connect(g);hold(g,t,.035,len*.35,len,.6);toMusic(g,L)}
+
+function soundOn(){const c=ensure();if(c&&c.state==='suspended')c.resume().catch(()=>{});sound=true}
+$('snd').addEventListener('click',()=>{if(sound){stop();sound=false}else{soundOn();if(cur!=null)start(cur)}paint()});
+const pts=$('pts');
+const pick=(e,clicked)=>{const b=e.target.closest('.g');if(!b)return;const i=+b.dataset.i;if(clicked&&!sound)soundOn();if(cur===i&&loop&&!clicked)return;cur=i;if(sound)start(i);paint()};
+pts.addEventListener('mouseover',e=>pick(e,false));
+pts.addEventListener('focusin',e=>pick(e,false));
+pts.addEventListener('click',e=>pick(e,true));
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false);else if(loop&&!e.target.closest('#panel'))stop()});
+document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false)});
+pts.addEventListener('focusout',e=>{if(!pts.contains(e.relatedTarget))stop()});
+paint();
+
+// fit the poster to the window
+const wrap=$('wrap'),poster=$('poster');
+function fit(){const k=Math.min(1.25,Math.max(.55,Math.min(window.innerWidth/1600,window.innerHeight/1200)));poster.style.transform=`scale(${k})`;wrap.style.width=1600*k+'px';wrap.style.height=1200*k+'px'}
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
+}
+</script>
+</body>
+</html>

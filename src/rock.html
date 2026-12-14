@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light or dark? Rock</title>
+<meta name="claude:search" content="An interactive infographic of rock music genres plotted by tempo in BPM against how light or dark they feel, from doom metal to rock and roll. Hover or tap a genre to hear a short generated band loop, see where the scene came from and light up the genres it grew from and into. A dark gig-poster style chart covering classic rock, punk, indie, grunge and metal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night-out field guide, playful but accurate
+   IDEA: a gig poster that doubles as a rock family tree
+   PICTURE: the BPM x light/dark chart itself, with lineage lines
+   COLOUR and TYPE: club black, four family neons; Archivo Black + Space Grotesk
+   LAYOUT: one fixed 1600x1200 poster, scaled to the window */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
+body{overflow-x:auto}
+#wrap{position:relative;margin:0 auto}
+#poster{width:1600px;height:1200px;padding:56px 56px 40px;display:flex;flex-direction:column;gap:28px;transform-origin:0 0;position:absolute;left:0;top:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.kick{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}
+h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-height:.95;text-transform:uppercase}
+.lede{margin:0;font-size:18px;line-height:1.45;color:#B9B7AE;max-width:900px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;font-size:15px;font-weight:500;flex-shrink:0}
+.legend div{display:flex;align-items:center;gap:10px}
+.sw{width:14px;height:14px;border-radius:50%}
+.chart{position:relative;height:840px}
+#plot{position:absolute;left:230px;top:30px;width:1300px;height:740px;border-left:2px solid #F2F0EA;border-bottom:2px solid #F2F0EA}
+.ab{position:absolute}
+.axt{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.g{position:absolute;width:0;height:0;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.g:focus{outline:none}
+.g:focus-visible .lab{outline:2px solid #E3FF4A;outline-offset:4px;border-radius:4px}
+.g:hover .nm{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.dot{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.lab{position:absolute;top:0;white-space:nowrap;line-height:1.15;display:block;padding:4px 0;text-shadow:0 0 4px #0E0E10,0 0 4px #0E0E10,0 0 8px #0E0E10}
+.nm{display:block;font-size:15px;font-weight:600;color:#F2F0EA}
+.rg{display:block;font-size:12px}
+#panel{position:absolute;left:24px;top:20px;width:340px;padding:18px 20px;border:1px solid #2E2E33;border-radius:12px;background:#151518;display:flex;flex-direction:column;gap:10px;z-index:2}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#snd{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #E3FF4A;background:transparent;color:#E3FF4A;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#snd.on{background:#E3FF4A;color:#0E0E10}
+#snd:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.foot{display:flex;justify-content:space-between;gap:40px;font-size:13px;color:#9A988F;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="poster">
+  <div class="top">
+    <div>
+      <div class="kick">A field guide to rock music</div>
+      <h1>Light or dark?</h1>
+      <p class="lede">Tempo across the bottom, light to dark up the side. Hover a genre to hear a band loop and see where it came from.</p>
+    </div>
+    <div class="legend">
+      <div><span class="sw" style="background:#FFB547"></span>Roots and classic</div>
+      <div><span class="sw" style="background:#FF6FA8"></span>Punk and post-punk</div>
+      <div><span class="sw" style="background:#5CD3FF"></span>Indie and alternative</div>
+      <div><span class="sw" style="background:#B79CFF"></span>Metal</div>
+    </div>
+  </div>
+  <div class="chart">
+    <div class="ab axt" style="left:0;top:0">Dark to light</div>
+    <div id="plot">
+      <div id="grid"></div>
+      <div id="links"></div>
+      <div id="panel">
+        <div class="ph"><div id="pk" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A988F;font-weight:600">Listen</div><button type="button" id="snd">Sound on</button></div>
+        <div id="pb" style="font-size:15px;line-height:1.45;color:#B9B7AE">Turn sound on, then hover any genre to hear a short band loop made in your browser at that tempo and mood. On a touch screen, tap a genre.</div>
+      </div>
+      <div id="pts"></div>
+    </div>
+    <div class="ab axt" style="left:230px;width:1300px;top:806px;text-align:center">Tempo (BPM): slow to fast</div>
+  </div>
+  <div class="foot">
+    <div>Dots sit at a typical tempo; small print shows the usual range. Lines show which genre grew out of which; hover one to light up its family. Rock borrows freely, so these are the main roots, not every influence.</div>
+    <div style="white-space:nowrap">Loops are generated, not real records.</div>
+  </div>
+</div>
+</div>
+<script>
+{
+const C={roots:'#FFB547',punk:'#FF6FA8',indie:'#5CD3FF',metal:'#B79CFF'};
+// name, plotBpm, light, family, side, range, origin, ledTo, drums, guitar, bass, extra, playBpm
+const D=[
+['Doom metal',70,0.6,'metal','R','60–80 BPM','rooted in Black Sabbath’s slowest riffs, a scene of its own by the mid 1980s','stoner rock, sludge and drone','doom','powerSus','sus','none',68],
+['Stoner rock',85,2.4,'metal','R','70–100 BPM','the California desert, early 1990s, fuzz played at generator parties','desert rock and modern heavy psych','rock','riff','riff','none',88],
+['Blues rock',90,4.6,'roots','R','80–110 BPM','the British blues boom, mid 1960s, American blues played loud','hard rock and psychedelia','shuffle','boogie','walk','none',92],
+['Nu metal',100,1.6,'metal','R','90–110 BPM','California, mid 1990s, downtuned metal over hip hop grooves','rap rock and metalcore crossover','numetal','riff','riff','none',100],
+['Post-rock',100,3.6,'indie','R','80–130 BPM','UK and US, early 1990s, rock instruments without the rock song','cinematic instrumental bands','half','tremclean','sus','none',100],
+['Shoegaze',112,4.4,'indie','R','100–130 BPM','the Thames Valley and London, late 1980s, walls of guitar noise','dream pop and blackgaze','rock','wall','root8','none',112],
+['Prog rock',115,5.4,'roots','L','90–140 BPM','England, late 1960s, rock with classical ambitions','prog metal and neo-prog','rock','arp7','riff','mellotron',116],
+['Psychedelic rock',110,6.4,'roots','L','100–125 BPM','San Francisco and London, mid 1960s','prog, krautrock and stoner rock','rock','riff','root8','organ',110],
+['Folk rock',104,8.0,'roots','R','95–120 BPM','the US and UK from 1965, folk songs with electric guitars','psychedelia and indie folk','folk','strum','root8','none',106],
+['Madchester',118,8.6,'indie','R','105–125 BPM','Manchester, late 1980s, indie guitars on baggy dance beats','Britpop','baggy','jangle','melodic','none',116],
+['Britpop',122,9.4,'indie','R','110–135 BPM','the UK, mid 1990s, guitar bands writing big British singalongs','2000s British indie','rock','strum','root8','none',122],
+['Classic rock',122,7.2,'roots','R','110–135 BPM','the big rock records of the late 1960s and 1970s','arena rock and most of what followed','rock','riff','riff','organ',122],
+['Grunge',120,2.0,'indie','R','100–135 BPM','Seattle, late 1980s, punk and metal in flannel','post-grunge and nu metal','rock','power8','root8','none',120],
+['Goth rock',128,0.8,'punk','R','115–140 BPM','the UK, around 1980, post-punk dressed in black','darkwave and gothic metal','goth','gotharp','melodic','mellotron',124],
+['Indie rock',126,6.4,'indie','R','115–140 BPM','independent labels in the UK and US through the 1980s','Britpop, shoegaze and 2000s indie','rock','jangle','root8','none',126],
+['Hard rock',125,5.2,'roots','R','110–140 BPM','the UK and US, late 1960s, blues rock turned up','heavy metal and glam metal','rock','riff','riff','none',126],
+['Krautrock',130,3.6,'roots','R','120–140 BPM','West Germany, late 1960s and 1970s, the motorik beat','post-punk, post-rock and electronic music','motorik','chop','root8','organ',130],
+['Glam rock',134,8.6,'roots','R','120–140 BPM','the UK, early 1970s, stomping riffs and glitter','punk and glam metal','glam','boogie','root8','none',132],
+['Post-punk',140,2.2,'punk','R','120–160 BPM','the UK from 1978, punk’s energy pointed somewhere stranger','goth, indie and new wave','postpunk','scratch','melodic','none',142],
+['New wave',142,6.8,'punk','R','120–160 BPM','the UK and US, late 1970s, punk energy with pop hooks and synths','synth-pop and 1980s chart rock','newwave','chop','octave','synth',142],
+['Garage rock',145,7.6,'roots','R','130–160 BPM','American garages, mid 1960s, raw and simple','punk, and a 2000s revival','garage','power8','root8','farfisa',146],
+['Heavy metal',150,3.0,'metal','R','130–170 BPM','Birmingham around 1970, then the New Wave of British Heavy Metal','thrash, doom and power metal','rock','gallop','riff','none',150],
+['Emo',155,4.2,'punk','R','140–180 BPM','Washington DC, mid 1980s, hardcore turned confessional','2000s emo and pop punk','punk','twinkle','root8','none',156],
+['Surf rock',160,9.0,'roots','R','150–180 BPM','Southern California, early 1960s, reverb-soaked instrumentals','garage rock','surf','surf','walk','none',160],
+['Rock and roll',170,9.6,'roots','L','150–190 BPM','the US, 1950s, from rhythm and blues, country and gospel','everything else on this chart','rnr','boogie','walk','none',168],
+['Power metal',170,7.8,'metal','R','150–190 BPM','Germany and Europe, late 1980s, melodic metal about dragons','symphonic metal','power','gallop','riff','synth',172],
+['Punk rock',175,5.6,'punk','L','160–200 BPM','New York and London, 1976–77','hardcore, post-punk, pop punk and new wave','punk','power8','root8','none',176],
+['Pop punk',185,8.6,'punk','R','160–200 BPM','punk with big choruses, from the late 1970s, huge in the late 1990s','2000s emo pop','poppunk','poppunk','octave','none',186],
+['Hardcore punk',205,3.0,'punk','L','180–220 BPM','the US around 1980, punk made faster and shorter','emo, grunge and crossover thrash','dbeat','power8','root8','none',200],
+['Thrash metal',200,1.6,'metal','L','170–220 BPM','the San Francisco Bay Area, early 1980s, metal at hardcore speed','death and black metal','thrash','chug16','riff','none',196],
+['Death metal',215,1.0,'metal','L','180–240 BPM','Florida, mid 1980s, thrash pushed lower and faster','grindcore and melodic death metal','blast','chug16','riff','none',210],
+['Black metal',222,0.2,'metal','L','180–240 BPM','a first wave in the 1980s, then Norway in the early 1990s','atmospheric and post-black metal','blast','trem16','sus','none',216]
+];
+const TREE=[['Rock and roll','Surf rock'],['Rock and roll','Garage rock'],['Rock and roll','Classic rock'],['Blues rock','Hard rock'],['Blues rock','Psychedelic rock'],['Folk rock','Psychedelic rock'],['Psychedelic rock','Prog rock'],['Psychedelic rock','Krautrock'],['Psychedelic rock','Stoner rock'],['Classic rock','Glam rock'],['Hard rock','Heavy metal'],['Heavy metal','Thrash metal'],['Heavy metal','Doom metal'],['Heavy metal','Power metal'],['Heavy metal','Grunge'],['Doom metal','Stoner rock'],['Thrash metal','Death metal'],['Thrash metal','Black metal'],['Garage rock','Punk rock'],['Glam rock','Punk rock'],['Punk rock','Hardcore punk'],['Punk rock','Post-punk'],['Punk rock','Pop punk'],['Punk rock','New wave'],['Krautrock','Post-punk'],['Post-punk','Goth rock'],['Post-punk','Indie rock'],['Hardcore punk','Emo'],['Hardcore punk','Grunge'],['Hardcore punk','Thrash metal'],['Indie rock','Britpop'],['Indie rock','Shoegaze'],['Indie rock','Madchester'],['Shoegaze','Post-rock'],['Grunge','Nu metal']];
+const W=1300,H=740,X=b=>Math.round((b-55)/170*W),Y=v=>Math.round((10-v)/10*H);
+const $=id=>document.getElementById(id);
+const idx={};D.forEach((d,i)=>idx[d[0]]=i);
+
+// grid
+const ylab=['Candles in a crypt','Rain on the bedsit window','Leather-jacket moody','Air guitar in the kitchen','Road trip, windows down','Beach party'];
+let g='';
+ylab.forEach((l,i)=>{const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #2E2E33"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#9A988F">${i*2} / 10</div></div>`});
+for(let b=60;b<=220;b+=20){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#9A988F;font-weight:500">${b}</div>`}
+g+=`<div class="ab" style="top:0;bottom:0;left:${X(195)}px;width:${W-X(195)}px;background:rgba(183,156,255,.08)"></div><div class="ab" style="top:-26px;left:${Math.round((X(195)+W)/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B79CFF;white-space:nowrap;font-weight:600">Blast-beat territory</div>`;
+$('grid').innerHTML=g;
+
+// points
+$('pts').innerHTML=D.map((d,i)=>{const L=d[4]==='L',c=C[d[3]];return `<button type="button" class="g" data-i="${i}" aria-label="${d[0]}, ${d[5]}. Play a loop and show its origin." style="left:${X(d[1])}px;top:${Y(d[2])}px"><span class="dot" style="background:${c};box-shadow:0 0 0 4px #0E0E10"></span><span class="lab" style="left:${L?-16:16}px;transform:${L?'translate(-100%,-50%)':'translateY(-50%)'};text-align:${L?'right':'left'}"><span class="nm">${d[0]}</span><span class="rg" style="color:${c}">${d[5]}</span></span></button>`}).join('');
+
+// links
+const LK=TREE.map(e=>{const a=idx[e[0]],b=idx[e[1]];return{a,b}});
+$('links').innerHTML=LK.map(l=>{const A=D[l.a],B=D[l.b],ax=X(A[1]),ay=Y(A[2]),dx=X(B[1])-ax,dy=Y(B[2])-ay;return `<div class="ab lk" style="left:${ax}px;top:${ay}px;width:${Math.round(Math.hypot(dx,dy))}px;height:0;transform-origin:0 0;transform:rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)"></div>`}).join('');
+const lkEls=[...document.querySelectorAll('.lk')],dots=[...document.querySelectorAll('.dot')];
+
+let cur=null,sound=false;
+function paint(){
+  lkEls.forEach((el,k)=>{const l=LK[k],lit=cur===l.a||cur===l.b;el.style.borderTop=lit?'2px solid '+C[D[cur===l.a?l.b:l.a][3]]:'1px dashed #5A5A62';el.style.opacity=lit?1:(cur==null?.55:.18)});
+  dots.forEach((el,i)=>el.style.boxShadow=i===cur?`0 0 0 4px #0E0E10,0 0 0 7px ${C[D[i][3]]}`:'0 0 0 4px #0E0E10');
+  const snd=$('snd');snd.textContent=sound?'Sound off':'Sound on';snd.classList.toggle('on',sound);
+  if(cur==null){$('pk').textContent='Listen';return}
+  const d=D[cur];$('pk').textContent=sound?'Now playing':'Sound is off';
+  const pb=$('pb');pb.style.color='#F2F0EA';pb.innerHTML='';
+  const t=document.createElement('div');t.style.cssText=`font-family:'Archivo Black',sans-serif;font-size:26px;line-height:1.05;color:${C[d[3]]};margin-bottom:8px`;t.textContent=d[0];pb.append(t);
+  [['',d[5]],['From ',d[6]],['Led to ',d[7]]].forEach(([k,v],j)=>{const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.4;margin-top:6px;color:'+(j?'#F2F0EA':'#9A988F');if(k){const s=document.createElement('span');s.style.color='#9A988F';s.textContent=k;r.append(s)}r.append(v);pb.append(r)});
+}
+
+// audio engine: a band in a room. Acoustic-style kit, double-tracked guitars, bass guitar, organ
+let ctx=null,OUT=null,REV=null,DLY=null,noise=null,METAL=null,loop=null,timer=null;const CURVES={};
+// per-genre character: swing, room, echo, drop tuning, amp drive, chord mode, crash on bar one
+const FX={
+'Doom metal':{rev:.35,drop:-4,drive:40,mode:'metal'},
+'Stoner rock':{rev:.25,drop:-2,drive:28,swing:.2,mode:'dark'},
+'Blues rock':{rev:.22,drive:7,swing:.6,mode:'blues'},
+'Nu metal':{rev:.15,drop:-5,drive:40,mode:'dark',mute:1},
+'Post-rock':{rev:.45,dly:.32,mode:'dark'},
+'Shoegaze':{rev:.6,dly:.2,drive:30,mode:'dark'},
+'Prog rock':{rev:.3,drive:8,mode:'prog'},
+'Psychedelic rock':{rev:.3,dly:.22,drive:9,swing:.15,mode:'light'},
+'Folk rock':{rev:.2,mode:'light'},
+'Madchester':{rev:.2,swing:.3,mode:'light'},
+'Britpop':{rev:.2,drive:4,mode:'light',crash:1},
+'Classic rock':{rev:.22,drive:10,mode:'light',crash:1},
+'Grunge':{rev:.2,drive:30,drop:-1,mode:'dark',crash:1},
+'Goth rock':{rev:.5,dly:.35,mode:'dark',chorus:1.6},
+'Indie rock':{rev:.2,mode:'light'},
+'Hard rock':{rev:.22,drive:14,mode:'blues',crash:1},
+'Krautrock':{rev:.2,dly:.15,mode:'dark'},
+'Glam rock':{rev:.22,drive:8,mode:'light',crash:1},
+'Post-punk':{rev:.08,mode:'drone'},
+'New wave':{rev:.22,mode:'light'},
+'Garage rock':{rev:.15,drive:18,mode:'blues'},
+'Heavy metal':{rev:.22,drive:32,mode:'metal',crash:1},
+'Emo':{rev:.25,mode:'dark',crash:1},
+'Surf rock':{rev:.55,mode:'light'},
+'Rock and roll':{rev:.2,drive:4,swing:.55,mode:'blues'},
+'Power metal':{rev:.28,drive:28,mode:'light',crash:1},
+'Punk rock':{rev:.08,drive:26,mode:'blues'},
+'Pop punk':{rev:.2,drive:16,mode:'light',crash:1},
+'Hardcore punk':{rev:.15,drive:24,mode:'dark',crash:1},
+'Thrash metal':{rev:.18,drive:36,mode:'metal',crash:1},
+'Death metal':{rev:.2,drop:-3,drive:45,mode:'metal',crash:1},
+'Black metal':{rev:.45,drive:30,mode:'dark',crash:1}
+};
+// kit patterns, one character per 16th, digit = velocity. k kick, s snare, h hat, o open hat, r ride, t tom, tb tambourine, c clap
+const DR={
+rock:{k:'9.....8.9.......',s:'....9.......9...',h:'7.5.7.5.7.5.7.5.'},
+shuffle:{k:'9.......8.8.....',s:'....9.......9...',r:'7.5.7.5.7.5.7.5.'},
+doom:{k:'9.......8.......',s:'........9.......',r:'9.......7.......'},
+numetal:{k:'9..9......9.....',s:'....9.......9...',h:'7.5.7.5.7.5.7.5.'},
+half:{k:'9.........7.....',s:'........9.......',r:'7.5.7.5.7.5.7.5.',t:'..............67'},
+folk:{k:'9.......8.......',s:'....8.......8...',h:'6.4.6.4.6.4.6.4.',tb:'....8.......8...'},
+baggy:{k:'9..8..9...8.....',s:'....9..4....9...',h:'6565656565656565',tb:'..6...6...6...6.'},
+goth:{k:'9.......9.......',s:'....9.......9...',t:'7.7.7.7.7..77.7.',h:'5...5...5...5...'},
+garage:{k:'9.....8.9.......',s:'....9.......9...',h:'7.5.7.5.7.5.7.5.',tb:'7.7.7.7.7.7.7.7.'},
+poppunk:{k:'9...9.7.9...9.7.',s:'....9.......9...',o:'7.7.7.7.7.7.7.7.'},
+motorik:{k:'9...9...9.9.9...',s:'....9.......9...',h:'6.6.6.6.6.6.6.6.'},
+glam:{k:'9...9...9...9...',s:'....9.......9...',c:'....7.......7...',h:'6.6.6.6.6.6.6.6.'},
+newwave:{k:'9...9...9...9...',s:'....9.......9...',h:'5.7.5.7.5.7.5.7.',o:'..6...6...6...6.'},
+punk:{k:'9.7.....9.7.....',s:'....9.......9...',h:'7.7.7.7.7.7.7.7.'},
+dbeat:{k:'9...9...9...9...',s:'..9...9...9...9.',r:'7.7.7.7.7.7.7.7.'},
+thrash:{k:'9...9...9.9.9...',s:'..9...9...9...9.',r:'7.7.7.7.7.7.7.7.'},
+blast:{k:'8888888888888888',s:'9.9.9.9.9.9.9.9.',r:'6.6.6.6.6.6.6.6.'},
+power:{k:'7777777777777777',s:'....9.......9...',r:'7...7...7...7...'},
+rnr:{k:'9.......9.......',s:'....9.......9...',h:'7.5.7.5.7.5.7.5.'},
+surf:{k:'9...9...9...9...',s:'....9.......9...',t:'............7777',h:'6.6.6.6.6.6.6.6.'},
+postpunk:{k:'9.....9.9.......',s:'....9.......9...',t:'..6.......6.....',h:'6666666666666666'}
+};
+const ROCKFILL=['rock','folk','motorik','glam','newwave','punk','rnr','postpunk','goth','numetal','shuffle'];
+// guitar parts: rhythm string, plus optional note offsets per 16th
+const GP={
+power8:{p:'9.7.9.7.9.7.9.7.',len:1.6},
+riff:{p:'9..7..9.7.9..7..',len:1.4,n:[0,0,0,0,0,0,3,0,0,0,5,0,0,0,0,0]},
+powerSus:{p:'9.......8.......',len:7.8},
+gallop:{p:'9.779.779.779.77',len:.9},
+chug16:{p:'9777977797779777',len:.8,n:[0,0,0,0,0,0,0,0,1,0,0,0,0,0,3,0]},
+trem16:{p:'8888888888888888',len:.95},
+boogie:{p:'9.7.9.7.9.7.9.7.',len:1.8},
+jangle:{p:'9.7.8.7.9.7.8.7.',len:3},
+strum:{p:'9..79.7.9..79.7.',len:2.5},
+chop:{p:'..9...9...9...9.',len:.7},
+line:{p:'9.7.9.7.9.7.9.7.',len:1.8,n:[12,10,7,10,12,15,14,10,12,10,7,5,7,10,12,14]},
+wall:{p:'9...............',len:15.8},
+tremclean:{p:'7777777777777777',len:.9},
+surf:{p:'8888888888888888',len:.9},
+twinkle:{p:'9797979797979797',len:2.2},
+scratch:{p:'9.5.7.5..9.5.7.5',len:.6},
+gotharp:{p:'9.7.8.7.9.7.8.7.',len:4},
+poppunk:{p:'9.7.9.7.9.7.9.7.',len:1.6},
+arp7:{p:'9767767976776797',len:1.4}
+};
+// bass parts
+const BG={
+root8:{p:'9.7.9.7.9.7.9.7.',len:1.7},
+walk:{p:'9...8...9...8...',len:3.6,n:[0,0,0,0,4,4,4,4,7,7,7,7,9,9,9,9]},
+sus:{p:'9...............',len:15.5},
+melodic:{p:'9.7.9.7.9.7.9.7.',len:1.8,n:[12,12,7,7,12,12,15,15,14,14,12,12,10,10,7,7]},
+octave:{p:'9.9.9.9.9.9.9.9.',len:1.6,n:[0,0,12,12,0,0,12,12,0,0,12,12,0,0,12,12]}
+};
+// 4-bar progressions, semitones from E
+const PROG={
+light:{r:[0,5,7,5],q:['M','M','M','M']},
+dark:{r:[0,-4,-2,0],q:['m','M','M','m']},
+metal:{r:[0,1,0,3],q:['m','M','m','M']},
+blues:{r:[0,0,5,7],q:['M','M','M','M']},
+drone:{r:[0,0,-2,-2],q:['m','m','M','M']},
+prog:{r:[0,-4,-7,-2],q:['m','M','M','M']}
+};
+const TONES={M:[0,4,7],m:[0,3,7]};
+const SURFMEL=[12,12,10,7,12,15,14,12,10,7,5,7,10,12,14,15];
+
+function curve(k){if(CURVES[k])return CURVES[k];const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=(1+k)*x/(1+k*Math.abs(x))}return CURVES[k]=c}
+function shaper(k){const s=ctx.createWaveShaper();s.curve=curve(k);s.oversample='2x';return s}
+function osc(type,f,t){const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);return o}
+function filt(type,f,q){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b}
+function gain(v){const g=ctx.createGain();g.gain.value=v;return g}
+function env(g,t,peak,att,dec){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec)}
+function hold(g,t,peak,att,len,rel){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setValueAtTime(peak,t+Math.max(att,len));g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(att,len)+rel)}
+function nsrc(t,len){const n=ctx.createBufferSource();n.buffer=noise;n.start(t,Math.random()*1.5);n.stop(t+len+.05);return n}
+function run(o,t,len){o.start(t);o.stop(t+len+.1)}
+function pan(node,p,dest){if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=p;node.connect(pn);pn.connect(dest)}else node.connect(dest)}
+
+function ensure(){
+  if(ctx)return ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.attack.value=.008;comp.release.value=.2;
+  const master=gain(.5);OUT=gain(1);OUT.connect(comp);comp.connect(master);master.connect(ctx.destination);
+  noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  // cymbal tone: six detuned square partials, rendered once and reused
+  METAL=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);{const md=METAL.getChannelData(0),sr=ctx.sampleRate,rs=[2,3,4.16,5.43,6.79,8.21];for(let i=0;i<md.length;i++){let x=0;for(const r of rs)x+=((i*50*r/sr)%1<.5?1:-1);md[i]=x/6}}
+  // a live room: early reflections then a decaying tail
+  REV=ctx.createConvolver();const len=Math.floor(ctx.sampleRate*2),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++){const tt=i/ctx.sampleRate;d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)*Math.min(1,tt/.006)}
+    for(let e=0;e<8;e++){const at=Math.floor(ctx.sampleRate*(.007+Math.random()*.05));d[at]+=(Math.random()<.5?-1:1)*(.6-e*.05)}}
+  REV.buffer=ir;const rlp=filt('lowpass',6000),rhp=filt('highpass',200);REV.connect(rlp);rlp.connect(rhp);rhp.connect(OUT);
+  DLY=ctx.createDelay(2);const fb=gain(.35),dlp=filt('lowpass',3000),dhp=filt('highpass',300);DLY.connect(dlp);dlp.connect(dhp);dhp.connect(fb);fb.connect(DLY);dhp.connect(OUT);
+  return ctx}
+
+function start(i){
+  if(!ensure())return;stop();
+  const row=D[i],fx=FX[row[0]]||{},t0=ctx.currentTime;
+  const bus=gain(1);bus.connect(OUT);
+  const drums=gain(.85);drums.connect(bus);const music=gain(1);music.connect(bus);
+  const rs=gain(fx.rev||.2);rs.connect(REV);const ds=gain(fx.dly||0);ds.connect(DLY);
+  DLY.delayTime.setValueAtTime(60/row[12]*.75,t0);
+  loop={row,fx,bus,drums,music,rs,ds,step:0,next:t0+.06,hiss:null};
+  timer=setInterval(tick,25);tick()}
+
+function stop(){
+  if(timer){clearInterval(timer);timer=null}
+  if(loop&&ctx){const L=loop,t=ctx.currentTime;[L.bus,L.rs,L.ds].forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.12)});
+    setTimeout(()=>{[L.bus,L.rs,L.ds].forEach(g=>{try{g.disconnect()}catch(e){}})},400)}
+  loop=null}
+
+function tick(){
+  if(!loop)return;const L=loop,dur=60/L.row[12]/4,sw=(L.fx.swing||0)*dur*.66;
+  while(L.next<ctx.currentTime+.15){const t=L.next+(L.step%2?sw:0);step(L,L.step,t,dur);L.next+=dur;L.step=(L.step+1)%64}}
+
+function step(L,st,t,dur){
+  const row=L.row,fx=L.fx,s=st%16,bar=Math.floor(st/16),dk=row[8],p=DR[dk];
+  const at=str=>{const c=str&&str[s];return c&&c!=='.'?(+c)/9:0};
+  const hum=()=>t+(Math.random()-.5)*.01,vj=v=>v*(.85+Math.random()*.25);
+  const fill=bar===3&&s>=12&&ROCKFILL.includes(dk);
+  let v;
+  if((v=at(p.k)))kick(t,vj(v),dk==='blast'||dk==='power'||dk==='thrash',L);
+  if(fill){tom(hum(),.6+.1*(s-12),[180,150,120,95][s-12],L);if(s===14)snare(hum(),.7,L)}
+  else{
+    if((v=at(p.s)))snare(hum(),vj(v),L);
+    if((v=at(p.t)))tom(hum(),vj(v),s>=14?95:120,L);
+  }
+  if((v=at(p.h)))hat(hum(),vj(v),false,L);
+  if((v=at(p.o)))hat(hum(),vj(v),true,L);
+  if((v=at(p.r)))ride(hum(),vj(v),L);
+  if((v=at(p.tb)))tamb(hum(),vj(v),L);
+  if((v=at(p.c)))clap(hum(),vj(v),L);
+  if(s===0&&(st===0||(fx.crash&&bar===2)||dk==='doom'))crash(t,.8,L);
+
+  const pr=PROG[fx.mode||'light'],r=pr.r[bar],q=pr.q[bar],drop=fx.drop||0;
+  const gRoot=82.41*Math.pow(2,(r+drop)/12),bRoot=gRoot/2;
+  const tri=TONES[q].map(x=>gRoot*2*Math.pow(2,x/12));
+  const G=GP[row[9]];
+  if(G&&(v=at(G.p))){
+    const n=G.n?G.n[s]:0,len=G.len*dur,gtype=row[9],drv=fx.drive||0;
+    if(gtype==='boogie'){const iv=Math.floor(s/4)%2?9:7;guitar(t,[gRoot,gRoot*Math.pow(2,iv/12)],len,v,{drive:drv||5,mute:false},L)}
+    else if(gtype==='jangle'||gtype==='twinkle'){const k=gtype==='twinkle'?[0,1,2,1,2,0,2,1]:[0,1,2,1];const f=tri[k[s%k.length]]*(gtype==='twinkle'&&s%8>=4?2:1);clean(t,f,len,v,L,.3)}
+    else if(gtype==='strum'){tri.concat([gRoot]).sort((a,b)=>a-b).forEach((f,k)=>{const d=(s%4===0?k:3-k)*.009;fx.drive?guitar(t+d,[f],len,v*.7,{drive:fx.drive,single:true},L):clean(t+d,f,len,v*.8,L,.1)})}
+    else if(gtype==='scratch')tri.forEach(f=>clean(t,f*2,len,v*.9,L,0,true,true));
+    else if(gtype==='gotharp'){const k=[0,1,2,1];clean(t,tri[k[s%4]]*(s%8>=4?2:1),len,v,L,fx.chorus||1)}
+    else if(gtype==='poppunk'){
+      if(bar<2)guitar(t,[gRoot,gRoot*1.5,gRoot*2],len,v,{drive:drv,mute:true},L);
+      else{if(s===0||s===8)guitar(t,[gRoot,gRoot*1.5,gRoot*2],dur*7.6,v,{drive:drv},L);
+        if(s%2===0){const mel=[12,12,11,7,9,9,7,4];guitar(t,[gRoot*2*Math.pow(2,mel[(s>>1)%8]/12)],dur*1.8,v*.7,{drive:8,single:true,bright:true},L)}}}
+    else if(gtype==='arp7'){const run7=[0,3,7,10,12,10,7];const k=st%7;clean(t,gRoot*2*Math.pow(2,run7[k]/12),len,v,L,.3,false,true)}
+    else if(gtype==='chop')tri.forEach(f=>clean(t,f*2,len,v*.8,L,0,true));
+    else if(gtype==='line')clean(t,gRoot*2*Math.pow(2,n/12),len,v,L,.2,false,true);
+    else if(gtype==='tremclean'){const f=tri[Math.floor(s/4)%3]*2;clean(t,f,len,v*.8,L,.1)}
+    else if(gtype==='surf'){const f=gRoot*2*Math.pow(2,SURFMEL[Math.floor(s/2)%16]/12);clean(t,f,len,v,L,.05,false,true)}
+    else if(gtype==='wall'){guitar(t,[gRoot,gRoot*1.5,gRoot*2,tri[1]*2],len,v,{drive:drv||30,vib:1},L)}
+    else{
+      const f=gRoot*Math.pow(2,n/12),mute=(fx.mute||gtype==='gallop'||gtype==='chug16'||gtype==='power8')&&v<.85;
+      const notes=gtype==='trem16'?[f*2,f*3,f*4]:(gtype==='chug16'&&v<.85?[f]:[f,f*1.5,f*2]);
+      guitar(t,notes,len,v,{drive:drv||12,mute,bright:gtype==='trem16'},L)}
+  }
+  const B=BG[row[10]],bp=B||(row[10]==='riff'?GP[row[9]]:null);
+  if(bp&&(v=at(bp.p))){
+    const n=bp.n?bp.n[s]:0,len=Math.min(bp.len,6)*dur*(row[10]==='sus'?2.6:1);
+    bassGtr(t,bRoot*Math.pow(2,(row[10]==='riff'?Math.min(n,7):n)/12),len,v,L)}
+  if(row[11]==='organ'&&(s===0||s===8))organ(t,tri,dur*7.6,L);
+  if(row[11]==='farfisa'&&s%2===0&&s%4!==0)tri.forEach(f=>farfisa(t,f*2,dur*1.2,L));
+  if(row[11]==='mellotron'&&s===0)tri.forEach(f=>mellotron(t,f,dur*16,L));
+  if(row[11]==='synth'&&s%4===2)tri.forEach(f=>synth(t,f*2,dur*1.2,L));
+}
+
+// kit
+function kick(t,v,tight,L){
+  const o=osc('sine',tight?120:100,t);o.frequency.exponentialRampToValueAtTime(48,t+.06);
+  const g=gain(0);env(g,t,v,.002,tight?.14:.3);o.connect(g);g.connect(L.drums);run(o,t,.35);
+  const n=nsrc(t,.02),lp=filt(tight?'highpass':'lowpass',tight?2000:3500),cg=gain(0);env(cg,t,v*(tight?.5:.35),.001,.015);n.connect(lp);lp.connect(cg);cg.connect(L.drums)}
+function snare(t,v,L){
+  [[190,.45,.12],[290,.25,.08]].forEach(([f,a,d])=>{const o=osc('triangle',f,t),g=gain(0);env(g,t,v*a,.001,d);o.connect(g);g.connect(L.drums);run(o,t,.15)});
+  const n=nsrc(t,.3),bp=filt('bandpass',3500,.6),hp=filt('highpass',900),g=gain(0);env(g,t,v*.85,.001,.2);
+  n.connect(hp);hp.connect(bp);bp.connect(g);g.connect(L.drums);const sg=gain(.9);g.connect(sg);sg.connect(L.rs)}
+function metal(t,base,len,bpf,hpf,peak,dest,p){
+  const src=ctx.createBufferSource();src.buffer=METAL;src.playbackRate.value=base/50;src.start(t,Math.random()*.5);src.stop(t+len+.05);
+  const bp=filt('bandpass',bpf,.6),hp=filt('highpass',hpf),g=gain(0);env(g,t,peak,.001,len);src.connect(bp);bp.connect(hp);hp.connect(g);pan(g,p,dest);return g}
+function hat(t,v,open,L){metal(t,40,open?.35:.05,9000,6500,v*.26,L.drums,-.25)}
+function ride(t,v,L){metal(t,68,.9,6000,3000,v*.13,L.drums,.3);
+  const b=osc('sine',1350,t),bg=gain(0);env(bg,t,v*.05,.001,.4);b.connect(bg);pan(bg,.3,L.drums);run(b,t,.45)}
+function crash(t,v,L){const g=metal(t,52,1.6,7000,3500,v*.14,L.drums,-.35);
+  const n=nsrc(t,1.8),hp=filt('highpass',3500),ng=gain(0);env(ng,t,v*.25,.002,1.6);n.connect(hp);hp.connect(ng);pan(ng,-.35,L.drums);const sg=gain(.5);ng.connect(sg);sg.connect(L.rs)}
+function tom(t,v,f,L){const o=osc('sine',f*1.45,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);const g=gain(0);env(g,t,v*.7,.002,.38);o.connect(g);pan(g,f>130?-.2:.25,L.drums);run(o,t,.42);
+  const sg=gain(.4);g.connect(sg);sg.connect(L.rs)}
+function tamb(t,v,L){metal(t,500,.12,9500,7000,v*.12,L.drums,.4);const n=nsrc(t,.15),bp=filt('bandpass',9000,3),g=gain(0);env(g,t,v*.2,.003,.1);n.connect(bp);bp.connect(g);pan(g,.4,L.drums)}
+function clap(t,v,L){const n=nsrc(t,.3),bp=filt('bandpass',1150,.9),g=gain(0);g.gain.setValueAtTime(.0001,t);[0,.011,.022].forEach(d=>{g.gain.setValueAtTime(v*.7,t+d);g.gain.exponentialRampToValueAtTime(v*.12,t+d+.009)});
+  g.gain.setValueAtTime(v*.6,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.2);n.connect(bp);bp.connect(g);g.connect(L.drums);g.connect(L.rs)}
+
+// guitars: two takes panned left and right through an amp and cabinet
+function guitar(t,notes,len,v,o,L){
+  const sides=o.single?[0]:[-1,1];
+  sides.forEach(side=>{
+    const tt=t+(side>0?.006+Math.random()*.004:0),mix=gain(1);
+    notes.forEach(f=>{
+      const a=osc('sawtooth',f,tt);a.detune.value=side*5+(Math.random()-.5)*4;a.connect(mix);run(a,tt,len+.1);
+      if(o.drive>20&&len>.12){const b=osc('square',f*1.002,tt);const bg=gain(.4);b.connect(bg);bg.connect(mix);run(b,tt,len+.1)}
+      if(o.vib){const l=osc('sine',5.2,tt),lg=gain(9);l.connect(lg);lg.connect(a.detune);run(l,tt,len+.1)}
+    });
+    const pre=gain(1+o.drive*.15),sh=shaper(Math.max(2,o.drive)),hp=filt('highpass',90),mid=o.mute?null:filt('peaking',700,1),pres=o.mute?null:filt('peaking',2400,1.2);
+    if(mid){mid.gain.value=o.drive>25?-6:0;pres.gain.value=o.bright?5:2}
+    const cab=filt('lowpass',o.mute?900:(o.bright?6000:4200),.8),out=gain(0);
+    const peak=v*(o.drive>2?.11:.16)/Math.sqrt(notes.length);
+    if(o.mute)env(out,tt,peak,.002,.11);else hold(out,tt,peak,.004,len,.08);
+    mix.connect(pre);pre.connect(sh);sh.connect(hp);
+    if(o.mute){hp.connect(cab);cab.connect(out);pan(out,side*.75,L.music);return}
+    hp.connect(mid);mid.connect(pres);pres.connect(cab);cab.connect(out);
+    pan(out,side*.75,L.music);const sg=gain(.5);out.connect(sg);sg.connect(L.rs);out.connect(L.ds)})}
+function clean(t,f,len,v,L,chorus,stacc,bright){
+  const a=osc('sawtooth',f,t),b=osc('triangle',f*1.003,t),lp=filt('lowpass',3500,1),out=gain(0);
+  lp.frequency.setValueAtTime(bright?5000:3800,t);lp.frequency.exponentialRampToValueAtTime(bright?1800:1100,t+.35);
+  const ag=gain(.35);a.connect(ag);ag.connect(lp);b.connect(lp);
+  if(chorus){const l=osc('sine',.9,t),lg=gain(chorus*20);l.connect(lg);lg.connect(b.detune);run(l,t,len+.6)}
+  env(out,t,v*.1,.002,stacc?len*.8:Math.max(.5,len+.6));lp.connect(out);
+  pan(out,stacc?-.3:.3,L.music);const sg=gain(.7);out.connect(sg);sg.connect(L.rs);out.connect(L.ds);run(a,t,len+.7);run(b,t,len+.7)}
+function bassGtr(t,f,len,v,L){
+  const a=osc('sawtooth',f,t),s=osc('sine',f,t),lp=filt('lowpass',1600,1.5),out=gain(0);lp.frequency.setValueAtTime(1700,t);lp.frequency.exponentialRampToValueAtTime(420,t+.18);
+  const ag=gain(.5);a.connect(ag);ag.connect(lp);const sh=shaper(1.5);lp.connect(sh);const sg=gain(.7);s.connect(sg);sg.connect(out);sh.connect(out);
+  hold(out,t,v*.34,.004,len,.05);out.connect(L.music);run(a,t,len+.1);run(s,t,len+.1)}
+function organ(t,tri,len,L){
+  const out=gain(0);hold(out,t,.05,.02,len,.1);
+  tri.forEach(f=>[[.5,.6],[1,1],[1.5,.6],[2,.5],[3,.25],[4,.2]].forEach(([m,a])=>{const o=osc('sine',f*m,t),g=gain(a);o.connect(g);g.connect(out);run(o,t,len+.15)}));
+  const les=osc('sine',6.4,t),lg=gain(.018);les.connect(lg);lg.connect(out.gain);run(les,t,len+.15);
+  const pc=osc('sine',tri[0]*3,t),pg=gain(0);env(pg,t,.03,.002,.22);pc.connect(pg);pg.connect(L.music);run(pc,t,.3);
+  pan(out,-.15,L.music);const sg=gain(.5);out.connect(sg);sg.connect(L.rs)}
+function synth(t,f,len,L){const a=osc('square',f,t),b=osc('sawtooth',f*1.004,t),lp=filt('lowpass',2400,2),out=gain(0);lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(900,t+len);
+  a.connect(lp);b.connect(lp);lp.connect(out);hold(out,t,.03,.003,len,.06);pan(out,.2,L.music);out.connect(L.rs);out.connect(L.ds);run(a,t,len+.1);run(b,t,len+.1)}
+function farfisa(t,f,len,L){const o=osc('square',f,t),vib=osc('sine',6.5,t),vg=gain(f*.006),lp=filt('lowpass',3000),out=gain(0);vib.connect(vg);vg.connect(o.frequency);o.connect(lp);lp.connect(out);hold(out,t,.03,.003,len,.03);pan(out,-.3,L.music);out.connect(L.rs);run(o,t,len+.1);run(vib,t,len+.1)}
+function mellotron(t,f,len,L){const lp=filt('lowpass',2200,.7),out=gain(0);hold(out,t,.04,.25,len,.4);
+  [[f,'sawtooth',.5],[f*1.004,'triangle',1],[f*2,'triangle',.3]].forEach(([fq,ty,a])=>{const o=osc(ty,fq,t),ag=gain(a),w=osc('sine',.7+Math.random()*.4,t),wg=gain(6);w.connect(wg);wg.connect(o.detune);o.connect(ag);ag.connect(lp);run(o,t,len+.5);run(w,t,len+.5)});
+  lp.connect(out);pan(out,.25,L.music);const sg=gain(.7);out.connect(sg);sg.connect(L.rs)}
+
+function soundOn(){const c=ensure();if(c&&c.state==='suspended')c.resume().catch(()=>{});sound=true}
+$('snd').addEventListener('click',()=>{if(sound){stop();sound=false}else{soundOn();if(cur!=null)start(cur)}paint()});
+const pts=$('pts');
+const pick=(e,clicked)=>{const b=e.target.closest('.g');if(!b)return;const i=+b.dataset.i;if(clicked&&!sound)soundOn();if(cur===i&&loop&&!clicked)return;cur=i;if(sound)start(i);paint()};
+pts.addEventListener('mouseover',e=>pick(e,false));
+pts.addEventListener('focusin',e=>pick(e,false));
+pts.addEventListener('click',e=>pick(e,true));
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false);else if(loop&&!e.target.closest('#panel'))stop()});
+document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false)});
+pts.addEventListener('focusout',e=>{if(!pts.contains(e.relatedTarget))stop()});
+paint();
+
+// fit the poster to the window
+const wrap=$('wrap'),poster=$('poster');
+function fit(){const k=Math.min(1.25,Math.max(.55,Math.min(window.innerWidth/1600,window.innerHeight/1200)));poster.style.transform=`scale(${k})`;wrap.style.width=1600*k+'px';wrap.style.height=1200*k+'px'}
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
+}
+</script>
+</body>
+</html>
