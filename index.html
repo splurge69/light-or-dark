@@ -3,7 +3,7 @@
 <title>Light or dark? Field guides to music</title>
 <meta name="description" content="Interactive charts of UK dance music, rock and hip hop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton&family=Archivo+Narrow:wght@500;600&family=Bungee&family=Space+Mono:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}
 body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
@@ -34,15 +34,13 @@ summary:hover{color:#F2F0EA}
 .t-dance{--bg:radial-gradient(ellipse 55% 80% at 100% 0%,rgba(150,70,255,.22),transparent 70%),#0C0A15;--plot:#14121E;--line:#302B45;--axis:#3A3454;--acc:#E3FF4A}
 .t-dance h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:32px;text-shadow:2px 0 0 rgba(255,60,200,.55),-2px 0 0 rgba(0,220,255,.45)}
 .t-dance{border-left:3px solid #E3FF4A}
-.t-rock{--bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#151110;--plot:#1C1716;--line:#463B37;--axis:#5A4C46;--acc:#FF6B57;border-radius:2px;box-shadow:6px 6px 0 #050404}
-.t-rock h2{font-family:'Anton',sans-serif;font-weight:400;font-size:44px;letter-spacing:.01em}
-.t-rock .head p,.t-rock .chip{font-family:'Archivo Narrow',sans-serif}
-.t-rock .head p{font-size:18px}
-.t-rock .chip{border-radius:2px}
-.t-hiphop{--bg:radial-gradient(rgba(255,197,49,.07) 1px,transparent 1.6px) 0 0/14px 14px,#120E0A;--plot:#1C1610;--line:#40342A;--axis:#4E4033;--acc:#FFC531;border-radius:8px;padding-top:24px;
- background:linear-gradient(90deg,#FF8F4D 0 25%,#FF6FA8 25% 50%,#4FD8C4 50% 75%,#B79CFF 75%) top/100% 6px no-repeat,var(--bg)}
-.t-hiphop h2{font-family:'Bungee',sans-serif;font-weight:400;font-size:33px}
-.t-hiphop .go{font-family:'Space Mono',monospace;font-size:15px}
+.t-rock{--bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .04 0 0 0 0 .03 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#ECE7DA;--plot:#F4F0E6;--line:#141414;--axis:#141414;--acc:#E2231A;border:2px solid #141414;border-radius:0;box-shadow:7px 7px 0 #E2231A;color:#141414}
+.t-rock h2{display:inline-block;font-family:'Anton',sans-serif;font-weight:400;font-size:40px;background:#E2231A;color:#fff;padding:0 14px;transform:rotate(-1.2deg);box-shadow:4px 4px 0 #141414}
+.t-rock .head p{font-family:'Archivo Narrow',sans-serif;font-size:18px;font-weight:600;color:#2A2724}
+.t-rock .go{font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase}
+.t-hiphop{--bg:radial-gradient(ellipse 34% 28% at 8% 12%,rgba(255,143,77,.16),transparent 70%),radial-gradient(ellipse 30% 26% at 92% 6%,rgba(255,111,168,.14),transparent 70%),radial-gradient(ellipse 36% 30% at 85% 95%,rgba(79,216,196,.12),transparent 70%),radial-gradient(ellipse 30% 26% at 10% 92%,rgba(183,156,255,.12),transparent 70%),linear-gradient(#0B0A09 3px,transparent 3px) 0 0/120px 44px,linear-gradient(90deg,#0B0A09 3px,transparent 3px) 0 0/120px 88px,linear-gradient(90deg,#0B0A09 3px,transparent 3px) 60px 44px/120px 88px,linear-gradient(180deg,#25201B,#1A1714);--plot:#1E1B18;--line:#3E3832;--axis:#4E4033;--acc:#FFC531;border:3px solid #000;border-radius:4px;box-shadow:0 0 0 2px #FFC531,7px 7px 0 2px #000}
+.t-hiphop h2{font-family:'Sedgwick Ave Display',cursive;font-weight:400;font-size:44px;color:#F4F1EA;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000,5px 5px 0 #FFC531,6px 6px 0 #000;transform:rotate(-2deg)}
+.t-hiphop .go{font-family:'Permanent Marker',cursive;font-size:17px}
 .foot{color:#77756E;font-size:14px;margin-top:40px;line-height:1.5}
 @media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}

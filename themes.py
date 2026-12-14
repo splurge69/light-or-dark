@@ -13,6 +13,19 @@ NOISE = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
          "%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .07 0'/%3E%3C/filter%3E"
          "%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")")
 
+# the same grain in dark ink, for newsprint
+INK_NOISE = NOISE.replace("values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .07 0'", "values='0 0 0 0 .05 0 0 0 0 .04 0 0 0 0 .03 0 0 0 .10 0'")
+
+# a dark brick wall with spray-paint glows in the family colours
+BRICK = ("radial-gradient(ellipse 34% 28% at 8% 12%,rgba(255,143,77,.16),transparent 70%),"
+         "radial-gradient(ellipse 30% 26% at 92% 6%,rgba(255,111,168,.14),transparent 70%),"
+         "radial-gradient(ellipse 36% 30% at 85% 95%,rgba(79,216,196,.12),transparent 70%),"
+         "radial-gradient(ellipse 30% 26% at 10% 92%,rgba(183,156,255,.12),transparent 70%),"
+         "linear-gradient(#0B0A09 3px,transparent 3px) 0 0/120px 44px,"
+         "linear-gradient(90deg,#0B0A09 3px,transparent 3px) 0 0/120px 88px,"
+         "linear-gradient(90deg,#0B0A09 3px,transparent 3px) 60px 44px/120px 88px,"
+         "linear-gradient(180deg,#25201B,#1A1714)")
+
 THEMES = {
     # UK dance: a rave flyer. Inky violet black, acid yellow, wide techno type, a glow like laser haze.
     'dance': dict(
@@ -25,36 +38,56 @@ h1{font-size:66px;letter-spacing:-.01em;text-shadow:3px 0 0 rgba(255,60,200,.55)
 #panel{border-radius:4px;border-left:3px solid #E3FF4A}
 #site{background:rgba(10,9,18,.94);border-bottom-color:#241F38}
 """),
-    # Rock: a photocopied gig poster. Warm black with grain, cream ink, a red stamp, tall condensed type.
+    # Rock: a UK music weekly. Newsprint paper, black ink, a red masthead box, cover lines in black strips.
+    # The page turns light here, so the dark greys swap to paper tones and the light ones to ink.
     'rock': dict(
         font='https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@400;500;600;700&display=swap',
-        swap={'#0E0E10': '#131010', '#151518': '#1C1716', '#2E2E33': '#463B37', '#232327': '#2A2321', '#9A988F': '#A69C90',
-              '#E3FF4A': '#F4EBD6', '#FFB547': '#F0A83A', '#FF6FA8': '#FF6B57', '#5CD3FF': '#86B6DB', '#B79CFF': '#B99BD6'},
+        swap={'#0E0E10': '#ECE7DA', '#111114': '#E4DECF', '#18181B': '#F4F0E6', '#151518': '#FBF8F1', '#232327': '#D6CFBF',
+              '#26262B': '#CFC7B5', '#2E2E33': '#141414', '#34343A': '#B9B1A0', '#55555C': '#8C8578', '#5A5A62': '#8C8578',
+              '#55534D': '#9A9284', '#F2F0EA': '#141414', '#EDEAE1': '#141414', '#D8D6CE': '#2A2724', '#B9B7AE': '#2A2724',
+              '#9A988F': '#5A544B', '#77756E': '#6E675D', '#E3FF4A': '#E2231A',
+              '#FFB547': '#C27800', '#FF9A4D': '#D8601A', '#FF6FA8': '#E2231A', '#5CD3FF': '#1D5FB4', '#B79CFF': '#5B2C8A'},
         css="""
-html,body{background:""" + NOISE + """,radial-gradient(ellipse 80% 60% at 50% 30%,#1C1716,#0B0909) fixed;font-family:'Archivo Narrow',system-ui,sans-serif}
-#site,#snd{font-family:'Archivo Narrow',system-ui,sans-serif}
-h1,#site .home{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.01em}
-h1{font-size:88px;line-height:.92}
-.kick{display:inline-block;background:#D8322A;color:#F4EBD6;padding:5px 10px 4px;transform:rotate(-1.5deg);letter-spacing:.2em}
-.nm{font-size:16px}
-#panel{border-radius:2px;border-color:#5A4C46;box-shadow:6px 6px 0 #050404}
-#panel.tag{box-shadow:4px 4px 0 #050404}
-#snd{border-radius:2px}
-#site{background:rgba(19,16,16,.95);border-bottom-color:#3A302D}
+html,body{background:""" + INK_NOISE + """,#ECE7DA fixed;font-family:'Archivo Narrow',system-ui,sans-serif}
+#snd{font-family:'Archivo Narrow',system-ui,sans-serif;border-radius:0;border-width:2px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#snd.on{color:#fff}
+h1{display:inline-block;margin:14px 0 18px;padding:12px 24px 6px;background:#E2231A;color:#fff;font-family:'Anton',sans-serif;font-weight:400;font-size:96px;line-height:1;letter-spacing:0;transform:rotate(-1.2deg);box-shadow:6px 6px 0 #141414}
+.kick{display:table;background:#141414;color:#fff;padding:6px 12px 5px;letter-spacing:.14em;font-weight:700}
+.lede{font-size:21px;font-weight:600;color:#141414;max-width:820px}
+.legend{font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.sw{border-radius:0}
+.dot{border-radius:0;box-shadow:2px 2px 0 #141414}
+.nm{font-size:16px;font-weight:700}
+.axt{font-weight:700}
+#panel{border:2px solid #141414;border-radius:0;background:#FBF8F1;box-shadow:7px 7px 0 #E2231A}
+#panel.tag{box-shadow:4px 4px 0 #E2231A}
+#site{background:#141414;border-bottom:0}
+#site a{color:#B9B1A0}
+#site a:hover,#site a.on{color:#fff}
+#site a.on{box-shadow:inset 0 -3px 0 #E2231A}
+#site .home{font-family:'Anton',sans-serif;font-weight:400;font-size:19px;letter-spacing:.02em;background:#E2231A;color:#fff;padding:3px 10px 1px}
+#sky{background:radial-gradient(ellipse 110% 75% at 50% -8%,rgba(255,255,250,.95),rgba(255,250,235,.5) 50%,transparent 80%),#F7F3E9}
+body.lift #poster .lede,body.lift #poster .foot,body.lift #poster .axt,body.lift #poster .kick,body.lift #poster :not(#panel *)[style*="color"],body.lift #grid div{text-shadow:none}
+body.lift #poster .lede,body.lift #poster .foot{color:#141414!important}
+body.lift #poster .kick{color:#fff}
 """),
-    # Hip hop: a mixtape J-card. Brown-black with a faint halftone, gold, signwriter type, a colour stripe on the panel.
+    # Hip hop: a painted wall. Dark brick, spray glow in the family colours, a 3D graffiti piece for the title.
     'hiphop': dict(
-        font='https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
-        swap={'#0E0E10': '#110D09', '#151518': '#1C1610', '#2E2E33': '#40342A', '#232327': '#2A2219', '#9A988F': '#A89D8E',
+        font='https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#151311', '#151518': '#1E1B18', '#2E2E33': '#3E3832', '#232327': '#2A2622', '#9A988F': '#A8A096',
               '#E3FF4A': '#FFC531', '#FFB547': '#FF8F4D', '#5CD3FF': '#4FD8C4'},
         css="""
-html,body{background:radial-gradient(rgba(255,197,49,.07) 1px,transparent 1.6px) 0 0/14px 14px,radial-gradient(ellipse 70% 55% at 15% 0%,rgba(255,143,77,.12),transparent 70%),#110D09 fixed}
-h1,#site .home{font-family:'Bungee',sans-serif;font-weight:400}
-h1{font-size:70px;line-height:1}
-.kick,.axt{font-family:'Space Mono',monospace;font-weight:700}
-#panel{border-radius:6px;padding-top:24px;background:linear-gradient(90deg,#FF8F4D 0 25%,#FF6FA8 25% 50%,#4FD8C4 50% 75%,#B79CFF 75%) top/100% 5px no-repeat,#1C1610}
-#panel.tag{padding-top:12px}
-#site{background:rgba(17,13,9,.95);border-bottom-color:#33291F}
+html,body{background:""" + BRICK + """ fixed}
+h1,#site .home{font-family:'Sedgwick Ave Display',cursive;font-weight:400;text-transform:none}
+h1{display:inline-block;margin:6px 0 20px;font-size:104px;line-height:.95;color:#F4F1EA;letter-spacing:.01em;transform:rotate(-3deg);
+ -webkit-text-stroke:3px #000;paint-order:stroke fill;
+ text-shadow:2px 2px 0 #000,4px 4px 0 #000,6px 6px 0 #000,8px 8px 0 #000,10px 10px 0 #FFC531,12px 12px 0 #FFC531,13px 13px 0 #000}
+.kick{font-family:'Permanent Marker',cursive;font-size:20px;letter-spacing:.02em;text-transform:none;color:#FFC531;transform:rotate(-1.5deg);display:table}
+.legend{font-family:'Permanent Marker',cursive;font-weight:400;font-size:17px}
+#panel{border:3px solid #000;border-radius:4px;background:#1E1B18;box-shadow:0 0 0 2px #FFC531,7px 7px 0 2px #000}
+#panel.tag{box-shadow:0 0 0 2px #FFC531,4px 4px 0 2px #000}
+#site{background:rgba(12,11,10,.95);border-bottom:2px solid #000}
+#site .home{font-size:22px;color:#FFC531;-webkit-text-stroke:1px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000}
 """),
 }
 
@@ -71,7 +104,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Bungee&family=Space+Mono:wght@700'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -81,13 +114,11 @@ HOME_CSS = """
 .t-dance{--bg:radial-gradient(ellipse 55% 80% at 100% 0%,rgba(150,70,255,.22),transparent 70%),#0C0A15;--plot:#14121E;--line:#302B45;--axis:#3A3454;--acc:#E3FF4A}
 .t-dance h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:32px;text-shadow:2px 0 0 rgba(255,60,200,.55),-2px 0 0 rgba(0,220,255,.45)}
 .t-dance{border-left:3px solid #E3FF4A}
-.t-rock{--bg:""" + NOISE + """,#151110;--plot:#1C1716;--line:#463B37;--axis:#5A4C46;--acc:#FF6B57;border-radius:2px;box-shadow:6px 6px 0 #050404}
-.t-rock h2{font-family:'Anton',sans-serif;font-weight:400;font-size:44px;letter-spacing:.01em}
-.t-rock .head p,.t-rock .chip{font-family:'Archivo Narrow',sans-serif}
-.t-rock .head p{font-size:18px}
-.t-rock .chip{border-radius:2px}
-.t-hiphop{--bg:radial-gradient(rgba(255,197,49,.07) 1px,transparent 1.6px) 0 0/14px 14px,#120E0A;--plot:#1C1610;--line:#40342A;--axis:#4E4033;--acc:#FFC531;border-radius:8px;padding-top:24px;
- background:linear-gradient(90deg,#FF8F4D 0 25%,#FF6FA8 25% 50%,#4FD8C4 50% 75%,#B79CFF 75%) top/100% 6px no-repeat,var(--bg)}
-.t-hiphop h2{font-family:'Bungee',sans-serif;font-weight:400;font-size:33px}
-.t-hiphop .go{font-family:'Space Mono',monospace;font-size:15px}
+.t-rock{--bg:""" + INK_NOISE + """,#ECE7DA;--plot:#F4F0E6;--line:#141414;--axis:#141414;--acc:#E2231A;border:2px solid #141414;border-radius:0;box-shadow:7px 7px 0 #E2231A;color:#141414}
+.t-rock h2{display:inline-block;font-family:'Anton',sans-serif;font-weight:400;font-size:40px;background:#E2231A;color:#fff;padding:0 14px;transform:rotate(-1.2deg);box-shadow:4px 4px 0 #141414}
+.t-rock .head p{font-family:'Archivo Narrow',sans-serif;font-size:18px;font-weight:600;color:#2A2724}
+.t-rock .go{font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase}
+.t-hiphop{--bg:""" + BRICK + """;--plot:#1E1B18;--line:#3E3832;--axis:#4E4033;--acc:#FFC531;border:3px solid #000;border-radius:4px;box-shadow:0 0 0 2px #FFC531,7px 7px 0 2px #000}
+.t-hiphop h2{font-family:'Sedgwick Ave Display',cursive;font-weight:400;font-size:44px;color:#F4F1EA;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000,5px 5px 0 #FFC531,6px 6px 0 #000;transform:rotate(-2deg)}
+.t-hiphop .go{font-family:'Permanent Marker',cursive;font-size:17px}
 """
