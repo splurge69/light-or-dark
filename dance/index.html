@@ -75,6 +75,19 @@ body.lift #poster .lede,body.lift #poster .foot,body.lift #poster .axt,body.lift
 body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)[style*="color:#9A988F"]{color:#EDEAE1!important}
 #night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
  background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) 80px,rgba(3,2,7,.6) 330px,rgba(3,2,7,.93) 1100px)}
+
+#poster{height:1360px}
+#panel{position:relative;z-index:2;left:auto;top:auto;width:1060px;height:236px;margin-top:16px;padding:16px 22px;display:grid;grid-template-columns:150px 1fr;column-gap:28px;align-items:start;overflow:hidden}
+#panel .ph{flex-direction:column;align-items:flex-start;gap:14px}
+#pb.g3{display:grid;grid-template-columns:330px 1fr 1fr;column-gap:30px;align-content:start;align-items:start}
+#pb.g3>:nth-child(1){grid-column:1;grid-row:1}
+#pb.g3>:nth-child(2){grid-column:1;grid-row:2}
+#pb.g3>:nth-child(3){grid-column:2;grid-row:1}
+#pb.g3>:nth-child(4){grid-column:2;grid-row:2}
+#pb.g3>:nth-child(n+5){grid-column:3}
+#pb.g3>.pin{grid-column:2}
+#pb.g3>:nth-child(1){font-size:24px!important}
+#pb.g3>:nth-child(1),#pb.g3>:nth-child(3),#pb.g3>:nth-child(5){margin-top:0!important}
 </style>
 </head>
 <body>
@@ -89,7 +102,11 @@ body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)
     <div>
       <div class="kick">A field guide to UK dance music</div>
       <h1>Light or dark?</h1>
-      <p class="lede">Tempo across the bottom, light to dark up the side. Hover a genre to hear a loop and see where it came from.</p>
+      <div id="panel">
+        <div class="ph"><div id="pk" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A988F;font-weight:600">Listen</div><button type="button" id="snd">Sound on</button></div>
+        <div id="pb" style="font-size:15px;line-height:1.45;color:#B9B7AE">Tempo across the bottom, light to dark up the side. Turn sound on, then hover any genre to hear a short loop made in your browser at that tempo and mood. On a touch screen, tap a genre.</div>
+      </div>
+
     </div>
     <div class="legend">
       <div><span class="sw" style="background:#5CD3FF"></span>House and garage</div>
@@ -103,10 +120,6 @@ body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)
     <div id="plot">
       <div id="grid"></div>
       <div id="links"></div>
-      <div id="panel">
-        <div class="ph"><div id="pk" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A988F;font-weight:600">Listen</div><button type="button" id="snd">Sound on</button></div>
-        <div id="pb" style="font-size:15px;line-height:1.45;color:#B9B7AE">Turn sound on, then hover any genre to hear a short loop made in your browser at that tempo and mood. On a touch screen, tap a genre.</div>
-      </div>
       <div id="pts"></div>
     </div>
     <div class="ab axt" style="left:230px;width:1300px;top:806px;text-align:center">Tempo (BPM): slow to fast</div>
@@ -452,7 +465,7 @@ paint();
 
 // fit the poster to the window
 const wrap=$('wrap'),poster=$('poster');
-function fit(){const k=Math.min(1.25,Math.max(.55,Math.min(window.innerWidth/1600,(window.innerHeight-52)/1200)));poster.style.transform=`scale(${k})`;wrap.style.width=1600*k+'px';wrap.style.height=1200*k+'px'}
+function fit(){const k=Math.min(1.25,Math.max(.55,Math.min(window.innerWidth/1600,(window.innerHeight-52)/1360)));poster.style.transform=`scale(${k})`;wrap.style.width=1600*k+'px';wrap.style.height=1360*k+'px'}
 const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
 
 // site: jump list and #genre links
@@ -501,15 +514,7 @@ document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.c
 document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
 
-const PNL=$('panel'),PLOT=$('plot');PNL.style.transition='left .3s ease,top .3s ease';let pc=-1;
-function placePanel(){const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=20;
-  const C4=[[24,m],[PW-w-24,m],[24,PH-h-m],[PW-w-24,PH-h-m]];
-  const boxes=[...document.querySelectorAll('#pts .g')].map((g,i)=>{const r=[g.querySelector('.dot'),g.querySelector('.lab')].map(e=>e.getBoundingClientRect());
-    return{i,l:(Math.min(r[0].left,r[1].left)-pr.left)/k,t:(Math.min(r[0].top,r[1].top)-pr.top)/k,r:(Math.max(r[0].right,r[1].right)-pr.left)/k,b:(Math.max(r[0].bottom,r[1].bottom)-pr.top)/k}});
-  let best=0,bs=1e9;C4.forEach(([x,y],c)=>{let sc=0;boxes.forEach(b=>{if(b.r>x-6&&b.l<x+w+6&&b.b>y-6&&b.t<y+h+6)sc+=b.i===cur?1000:1});if(c===pc)sc-=.5;if(sc<bs){bs=sc;best=c}});
-  pc=best;PNL.style.left=C4[best][0]+'px';PNL.style.top=C4[best][1]+'px'}
-const _pp=paint;paint=function(){_pp();placePanel()};
-addEventListener('resize',placePanel);placePanel();
+const _tp=paint;paint=function(){_tp();$('pb').classList.toggle('g3',cur!=null)};paint();
 }
 </script>
 </body>
