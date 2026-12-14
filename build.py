@@ -113,16 +113,18 @@ MOOD_CSS = '''
 @property --nx{syntax:'<length>';inherits:false;initial-value:800px}
 @property --ny{syntax:'<length>';inherits:false;initial-value:600px}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease;
- background:radial-gradient(ellipse 110% 75% at 50% -8%,rgba(255,240,205,.46),rgba(255,226,170,.15) 50%,transparent 80%),linear-gradient(#3d3b35,#24231f)}
+ background:radial-gradient(ellipse 110% 75% at 50% -8%,rgba(255,246,222,.62),rgba(255,236,200,.22) 50%,transparent 80%),linear-gradient(#8a857b,#66625a)}
 #wrap{z-index:1}
+body.lift #poster .lede,body.lift #poster .foot,body.lift #poster .axt,body.lift #poster .kick,body.lift #poster :not(#panel *)[style*="color:#9A988F"],body.lift #grid div{text-shadow:0 0 2px rgba(14,14,16,.85),0 0 7px rgba(14,14,16,.75)}
+body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)[style*="color:#9A988F"]{color:#EDEAE1!important}
 #night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
  background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) 80px,rgba(3,2,7,.6) 330px,rgba(3,2,7,.93) 1100px)}
 '''
 MOOD_JS = '''
 const sky=$('sky'),night=$('night'),mpost=$('poster');let hov=null,moodI=-1;
 function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
-  if(i==null){sky.style.opacity=0;night.style.opacity=0;return}
-  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);night.style.opacity=Math.max(0,-m).toFixed(2);
+  if(i==null){sky.style.opacity=0;night.style.opacity=0;document.body.classList.remove('lift');return}
+  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);
   const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
   night.style.setProperty('--nx',((r.left-p.left)/k+60)+'px');night.style.setProperty('--ny',((r.top-p.top)/k)+'px')}
 document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
