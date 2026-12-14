@@ -500,6 +500,16 @@ function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
 document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
 document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
+
+const PNL=$('panel'),PLOT=$('plot');PNL.style.transition='left .3s ease,top .3s ease';let pc=-1;
+function placePanel(){const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=20;
+  const C4=[[24,m],[PW-w-24,m],[24,PH-h-m],[PW-w-24,PH-h-m]];
+  const boxes=[...document.querySelectorAll('#pts .g')].map((g,i)=>{const r=[g.querySelector('.dot'),g.querySelector('.lab')].map(e=>e.getBoundingClientRect());
+    return{i,l:(Math.min(r[0].left,r[1].left)-pr.left)/k,t:(Math.min(r[0].top,r[1].top)-pr.top)/k,r:(Math.max(r[0].right,r[1].right)-pr.left)/k,b:(Math.max(r[0].bottom,r[1].bottom)-pr.top)/k}});
+  let best=0,bs=1e9;C4.forEach(([x,y],c)=>{let sc=0;boxes.forEach(b=>{if(b.r>x-6&&b.l<x+w+6&&b.b>y-6&&b.t<y+h+6)sc+=b.i===cur?1000:1});if(c===pc)sc-=.5;if(sc<bs){bs=sc;best=c}});
+  pc=best;PNL.style.left=C4[best][0]+'px';PNL.style.top=C4[best][1]+'px'}
+const _pp=paint;paint=function(){_pp();placePanel()};
+addEventListener('resize',placePanel);placePanel();
 }
 </script>
 </body>

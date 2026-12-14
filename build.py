@@ -133,6 +133,20 @@ const _mp=paint;paint=function(){_mp();mood()};
 '''
 
 
+# The info panel sits in whichever corner of the plot covers the fewest genres, and never covers the one shown.
+PANEL_JS = '''
+const PNL=$('panel'),PLOT=$('plot');PNL.style.transition='left .3s ease,top .3s ease';let pc=-1;
+function placePanel(){const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=20;
+  const C4=[[24,m],[PW-w-24,m],[24,PH-h-m],[PW-w-24,PH-h-m]];
+  const boxes=[...document.querySelectorAll('#pts .g')].map((g,i)=>{const r=[g.querySelector('.dot'),g.querySelector('.lab')].map(e=>e.getBoundingClientRect());
+    return{i,l:(Math.min(r[0].left,r[1].left)-pr.left)/k,t:(Math.min(r[0].top,r[1].top)-pr.top)/k,r:(Math.max(r[0].right,r[1].right)-pr.left)/k,b:(Math.max(r[0].bottom,r[1].bottom)-pr.top)/k}});
+  let best=0,bs=1e9;C4.forEach(([x,y],c)=>{let sc=0;boxes.forEach(b=>{if(b.r>x-6&&b.l<x+w+6&&b.b>y-6&&b.t<y+h+6)sc+=b.i===cur?1000:1});if(c===pc)sc-=.5;if(sc<bs){bs=sc;best=c}});
+  pc=best;PNL.style.left=C4[best][0]+'px';PNL.style.top=C4[best][1]+'px'}
+const _pp=paint;paint=function(){_pp();placePanel()};
+addEventListener('resize',placePanel);placePanel();
+'''
+
+
 def build_page(name, title):
     missing = [r for r in re.findall(r"^\['([^']+)'", (ROOT / 'src' / f'{name}.html').read_text(), re.M) if r not in EXTRA[name]]
     assert not missing, (name, missing)
@@ -151,7 +165,7 @@ def build_page(name, title):
     # the page script is one {...} block: add the jump code inside it, before the closing brace
     i = src.rindex('}', 0, src.rindex('</script>'))
     loops = [r for r in EXTRA[name] if (ROOT / 'audio' / f'{slug(r)}.m4a').exists()]
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + src[i:]
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + PANEL_JS + src[i:]
     src = src.replace('</style>', MOOD_CSS + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="wrap">', 1)
