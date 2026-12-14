@@ -6,3 +6,8 @@ Interactive field guides to music: UK dance, rock and hip hop. Each genre is plo
 - `/dance/`, `/rock/`, `/hiphop/`: the charts; `#genre-name` opens one genre (e.g. `rock/#grunge`)
 
 Edit the pages in `src/`, then run `python3 build.py` to rebuild the site (adds the nav, the "Jump to" list and the home page).
+
+## Hosting
+
+- Cloudflare (personal account): https://light-or-dark.hellogeorgetaylor.workers.dev. Run `./deploy.sh` to rebuild and deploy.
+- GitHub Pages: https://splurge69.github.io/light-or-dark/, updates on every push to `main`.
