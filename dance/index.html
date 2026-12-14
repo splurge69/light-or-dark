@@ -89,8 +89,7 @@ h1{font-size:66px;letter-spacing:-.01em;text-shadow:3px 0 0 rgba(255,60,200,.55)
 </style>
 </head>
 <body>
-<nav id="site"><a class="home" href="../">Light or dark?</a><div class="tabs"><a href="../dance/" class=on>UK dance</a><a href="../rock/">Rock</a><a href="../hiphop/">Hip hop</a></div>
-<label class="jump"><span>Jump to</span><select id="jump"><option value="">a genre…</option></select></label></nav>
+<nav id="site"><a class="home" href="../">Light or dark?</a><div class="tabs"><a href="../dance/" class=on>UK dance</a><a href="../rock/">Rock</a><a href="../hiphop/">Hip hop</a></div></nav>
 <div id="sky"></div>
 <div id="wrap">
 <div id="poster">
@@ -467,7 +466,7 @@ const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
 
 // site: jump list and #genre links
 (()=>{const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const jump=document.getElementById('jump');
+const jump=document.createElement('select');
 D.map((r,i)=>[r[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,i])=>{const o=document.createElement('option');o.value=sl(n);o.textContent=n;jump.appendChild(o)});
 const show=h=>{const i=D.findIndex(r=>sl(r[0])===h);if(i<0)return;cur=i;PIN=i;if(sound)start(i);paint();jump.value=h;const el=document.querySelectorAll('.g')[i];if(el)el.focus({preventScroll:true})};
 jump.addEventListener('change',()=>{if(jump.value){history.replaceState(null,'','#'+jump.value);show(jump.value)}});
@@ -487,7 +486,7 @@ paint();
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 if(location.hash.length>1)show(location.hash.slice(1));})();
 
-const AUD=new Set(["Trip hop", "Acid house", "UK garage", "Jungle"]),ABUF={},_start=start,_stop=stop;
+const AUD=new Set(["Trip hop", "Halftime DnB", "Broken beat", "Acid house", "Big beat", "UK funky", "UK garage", "2-step", "Speed garage", "Future garage", "Trance", "Early dubstep", "Bassline", "UK techno", "Grime", "Tearout dubstep", "Donk / bounce", "Hardcore ’92", "Hard house", "Darkcore", "Makina", "Jungle", "Free party tekno", "Neurofunk", "Jump-up", "UK hardcore", "Happy hardcore", "Liquid DnB"]),ABUF={},_start=start,_stop=stop;
 document.querySelectorAll('#pts .g').forEach(b=>b.classList.toggle('todo',!AUD.has(D[+b.dataset.i][0])));
 const slugOf=n=>n.toLowerCase().replace(/\u2019/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function getBuf(n){return ABUF[n]||(ABUF[n]=fetch('/audio/'+slugOf(n)+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).catch(e=>{delete ABUF[n];throw e}))}

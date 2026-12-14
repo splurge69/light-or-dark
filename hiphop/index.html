@@ -91,8 +91,7 @@ h1{font-size:70px;line-height:1}
 </style>
 </head>
 <body>
-<nav id="site"><a class="home" href="../">Light or dark?</a><div class="tabs"><a href="../dance/">UK dance</a><a href="../rock/">Rock</a><a href="../hiphop/" class=on>Hip hop</a></div>
-<label class="jump"><span>Jump to</span><select id="jump"><option value="">a genre…</option></select></label></nav>
+<nav id="site"><a class="home" href="../">Light or dark?</a><div class="tabs"><a href="../dance/">UK dance</a><a href="../rock/">Rock</a><a href="../hiphop/" class=on>Hip hop</a></div></nav>
 <div id="sky"></div>
 <div id="wrap">
 <div id="poster">
@@ -562,7 +561,7 @@ const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
 
 // site: jump list and #genre links
 (()=>{const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const jump=document.getElementById('jump');
+const jump=document.createElement('select');
 D.map((r,i)=>[r[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,i])=>{const o=document.createElement('option');o.value=sl(n);o.textContent=n;jump.appendChild(o)});
 const show=h=>{const i=D.findIndex(r=>sl(r[0])===h);if(i<0)return;cur=i;PIN=i;if(sound)start(i);paint();jump.value=h;const el=document.querySelectorAll('.g')[i];if(el)el.focus({preventScroll:true})};
 jump.addEventListener('change',()=>{if(jump.value){history.replaceState(null,'','#'+jump.value);show(jump.value)}});
@@ -582,7 +581,7 @@ paint();
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 if(location.hash.length>1)show(location.hash.slice(1));})();
 
-const AUD=new Set(["Boom bap", "G-funk", "UK drill"]),ABUF={},_start=start,_stop=stop;
+const AUD=new Set(["Chopped and screwed", "Memphis rap", "Lo-fi hip hop", "Crunk", "Horrorcore", "Abstract hip hop", "Boom bap", "Hardcore hip hop", "Jazz rap", "Gangsta rap", "Conscious hip hop", "G-funk", "UK hip hop", "Bounce", "UK drill"]),ABUF={},_start=start,_stop=stop;
 document.querySelectorAll('#pts .g').forEach(b=>b.classList.toggle('todo',!AUD.has(D[+b.dataset.i][0])));
 const slugOf=n=>n.toLowerCase().replace(/\u2019/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function getBuf(n){return ABUF[n]||(ABUF[n]=fetch('/audio/'+slugOf(n)+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).catch(e=>{delete ABUF[n];throw e}))}
