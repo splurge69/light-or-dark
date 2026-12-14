@@ -81,6 +81,30 @@ body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)
 #panel.tag #pb>:first-child{font-size:16px!important;margin:0!important;line-height:1.2!important}
 #panel.tag #pb>:nth-child(2){margin-top:2px!important}
 
+#m{display:none;position:relative;z-index:1;padding:76px 16px 46vh}
+body.phone #m{display:block}body.phone #wrap{display:none}
+#m .top{display:block}
+#m h1{font-size:clamp(44px,14vw,64px)!important;line-height:1!important;margin:10px 0 14px!important}
+#m .lede{font-size:17px;max-width:none}
+#m .legend{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:13px}
+.mband{position:sticky;top:52px;z-index:3;display:flex;justify-content:space-between;gap:12px;margin:14px -16px 0;padding:9px 16px;font-size:12px;font-weight:700;color:#A8A096;background:#151311;border-bottom:1px solid #3E3832}
+#mplot{position:relative;margin-top:18px}
+.mt{position:absolute;left:0;right:0;border-top:1px dashed #2A2622}
+.mt span{position:absolute;left:0;top:-9px;font-size:12px;line-height:18px;color:#A8A096;background:#151311;padding-right:6px}
+.ml{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#mplot .g{position:absolute}
+#mplot .lab{top:0}
+#m .foot{display:block;margin-top:28px;font-size:13px}
+#m .foot>*{margin-bottom:8px}
+.mx{display:none}
+body.phone #panel{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-width:none!important;max-height:62vh;overflow:auto;z-index:60;
+ transform:translateY(calc(100% + 24px));transition:transform .25s ease!important;pointer-events:auto!important}
+body.phone.sheet #panel{transform:none}
+body.phone .mx{display:block;min-height:44px;padding:0 14px;border:1px solid #3E3832;border-radius:22px;background:none;color:#F2F0EA;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
+@media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home{font-size:15px!important}}
+@media (prefers-reduced-motion:reduce){body.phone #panel{transition:none!important}}
+
 html,body{background:radial-gradient(ellipse 34% 28% at 8% 12%,rgba(255,143,77,.16),transparent 70%),radial-gradient(ellipse 30% 26% at 92% 6%,rgba(255,111,168,.14),transparent 70%),radial-gradient(ellipse 36% 30% at 85% 95%,rgba(79,216,196,.12),transparent 70%),radial-gradient(ellipse 30% 26% at 10% 92%,rgba(183,156,255,.12),transparent 70%),linear-gradient(#0B0A09 3px,transparent 3px) 0 0/120px 44px,linear-gradient(90deg,#0B0A09 3px,transparent 3px) 0 0/120px 88px,linear-gradient(90deg,#0B0A09 3px,transparent 3px) 60px 44px/120px 88px,linear-gradient(180deg,#25201B,#1A1714) fixed}
 h1,#site .home{font-family:'Sedgwick Ave Display',cursive;font-weight:400;text-transform:none}
 h1{display:inline-block;margin:6px 0 20px;font-size:104px;line-height:.95;color:#F4F1EA;letter-spacing:.01em;transform:rotate(-3deg);
@@ -610,7 +634,7 @@ document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
 
 const PNL=$('panel'),PLOT=$('plot');let pxy=null,wasTag=false;
-function placePanel(){const tag=cur!=null&&PIN!==cur;PNL.classList.toggle('tag',tag);PNL.style.transition=(tag||wasTag)?'none':'left .3s ease,top .3s ease';wasTag=tag;const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=16;
+function placePanel(){if(!PLOT.offsetWidth)return;const tag=cur!=null&&PIN!==cur;PNL.classList.toggle('tag',tag);PNL.style.transition=(tag||wasTag)?'none':'left .3s ease,top .3s ease';wasTag=tag;const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=16;
   const boxes=[...document.querySelectorAll('#pts .g')].map((g,i)=>{const r=[g.querySelector('.dot'),g.querySelector('.lab')].map(e=>e.getBoundingClientRect());
     return{i,l:(Math.min(r[0].left,r[1].left)-pr.left)/k,t:(Math.min(r[0].top,r[1].top)-pr.top)/k,r:(Math.max(r[0].right,r[1].right)-pr.left)/k,b:(Math.max(r[0].bottom,r[1].bottom)-pr.top)/k}});
   const me=cur!=null?boxes[cur]:null,cx=me?(me.l+me.r)/2:PW/2,cy=me?(me.t+me.b)/2:PH/2;
@@ -621,6 +645,61 @@ function placePanel(){const tag=cur!=null&&PIN!==cur;PNL.classList.toggle('tag',
   if(!tag)pxy=best;PNL.style.left=best[0]+'px';PNL.style.top=best[1]+'px'}
 const _pp=paint;paint=function(){_pp();placePanel()};
 addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{const z=PNL.offsetWidth+'x'+PNL.offsetHeight;if(z!==lastSz){lastSz=z;placePanel()}}).observe(PNL);placePanel();if(document.fonts)document.fonts.ready.then(placePanel);
+
+// phones: tempo down the page, dark to light across, panel as a bottom sheet
+(()=>{const PHQ=matchMedia('(max-width:760px)'),MP=document.createElement('div');MP.id='m';
+const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=16;
+const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.textContent='Close';PNL.querySelector('.ph').append(mx);
+mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
+function build(){built=true;
+  const top=document.querySelector('#poster .top').cloneNode(true);
+  const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
+  MP.append(top);
+  const band=document.createElement('div');band.className='mband';const a=document.createElement('span'),z=document.createElement('span');
+  a.textContent='\u2190 '+ylab[0];z.textContent=ylab[ylab.length-1]+' \u2192';band.append(a,z);MP.append(band);
+  const bs=D.map(d=>d[1]);b0=Math.floor((Math.min(...bs)-6)/10)*10;const b1=Math.ceil((Math.max(...bs)+6)/10)*10;
+  MPL=document.createElement('div');MPL.id='mplot';MPL.style.height=(b1-b0)*PX+'px';
+  let g='';for(let b=b0;b<=b1;b+=10)g+=`<div class="mt" style="top:${(b-b0)*PX}px"><span>${b===b0?b+' BPM':b}</span></div>`;
+  MPL.innerHTML=g+`<svg class="ml" width="100%" height="${(b1-b0)*PX}"></svg>`;
+  const svg=MPL.querySelector('svg');
+  mlines=LK.map(()=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');svg.append(l);return l});
+  mleads=D.map(d=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke',C[d[3]]);l.setAttribute('stroke-width','1.5');svg.append(l);return l});
+  mg=real.map(b=>{const c=b.cloneNode(true);c.removeAttribute('style');MPL.append(c);return c});
+  MP.append(MPL);
+  const ft=document.querySelector('#poster .foot');if(ft)MP.append(ft.cloneNode(true));
+  MP.addEventListener('click',e=>{const b=e.target.closest('.g');
+    if(b){e.preventDefault();real[+b.dataset.i].click();requestAnimationFrame(()=>{const r=b.querySelector('.dot').getBoundingClientRect(),room=innerHeight-PNL.offsetHeight-24;if(document.body.classList.contains('sheet')&&r.bottom>room-20)scrollBy({top:r.bottom-room+60,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});return}
+    if(e.target.closest('#mplot')&&PIN!=null){PIN=null;stop();paint()}});
+  new ResizeObserver(()=>{if(document.body.classList.contains('phone'))lay()}).observe(MP)}
+const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
+function lay(){if(!MPL)return;const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map(d=>[gl+pad+d[2]/10*iw,(d[1]-b0)*PX]);
+  mg.forEach((c,i)=>{c.style.left=pos[i][0]+'px';c.style.top=pos[i][1]+'px'});
+  mlines.forEach((l,k)=>{const A=pos[LK[k].a],B=pos[LK[k].b];l.setAttribute('x1',A[0]);l.setAttribute('y1',A[1]);l.setAttribute('x2',B[0]);l.setAttribute('y2',B[1])});
+  // labels: right of the dot unless that runs off screen, then left; shifted down past any label already placed
+  const placed=pos.map(([x,y],i)=>({l:x-10,r:x+10,t:y-10,b:y+10,d:i}));[...mg.keys()].sort((a,b)=>pos[a][1]-pos[b][1]).forEach(i=>{const lab=mg[i].querySelector('.lab');lab.style.cssText='';
+    const w=lab.offsetWidth,h=lab.offsetHeight,[x,y]=pos[i];
+    const sides=x+14+w<=W?['r','l']:['l','r'];let best=null;
+    for(const dy of DYS)for(const sd of sides){if(best)break;if(sd==='l'&&x-14-w<gl-4)continue;if(sd==='r'&&x+14+w>W)continue;const L=sd==='r'?x+14:x-14-w,T=y-h/2+dy;
+      if(!placed.some(p=>p.d!==i&&L<p.r+4&&L+w>p.l-4&&T<p.b&&T+h>p.t)){best={sd,L,T,dy}}}
+    if(!best)best={sd:sides[0],L:sides[0]==='r'?x+14:x-14-w,T:y-h/2,dy:0};
+    lab.style.left=(best.L-x)+'px';lab.style.top=(best.T-y)+'px';lab.style.textAlign=best.sd==='r'?'left':'right';
+    placed.push({l:best.L,r:best.L+w,t:best.T,b:best.T+h});
+    const ld=mleads[i],far=Math.abs(best.dy)>10;ld.style.display=far?'':'none';
+    if(far){const ax=best.sd==='r'?best.L-2:best.L+w+2,ay=best.T+Math.min(h/2,11);ld.setAttribute('x1',x);ld.setAttribute('y1',y);ld.setAttribute('x2',ax);ld.setAttribute('y2',ay)}});
+  sync()}
+function sync(){if(!built)return;
+  mg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
+  mlines.forEach((l,k)=>{const L=LK[k],lit=cur!=null&&(cur===L.a||cur===L.b);l.setAttribute('stroke',lit?C[D[cur===L.a?L.b:L.a][3]]:'#5A5A62');
+    l.setAttribute('stroke-width',lit?2:1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?1:(cur==null?.3:.12))});
+  document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);
+  PNL.querySelectorAll('.pin').forEach(p=>{if(/Held here/.test(p.textContent))p.textContent='Tap Close, or empty space, to let go.'})}
+const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
+// a finger scrolling over a dot should not start it playing
+addEventListener('pointermove',e=>{if(document.body.classList.contains('phone')&&e.pointerType!=='mouse')e.stopPropagation()},true);
+function set(){const on=PHQ.matches;document.body.classList.toggle('phone',on);
+  if(on){if(!built)build();if(!MP.isConnected)$('wrap').after(MP);if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}
+  else{document.body.classList.remove('sheet');if(PNL.parentNode!==PLOT)PLOT.insertBefore(PNL,$('pts'));placePanel()}}
+PHQ.addEventListener('change',set);set();if(document.fonts)document.fonts.ready.then(()=>{if(PHQ.matches)lay()});})();
 }
 </script>
 </body>
