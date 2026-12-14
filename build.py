@@ -35,10 +35,16 @@ def nav(current):
     links = ''.join(
         f'<a href="../{p}/"{" class=on" if p == current else ""}>{html.escape(t)}</a>' for p, t, _ in PAGES)
     return f'''<nav id="site"><a class="home" href="../">Light or dark?</a><div class="tabs">{links}</div>
+<span class="key" title="Genres with a dashed ring still play a simple synth sketch. A recorded loop is on its way."><i></i>Sketch sound, real loop coming</span>
 <label class="jump"><span>Jump to</span><select id="jump"><option value="">a genre…</option></select></label></nav>'''
 
 
 NAV_CSS = '''
+.g.todo .dot{outline:1.5px dashed #9A988F;outline-offset:5px}
+#site .key{margin-left:auto;display:flex;align-items:center;gap:9px;color:#9A988F;font-size:13px;white-space:nowrap}
+#site .key i{width:9px;height:9px;border-radius:50%;background:#55534D;outline:1.5px dashed #9A988F;outline-offset:3px}
+#site .key+.jump{margin-left:0}
+@media(max-width:820px){#site .key{display:none}#site .key+.jump{margin-left:auto}}
 #site{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(14,14,16,.94);border-bottom:1px solid #26262B;backdrop-filter:blur(6px);font-family:'Space Grotesk',system-ui,sans-serif}
 #site a{color:#9A988F;text-decoration:none;font-weight:600;font-size:15px}
 #site a:hover,#site a.on{color:#F2F0EA}
@@ -83,6 +89,25 @@ if(location.hash.length>1)show(location.hash.slice(1));})();
 EXTRA = {k: v for k, v in json.loads((ROOT / 'src' / 'artists.json').read_text()).items() if not k.startswith('_')}
 
 
+# Genres with a recorded 8-bar loop in audio/<slug>.m4a play that file; the rest keep the in-browser synth.
+# Loops are made with Codex (gpt-6.3-astra) in ~/Documents/Personal/musicgen-test (run_loop.sh) and copied in by add_loops.sh there.
+LOOP_JS = '''
+const AUD=new Set(%s),ABUF={},_start=start,_stop=stop;
+document.querySelectorAll('#pts .g').forEach(b=>b.classList.toggle('todo',!AUD.has(D[+b.dataset.i][0])));
+const slugOf=n=>n.toLowerCase().replace(/\\u2019/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function getBuf(n){return ABUF[n]||(ABUF[n]=fetch('/audio/'+slugOf(n)+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).catch(e=>{delete ABUF[n];throw e}))}
+stop=function(){const L=loop;_stop();if(L&&L.src&&ctx){try{L.src.stop(ctx.currentTime+.15)}catch(e){}}};
+start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
+  if(!ensure())return;stop();
+  const bus=ctx.createGain();bus.gain.value=0;bus.connect(ctx.destination);
+  const L={row,fx:{},bus,rs:bus,ds:bus,file:1,src:null};loop=L;
+  getBuf(row[0]).then(b=>{if(loop!==L)return;
+    const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(b.duration,32*60/row[row.length-1]);
+    s.connect(bus);const t=ctx.currentTime+.02;s.start(t);bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(.9,t+.04);L.src=s})
+  .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
+'''
+
+
 def build_page(name, title):
     missing = [r for r in re.findall(r"^\['([^']+)'", (ROOT / 'src' / f'{name}.html').read_text(), re.M) if r not in EXTRA[name]]
     assert not missing, (name, missing)
@@ -100,7 +125,8 @@ def build_page(name, title):
     src = src.replace('window.innerHeight/1200', '(window.innerHeight-52)/1200')
     # the page script is one {...} block: add the jump code inside it, before the closing brace
     i = src.rindex('}', 0, src.rindex('</script>'))
-    src = src[:i] + DRILL_JS + src[i:]
+    loops = [r for r in EXTRA[name] if (ROOT / 'audio' / f'{slug(r)}.m4a').exists()]
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + src[i:]
     out = ROOT / name / 'index.html'
     out.parent.mkdir(exist_ok=True)
     out.write_text(src)
