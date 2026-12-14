@@ -188,23 +188,11 @@ def build_page(name, title):
     return read_data(src)
 
 
-def mini_chart(fam, rows, x0, span):
-    w, h = 360, 200
-    dots = ''.join(
-        f'<circle cx="{(r[1]-x0)/span*w:.1f}" cy="{(10-r[2])/10*h:.1f}" r="4.5" fill="{fam.get(r[3], "#999")}"/>' for r in rows)
-    return (f'<svg viewBox="-8 -8 {w+16} {h+16}" aria-hidden="true"><rect x="-8" y="-8" width="{w+16}" height="{h+16}" fill="#141417" rx="8" class="bg"/>'
-            f'<line x1="0" y1="{h}" x2="{w}" y2="{h}" stroke="#2E2E33" class="ax"/><line x1="0" y1="0" x2="0" y2="{h}" stroke="#2E2E33" class="ax"/>{dots}</svg>')
-
-
 def home(data):
     cards = ''
     for (name, title, blurb), (fam, rows, x0, span) in zip(PAGES, data):
-        chips = ''.join(
-            f'<a class="chip" href="{name}/#{slug(r[0])}" style="--c:{fam.get(r[3], "#999")}">{html.escape(r[0])}</a>'
-            for r in sorted(rows, key=lambda r: r[1]))
         cards += f'''<section class="card t-{name}">
-  <a class="head" href="{name}/"><div><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p><span class="go">{len(rows)} genres · open the chart →</span></div>{mini_chart(fam, rows, x0, span)}</a>
-  <details><summary>Jump to a genre</summary><div class="chips">{chips}</div></details>
+  <a class="head" href="{name}/"><div><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p><span class="go">{len(rows)} genres · open the chart →</span></div></a>
 </section>'''
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -220,7 +208,7 @@ main{{max-width:1180px;margin:0 auto;padding:64px 28px 80px}}
 h1{{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.95;text-transform:uppercase}}
 .lede{{margin:0 0 48px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:760px}}
 .cards{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}}
-.card{{border:1px solid #26262B;border-radius:14px;padding:18px;background:#111114}}
+.card{{border:1px solid #26262B;border-radius:14px;padding:24px;background:#111114}}
 .head{{display:flex;flex-direction:column;gap:20px;color:inherit;text-decoration:none}}
 .head svg{{width:100%;height:auto;display:block}}
 .head:hover h2{{color:#E3FF4A}}
@@ -241,7 +229,7 @@ summary:hover{{color:#F2F0EA}}
 <body><main>
 <div class="kick">Field guides to music</div>
 <h1>Light or dark?</h1>
-<p class="lede">Every genre plotted by tempo against how light or dark it feels. Open a chart, or jump straight to a genre to hear a short loop, see where it came from and what it led to.</p>
+<p class="lede">Every genre plotted by tempo against how light or dark it feels. Open a chart to hear a short loop for each genre, see where it came from and what it led to.</p>
 <div class="cards">{cards}</div>
 <p class="foot">Loops are generated in your browser, not real records. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>
