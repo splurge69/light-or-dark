@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the site: src/<page>.html -> <page>/index.html with the shared nav, plus the home page.
 Run: python3 build.py"""
+from themes import theme
 import json, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
@@ -155,7 +156,7 @@ function placePanel(){const tag=cur!=null&&PIN!==cur;PNL.classList.toggle('tag',
   if(!tag&&pxy&&pxy[0]<=PW-w-m&&pxy[1]<=PH-h-m&&score(pxy[0],pxy[1])<=bs+.8)best=pxy;
   if(!tag)pxy=best;PNL.style.left=best[0]+'px';PNL.style.top=best[1]+'px'}
 const _pp=paint;paint=function(){_pp();placePanel()};
-addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{const z=PNL.offsetWidth+'x'+PNL.offsetHeight;if(z!==lastSz){lastSz=z;placePanel()}}).observe(PNL);placePanel();
+addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{const z=PNL.offsetWidth+'x'+PNL.offsetHeight;if(z!==lastSz){lastSz=z;placePanel()}}).observe(PNL);placePanel();if(document.fonts)document.fonts.ready.then(placePanel);
 '''
 
 def build_page(name, title):
@@ -181,6 +182,7 @@ def build_page(name, title):
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
+    src = theme(name, src)
     out = ROOT / name / 'index.html'
     out.parent.mkdir(exist_ok=True)
     out.write_text(src)
