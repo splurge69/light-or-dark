@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the site: src/<page>.html -> <page>/index.html with the shared nav, plus the home page.
 Run: python3 build.py"""
-from themes import theme
+from themes import theme, HOME_FONTS, HOME_CSS
 import json, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
@@ -193,8 +193,8 @@ def mini_chart(fam, rows, x0, span):
     w, h = 360, 200
     dots = ''.join(
         f'<circle cx="{(r[1]-x0)/span*w:.1f}" cy="{(10-r[2])/10*h:.1f}" r="4.5" fill="{fam.get(r[3], "#999")}"/>' for r in rows)
-    return (f'<svg viewBox="-8 -8 {w+16} {h+16}" aria-hidden="true"><rect x="-8" y="-8" width="{w+16}" height="{h+16}" fill="#141417" rx="8"/>'
-            f'<line x1="0" y1="{h}" x2="{w}" y2="{h}" stroke="#2E2E33"/><line x1="0" y1="0" x2="0" y2="{h}" stroke="#2E2E33"/>{dots}</svg>')
+    return (f'<svg viewBox="-8 -8 {w+16} {h+16}" aria-hidden="true"><rect x="-8" y="-8" width="{w+16}" height="{h+16}" fill="#141417" rx="8" class="bg"/>'
+            f'<line x1="0" y1="{h}" x2="{w}" y2="{h}" stroke="#2E2E33" class="ax"/><line x1="0" y1="0" x2="0" y2="{h}" stroke="#2E2E33" class="ax"/>{dots}</svg>')
 
 
 def home(data):
@@ -203,7 +203,7 @@ def home(data):
         chips = ''.join(
             f'<a class="chip" href="{name}/#{slug(r[0])}" style="--c:{fam.get(r[3], "#999")}">{html.escape(r[0])}</a>'
             for r in sorted(rows, key=lambda r: r[1]))
-        cards += f'''<section class="card">
+        cards += f'''<section class="card t-{name}">
   <a class="head" href="{name}/">{mini_chart(fam, rows, x0, span)}<div><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p><span class="go">{len(rows)} genres · open the chart →</span></div></a>
   <div class="chips">{chips}</div>
 </section>'''
@@ -212,7 +212,7 @@ def home(data):
 <title>Light or dark? Field guides to music</title>
 <meta name="description" content="Interactive charts of UK dance music, rock and hip hop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="{HOME_FONTS}" rel="stylesheet">
 <style>
 :root{{color-scheme:dark}}*{{box-sizing:border-box}}
 body{{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}}
@@ -230,7 +230,7 @@ h2{{margin:0 0 8px;font-family:'Archivo Black',sans-serif;font-size:40px;text-tr
 .chips{{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}}
 .chip{{font-size:14px;color:#D8D6CE;text-decoration:none;border:1px solid #2E2E33;border-left:4px solid var(--c);border-radius:6px;padding:5px 10px}}
 .chip:hover{{color:#0E0E10;background:var(--c);border-color:var(--c)}}
-.foot{{color:#77756E;font-size:14px;margin-top:40px;line-height:1.5}}
+{HOME_CSS}.foot{{color:#77756E;font-size:14px;margin-top:40px;line-height:1.5}}
 @media (max-width:760px){{.head{{grid-template-columns:1fr}}}}
 </style></head>
 <body><main>
