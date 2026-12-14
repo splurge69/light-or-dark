@@ -79,14 +79,15 @@ HOME_CSS = """
 .card .go,.card .head:hover h2{color:var(--acc)}
 .card .chip{border-color:var(--line);border-left-color:var(--c)}
 .t-dance{--bg:radial-gradient(ellipse 55% 80% at 100% 0%,rgba(150,70,255,.22),transparent 70%),#0C0A15;--plot:#14121E;--line:#302B45;--axis:#3A3454;--acc:#E3FF4A}
-.t-dance h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:36px;text-shadow:2px 0 0 rgba(255,60,200,.55),-2px 0 0 rgba(0,220,255,.45)}
+.t-dance h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:32px;text-shadow:2px 0 0 rgba(255,60,200,.55),-2px 0 0 rgba(0,220,255,.45)}
 .t-dance{border-left:3px solid #E3FF4A}
 .t-rock{--bg:""" + NOISE + """,#151110;--plot:#1C1716;--line:#463B37;--axis:#5A4C46;--acc:#FF6B57;border-radius:2px;box-shadow:6px 6px 0 #050404}
-.t-rock h2{font-family:'Anton',sans-serif;font-weight:400;font-size:46px;letter-spacing:.01em}
+.t-rock h2{font-family:'Anton',sans-serif;font-weight:400;font-size:44px;letter-spacing:.01em}
 .t-rock .head p,.t-rock .chip{font-family:'Archivo Narrow',sans-serif}
+.t-rock .head p{font-size:18px}
 .t-rock .chip{border-radius:2px}
-.t-hiphop{--bg:radial-gradient(rgba(255,197,49,.07) 1px,transparent 1.6px) 0 0/14px 14px,#120E0A;--plot:#1C1610;--line:#40342A;--axis:#4E4033;--acc:#FFC531;border-radius:8px;padding-top:30px;
+.t-hiphop{--bg:radial-gradient(rgba(255,197,49,.07) 1px,transparent 1.6px) 0 0/14px 14px,#120E0A;--plot:#1C1610;--line:#40342A;--axis:#4E4033;--acc:#FFC531;border-radius:8px;padding-top:24px;
  background:linear-gradient(90deg,#FF8F4D 0 25%,#FF6FA8 25% 50%,#4FD8C4 50% 75%,#B79CFF 75%) top/100% 6px no-repeat,var(--bg)}
-.t-hiphop h2{font-family:'Bungee',sans-serif;font-weight:400;font-size:38px}
-.t-hiphop .go{font-family:'Space Mono',monospace;font-size:14px}
+.t-hiphop h2{font-family:'Bungee',sans-serif;font-weight:400;font-size:33px}
+.t-hiphop .go{font-family:'Space Mono',monospace;font-size:15px}
 """
