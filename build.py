@@ -133,24 +133,17 @@ const _mp=paint;paint=function(){_mp();mood()};
 '''
 
 
-# The info panel lives in a wide strip under the title (not on the chart), so it never covers a genre.
-# The poster grows from 1200 to 1360 tall to make room; the intro line moves into the panel's idle text.
-TOPPANEL_CSS = '''
-#poster{height:1360px}
-#panel{position:relative;z-index:2;left:auto;top:auto;width:1060px;height:236px;margin-top:16px;padding:16px 22px;display:grid;grid-template-columns:150px 1fr;column-gap:28px;align-items:start;overflow:hidden}
-#panel .ph{flex-direction:column;align-items:flex-start;gap:14px}
-#pb.g3{display:grid;grid-template-columns:330px 1fr 1fr;column-gap:30px;align-content:start;align-items:start}
-#pb.g3>:nth-child(1){grid-column:1;grid-row:1}
-#pb.g3>:nth-child(2){grid-column:1;grid-row:2}
-#pb.g3>:nth-child(3){grid-column:2;grid-row:1}
-#pb.g3>:nth-child(4){grid-column:2;grid-row:2}
-#pb.g3>:nth-child(n+5){grid-column:3}
-#pb.g3>.pin{grid-column:2}
-#pb.g3>:nth-child(1){font-size:24px!important}
-#pb.g3>:nth-child(1),#pb.g3>:nth-child(3),#pb.g3>:nth-child(5){margin-top:0!important}
-'''
-TOPPANEL_JS = '''
-const _tp=paint;paint=function(){_tp();$('pb').classList.toggle('g3',cur!=null)};paint();
+# The info panel sits in whichever corner of the plot covers the fewest genres, and never covers the one shown.
+PANEL_JS = '''
+const PNL=$('panel'),PLOT=$('plot');PNL.style.transition='left .3s ease,top .3s ease';let pc=-1;
+function placePanel(){const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=20;
+  const C4=[[24,m],[PW-w-24,m],[24,PH-h-m],[PW-w-24,PH-h-m]];
+  const boxes=[...document.querySelectorAll('#pts .g')].map((g,i)=>{const r=[g.querySelector('.dot'),g.querySelector('.lab')].map(e=>e.getBoundingClientRect());
+    return{i,l:(Math.min(r[0].left,r[1].left)-pr.left)/k,t:(Math.min(r[0].top,r[1].top)-pr.top)/k,r:(Math.max(r[0].right,r[1].right)-pr.left)/k,b:(Math.max(r[0].bottom,r[1].bottom)-pr.top)/k}});
+  let best=0,bs=1e9;C4.forEach(([x,y],c)=>{let sc=0;boxes.forEach(b=>{if(b.r>x-6&&b.l<x+w+6&&b.b>y-6&&b.t<y+h+6)sc+=b.i===cur?1000:1});if(c===pc)sc-=.5;if(sc<bs){bs=sc;best=c}});
+  pc=best;PNL.style.left=C4[best][0]+'px';PNL.style.top=C4[best][1]+'px'}
+const _pp=paint;paint=function(){_pp();placePanel()};
+addEventListener('resize',placePanel);placePanel();
 '''
 
 
@@ -172,17 +165,8 @@ def build_page(name, title):
     # the page script is one {...} block: add the jump code inside it, before the closing brace
     i = src.rindex('}', 0, src.rindex('</script>'))
     loops = [r for r in EXTRA[name] if (ROOT / 'audio' / f'{slug(r)}.m4a').exists()]
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + TOPPANEL_JS + src[i:]
-    src = src.replace('</style>', MOOD_CSS + TOPPANEL_CSS + '</style>', 1)
-    pa = src.index('<div id="panel">'); pz = src.index('<div id="pts">', pa)
-    panel = src[pa:pz].rstrip() + '\n'; src = src[:pa] + src[pz:]
-    lede = re.search(r'<p class="lede">(.*?)</p>', src, re.S)
-    intro = lede.group(1).split('. ')[0] + '.'
-    src = src.replace(lede.group(0), panel, 1)
-    src = re.sub(r'(<div id="pb"[^>]*>)(.*?)(</div>)', lambda m: m.group(1) + intro + ' ' + m.group(2) + m.group(3), src, count=1, flags=re.S)
-    for a, b in [('/1200', '/1360'), ('1200*k', '1360*k')]:
-        assert src.count(a) == 1, (name, a)
-        src = src.replace(a, b)
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + PANEL_JS + src[i:]
+    src = src.replace('</style>', MOOD_CSS + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
