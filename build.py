@@ -107,6 +107,29 @@ start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
   .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
 '''
 
+# Mood: hovering (or holding) a light genre lifts the page towards daylight; a dark one dims everything
+# except a pool of light around the dot. Neutral (today's look) when nothing is hovered or held.
+MOOD_CSS = '''
+@property --nx{syntax:'<length>';inherits:false;initial-value:800px}
+@property --ny{syntax:'<length>';inherits:false;initial-value:600px}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease;
+ background:radial-gradient(ellipse 110% 75% at 50% -8%,rgba(255,240,205,.46),rgba(255,226,170,.15) 50%,transparent 80%),linear-gradient(#3d3b35,#24231f)}
+#wrap{z-index:1}
+#night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
+ background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) 80px,rgba(3,2,7,.6) 330px,rgba(3,2,7,.93) 1100px)}
+'''
+MOOD_JS = '''
+const sky=$('sky'),night=$('night'),mpost=$('poster');let hov=null,moodI=-1;
+function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
+  if(i==null){sky.style.opacity=0;night.style.opacity=0;return}
+  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);night.style.opacity=Math.max(0,-m).toFixed(2);
+  const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
+  night.style.setProperty('--nx',((r.left-p.left)/k+60)+'px');night.style.setProperty('--ny',((r.top-p.top)/k)+'px')}
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
+document.addEventListener('pointerleave',()=>{hov=null;mood()});
+const _mp=paint;paint=function(){_mp();mood()};
+'''
+
 
 def build_page(name, title):
     missing = [r for r in re.findall(r"^\['([^']+)'", (ROOT / 'src' / f'{name}.html').read_text(), re.M) if r not in EXTRA[name]]
@@ -126,7 +149,11 @@ def build_page(name, title):
     # the page script is one {...} block: add the jump code inside it, before the closing brace
     i = src.rindex('}', 0, src.rindex('</script>'))
     loops = [r for r in EXTRA[name] if (ROOT / 'audio' / f'{slug(r)}.m4a').exists()]
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + src[i:]
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + src[i:]
+    src = src.replace('</style>', MOOD_CSS + '</style>', 1)
+    assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
+    src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="wrap">', 1)
+    src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
     out = ROOT / name / 'index.html'
     out.parent.mkdir(exist_ok=True)
     out.write_text(src)
