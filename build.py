@@ -107,29 +107,48 @@ start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
   .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
 '''
 
-# Mood: hovering (or holding) a light genre lifts the page towards daylight; a dark one dims everything
+# Mood: hovering (or holding) a genre sets the time of day. Light genres bring dawn, then full daytime
+# (the chart flips to dark ink so it stays readable); dark genres bring a starry night and dim everything
 # except a pool of light around the dot. Neutral (today's look) when nothing is hovered or held.
 MOOD_CSS = '''
 @property --nx{syntax:'<length>';inherits:false;initial-value:800px}
 @property --ny{syntax:'<length>';inherits:false;initial-value:600px}
-#sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease;
- background:radial-gradient(ellipse 110% 75% at 50% -8%,rgba(255,240,205,.46),rgba(255,226,170,.15) 50%,transparent 80%),linear-gradient(#3d3b35,#24231f)}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+#sky div{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+#dawn{background:radial-gradient(ellipse 90% 60% at 50% 108%,rgba(255,170,90,.75),rgba(214,96,110,.35) 45%,transparent 75%),linear-gradient(#1b1830,#3a2a3e 60%,#6b3f45)}
+#day{background:radial-gradient(circle 46px at 84% 13%,#fffdf2 0,#fff6cf 70%,rgba(255,246,207,0) 100%),radial-gradient(circle 340px at 84% 13%,rgba(255,250,225,.75),rgba(255,250,225,0) 70%),linear-gradient(#5da9ea 0%,#9fd0f5 45%,#d9eefa 75%,#f6ecd6 100%)}
+#nightsky{background:radial-gradient(circle 30px at 82% 14%,#f4f1e6 0,#e9e5d6 80%,rgba(233,229,214,0) 100%),radial-gradient(circle 260px at 82% 14%,rgba(190,205,255,.16),rgba(190,205,255,0) 70%),
+ radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#dfe6ff,transparent),radial-gradient(1.5px 1.5px at 210px 160px,#fff,transparent),radial-gradient(1px 1px at 70px 190px,#cfd8ff,transparent),radial-gradient(1px 1px at 260px 40px,#fff,transparent),radial-gradient(1.2px 1.2px at 160px 230px,#fff,transparent),
+ linear-gradient(#01020a,#060c26 60%,#0d1638);background-size:auto,auto,280px 260px,280px 260px,280px 260px,280px 260px,280px 260px,280px 260px,auto}
 #wrap{z-index:1}
-#night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
- background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) 80px,rgba(3,2,7,.6) 330px,rgba(3,2,7,.93) 1100px)}
+#night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s ease,--nx .5s ease,--ny .5s ease;
+ background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(1,3,14,0) 0,rgba(1,3,14,0) 80px,rgba(1,3,14,.6) 330px,rgba(1,3,14,.93) 1100px)}
+#poster,#poster .nm,#plot,#grid .ab,.lab{transition:color .7s ease,border-color .7s ease,text-shadow .7s ease}
+body.day #poster{color:#16171B}
+body.day #poster .kick{color:#5B6B00}
+body.day #poster :not(#panel *)[style*="color:#9A988F"],body.day .foot{color:#4D4C47!important}
+body.day #poster :not(#panel *)[style*="color:#B9B7AE"],body.day .lede{color:#2F2E2A!important}
+body.day #poster .nm{color:#16171B}
+body.day #poster .g:hover .nm{color:#000}
+body.day #poster .lab{text-shadow:0 0 4px #e6f2fb,0 0 4px #e6f2fb,0 0 8px #e6f2fb}
+body.day #poster .rg{color:#4A4943!important}
+body.day #poster [style*="color:#B79CFF"]:not(#panel *){color:#5B3FB8!important}
+body.day #plot{border-color:#16171B}
+body.day #grid .ab[style*="dashed"]{border-color:rgba(20,30,50,.22)!important}
 '''
 MOOD_JS = '''
-const sky=$('sky'),night=$('night'),mpost=$('poster');let hov=null,moodI=-1;
+const L3=['dawn','day','nightsky'].map($),night=$('night'),mpost=$('poster');let hov=null,moodI=-1;
+const cl=v=>Math.max(0,Math.min(1,v));
 function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
-  if(i==null){sky.style.opacity=0;night.style.opacity=0;return}
-  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);night.style.opacity=Math.max(0,-m).toFixed(2);
-  const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
+  const m=i==null?0:(D[i][2]-5)/5,day=cl((m-.3)/.3),dawn=cl(m/.3)*(1-day),ns=cl(-m/.6);
+  L3[0].style.opacity=dawn.toFixed(2);L3[1].style.opacity=day.toFixed(2);L3[2].style.opacity=ns.toFixed(2);
+  night.style.opacity=(cl((-m-.15)/.75)*.95).toFixed(2);document.body.classList.toggle('day',day>=.5);
+  if(i==null)return;const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
   night.style.setProperty('--nx',((r.left-p.left)/k+60)+'px');night.style.setProperty('--ny',((r.top-p.top)/k)+'px')}
 document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
 document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
 '''
-
 
 def build_page(name, title):
     missing = [r for r in re.findall(r"^\['([^']+)'", (ROOT / 'src' / f'{name}.html').read_text(), re.M) if r not in EXTRA[name]]
@@ -152,7 +171,7 @@ def build_page(name, title):
     src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + src[i:]
     src = src.replace('</style>', MOOD_CSS + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
-    src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="wrap">', 1)
+    src = src.replace('<div id="wrap">', '<div id="sky"><div id="dawn"></div><div id="day"></div><div id="nightsky"></div></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
     out = ROOT / name / 'index.html'
     out.parent.mkdir(exist_ok=True)
