@@ -36,7 +36,6 @@ def nav(current):
     links = ''.join(
         f'<a href="../{p}/"{" class=on" if p == current else ""}>{html.escape(t)}</a>' for p, t, _ in PAGES)
     return f'''<nav id="site"><a class="home" href="../">Light or dark?</a><div class="tabs">{links}</div>
-<span class="key" title="Genres with a dashed ring still play a simple synth sketch. A recorded loop is on its way."><i></i>Sketch sound, real loop coming</span>
 <label class="jump"><span>Jump to</span><select id="jump"><option value="">a genre…</option></select></label></nav>'''
 
 
