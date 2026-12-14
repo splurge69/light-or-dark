@@ -35,8 +35,7 @@ def read_data(src):
 def nav(current):
     links = ''.join(
         f'<a href="../{p}/"{" class=on" if p == current else ""}>{html.escape(t)}</a>' for p, t, _ in PAGES)
-    return f'''<nav id="site"><a class="home" href="../">Light or dark?</a><div class="tabs">{links}</div>
-<label class="jump"><span>Jump to</span><select id="jump"><option value="">a genre…</option></select></label></nav>'''
+    return f'''<nav id="site"><a class="home" href="../">Light or dark?</a><div class="tabs">{links}</div></nav>'''
 
 
 NAV_CSS = '''
@@ -64,7 +63,7 @@ body{padding-top:52px}
 DRILL_JS = '''
 // site: jump list and #genre links
 (()=>{const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const jump=document.getElementById('jump');
+const jump=document.createElement('select');
 D.map((r,i)=>[r[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,i])=>{const o=document.createElement('option');o.value=sl(n);o.textContent=n;jump.appendChild(o)});
 const show=h=>{const i=D.findIndex(r=>sl(r[0])===h);if(i<0)return;cur=i;PIN=i;if(sound)start(i);paint();jump.value=h;const el=document.querySelectorAll('.g')[i];if(el)el.focus({preventScroll:true})};
 jump.addEventListener('change',()=>{if(jump.value){history.replaceState(null,'','#'+jump.value);show(jump.value)}});
