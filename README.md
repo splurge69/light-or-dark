@@ -5,6 +5,8 @@ Interactive field guides to music: UK dance, rock and hip hop. Each genre is plo
 - `/` home: the three charts, with a link to every genre
 - `/dance/`, `/rock/`, `/hiphop/`: the charts; `#genre-name` opens one genre (e.g. `rock/#grunge`)
 
+Notable artists and Spotify links live in `src/artists.json`: set `pl` on a genre to a Spotify playlist URL to replace the search link with a hand-picked playlist.
+
 Edit the pages in `src/`, then run `python3 build.py` to rebuild the site (adds the nav, the "Jump to" list and the home page).
 
 ## Hosting

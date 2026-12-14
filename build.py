@@ -46,6 +46,11 @@ NAV_CSS = '''
 #site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#E3FF4A;letter-spacing:.02em}
 #site .tabs{display:flex;gap:22px}
 #site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
+#panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
+#panel a.sp:hover{background:#3BE477}
+#panel a.ar{color:#F2F0EA;text-decoration:underline;text-decoration-color:#55555C;text-underline-offset:3px}
+#panel a.ar:hover{text-decoration-color:#1DB954}
+#panel .pin{margin-top:10px;font-size:12px;color:#77756E}
 #site select{background:#18181B;color:#F2F0EA;border:1px solid #34343A;border-radius:6px;padding:6px 8px;font:inherit;font-size:14px}
 body{padding-top:52px}
 '''
@@ -55,19 +60,42 @@ DRILL_JS = '''
 (()=>{const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const jump=document.getElementById('jump');
 D.map((r,i)=>[r[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,i])=>{const o=document.createElement('option');o.value=sl(n);o.textContent=n;jump.appendChild(o)});
-const show=h=>{const i=D.findIndex(r=>sl(r[0])===h);if(i<0)return;cur=i;if(sound)start(i);paint();jump.value=h;const el=document.querySelectorAll('.g')[i];if(el)el.focus({preventScroll:true})};
+const show=h=>{const i=D.findIndex(r=>sl(r[0])===h);if(i<0)return;cur=i;PIN=i;if(sound)start(i);paint();jump.value=h;const el=document.querySelectorAll('.g')[i];if(el)el.focus({preventScroll:true})};
 jump.addEventListener('change',()=>{if(jump.value){history.replaceState(null,'','#'+jump.value);show(jump.value)}});
 document.getElementById('pts').addEventListener('click',e=>{const b=e.target.closest('.g');if(b){const h=sl(D[+b.dataset.i][0]);history.replaceState(null,'','#'+h);jump.value=h}});
+// panel extras: notable artists and Spotify
+const sp=(q,kind)=>'https://open.spotify.com/search/'+encodeURIComponent(q)+'/'+kind;
+const base=paint;paint=function(){base();if(cur==null)return;const d=D[cur],x=EX[d[0]]||{},pb=$('pb');
+  if(PIN!==cur){const h=document.createElement('div');h.className='pin';h.textContent='Click the dot for key artists and Spotify playlists.';pb.append(h);return}
+  if(x.a&&x.a.length){const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.5;margin-top:6px';const k=document.createElement('span');k.style.color='#9A988F';k.textContent='Key artists ';r.append(k);
+    x.a.forEach((n,j)=>{if(j)r.append(', ');const a=document.createElement('a');a.className='ar';a.href=sp(n,'artists');a.target='_blank';a.rel='noopener';a.textContent=n;r.append(a)});pb.append(r)}
+  const b=document.createElement('a');b.className='sp';b.href=x.pl||sp(x.q||d[0],'playlists');b.target='_blank';b.rel='noopener';b.textContent=x.pl?'Play the playlist on Spotify':'Find '+d[0]+' playlists on Spotify';pb.append(b);
+  const h=document.createElement('div');h.className='pin';h.textContent='Held here. Click the dot again, or empty space, to let go.';pb.append(h)};
+$('plot').addEventListener('click',e=>{if(PIN!=null&&!e.target.closest('.g')&&!e.target.closest('#panel')){PIN=null;paint()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PIN!=null){PIN=null;paint()}});
+jump.addEventListener('change',()=>{if(jump.value)PIN=cur});
+paint();
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 if(location.hash.length>1)show(location.hash.slice(1));})();
 '''
 
 
+EXTRA = {k: v for k, v in json.loads((ROOT / 'src' / 'artists.json').read_text()).items() if not k.startswith('_')}
+
+
 def build_page(name, title):
+    missing = [r for r in re.findall(r"^\['([^']+)'", (ROOT / 'src' / f'{name}.html').read_text(), re.M) if r not in EXTRA[name]]
+    assert not missing, (name, missing)
     src = (ROOT / 'src' / f'{name}.html').read_text()
     src = src.replace('<meta name="claude:search"', '<meta name="description"')
     src = src.replace('</style>', NAV_CSS + '</style>', 1)
     src = src.replace('<body>', '<body>\n' + nav(name), 1)
+    src = src.replace('<script>\n{', '<script>\n{\nlet PIN=null;const EX=' + json.dumps(EXTRA[name], ensure_ascii=False) + ';', 1)
+    for a, b in [("const pick=(e,clicked)=>{const b=e.target.closest('.g');if(!b)return;const i=+b.dataset.i;if(clicked&&!sound)soundOn();", "const pick=(e,clicked)=>{const b=e.target.closest('.g');if(!b)return;const i=+b.dataset.i;if(!clicked&&PIN!=null)return;if(clicked){if(PIN===i){PIN=null;paint();return}PIN=i}if(clicked&&!sound)soundOn();"),
+                 ("else if(loop&&!e.target.closest('#panel'))stop()", "else if(loop&&PIN==null&&!e.target.closest('#panel'))stop()"),
+                 ("if(!pts.contains(e.relatedTarget))stop()", "if(PIN==null&&!pts.contains(e.relatedTarget))stop()")]:
+        assert src.count(a) == 1, (name, a)
+        src = src.replace(a, b)
     # leave room for the nav when scaling the poster to the window
     src = src.replace('window.innerHeight/1200', '(window.innerHeight-52)/1200')
     # the page script is one {...} block: add the jump code inside it, before the closing brace
