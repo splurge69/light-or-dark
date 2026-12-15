@@ -108,6 +108,24 @@ body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
 @media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home{font-size:15px!important}}
 @media (prefers-reduced-motion:reduce){body.phone #panel{transition:none!important}}
 
+.vw{display:flex;border:1px solid #34343A;border-radius:18px;overflow:hidden;flex-shrink:0}
+#site .vw button,body>.vw button{background:none;border:0;color:#A19DB5;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
+#site .vw button[aria-pressed=true],body>.vw button[aria-pressed=true]{background:#E3FF4A;color:#0A0912}
+.vw .vl{color:#77756E;font:600 12px 'Space Grotesk',system-ui,sans-serif;padding:0 4px 0 12px;align-self:center}
+body>.vw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .2s}
+body.sheet>.vw{opacity:0;pointer-events:none}
+body>.vw button{padding:8px 14px;font-size:14px}
+#pts .g{transition:left .7s cubic-bezier(.4,0,.2,1)}
+#pts .lab{transition:left .35s ease,top .35s ease,transform .35s ease}
+.lk{transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+#grid{transition:opacity .25s ease}
+body.era #pts .rg,body.era #mplot .rg{display:none}
+.mgold{position:absolute;left:40px;right:0;background:rgba(194,120,0,.07);border-top:1px solid rgba(194,120,0,.22);border-bottom:1px solid rgba(194,120,0,.22);pointer-events:none}
+.mzone{background:none;border-bottom:0;border-top:1px solid rgba(46,46,51,.45)}.mzone span{color:#A19DB5!important}
+.mgold span{position:absolute;left:0;top:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;line-height:10px;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700;white-space:nowrap}
+#mplot .g{transition:left .5s ease,top .5s ease}
+@media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}
+
 html,body{background:radial-gradient(ellipse 60% 45% at 88% 0%,rgba(150,70,255,.20),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(0,210,255,.10),transparent 70%),#0A0912 fixed}
 h1,#site .home{font-family:'Unbounded',sans-serif;font-weight:900}
 h1{font-size:66px;letter-spacing:-.01em;text-shadow:3px 0 0 rgba(255,60,200,.55),-3px 0 0 rgba(0,220,255,.45)}
@@ -200,6 +218,9 @@ let g='';
 ylab.forEach((l,i)=>{const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #302B45"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#A19DB5">${i*2} / 10</div></div>`});
 for(let b=80;b<=180;b+=10){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #221F33"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#A19DB5;font-weight:500">${b}</div>`}
 g+=`<div class="ab" style="top:0;bottom:0;left:${X(138)}px;width:${X(142)-X(138)}px;background:rgba(183,156,255,.08)"></div><div class="ab" style="top:-26px;left:${X(140)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B79CFF;white-space:nowrap;font-weight:600">The 140 pile-up</div>`;
+// tempo zones: named bands across the top, split by faint lines (the shaded zone above has its own label)
+const TZ=[[80,115,'Downtempo and halftime'],[115,138,'House and garage pace'],[142,160,'Hard and bouncy'],[160,182,'Drum and bass speed']];window.TEMPO_ZONES=TZ.concat([[138,142,'The 140 pile-up']]);
+TZ.forEach(([a,b,n],k)=>{if(k)g+=`<div class="ab" style="top:-30px;bottom:0;left:${X(a)}px;border-left:1px solid #302B45;opacity:.6"></div>`;g+=`<div class="ab" style="top:-26px;left:${Math.round((X(a)+X(b))/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A19DB5;white-space:nowrap;font-weight:600">${n}</div>`});
 $('grid').innerHTML=g;
 
 // points
@@ -530,18 +551,17 @@ start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
 
 const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
 // the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
-function duskPlace(){const th=window.TREEHOST&&TREEHOST();if(th){const q=th.getBoundingClientRect();dusk.style.setProperty('--px',q.left+'px');dusk.style.setProperty('--py',q.top+'px');dusk.style.setProperty('--k',1);dusk.style.clipPath='none';return}
-  const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
+function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
   dusk.style.setProperty('--px',p.left+'px');dusk.style.setProperty('--py',p.top+'px');dusk.style.setProperty('--k',k);
   dusk.style.clipPath=`path(evenodd,'M0 0H${W}V${H}H0Z M${p.left} ${p.top}H${p.right}V${p.bottom}H${p.left}Z')`}
 addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
 function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
   if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
-  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);const th=window.TREEHOST&&TREEHOST();dusk.style.opacity=(mpost.offsetWidth||th)?night.style.opacity:0;
-  const td=th&&TREEDOT(i),dot=td||document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=(th||mpost).getBoundingClientRect(),k=td?1:p.width/1600;
+  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
+  const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
   const nx=((r.left-p.left)/k+60)+'px',ny=((r.top-p.top)/k)+'px';
   for(const el of [night,dusk]){el.style.setProperty('--nx',nx);el.style.setProperty('--ny',ny)}duskPlace()}
-document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g, #tplot .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
 document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
 
@@ -560,7 +580,7 @@ addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{cons
 
 // phones: tempo down the page, dark to light across, panel as a bottom sheet
 (()=>{const PHQ=matchMedia('(max-width:760px)'),MP=document.createElement('div');MP.id='m';
-const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=16;
+const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=20;
 const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.textContent='Close';PNL.querySelector('.ph').append(mx);
 mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
 function build(){built=true;
@@ -569,10 +589,7 @@ function build(){built=true;
   MP.append(top);
   const band=document.createElement('div');band.className='mband';const a=document.createElement('span'),z=document.createElement('span');
   a.textContent='\u2190 '+ylab[0];z.textContent=ylab[ylab.length-1]+' \u2192';band.append(a,z);MP.append(band);
-  const bs=D.map(d=>d[1]);b0=Math.floor((Math.min(...bs)-6)/10)*10;const b1=Math.ceil((Math.max(...bs)+6)/10)*10;
-  MPL=document.createElement('div');MPL.id='mplot';MPL.style.height=(b1-b0)*PX+'px';
-  let g='';for(let b=b0;b<=b1;b+=10)g+=`<div class="mt" style="top:${(b-b0)*PX}px"><span>${b===b0?b+' BPM':b}</span></div>`;
-  MPL.innerHTML=g+`<svg class="ml" width="100%" height="${(b1-b0)*PX}"></svg>`;
+  MPL=document.createElement('div');MPL.id='mplot';MPL.innerHTML='<svg class="ml" width="100%"></svg>';
   const svg=MPL.querySelector('svg');
   mlines=LK.map(()=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');svg.append(l);return l});
   mleads=D.map(d=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke',C[d[3]]);l.setAttribute('stroke-width','1.5');svg.append(l);return l});
@@ -584,20 +601,35 @@ function build(){built=true;
     if(e.target.closest('#mplot')&&PIN!=null){PIN=null;stop();paint()}});
   new ResizeObserver(()=>{if(document.body.classList.contains('phone'))lay()}).observe(MP)}
 const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
-function lay(){if(!MPL)return;const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map(d=>[gl+pad+d[2]/10*iw,(d[1]-b0)*PX]);
+// a zone name too long for its strip drops a leading 'The', then shrinks
+function fitZone(t){const sp=t.firstChild,room=t.offsetHeight-12;if(sp.offsetHeight<=room)return;sp.textContent=sp.textContent.replace(/^The /,'');if(sp.offsetHeight>room)sp.style.fontSize=Math.max(7,9*room/sp.offsetHeight)+'px'}
+function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=era?40:PX,vs=D.map((d,i)=>val(i));
+  b0=Math.floor((Math.min(...vs)-(era?3:6))/10)*10;const b1=Math.ceil((Math.max(...vs)+(era?4:6))/10)*10,Hm=(b1-b0)*step;
+  MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
+  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold mzone';t.style.top=Math.max(0,(a-b0)*step)+'px';t.style.height=((c-Math.max(a,b0))*step)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t);fitZone(t)});
+  if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold';t.style.top=(a-b0)*step+'px';t.style.height=(c+1-a)*step+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
+  for(let b=b0;b<=b1;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b-b0)*step+'px';t.innerHTML=`<span>${era?b+'s':(b===b0?b+' BPM':b)}</span>`;MPL.prepend(t)}
+  const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
+  const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,(val(i)-b0)*step]);
+  pos.forEach((p,i)=>{while(pos.slice(0,i).some(q=>Math.abs(q[0]-p[0])<18&&Math.abs(q[1]-p[1])<18))p[1]+=18});// dots that would sit on top of each other step down
   mg.forEach((c,i)=>{c.style.left=pos[i][0]+'px';c.style.top=pos[i][1]+'px'});
   mlines.forEach((l,k)=>{const A=pos[LK[k].a],B=pos[LK[k].b];l.setAttribute('x1',A[0]);l.setAttribute('y1',A[1]);l.setAttribute('x2',B[0]);l.setAttribute('y2',B[1])});
   // labels: right of the dot unless that runs off screen, then left; shifted down past any label already placed
-  const placed=pos.map(([x,y],i)=>({l:x-10,r:x+10,t:y-10,b:y+10,d:i}));[...mg.keys()].sort((a,b)=>pos[a][1]-pos[b][1]).forEach(i=>{const lab=mg[i].querySelector('.lab');lab.style.cssText='';
+  // labels that find no room go first on the next try, up to four tries
+  let first=[];for(let t=0;t<4;t++){const fail=[];
+  const placed=pos.map(([x,y],i)=>({l:x-10,r:x+24,t:y-10,b:y+10,d:i}));/* the space just right of a dot is kept for its own label */
+  [...first,...[...mg.keys()].filter(i=>!first.includes(i)).sort((a,b)=>pos[a][1]-pos[b][1])].forEach(i=>{const lab=mg[i].querySelector('.lab');lab.style.cssText='';
     const w=lab.offsetWidth,h=lab.offsetHeight,[x,y]=pos[i];
     const sides=x+14+w<=W?['r','l']:['l','r'];let best=null;
-    for(const dy of DYS)for(const sd of sides){if(best)break;if(sd==='l'&&x-14-w<gl-4)continue;if(sd==='r'&&x+14+w>W)continue;const L=sd==='r'?x+14:x-14-w,T=y-h/2+dy;
-      if(!placed.some(p=>p.d!==i&&L<p.r+4&&L+w>p.l-4&&T<p.b&&T+h>p.t)){best={sd,L,T,dy}}}
-    if(!best)best={sd:sides[0],L:sides[0]==='r'?x+14:x-14-w,T:y-h/2,dy:0};
+    for(const sh of [0,24,48,72,96,120,144,168,192])for(const dy of DYS)for(const sd of sides){if(best)break;if(sh&&Math.abs(dy)>90)continue;
+      const L=sd==='r'?x+14+sh:x-14-w-sh;if(sd==='l'&&L<gl-4)continue;if(sd==='r'&&L+w>W)continue;const T=y-h/2+dy;
+      if(!placed.some(p=>p.d!==i&&L<p.r+4&&L+w>p.l-4&&T<p.b&&T+h>p.t)){best={sd,L,T,dy,sh}}}
+    if(!best){fail.push(i);best={sd:sides[0],L:sides[0]==='r'?x+14:x-14-w,T:y-h/2,dy:0,sh:0}}
     lab.style.left=(best.L-x)+'px';lab.style.top=(best.T-y)+'px';lab.style.textAlign=best.sd==='r'?'left':'right';
     placed.push({l:best.L,r:best.L+w,t:best.T,b:best.T+h});
-    const ld=mleads[i],far=Math.abs(best.dy)>10;ld.style.display=far?'':'none';
+    const ld=mleads[i],far=Math.abs(best.dy)>10||best.sh>0;ld.style.display=far?'':'none';
     if(far){const ax=best.sd==='r'?best.L-2:best.L+w+2,ay=best.T+Math.min(h/2,11);ld.setAttribute('x1',x);ld.setAttribute('y1',y);ld.setAttribute('x2',ax);ld.setAttribute('y2',ay)}});
+  if(!fail.length)break;first=[...new Set([...fail,...first])]}
   sync()}
 function sync(){if(!built)return;
   mg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
@@ -606,12 +638,64 @@ function sync(){if(!built)return;
   document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);
   PNL.querySelectorAll('.pin').forEach(p=>{if(/Held here/.test(p.textContent))p.textContent='Tap Close, or empty space, to let go.'})}
 const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
+window.MLAY=()=>{if(document.body.classList.contains('phone'))lay()};
 // a finger scrolling over a dot should not start it playing
 addEventListener('pointermove',e=>{if(document.body.classList.contains('phone')&&e.pointerType!=='mouse')e.stopPropagation()},true);
 function set(){const on=PHQ.matches;document.body.classList.toggle('phone',on);
   if(on){if(!built)build();if(!MP.isConnected)$('wrap').after(MP);if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}
   else{document.body.classList.remove('sheet');if(PNL.parentNode!==PLOT)PLOT.insertBefore(PNL,$('pts'));placePanel()}}
 PHQ.addEventListener('change',set);set();if(document.fonts)document.fonts.ready.then(()=>{if(PHQ.matches)lay()});})();
+
+// x axis: tempo or era (see ERA_CSS)
+(()=>{const YR={"Trip hop": 1991, "Halftime DnB": 2012, "Broken beat": 1998, "Acid house": 1987, "Big beat": 1995, "UK funky": 2007, "UK garage": 1994, "2-step": 1997, "Speed garage": 1996, "Future garage": 2009, "Trance": 1993, "Early dubstep": 2002, "Bassline": 2005, "UK techno": 1993, "Grime": 2002, "Tearout dubstep": 2009, "Donk / bounce": 2006, "Hardcore ’92": 1991, "Hard house": 1995, "Darkcore": 1992, "Makina": 1997, "Jungle": 1993, "Free party tekno": 1993, "Neurofunk": 1997, "Jump-up": 1996, "UK hardcore": 1999, "Happy hardcore": 1994, "Liquid DnB": 2000},GOLD=[[1987, 1992, "Acid house and rave"], [1993, 1997, "Jungle and drum and bass"], [1997, 2002, "UK garage"], [2003, 2010, "Grime and dubstep"]],PHQ=matchMedia('(max-width:760px)');
+const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XE=y=>Math.round((y-E0)/(E1-E0)*W);
+const EX=[];D.forEach((d,i)=>{let x=XE(YR[d[0]]);const y=Y(d[2]);while(EX.some((ex,j)=>Math.abs(ex-x)<26&&Math.abs(Y(D[j][2])-y)<20))x+=8;EX[i]=x});
+let era=false;window.ERA_ON=()=>era;window.ERA_Y=i=>YR[D[i][0]];
+const G=$('grid'),gT=G.innerHTML,tmp=document.createElement('div');tmp.innerHTML=gT;
+let gE=[...tmp.children].filter(e=>/left:0;right:0|left:-22px/.test(e.getAttribute('style'))).map(e=>e.outerHTML).join('');
+// golden eras: faint bands behind the dots, named along the top
+window.ERA_GOLD=GOLD;
+GOLD.forEach(([a,b,n])=>{const l=XE(a),r=XE(b+1);gE+=`<div class="ab" style="top:0;bottom:0;left:${l}px;width:${r-l}px;background:rgba(194,120,0,.07);border-left:1px solid rgba(194,120,0,.22);border-right:1px solid rgba(194,120,0,.22)"></div><div class="ab" style="bottom:calc(100% + 6px);left:${l}px;width:${r-l}px;text-align:center;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700">${n}</div>`});
+for(let y=E0;y<=E1;y+=10){const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #221F33"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#A19DB5;font-weight:500">${y}s</div>`:'')}
+const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e.textContent)),axT=axt&&axt.textContent;
+const lede=document.querySelector('#poster .lede'),ledeT=lede&&lede.textContent;
+const fd=document.querySelector('#poster .foot>div'),fdT=fd&&fd.textContent;
+const gs=[...document.querySelectorAll('#pts .g')],labs=gs.map(g=>g.querySelector('.lab')),rgs=gs.map(g=>g.querySelector('.rg')),rgT=rgs.map(r=>r&&r.textContent);
+const sideT=labs.map(l=>({left:l.style.left,top:l.style.top,transform:l.style.transform,textAlign:l.style.textAlign}));let sideE=null;
+function placeEra(){// greedy: right of the dot, else left, nudged up or down; never over a dot or a label already placed.
+  // Labels that find no room go first on the next try, up to four tries.
+  let first=[],res=null;for(let t=0;t<4;t++){res=tryEra(first);if(!res.fail.length)break;first=[...new Set([...res.fail,...first])]}
+  res.fail.forEach(i=>console.warn('era label: no room for',D[i][0]));return res.out}
+function tryEra(first){
+  const boxes=D.map((d,i)=>{const x=EX[i],y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[],fail=[];
+  const rest=[...D.keys()].filter(i=>!first.includes(i)).sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||D[b][2]-D[a][2]);
+  [...first,...rest].forEach(i=>{const x=EX[i],y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;let best=null;
+    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54,-64,64,-76,76]){for(const s of ['R','L']){const L=s==='R'?x+16:x-16-w,T=y-h/2+dy,bx={l:L,r:L+w,t:T,b:T+h};
+      if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
+      if(!placed.some(p=>p!==boxes[i]&&bx.l<p.r+4&&bx.r>p.l-4&&bx.t<p.b&&bx.b>p.t)){best={s,dy,bx};break}}if(best)break}
+    if(!best){fail.push(i);best={s:'R',dy:0,bx:null}}if(best.bx)placed.push(best.bx);
+    out[i]={left:(best.s==='L'?-16:16)+'px',top:best.dy+'px',transform:best.s==='L'?'translate(-100%,-50%)':'translateY(-50%)',textAlign:best.s==='L'?'right':''}});
+  return {out,fail}}
+function links(){LK.forEach((l,k)=>{const A=D[l.a],B=D[l.b],xa=era?EX[l.a]:X(A[1]),xb=era?EX[l.b]:X(B[1]),ay=Y(A[2]),dx=xb-xa,dy=Y(B[2])-ay,e=lkEls[k];
+  e.style.left=xa+'px';e.style.top=ay+'px';e.style.width=Math.round(Math.hypot(dx,dy))+'px';e.style.transform=`rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)`})}
+function apply(){
+  rgs.forEach((r,i)=>{if(r)r.textContent=era?String(YR[D[i][0]]):rgT[i]});
+  document.body.classList.toggle('era',era);if(era&&!sideE)sideE=placeEra();
+  gs.forEach((g,i)=>{g.style.left=(era?EX[i]:X(D[i][1]))+'px';Object.assign(labs[i].style,era?sideE[i]:sideT[i])});
+  links();G.style.opacity=0;setTimeout(()=>{G.innerHTML=era?gE:gT;G.style.opacity=1},250);
+  if(axt)axt.textContent=era?'Era: the year each genre took shape':axT;
+  if(lede)lede.textContent=era?ledeT.replace(/^Tempo across the bottom/,'Era across the bottom'):ledeT;
+  if(fd)fd.textContent=era?fdT.replace(/^Dots sit at a typical tempo; small print shows the usual range\./,'Dots sit at the year each genre took shape, shown in small print.'):fdT;
+  setTimeout(()=>{placePanel();moodI=-1;mood()},750);if(window.MLAY)MLAY()}
+const vw=document.createElement('div');vw.className='vw';vw.setAttribute('role','group');vw.setAttribute('aria-label','Across the bottom');
+vw.innerHTML='<button type="button" data-v="tempo">Tempo</button><button type="button" data-v="era">Era</button>';
+const home=()=>{if(PHQ.matches){if(vw.parentNode!==document.body)document.body.append(vw)}else if(vw.parentNode!==$('site'))$('site').insertBefore(vw,$('site').querySelector('.tabs').nextSibling)};
+function set(v,first){era=v==='era';try{localStorage.setItem('axis',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  if(first&&!era)return;if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
+vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
+home();PHQ.addEventListener('change',home);
+let v0='tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis')||'tempo'}catch(e){}
+const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts&&v0==='era')document.fonts.ready.then(go);else go();})();
 }
 </script>
 </body>
