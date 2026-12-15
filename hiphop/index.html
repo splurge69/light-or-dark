@@ -629,17 +629,18 @@ start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
 
 const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
 // the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
-function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
+function duskPlace(){const th=window.TREEHOST&&TREEHOST();if(th){const q=th.getBoundingClientRect();dusk.style.setProperty('--px',q.left+'px');dusk.style.setProperty('--py',q.top+'px');dusk.style.setProperty('--k',1);dusk.style.clipPath='none';return}
+  const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
   dusk.style.setProperty('--px',p.left+'px');dusk.style.setProperty('--py',p.top+'px');dusk.style.setProperty('--k',k);
   dusk.style.clipPath=`path(evenodd,'M0 0H${W}V${H}H0Z M${p.left} ${p.top}H${p.right}V${p.bottom}H${p.left}Z')`}
 addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
 function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
   if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
-  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
-  const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
+  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);const th=window.TREEHOST&&TREEHOST();dusk.style.opacity=(mpost.offsetWidth||th)?night.style.opacity:0;
+  const td=th&&TREEDOT(i),dot=td||document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=(th||mpost).getBoundingClientRect(),k=td?1:p.width/1600;
   const nx=((r.left-p.left)/k+60)+'px',ny=((r.top-p.top)/k)+'px';
   for(const el of [night,dusk]){el.style.setProperty('--nx',nx);el.style.setProperty('--ny',ny)}duskPlace()}
-document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g, #tplot .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
 document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
 

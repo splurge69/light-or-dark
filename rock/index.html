@@ -108,6 +108,29 @@ body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
 @media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home{font-size:15px!important}}
 @media (prefers-reduced-motion:reduce){body.phone #panel{transition:none!important}}
 
+body>.vw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;background:#F4F0E6;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .2s}
+body.sheet>.vw{opacity:0;pointer-events:none}
+.vw button[aria-pressed=true]{background:#E2231A;color:#ECE7DA}
+.vw{display:flex;border:1px solid #B9B1A0;border-radius:18px;overflow:hidden;flex-shrink:0}
+#site .vw button,body>.vw button{background:none;border:0;color:#5A544B;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
+#site .vw button[aria-pressed=true]{background:#E2231A;color:#ECE7DA}
+.vw .sm{display:none}
+#tree{display:none;position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:40px 40px 120px}
+body.treev #tree{display:block}body.treev #wrap,body.treev #m{display:none!important}
+#tree .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+#tree .lede{max-width:760px}
+.tband{position:sticky;top:52px;z-index:3;display:grid;margin:24px 0 0;padding:10px 0;background:#ECE7DA;border-bottom:1px solid #141414;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tband span{padding-left:12px;border-left:3px solid}
+#tplot{position:relative;margin-top:10px}
+.tt{position:absolute;left:0;right:0;border-top:1px dashed #D6CFBF}
+.tt span{position:absolute;left:0;top:-10px;font-size:13px;font-weight:600;line-height:20px;color:#5A544B;background:#ECE7DA;padding-right:8px}
+.tl{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#tplot .g{position:absolute}#tplot .lab{top:0}
+body.treev:not(.phone) #panel{position:fixed!important;left:auto!important;right:24px!important;top:auto!important;bottom:24px!important;width:360px!important;z-index:60}
+@media(max-width:760px){#tree{padding:20px 12px 46vh}#tree .top{display:block}#tree h1{font-size:clamp(44px,14vw,64px)!important;line-height:1!important;margin:10px 0 14px!important}
+ #tree .legend{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:13px}.tband{font-size:10px;letter-spacing:.04em}.tband span{padding-left:6px}
+ #tplot .lab{font-size:13px;padding:2px 0}#tplot .rg{display:none}.vw button{padding:8px 14px!important;font-size:14px!important}.vw .lg{display:none}.vw .sm{display:inline}}
+
 html,body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .04 0 0 0 0 .03 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#ECE7DA fixed;font-family:'Archivo Narrow',system-ui,sans-serif}
 #snd{font-family:'Archivo Narrow',system-ui,sans-serif;border-radius:0;border-width:2px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 #snd.on{color:#fff}
@@ -173,7 +196,7 @@ body.lift #poster .kick{color:#fff}
 </div>
 <script>
 {
-let PIN=null;const EX={"Doom metal": {"a": ["Black Sabbath", "Candlemass", "Saint Vitus", "Electric Wizard"]}, "Stoner rock": {"a": ["Kyuss", "Queens of the Stone Age", "Sleep", "Fu Manchu"]}, "Blues rock": {"a": ["Cream", "John Mayall & the Bluesbreakers", "Free", "ZZ Top"]}, "Nu metal": {"a": ["Korn", "Limp Bizkit", "Slipknot", "Linkin Park"]}, "Post-rock": {"a": ["Talk Talk", "Slint", "Mogwai", "Godspeed You! Black Emperor"]}, "Shoegaze": {"a": ["My Bloody Valentine", "Slowdive", "Ride", "Lush"]}, "Prog rock": {"a": ["King Crimson", "Pink Floyd", "Yes", "Genesis"]}, "Psychedelic rock": {"a": ["Jefferson Airplane", "The Jimi Hendrix Experience", "The Doors", "13th Floor Elevators"]}, "Folk rock": {"a": ["The Byrds", "Bob Dylan", "Fairport Convention", "Simon & Garfunkel"]}, "Madchester": {"a": ["The Stone Roses", "Happy Mondays", "Inspiral Carpets", "The Charlatans"]}, "Britpop": {"a": ["Oasis", "Blur", "Pulp", "Suede"]}, "Classic rock": {"a": ["Led Zeppelin", "The Who", "The Rolling Stones", "Queen"]}, "Grunge": {"a": ["Nirvana", "Pearl Jam", "Soundgarden", "Alice in Chains"]}, "Goth rock": {"a": ["Siouxsie and the Banshees", "Bauhaus", "The Cure", "The Sisters of Mercy"]}, "Indie rock": {"a": ["The Smiths", "Pixies", "R.E.M.", "Pavement"]}, "Hard rock": {"a": ["Deep Purple", "AC/DC", "Aerosmith", "Guns N' Roses"]}, "Krautrock": {"a": ["Can", "Neu!", "Faust", "Harmonia"]}, "Glam rock": {"a": ["David Bowie", "T. Rex", "Slade", "Roxy Music"]}, "Post-punk": {"a": ["Joy Division", "Gang of Four", "Wire", "Public Image Ltd"]}, "New wave": {"a": ["Blondie", "Talking Heads", "Elvis Costello", "The Cars"]}, "Garage rock": {"a": ["The Sonics", "The Kingsmen", "The Seeds", "The White Stripes"]}, "Heavy metal": {"a": ["Judas Priest", "Iron Maiden", "Motörhead", "Saxon"]}, "Emo": {"a": ["Rites of Spring", "Sunny Day Real Estate", "Jimmy Eat World", "My Chemical Romance"], "q": "emo rock"}, "Surf rock": {"a": ["Dick Dale", "The Ventures", "The Chantays", "The Surfaris"]}, "Rock and roll": {"a": ["Chuck Berry", "Little Richard", "Elvis Presley", "Buddy Holly"]}, "Power metal": {"a": ["Helloween", "Blind Guardian", "Stratovarius", "DragonForce"]}, "Punk rock": {"a": ["Ramones", "Sex Pistols", "The Clash", "Buzzcocks"]}, "Pop punk": {"a": ["Green Day", "Blink-182", "Sum 41", "Paramore"]}, "Hardcore punk": {"a": ["Black Flag", "Minor Threat", "Bad Brains", "Dead Kennedys"]}, "Thrash metal": {"a": ["Metallica", "Slayer", "Megadeth", "Anthrax"]}, "Death metal": {"a": ["Death", "Morbid Angel", "Cannibal Corpse", "Obituary"]}, "Black metal": {"a": ["Venom", "Bathory", "Mayhem", "Emperor"]}};
+let PIN=null;const EX={"Doom metal": {"a": ["Black Sabbath", "Candlemass", "Saint Vitus", "Electric Wizard"]}, "Stoner rock": {"a": ["Kyuss", "Queens of the Stone Age", "Sleep", "Fu Manchu"]}, "Blues rock": {"a": ["Cream", "John Mayall & the Bluesbreakers", "Free", "ZZ Top"]}, "Nu metal": {"a": ["Korn", "Limp Bizkit", "Slipknot", "Linkin Park"]}, "Post-rock": {"a": ["Talk Talk", "Slint", "Mogwai", "Godspeed You! Black Emperor"]}, "Shoegaze": {"a": ["My Bloody Valentine", "Slowdive", "Ride", "Lush"]}, "Prog rock": {"a": ["King Crimson", "Pink Floyd", "Yes", "Genesis"]}, "Psychedelic rock": {"a": ["Jefferson Airplane", "The Jimi Hendrix Experience", "The Doors", "13th Floor Elevators"]}, "Folk rock": {"a": ["The Byrds", "Bob Dylan", "Fairport Convention", "Simon & Garfunkel"]}, "Madchester": {"a": ["The Stone Roses", "Happy Mondays", "Inspiral Carpets", "The Charlatans"]}, "Britpop": {"a": ["Oasis", "Blur", "Pulp", "Suede"]}, "Classic rock": {"a": ["Led Zeppelin", "The Who", "The Rolling Stones", "Queen"]}, "Grunge": {"a": ["Nirvana", "Pearl Jam", "Soundgarden", "Alice in Chains"]}, "Goth rock": {"a": ["Siouxsie and the Banshees", "Bauhaus", "The Cure", "The Sisters of Mercy"]}, "Indie rock": {"a": ["The Smiths", "Pixies", "R.E.M.", "Pavement"]}, "Hard rock": {"a": ["Deep Purple", "AC/DC", "Aerosmith", "Guns N' Roses"]}, "Krautrock": {"a": ["Can", "Neu!", "Faust", "Harmonia"]}, "Glam rock": {"a": ["David Bowie", "T. Rex", "Slade", "Roxy Music"]}, "Post-punk": {"a": ["Joy Division", "Gang of Four", "Wire", "Public Image Ltd"]}, "New wave": {"a": ["Blondie", "Talking Heads", "Elvis Costello", "The Cars"]}, "Garage rock": {"a": ["The Sonics", "The Kingsmen", "The Seeds", "The White Stripes"]}, "Heavy metal": {"a": ["Judas Priest", "Iron Maiden", "Motörhead", "Saxon"]}, "Emo": {"a": ["Rites of Spring", "Sunny Day Real Estate", "Jimmy Eat World", "My Chemical Romance"], "q": "emo rock"}, "Surf rock": {"a": ["Dick Dale", "The Ventures", "The Chantays", "The Surfaris"]}, "Rock and roll": {"a": ["Chuck Berry", "Little Richard", "Elvis Presley", "Buddy Holly"]}, "Power metal": {"a": ["Helloween", "Blind Guardian", "Stratovarius", "DragonForce"]}, "Punk rock": {"a": ["Ramones", "Sex Pistols", "The Clash", "Buzzcocks"]}, "Pop punk": {"a": ["Green Day", "Blink-182", "Sum 41", "Paramore"]}, "Hardcore punk": {"a": ["Black Flag", "Minor Threat", "Bad Brains", "Dead Kennedys"]}, "Thrash metal": {"a": ["Metallica", "Slayer", "Megadeth", "Anthrax"]}, "Death metal": {"a": ["Death", "Morbid Angel", "Cannibal Corpse", "Obituary"]}, "Black metal": {"a": ["Venom", "Bathory", "Mayhem", "Emperor"]}, "Rockabilly": {"a": ["Elvis Presley", "Carl Perkins", "Wanda Jackson", "Stray Cats"]}, "Skiffle": {"a": ["Lonnie Donegan", "The Vipers", "Chas McDevitt", "The Quarrymen"]}, "Merseybeat": {"a": ["The Beatles", "Gerry and the Pacemakers", "The Searchers", "The Merseybeats"]}, "Southern rock": {"a": ["Lynyrd Skynyrd", "The Allman Brothers Band", "ZZ Top", "The Marshall Tucker Band"]}, "Soft rock": {"a": ["Fleetwood Mac", "Eagles", "The Doobie Brothers", "Steely Dan"]}, "Power pop": {"a": ["Big Star", "Cheap Trick", "Badfinger", "The Raspberries"]}, "Dream pop": {"a": ["Cocteau Twins", "Mazzy Star", "Galaxie 500", "Beach House"]}, "2 Tone": {"a": ["The Specials", "Madness", "The Selecter", "The Beat"]}, "Glam metal": {"a": ["Mötley Crüe", "Def Leppard", "Bon Jovi", "Poison"]}, "Grindcore": {"a": ["Napalm Death", "Carcass", "Repulsion", "Terrorizer"]}, "Math rock": {"a": ["Slint", "Don Caballero", "Battles", "Hella"]}, "Metalcore": {"a": ["Converge", "Killswitch Engage", "Architects", "Bullet for My Valentine"]}, "Ska punk": {"a": ["Operation Ivy", "Rancid", "Less Than Jake", "Reel Big Fish"]}, "Pub rock": {"a": ["Dr. Feelgood", "Brinsley Schwarz", "Ducks Deluxe", "Eddie and the Hot Rods"]}, "Psychobilly": {"a": ["The Cramps", "The Meteors", "Demented Are Go", "Guana Batz"]}, "Sludge metal": {"a": ["Melvins", "Eyehategod", "Crowbar", "Neurosis"]}, "Industrial rock": {"a": ["Nine Inch Nails", "Ministry", "KMFDM", "Killing Joke"]}, "Post-hardcore": {"a": ["Fugazi", "Hüsker Dü", "At the Drive-In", "Refused"]}};
 const C={roots:'#C27800',punk:'#E2231A',indie:'#1D5FB4',metal:'#5B2C8A'};
 // name, plotBpm, light, family, side, range, origin, ledTo, drums, guitar, bass, extra, playBpm
 const D=[
@@ -208,9 +231,27 @@ const D=[
 ['Hardcore punk',205,3.0,'punk','L','180–220 BPM','the US around 1980, punk made faster and shorter','emo, grunge and crossover thrash','dbeat','power8','root8','none',200],
 ['Thrash metal',200,1.6,'metal','L','170–220 BPM','the San Francisco Bay Area, early 1980s, metal at hardcore speed','death and black metal','thrash','chug16','riff','none',196],
 ['Death metal',215,1.0,'metal','L','180–240 BPM','Florida, mid 1980s, thrash pushed lower and faster','grindcore and melodic death metal','blast','chug16','riff','none',210],
-['Black metal',222,0.2,'metal','L','180–240 BPM','a first wave in the 1980s, then Norway in the early 1990s','atmospheric and post-black metal','blast','trem16','sus','none',216]
+['Black metal',222,0.2,'metal','L','180–240 BPM','a first wave in the 1980s, then Norway in the early 1990s','atmospheric and post-black metal','blast','trem16','sus','none',216],
+['Rockabilly',182,8.8,'roots','L','160–200 BPM','the American South, mid 1950s, country meets rhythm and blues','rock and roll, psychobilly and a 1980s revival','rnr','boogie','walk','none',180],
+['Skiffle',150,8.2,'roots','R','130–180 BPM','the UK, mid 1950s, washboards, tea-chest basses and cheap guitars','the Beatles and the British beat boom','folk','strum','walk','none',150],
+['Merseybeat',134,9.2,'roots','R','120–150 BPM','Liverpool, early 1960s, beat groups from the Cavern Club','the British Invasion, power pop and Britpop','rock','jangle','walk','none',132],
+['Southern rock',98,7.0,'roots','L','85–130 BPM','the American South, early 1970s, blues rock with twin guitars and boogie','country rock and heartland rock','shuffle','boogie','walk','organ',98],
+['Soft rock',82,8.8,'roots','R','70–110 BPM','California and the UK, 1970s, smooth, melodic and made for the radio','yacht rock and AOR','half','strum','melodic','none',84],
+['Power pop',145,9.6,'indie','R','130–160 BPM','the UK and US, 1970s, Beatles melodies with punchy guitars','pop punk and 1990s alternative pop','rock','power8','root8','none',150],
+['Dream pop',92,6.0,'indie','L','80–120 BPM','the UK, early 1980s, hazy guitars and floating melodies','shoegaze and bedroom pop','half','tremclean','sus','synth',92],
+['2 Tone',154,7.0,'punk','R','140–170 BPM','Coventry, 1979, ska revival with punk energy','third-wave ska and ska punk','punk','chop','walk','organ',152],
+['Glam metal',139,6.0,'metal','R','120–150 BPM','Los Angeles, 1980s, big hair, hooks and bigger choruses','arena ballads, and grunge as a reaction','rock','riff','riff','none',138],
+['Grindcore',225,2.6,'metal','L','200–260 BPM','Birmingham, mid 1980s, hardcore and death metal in short bursts','powerviolence and deathgrind','blast','chug16','riff','none',220],
+['Math rock',125,5.0,'indie','L','100–160 BPM','the US and UK, early 1990s, odd time signatures and tapped guitars','Midwest emo and post-hardcore','rock','twinkle','melodic','none',126],
+['Metalcore',162,2.0,'metal','R','130–180 BPM','the US, 1990s, hardcore punk with metal riffs and breakdowns','deathcore and much of 2000s metal','thrash','chug16','riff','none',160],
+['Ska punk',194,9.0,'punk','R','160–210 BPM','California, late 1980s and 1990s, punk with horns and offbeat guitar','third-wave ska pop','poppunk','chop','walk','none',192],
+['Pub rock',138,5.8,'roots','L','130–160 BPM','London pubs, early 1970s, back-to-basics rhythm and blues','punk rock','garage','scratch','walk','none',140],
+['Psychobilly',196,4.4,'punk','R','170–210 BPM','the UK, around 1980, rockabilly crossed with punk and horror films','a lasting cult scene','rnr','power8','walk','none',196],
+['Sludge metal',80,1.2,'metal','R','60–90 BPM','New Orleans and the Pacific Northwest, late 1980s, doom soured with hardcore','post-metal','doom','powerSus','sus','none',80],
+['Industrial rock',112,1.0,'metal','L','100–140 BPM','the US and UK, late 1980s, machines, samples and distorted guitars','industrial metal and nu metal','numetal','riff','riff','synth',112],
+['Post-hardcore',146,3.6,'punk','R','120–170 BPM','Washington DC, mid 1980s, hardcore with more space and melody','emo, math rock and screamo','punk','scratch','melodic','none',146]
 ];
-const TREE=[['Rock and roll','Surf rock'],['Rock and roll','Garage rock'],['Rock and roll','Classic rock'],['Blues rock','Hard rock'],['Blues rock','Psychedelic rock'],['Folk rock','Psychedelic rock'],['Psychedelic rock','Prog rock'],['Psychedelic rock','Krautrock'],['Psychedelic rock','Stoner rock'],['Classic rock','Glam rock'],['Hard rock','Heavy metal'],['Heavy metal','Thrash metal'],['Heavy metal','Doom metal'],['Heavy metal','Power metal'],['Heavy metal','Grunge'],['Doom metal','Stoner rock'],['Thrash metal','Death metal'],['Thrash metal','Black metal'],['Garage rock','Punk rock'],['Glam rock','Punk rock'],['Punk rock','Hardcore punk'],['Punk rock','Post-punk'],['Punk rock','Pop punk'],['Punk rock','New wave'],['Krautrock','Post-punk'],['Post-punk','Goth rock'],['Post-punk','Indie rock'],['Hardcore punk','Emo'],['Hardcore punk','Grunge'],['Hardcore punk','Thrash metal'],['Indie rock','Britpop'],['Indie rock','Shoegaze'],['Indie rock','Madchester'],['Shoegaze','Post-rock'],['Grunge','Nu metal']];
+const TREE=[['Rock and roll','Surf rock'],['Rock and roll','Garage rock'],['Rock and roll','Classic rock'],['Blues rock','Hard rock'],['Blues rock','Psychedelic rock'],['Folk rock','Psychedelic rock'],['Psychedelic rock','Prog rock'],['Psychedelic rock','Krautrock'],['Psychedelic rock','Stoner rock'],['Classic rock','Glam rock'],['Hard rock','Heavy metal'],['Heavy metal','Thrash metal'],['Heavy metal','Doom metal'],['Heavy metal','Power metal'],['Heavy metal','Grunge'],['Doom metal','Stoner rock'],['Thrash metal','Death metal'],['Thrash metal','Black metal'],['Garage rock','Punk rock'],['Glam rock','Punk rock'],['Punk rock','Hardcore punk'],['Punk rock','Post-punk'],['Punk rock','Pop punk'],['Punk rock','New wave'],['Krautrock','Post-punk'],['Post-punk','Goth rock'],['Post-punk','Indie rock'],['Hardcore punk','Emo'],['Hardcore punk','Grunge'],['Hardcore punk','Thrash metal'],['Indie rock','Britpop'],['Indie rock','Shoegaze'],['Indie rock','Madchester'],['Shoegaze','Post-rock'],['Grunge','Nu metal'],['Rockabilly','Rock and roll'],['Rockabilly','Psychobilly'],['Skiffle','Merseybeat'],['Rock and roll','Merseybeat'],['Merseybeat','Power pop'],['Blues rock','Southern rock'],['Folk rock','Soft rock'],['Power pop','Pop punk'],['Post-punk','Dream pop'],['Dream pop','Shoegaze'],['Punk rock','2 Tone'],['2 Tone','Ska punk'],['Glam rock','Glam metal'],['Hard rock','Glam metal'],['Hardcore punk','Grindcore'],['Death metal','Grindcore'],['Hardcore punk','Post-hardcore'],['Post-hardcore','Math rock'],['Hardcore punk','Metalcore'],['Pub rock','Punk rock'],['Punk rock','Psychobilly'],['Doom metal','Sludge metal'],['Post-punk','Industrial rock'],['Industrial rock','Nu metal']];
 const W=1300,H=740,X=b=>Math.round((b-55)/170*W),Y=v=>Math.round((10-v)/10*H);
 const $=id=>document.getElementById(id);
 const idx={};D.forEach((d,i)=>idx[d[0]]=i);
@@ -553,7 +594,7 @@ paint();
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 if(location.hash.length>1)show(location.hash.slice(1));})();
 
-const AUD=new Set(["Doom metal", "Stoner rock", "Blues rock", "Nu metal", "Post-rock", "Shoegaze", "Prog rock", "Psychedelic rock", "Folk rock", "Madchester", "Britpop", "Classic rock", "Grunge", "Goth rock", "Indie rock", "Hard rock", "Krautrock", "Glam rock", "Post-punk", "New wave", "Garage rock", "Heavy metal", "Emo", "Surf rock", "Rock and roll", "Power metal", "Punk rock", "Pop punk", "Hardcore punk", "Thrash metal", "Death metal", "Black metal"]),ABUF={},_start=start,_stop=stop;
+const AUD=new Set(["Doom metal", "Stoner rock", "Blues rock", "Nu metal", "Post-rock", "Shoegaze", "Prog rock", "Psychedelic rock", "Folk rock", "Madchester", "Britpop", "Classic rock", "Grunge", "Goth rock", "Indie rock", "Hard rock", "Krautrock", "Glam rock", "Post-punk", "New wave", "Garage rock", "Heavy metal", "Emo", "Surf rock", "Rock and roll", "Power metal", "Punk rock", "Pop punk", "Hardcore punk", "Thrash metal", "Death metal", "Black metal", "Rockabilly", "Skiffle"]),ABUF={},_start=start,_stop=stop;
 document.querySelectorAll('#pts .g').forEach(b=>b.classList.toggle('todo',!AUD.has(D[+b.dataset.i][0])));
 const slugOf=n=>n.toLowerCase().replace(/\u2019/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function getBuf(n){return ABUF[n]||(ABUF[n]=fetch('/audio/'+slugOf(n)+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).catch(e=>{delete ABUF[n];throw e}))}
@@ -569,17 +610,18 @@ start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
 
 const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
 // the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
-function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
+function duskPlace(){const th=window.TREEHOST&&TREEHOST();if(th){const q=th.getBoundingClientRect();dusk.style.setProperty('--px',q.left+'px');dusk.style.setProperty('--py',q.top+'px');dusk.style.setProperty('--k',1);dusk.style.clipPath='none';return}
+  const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
   dusk.style.setProperty('--px',p.left+'px');dusk.style.setProperty('--py',p.top+'px');dusk.style.setProperty('--k',k);
   dusk.style.clipPath=`path(evenodd,'M0 0H${W}V${H}H0Z M${p.left} ${p.top}H${p.right}V${p.bottom}H${p.left}Z')`}
 addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
 function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
   if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
-  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
-  const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
+  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);const th=window.TREEHOST&&TREEHOST();dusk.style.opacity=(mpost.offsetWidth||th)?night.style.opacity:0;
+  const td=th&&TREEDOT(i),dot=td||document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=(th||mpost).getBoundingClientRect(),k=td?1:p.width/1600;
   const nx=((r.left-p.left)/k+60)+'px',ny=((r.top-p.top)/k)+'px';
   for(const el of [night,dusk]){el.style.setProperty('--nx',nx);el.style.setProperty('--ny',ny)}duskPlace()}
-document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g, #tplot .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
 document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
 
@@ -650,6 +692,69 @@ function set(){const on=PHQ.matches;document.body.classList.toggle('phone',on);
   if(on){if(!built)build();if(!MP.isConnected)$('wrap').after(MP);if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}
   else{document.body.classList.remove('sheet');if(PNL.parentNode!==PLOT)PLOT.insertBefore(PNL,$('pts'));placePanel()}}
 PHQ.addEventListener('change',set);set();if(document.fonts)document.fonts.ready.then(()=>{if(PHQ.matches)lay()});})();
+
+// family tree view (see TREE_CSS)
+(()=>{const YR={"Rock and roll": 1954, "Rockabilly": 1954, "Skiffle": 1955, "Surf rock": 1961, "Merseybeat": 1962, "Blues rock": 1964, "Garage rock": 1964, "Folk rock": 1965, "Psychedelic rock": 1966, "Prog rock": 1968, "Classic rock": 1968, "Hard rock": 1968, "Krautrock": 1969, "Heavy metal": 1970, "Soft rock": 1970, "Glam rock": 1971, "Southern rock": 1971, "Pub rock": 1971, "Power pop": 1972, "Punk rock": 1976, "New wave": 1977, "Post-punk": 1978, "Pop punk": 1978, "2 Tone": 1979, "Goth rock": 1980, "Hardcore punk": 1980, "Psychobilly": 1980, "Indie rock": 1981, "Glam metal": 1982, "Dream pop": 1982, "Thrash metal": 1983, "Doom metal": 1984, "Black metal": 1984, "Post-hardcore": 1984, "Emo": 1985, "Death metal": 1985, "Grindcore": 1986, "Power metal": 1987, "Industrial rock": 1987, "Ska punk": 1987, "Madchester": 1988, "Shoegaze": 1988, "Grunge": 1988, "Sludge metal": 1988, "Post-rock": 1991, "Math rock": 1991, "Stoner rock": 1991, "Britpop": 1993, "Metalcore": 1994, "Nu metal": 1995},PHQ=matchMedia('(max-width:760px)');
+const real=[...document.querySelectorAll('#pts .g')],fams=Object.keys(C),TV=document.createElement('div');TV.id='tree';
+const vw=document.createElement('div');vw.className='vw';vw.setAttribute('role','group');vw.setAttribute('aria-label','View');
+vw.innerHTML='<button type="button" data-v="chart">Chart</button><button type="button" data-v="tree" aria-label="Family tree"><span class="lg">Family tree</span><span class="sm">Tree</span></button>';
+const vwHome=()=>{if(PHQ.matches){if(vw.parentNode!==document.body)document.body.append(vw)}else if(vw.parentNode!==$('site'))$('site').insertBefore(vw,$('site').querySelector('.tabs').nextSibling)};vwHome();PHQ.addEventListener('change',vwHome);
+let built=false,tg=[],tl=[],TP=null,y0=0;
+function build(){built=true;
+  const top=document.querySelector('#poster .top').cloneNode(true);const ld=top.querySelector('.lede');
+  if(ld)ld.textContent='Time runs down the page, from the oldest scene to the newest. Lines show which genre grew out of which. Hover or tap a genre to hear its loop.';
+  TV.append(top);
+  const band=document.createElement('div');band.className='tband';
+  const names=[...document.querySelectorAll('#poster .legend div')].map(d=>d.textContent.trim());
+  band.innerHTML=fams.map((f,i)=>`<span style="border-color:${C[f]};color:${C[f]}">${names[i]||f}</span>`).join('');TV.append(band);
+  TP=document.createElement('div');TP.id='tplot';
+  const ys=D.map(d=>YR[d[0]]);y0=Math.floor(Math.min(...ys)/10)*10;
+  TP.innerHTML='<svg class="tl" width="100%"></svg>';
+  const svg=TP.querySelector('svg');
+  tl=LK.map(()=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('fill','none');svg.append(p);return p});
+  tg=real.map(b=>{const c=b.cloneNode(true);c.removeAttribute('style');c.removeAttribute('id');TP.append(c);return c});
+  TV.append(TP);
+  const ft=document.querySelector('#poster .foot');if(ft)TV.append(ft.cloneNode(true));
+  TV.addEventListener('click',e=>{const b=e.target.closest('.g');
+    if(b){e.preventDefault();real[+b.dataset.i].click();return}
+    if(e.target.closest('#tplot')&&PIN!=null){PIN=null;stop();paint()}});
+  new ResizeObserver(()=>{if(on())lay()}).observe(TV)}
+const on=()=>document.body.classList.contains('treev');
+function lay(){if(!TP)return;const ph=PHQ.matches,W=TP.clientWidth,gl=ph?44:70,PY=ph?38:26,lw=(W-gl)/fams.length;
+  const y1=Math.max(...D.map(d=>YR[d[0]]))+3,H=(y1-y0)*PY+20;TP.style.height=H+'px';TP.querySelector('svg').setAttribute('height',H);
+  TP.querySelectorAll('.tt').forEach(t=>t.remove());
+  for(let y=y0;y<=y1;y+=10){const t=document.createElement('div');t.className='tt';t.style.top=((y-y0)*PY)+'px';t.innerHTML=`<span>${y}s</span>`;TP.prepend(t)}
+  $('tree').querySelector('.tband').style.gridTemplateColumns=`${gl}px repeat(${fams.length},minmax(0,1fr))`;
+  $('tree').querySelector('.tband').firstElementChild.style.gridColumn='2';
+  const placed=[],pos=[];
+  [...D.keys()].sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||a-b).forEach(i=>{const c=tg[i],lab=c.querySelector('.lab');
+    lab.style.cssText='left:14px;transform:translateY(-50%)';const w=lab.offsetWidth,h=lab.offsetHeight,fi=fams.indexOf(D[i][3]);
+    const L0=gl+fi*lw+12,y=(YR[D[i][0]]-y0)*PY+10;let best=null;
+    // inside the family's lane first, then a little lower or higher, and only then spilling into the nearest free space
+    const xs=[];for(let x=L0;x<=Math.max(L0,gl+(fi+1)*lw-24);x+=10)xs.push(x);const xo=[];for(let x=gl+12;x<W-w-20;x+=10)if(!xs.includes(x))xo.push(x);xo.sort((a,b)=>Math.abs(a-L0)-Math.abs(b-L0));
+    for(const set of [xs,xo]){for(const dy of [0,7,-7,14,-14,21,-21,28,-28,35,42,49,56]){for(const x of set){
+      const box={l:x-9,r:x+14+w,t:y+dy-h/2,b:y+dy+h/2};if(box.r>W)break;
+      if(!placed.some(p=>box.l<p.r+6&&box.r>p.l-6&&box.t<p.b+1&&box.b>p.t-1)){best={x,y:y+dy,box};break}}if(best)break}if(best)break}
+    if(!best)best={x:L0,y,box:{l:L0-9,r:L0+14+w,t:y-h/2,b:y+h/2}};
+    placed.push(best.box);pos[i]=[best.x,best.y];c.style.left=best.x+'px';c.style.top=best.y+'px'});
+  tl.forEach((p,k)=>{const A=pos[LK[k].a],B=pos[LK[k].b],[a,b]=A[1]<=B[1]?[A,B]:[B,A],m=(a[1]+b[1])/2;
+    p.setAttribute('d',`M${a[0]} ${a[1]}C${a[0]} ${m} ${b[0]} ${m} ${b[0]} ${b[1]}`)});
+  sync()}
+function sync(){if(!built||!on())return;
+  tg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
+  tl.forEach((p,k)=>{const L=LK[k],lit=cur!=null&&(cur===L.a||cur===L.b);p.setAttribute('stroke',lit?C[D[cur===L.a?L.b:L.a][3]]:'#8C8578');
+    p.setAttribute('stroke-width',lit?2.5:1.2);p.setAttribute('stroke-dasharray',lit?'':'4 5');p.setAttribute('opacity',lit?1:(cur==null?.45:.15))})}
+window.TREEDOT=i=>on()&&tg[i]?tg[i].querySelector('.dot'):null;window.TREEHOST=()=>on()?TP:null;
+const _tp=paint;paint=function(){_tp();sync()};
+function set(v){const t=v==='tree';try{localStorage.setItem('view',v)}catch(e){}
+  vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  if(t){if(!built)build();if(!TV.isConnected)$('wrap').after(TV);document.body.classList.add('treev');if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}
+  else{document.body.classList.remove('treev');if(!PHQ.matches&&PNL.parentNode!==PLOT){PLOT.insertBefore(PNL,$('pts'))}placePanel()}
+  dispatchEvent(new Event('resize'))}
+vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.v)});
+PHQ.addEventListener('change',()=>{if(on()){if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}});
+let v0='chart';try{v0=new URLSearchParams(location.search).get('view')||localStorage.getItem('view')||'chart'}catch(e){}
+set(v0==='tree'?'tree':'chart');if(document.fonts)document.fonts.ready.then(()=>{if(on())lay()});})();
 }
 </script>
 </body>
