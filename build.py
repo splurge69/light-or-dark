@@ -215,11 +215,18 @@ MOOD_CSS = '''
 body.lift #poster .lede,body.lift #poster .foot,body.lift #poster .axt,body.lift #poster .kick,body.lift #poster :not(#panel *)[style*="color:#9A988F"],body.lift #grid div{text-shadow:0 0 2px rgba(14,14,16,.85),0 0 7px rgba(14,14,16,.75)}
 body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)[style*="color:#9A988F"]{color:#EDEAE1!important}
 #dusk{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
- background:radial-gradient(circle calc(1100px*var(--k,1)) at calc(var(--px,0px) + var(--nx)*var(--k,1)) calc(var(--py,0px) + var(--ny)*var(--k,1)),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc(80px*var(--k,1)),rgba(3,2,7,.6) calc(330px*var(--k,1)),rgba(3,2,7,.93) calc(1100px*var(--k,1)))}
+ background:radial-gradient(circle calc(1100px*var(--k,1)) at calc(var(--px,0px) + var(--nx)*var(--k,1)) calc(var(--py,0px) + var(--ny)*var(--k,1)),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc((80px - 30px*var(--deep,0))*var(--k,1)),rgba(3,2,7,calc(.6 + .3*var(--deep,0))) calc((330px - 130px*var(--deep,0))*var(--k,1)),rgba(3,2,7,calc(.93 + .065*var(--deep,0))) calc((1100px - 400px*var(--deep,0))*var(--k,1)))}
 body.phone #dusk{display:none}
 #night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
- background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) 80px,rgba(3,2,7,.6) 330px,rgba(3,2,7,.93) 1100px)}
+ background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc(80px - 30px*var(--deep,0)),rgba(3,2,7,calc(.6 + .3*var(--deep,0))) calc(330px - 130px*var(--deep,0)),rgba(3,2,7,calc(.93 + .065*var(--deep,0))) calc(1100px - 400px*var(--deep,0)))}
 '''
+# Per-guide darkness curves (light level -> layer opacity). A guide without one keeps the straight line from 5.
+# deep: below this light level the spotlight tightens and the dark goes near-black (black metal).
+MOOD_CURVES = {
+    'rock': dict(night=[[0, 1], [1, .96], [2, .9], [3, .8], [4, .68], [5, .54], [6, .38], [7, .2], [8, .05], [8.5, 0], [10, 0]],
+                 sky=[[0, 0], [8, 0], [8.6, .25], [9.2, .6], [10, 1]], deep=1.6),
+}
+
 MOOD_JS = '''
 const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
 // the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
@@ -229,7 +236,10 @@ function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;co
 addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
 function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
   if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
-  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
+  const L=D[i][2],C=window.MOOD_CURVE,m=(L-5)/5,lerp=t=>{for(let j=1;j<t.length;j++)if(L<=t[j][0]){const[a,x]=t[j-1],[b,y]=t[j];return x+(y-x)*(L-a)/(b-a)}return t[t.length-1][1]};
+  const sk=C?lerp(C.sky):Math.max(0,m),nt=C?lerp(C.night):Math.max(0,-m),dp=C?Math.max(0,Math.min(1,(C.deep-L)/C.deep)):0;
+  sky.style.opacity=sk.toFixed(2);document.body.classList.toggle('lift',sk>=.4);night.style.opacity=nt.toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
+  for(const el of [night,dusk])el.style.setProperty('--deep',dp.toFixed(2));
   const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
   const nx=((r.left-p.left)/k+60)+'px',ny=((r.top-p.top)/k)+'px';
   for(const el of [night,dusk]){el.style.setProperty('--nx',nx);el.style.setProperty('--ny',ny)}duskPlace()}
@@ -366,7 +376,7 @@ def build_page(name, title):
     if tree:
         missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
         assert not missing, (name, 'no year for', missing)
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + PANEL_JS + MOBILE_JS + tree + src[i:]
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + MOOD_JS + PANEL_JS + MOBILE_JS + tree + src[i:]
     src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)
