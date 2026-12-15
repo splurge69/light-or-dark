@@ -191,8 +191,8 @@ function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y
   sync()}
 function sync(){if(!built)return;
   mg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
-  mlines.forEach((l,k)=>{const L=LK[k],lit=cur!=null&&(cur===L.a||cur===L.b);l.setAttribute('stroke',lit?C[D[cur===L.a?L.b:L.a][3]]:'#5A5A62');
-    l.setAttribute('stroke-width',lit?2:1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?1:(cur==null?.3:.12))});
+  mlines.forEach((l,k)=>{const d=famLit(k),lit=d>0;l.setAttribute('stroke',lit?C[D[famEnd(k)][3]]:'#5A5A62');
+    l.setAttribute('stroke-width',lit?(d===1?2:1.5):1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?famOp(d):(cur==null?.3:.12))});
   document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);
   PNL.querySelectorAll('.pin').forEach(p=>{if(/Held here/.test(p.textContent))p.textContent='Tap Close, or empty space, to let go.'})}
 const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
@@ -226,6 +226,21 @@ MOOD_CURVES = {
     'rock': dict(night=[[0, 1], [1, .96], [2, .9], [3, .8], [4, .68], [5, .54], [6, .38], [7, .2], [8, .05], [8.5, 0], [10, 0]],
                  sky=[[0, 0], [8, 0], [8.6, .25], [9.2, .6], [10, 1]], deep=1.6),
 }
+
+# Selecting a genre lights its whole family: every ancestor back to the root and every descendant,
+# fading a little with each generation. famLit(k) gives link k's generation (0 = not lit).
+FAMILY_JS = '''
+let famFor=-2,famUp=new Map(),famDown=new Map();
+function famLit(k){if(cur==null)return 0;if(famFor!==cur){famFor=cur;famUp=new Map();famDown=new Map();
+    const walk=(m,from,to)=>{let q=[cur],d=0;while(q.length){d++;const nx=[];for(const n of q)LK.forEach(l=>{if(l[from]===n&&!m.has(l[to])&&l[to]!==cur){m.set(l[to],d);nx.push(l[to])}});q=nx}};
+    walk(famUp,'b','a');walk(famDown,'a','b')}
+  const l=LK[k];if((l.b===cur||famUp.has(l.b))&&famUp.has(l.a)&&(l.b===cur||famUp.get(l.a)>famUp.get(l.b)))return famUp.get(l.a);
+  if((l.a===cur||famDown.has(l.a))&&famDown.has(l.b)&&(l.a===cur||famDown.get(l.b)>famDown.get(l.a)))return famDown.get(l.b);return 0}
+// the far end of a lit link gives its colour
+function famEnd(k){const l=LK[k];return famUp.has(l.a)&&(l.b===cur||famUp.has(l.b))?l.a:l.b}
+const famOp=d=>Math.max(.4,1-.14*(d-1)).toFixed(2);
+const _fp=paint;paint=function(){_fp();lkEls.forEach((el,k)=>{const d=famLit(k);if(!d)return;el.style.borderTop=(d===1?'2px':'1.5px')+' solid '+C[D[famEnd(k)][3]];el.style.opacity=famOp(d)})};
+'''
 
 MOOD_JS = '''
 const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
@@ -376,7 +391,7 @@ def build_page(name, title):
     if tree:
         missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
         assert not missing, (name, 'no year for', missing)
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + MOOD_JS + PANEL_JS + MOBILE_JS + tree + src[i:]
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + PANEL_JS + MOBILE_JS + tree + src[i:]
     src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)

@@ -549,6 +549,17 @@ start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
     s.connect(bus);const t=ctx.currentTime+.02;s.start(t);bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(.9,t+.04);L.src=s})
   .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
 
+let famFor=-2,famUp=new Map(),famDown=new Map();
+function famLit(k){if(cur==null)return 0;if(famFor!==cur){famFor=cur;famUp=new Map();famDown=new Map();
+    const walk=(m,from,to)=>{let q=[cur],d=0;while(q.length){d++;const nx=[];for(const n of q)LK.forEach(l=>{if(l[from]===n&&!m.has(l[to])&&l[to]!==cur){m.set(l[to],d);nx.push(l[to])}});q=nx}};
+    walk(famUp,'b','a');walk(famDown,'a','b')}
+  const l=LK[k];if((l.b===cur||famUp.has(l.b))&&famUp.has(l.a)&&(l.b===cur||famUp.get(l.a)>famUp.get(l.b)))return famUp.get(l.a);
+  if((l.a===cur||famDown.has(l.a))&&famDown.has(l.b)&&(l.a===cur||famDown.get(l.b)>famDown.get(l.a)))return famDown.get(l.b);return 0}
+// the far end of a lit link gives its colour
+function famEnd(k){const l=LK[k];return famUp.has(l.a)&&(l.b===cur||famUp.has(l.b))?l.a:l.b}
+const famOp=d=>Math.max(.4,1-.14*(d-1)).toFixed(2);
+const _fp=paint;paint=function(){_fp();lkEls.forEach((el,k)=>{const d=famLit(k);if(!d)return;el.style.borderTop=(d===1?'2px':'1.5px')+' solid '+C[D[famEnd(k)][3]];el.style.opacity=famOp(d)})};
+
 const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
 // the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
 function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
@@ -636,8 +647,8 @@ function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y
   sync()}
 function sync(){if(!built)return;
   mg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
-  mlines.forEach((l,k)=>{const L=LK[k],lit=cur!=null&&(cur===L.a||cur===L.b);l.setAttribute('stroke',lit?C[D[cur===L.a?L.b:L.a][3]]:'#5A5A62');
-    l.setAttribute('stroke-width',lit?2:1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?1:(cur==null?.3:.12))});
+  mlines.forEach((l,k)=>{const d=famLit(k),lit=d>0;l.setAttribute('stroke',lit?C[D[famEnd(k)][3]]:'#5A5A62');
+    l.setAttribute('stroke-width',lit?(d===1?2:1.5):1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?famOp(d):(cur==null?.3:.12))});
   document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);
   PNL.querySelectorAll('.pin').forEach(p=>{if(/Held here/.test(p.textContent))p.textContent='Tap Close, or empty space, to let go.'})}
 const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
