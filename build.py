@@ -32,10 +32,19 @@ def read_data(src):
     return fam, rows, x0, span
 
 
+# the logo: a half-light, half-dark moon wearing headphones
+MARK_BODY = ('<path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/>'
+             '<rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/>'
+             '<circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/>')
+MARK = f'<svg class="lg" viewBox="5 9.5 54 46" aria-hidden="true">{MARK_BODY}</svg>'
+FAVICON = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0E0E10"/><g transform="translate(32 33) scale(1.12) translate(-32 -32.5)">{MARK_BODY}</g></svg>\n'
+(ROOT / 'favicon.svg').write_text(FAVICON)
+
+
 def nav(current):
     links = ''.join(
         f'<a href="../{p}/"{" class=on" if p == current else ""}>{html.escape(t)}</a>' for p, t, _ in PAGES)
-    return f'''<nav id="site"><a class="home" href="../">Light or dark?</a><div class="tabs">{links}</div></nav>'''
+    return f'''<nav id="site"><a class="home" href="../" aria-label="Light or dark? Home">{MARK}<span>Light or dark?</span></a><div class="tabs">{links}</div></nav>'''
 
 
 NAV_CSS = '''
@@ -48,7 +57,8 @@ NAV_CSS = '''
 #site a{color:#9A988F;text-decoration:none;font-weight:600;font-size:15px}
 #site a:hover,#site a.on{color:#F2F0EA}
 #site a.on{box-shadow:inset 0 -2px 0 #E3FF4A;padding-bottom:4px}
-#site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#E3FF4A;letter-spacing:.02em}
+#site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#E3FF4A;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
+#site .lg{width:30px;height:auto;flex:none;display:block}
 #site .tabs{display:flex;gap:22px}
 #site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
 #panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
@@ -133,7 +143,7 @@ body.phone #panel{position:fixed!important;left:8px!important;right:8px!importan
 body.phone.sheet #panel{transform:none}
 body.phone .mx{display:block;min-height:44px;padding:0 14px;border:1px solid #2E2E33;border-radius:22px;background:none;color:#F2F0EA;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
 body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
-@media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home{font-size:15px!important}}
+@media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home{font-size:15px!important;background:none!important;padding:0!important}#site .home span{display:none}#site .lg{width:34px}}
 @media (prefers-reduced-motion:reduce){body.phone #panel{transition:none!important}}
 '''
 MOBILE_JS = '''
@@ -492,7 +502,9 @@ def home(data):
 body{{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}}
 main{{max-width:1180px;margin:0 auto;padding:64px 28px 80px}}
 .kick{{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}}
-h1{{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.95;text-transform:uppercase}}
+
+.brand{{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:12px 0}}.brand .lg{{width:clamp(56px,9vw,96px);height:auto;flex:none}}
+h1{{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.95;text-transform:uppercase}}
 .lede{{margin:0 0 48px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:760px}}
 .cards{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}}
 .card{{border:1px solid #26262B;border-radius:14px;padding:24px;background:#111114}}
@@ -515,7 +527,7 @@ summary:hover{{color:#F2F0EA}}
 </style></head>
 <body><main>
 <div class="kick">Field guides to music</div>
-<h1>Light or dark?</h1>
+<div class="brand">{MARK}<h1>Light or dark?</h1></div>
 <p class="lede">Every genre plotted by tempo against how light or dark it feels. Open a chart to hear a short loop for each genre, see where it came from and what it led to.</p>
 <div class="cards">{cards}</div>
 <p class="foot">Loops are generated in your browser, not real records. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>

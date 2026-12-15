@@ -27,7 +27,9 @@
 body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:64px 28px 80px}
 .kick{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}
-h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.95;text-transform:uppercase}
+
+.brand{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:12px 0}.brand .lg{width:clamp(56px,9vw,96px);height:auto;flex:none}
+h1{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.95;text-transform:uppercase}
 .lede{margin:0 0 48px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:760px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .card{border:1px solid #26262B;border-radius:14px;padding:24px;background:#111114}
@@ -65,7 +67,7 @@ summary:hover{color:#F2F0EA}
 </style></head>
 <body><main>
 <div class="kick">Field guides to music</div>
-<h1>Light or dark?</h1>
+<div class="brand"><svg class="lg" viewBox="5 9.5 54 46" aria-hidden="true"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></svg><h1>Light or dark?</h1></div>
 <p class="lede">Every genre plotted by tempo against how light or dark it feels. Open a chart to hear a short loop for each genre, see where it came from and what it led to.</p>
 <div class="cards"><section class="card t-dance">
   <a class="head" href="dance/"><div><h2>UK dance</h2><p>From Northern soul to the jungle revival: 50 years of British club music.</p><span class="go">35 genres · open the chart →</span></div></a>
