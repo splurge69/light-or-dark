@@ -1,1 +1,205 @@
-{"_help": "The year each genre took shape, for the family tree view. A guide with no entry here has no family tree.", "rock": {"Rock and roll": 1954, "Rockabilly": 1954, "Skiffle": 1955, "Surf rock": 1961, "Merseybeat": 1962, "Blues rock": 1964, "Garage rock": 1964, "Folk rock": 1965, "Psychedelic rock": 1966, "Prog rock": 1968, "Classic rock": 1968, "Hard rock": 1968, "Krautrock": 1969, "Heavy metal": 1970, "Soft rock": 1970, "Glam rock": 1971, "Southern rock": 1971, "Pub rock": 1971, "Power pop": 1972, "Punk rock": 1976, "New wave": 1977, "Post-punk": 1978, "Pop punk": 1978, "2 Tone": 1979, "Goth rock": 1980, "Hardcore punk": 1980, "Psychobilly": 1980, "Indie rock": 1981, "Glam metal": 1982, "Dream pop": 1982, "Thrash metal": 1983, "Doom metal": 1984, "Black metal": 1984, "Post-hardcore": 1984, "Emo": 1985, "Death metal": 1985, "Grindcore": 1986, "Power metal": 1987, "Industrial rock": 1987, "Ska punk": 1987, "Madchester": 1988, "Shoegaze": 1988, "Grunge": 1988, "Sludge metal": 1988, "Post-rock": 1991, "Math rock": 1991, "Stoner rock": 1991, "Britpop": 1993, "Metalcore": 1994, "Nu metal": 1995, "Post-punk revival": 2001, "Emo pop": 2002, "New rave": 2006, "Djent": 2008, "Blackgaze": 2010, "Midwest emo revival": 2011, "Pop punk revival": 2020, "Stadium rock": 1983, "Post-Britpop": 1997, "Alternative rock": 1991, "Heartland rock": 1975, "Alternative metal": 1990, "Post-grunge": 1995, "Funk rock": 1984, "Proto-punk": 1967, "Mod": 1964, "New UK post-punk": 2018}}
+{
+"_help": "The year each genre took shape, for the era axis, and each guide's golden eras (_gold: start, end, name). A guide with no entry here has no era switch.",
+"rock": {
+"Rock and roll": 1954,
+"Rockabilly": 1954,
+"Skiffle": 1955,
+"Surf rock": 1961,
+"Merseybeat": 1962,
+"Blues rock": 1964,
+"Garage rock": 1964,
+"Folk rock": 1965,
+"Psychedelic rock": 1966,
+"Prog rock": 1968,
+"Classic rock": 1968,
+"Hard rock": 1968,
+"Krautrock": 1969,
+"Heavy metal": 1970,
+"Soft rock": 1970,
+"Glam rock": 1971,
+"Southern rock": 1971,
+"Pub rock": 1971,
+"Power pop": 1972,
+"Punk rock": 1976,
+"New wave": 1977,
+"Post-punk": 1978,
+"Pop punk": 1978,
+"2 Tone": 1979,
+"Goth rock": 1980,
+"Hardcore punk": 1980,
+"Psychobilly": 1980,
+"Indie rock": 1981,
+"Glam metal": 1982,
+"Dream pop": 1982,
+"Thrash metal": 1983,
+"Doom metal": 1984,
+"Black metal": 1984,
+"Post-hardcore": 1984,
+"Emo": 1985,
+"Death metal": 1985,
+"Grindcore": 1986,
+"Power metal": 1987,
+"Industrial rock": 1987,
+"Ska punk": 1987,
+"Madchester": 1988,
+"Shoegaze": 1988,
+"Grunge": 1988,
+"Sludge metal": 1988,
+"Post-rock": 1991,
+"Math rock": 1991,
+"Stoner rock": 1991,
+"Britpop": 1993,
+"Metalcore": 1994,
+"Nu metal": 1995,
+"Post-punk revival": 2001,
+"Emo pop": 2002,
+"New rave": 2006,
+"Djent": 2008,
+"Blackgaze": 2010,
+"Midwest emo revival": 2011,
+"Pop punk revival": 2020,
+"Stadium rock": 1983,
+"Post-Britpop": 1997,
+"Alternative rock": 1991,
+"Heartland rock": 1975,
+"Alternative metal": 1990,
+"Post-grunge": 1995,
+"Funk rock": 1984,
+"Proto-punk": 1967,
+"Mod": 1964,
+"New UK post-punk": 2018
+},
+"dance": {
+"Trip hop": 1991,
+"Halftime DnB": 2012,
+"Broken beat": 1998,
+"Acid house": 1987,
+"Big beat": 1995,
+"UK funky": 2007,
+"UK garage": 1994,
+"2-step": 1997,
+"Speed garage": 1996,
+"Future garage": 2009,
+"Trance": 1993,
+"Early dubstep": 2002,
+"Bassline": 2005,
+"UK techno": 1993,
+"Grime": 2002,
+"Tearout dubstep": 2009,
+"Donk / bounce": 2006,
+"Hardcore ’92": 1991,
+"Hard house": 1995,
+"Darkcore": 1992,
+"Makina": 1997,
+"Jungle": 1993,
+"Free party tekno": 1993,
+"Neurofunk": 1997,
+"Jump-up": 1996,
+"UK hardcore": 1999,
+"Happy hardcore": 1994,
+"Liquid DnB": 2000
+},
+"hiphop": {
+"Chopped and screwed": 1991,
+"Memphis rap": 1991,
+"Lo-fi hip hop": 2013,
+"Crunk": 1997,
+"Horrorcore": 1994,
+"Abstract hip hop": 1995,
+"Boom bap": 1992,
+"Hardcore hip hop": 1986,
+"Jazz rap": 1989,
+"Gangsta rap": 1987,
+"Conscious hip hop": 1987,
+"G-funk": 1992,
+"UK hip hop": 1985,
+"Bounce": 1991,
+"Golden age hip hop": 1986,
+"Hyphy": 2000,
+"Old school hip hop": 1979,
+"Electro hip hop": 1982,
+"Phonk": 2014,
+"Miami bass": 1985,
+"Chicago drill": 2011,
+"Trap": 2003,
+"Cloud rap": 2010,
+"UK drill": 2013,
+"Brooklyn drill": 2019,
+"Emo rap": 2015,
+"Plugg": 2014,
+"Rage": 2020
+},
+"_gold": {
+"rock": [
+[
+1954,
+1959,
+"Rock and roll"
+],
+[
+1964,
+1975,
+"British Invasion and the album era"
+],
+[
+1976,
+1982,
+"Punk and new wave"
+],
+[
+1991,
+1997,
+"Alternative boom"
+],
+[
+2001,
+2007,
+"Indie revival"
+]
+],
+"dance": [
+[
+1987,
+1992,
+"Acid house and rave"
+],
+[
+1993,
+1997,
+"Jungle and drum and bass"
+],
+[
+1997,
+2002,
+"UK garage"
+],
+[
+2003,
+2010,
+"Grime and dubstep"
+]
+],
+"hiphop": [
+[
+1979,
+1985,
+"Old school"
+],
+[
+1986,
+1994,
+"Golden age"
+],
+[
+1997,
+2003,
+"Bling era"
+],
+[
+2013,
+2020,
+"Trap and streaming era"
+]
+]
+}
+}

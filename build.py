@@ -263,7 +263,9 @@ addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{cons
 '''
 
 
-YEARS = {k: v for k, v in json.loads((ROOT / 'src' / 'years.json').read_text()).items() if not k.startswith('_')}
+_Y = json.loads((ROOT / 'src' / 'years.json').read_text())
+YEARS = {k: v for k, v in _Y.items() if not k.startswith('_')}
+GOLD = _Y.get('_gold', {})
 
 # Era axis: the same chart, with the x axis switched from tempo to the year each genre took shape.
 # Dots, labels and lineage lines slide to their new places; the light-to-dark axis, zoom and panel stay as they are.
@@ -288,14 +290,14 @@ body.era #pts .rg,body.era #mplot .rg{display:none}
 '''
 ERA_JS = '''
 // x axis: tempo or era (see ERA_CSS)
-(()=>{const YR=%s,PHQ=matchMedia('(max-width:760px)');
+(()=>{const YR=%s,GOLD=%s,PHQ=matchMedia('(max-width:760px)');
 const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XE=y=>Math.round((y-E0)/(E1-E0)*W);
 const EX=[];D.forEach((d,i)=>{let x=XE(YR[d[0]]);const y=Y(d[2]);while(EX.some((ex,j)=>Math.abs(ex-x)<26&&Math.abs(Y(D[j][2])-y)<20))x+=8;EX[i]=x});
 let era=false;window.ERA_ON=()=>era;window.ERA_Y=i=>YR[D[i][0]];
 const G=$('grid'),gT=G.innerHTML,tmp=document.createElement('div');tmp.innerHTML=gT;
 let gE=[...tmp.children].filter(e=>/left:0;right:0|left:-22px/.test(e.getAttribute('style'))).map(e=>e.outerHTML).join('');
 // golden eras: faint bands behind the dots, named along the top
-const GOLD=[[1954,1959,'Rock and roll'],[1964,1975,'British Invasion and the album era'],[1976,1982,'Punk and new wave'],[1991,1997,'Alternative boom'],[2001,2007,'Indie revival']];window.ERA_GOLD=GOLD;
+window.ERA_GOLD=GOLD;
 GOLD.forEach(([a,b,n])=>{const l=XE(a),r=XE(b+1);gE+=`<div class="ab" style="top:0;bottom:0;left:${l}px;width:${r-l}px;background:rgba(194,120,0,.07);border-left:1px solid rgba(194,120,0,.22);border-right:1px solid rgba(194,120,0,.22)"></div><div class="ab" style="bottom:calc(100%% + 6px);left:${l}px;width:${r-l}px;text-align:center;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700">${n}</div>`});
 for(let y=E0;y<=E1;y+=10){const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%%);font-size:14px;color:#9A988F;font-weight:500">${y}s</div>`:'')}
 const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e.textContent)),axT=axt&&axt.textContent;
@@ -358,7 +360,7 @@ def build_page(name, title):
     # the page script is one {...} block: add the jump code inside it, before the closing brace
     i = src.rindex('}', 0, src.rindex('</script>'))
     loops = [r for r in EXTRA[name] if (ROOT / 'audio' / f'{slug(r)}.m4a').exists()]
-    tree = ERA_JS % json.dumps(YEARS[name], ensure_ascii=False) if name in YEARS else ''
+    tree = ERA_JS % (json.dumps(YEARS[name], ensure_ascii=False), json.dumps(GOLD.get(name, []), ensure_ascii=False)) if name in YEARS else ''
     if tree:
         missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
         assert not missing, (name, 'no year for', missing)
