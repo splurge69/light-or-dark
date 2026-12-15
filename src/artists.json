@@ -405,7 +405,6 @@
         "The Sonics",
         "The Kingsmen",
         "The Seeds",
-        "The White Stripes",
         "The Black Keys",
         "Royal Blood"
       ]
@@ -648,13 +647,13 @@
     },
     "Post-punk revival": {
       "a": [
-        "The Strokes",
         "Interpol",
         "Franz Ferdinand",
-        "Arctic Monkeys",
         "The Libertines",
-        "Kaiser Chiefs",
-        "Kasabian"
+        "Bloc Party",
+        "Editors",
+        "Maxïmo Park",
+        "The Futureheads"
       ]
     },
     "Emo pop": {
@@ -790,6 +789,43 @@
         "Shame",
         "Black Midi",
         "Squid"
+      ]
+    },
+    "Garage rock revival": {
+      "a": [
+        "The Strokes",
+        "The White Stripes",
+        "The Hives",
+        "The Vines",
+        "Yeah Yeah Yeahs"
+      ]
+    },
+    "Landfill indie": {
+      "a": [
+        "Arctic Monkeys",
+        "Kaiser Chiefs",
+        "The Kooks",
+        "Razorlight",
+        "The Fratellis",
+        "The Pigeon Detectives"
+      ]
+    },
+    "Dance-punk": {
+      "a": [
+        "LCD Soundsystem",
+        "The Rapture",
+        "!!!",
+        "Radio 4",
+        "Liars"
+      ]
+    },
+    "Indie folk": {
+      "a": [
+        "Arcade Fire",
+        "Sufjan Stevens",
+        "Fleet Foxes",
+        "Bon Iver",
+        "Mumford & Sons"
       ]
     }
   },
