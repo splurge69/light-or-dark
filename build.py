@@ -6,7 +6,7 @@ import json, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
 PAGES = [
-    ('dance', 'UK dance', 'From trip hop to happy hardcore: 30 years of British club music.'),
+    ('dance', 'UK dance', 'From Northern soul to the jungle revival: 50 years of British club music.'),
     ('rock', 'Rock', 'From doom metal to surf rock: rock and its children, worldwide.'),
     ('hiphop', 'Hip hop', 'From Memphis rap to Miami bass: old school to drill.'),
 ]
@@ -400,11 +400,40 @@ const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts&&v0==='era')do
 '''
 
 
+SITE = 'https://lightordark.co.uk'
+
+
+def head_meta(title, desc, path, img):
+    e = lambda t: html.escape(t, quote=True)
+    url = SITE + path
+    return f"""<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0E0E10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Light or dark?">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/og/{img}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(title)}: genres plotted by tempo against how light or dark they feel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{SITE}/og/{img}.png">
+"""
+
+
 def build_page(name, title):
     missing = [r for r in re.findall(r"^\['([^']+)'", (ROOT / 'src' / f'{name}.html').read_text(), re.M) if r not in EXTRA[name]]
     assert not missing, (name, missing)
     src = (ROOT / 'src' / f'{name}.html').read_text()
     src = src.replace('<meta name="claude:search"', '<meta name="description"')
+    desc = re.search(r'<meta name="description" content="([^"]*)"', src)[1]
+    src = src.replace('<title>', head_meta(f'Light or dark? {title}', html.unescape(desc), f'/{name}/', name) + '<title>', 1)
     src = src.replace('</style>', NAV_CSS + '</style>', 1)
     src = src.replace('<body>', '<body>\n' + nav(name), 1)
     src = src.replace('<script>\n{', '<script>\n{\nlet PIN=null;const EX=' + json.dumps(EXTRA[name], ensure_ascii=False) + ';', 1)
@@ -443,7 +472,7 @@ def home(data):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-<meta name="description" content="Interactive charts of UK dance music, rock and hip hop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+{head_meta('Light or dark? Field guides to music', 'Every genre plotted by tempo against how light or dark it feels, with a loop to hear and where it came from. UK dance, rock and hip hop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock and hip hop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
