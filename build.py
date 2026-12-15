@@ -201,16 +201,25 @@ MOOD_CSS = '''
 #wrap{z-index:1}
 body.lift #poster .lede,body.lift #poster .foot,body.lift #poster .axt,body.lift #poster .kick,body.lift #poster :not(#panel *)[style*="color:#9A988F"],body.lift #grid div{text-shadow:0 0 2px rgba(14,14,16,.85),0 0 7px rgba(14,14,16,.75)}
 body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)[style*="color:#9A988F"]{color:#EDEAE1!important}
+#dusk{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
+ background:radial-gradient(circle calc(1100px*var(--k,1)) at calc(var(--px,0px) + var(--nx)*var(--k,1)) calc(var(--py,0px) + var(--ny)*var(--k,1)),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc(80px*var(--k,1)),rgba(3,2,7,.6) calc(330px*var(--k,1)),rgba(3,2,7,.93) calc(1100px*var(--k,1)))}
+body.phone #dusk{display:none}
 #night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
  background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) 80px,rgba(3,2,7,.6) 330px,rgba(3,2,7,.93) 1100px)}
 '''
 MOOD_JS = '''
-const sky=$('sky'),night=$('night'),mpost=$('poster');let hov=null,moodI=-1;
+const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
+// the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
+function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
+  dusk.style.setProperty('--px',p.left+'px');dusk.style.setProperty('--py',p.top+'px');dusk.style.setProperty('--k',k);
+  dusk.style.clipPath=`path(evenodd,'M0 0H${W}V${H}H0Z M${p.left} ${p.top}H${p.right}V${p.bottom}H${p.left}Z')`}
+addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
 function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
-  if(i==null){sky.style.opacity=0;night.style.opacity=0;document.body.classList.remove('lift');return}
-  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);
+  if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
+  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
   const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
-  night.style.setProperty('--nx',((r.left-p.left)/k+60)+'px');night.style.setProperty('--ny',((r.top-p.top)/k)+'px')}
+  const nx=((r.left-p.left)/k+60)+'px',ny=((r.top-p.top)/k)+'px';
+  for(const el of [night,dusk]){el.style.setProperty('--nx',nx);el.style.setProperty('--ny',ny)}duskPlace()}
 document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
 document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
@@ -263,7 +272,7 @@ def build_page(name, title):
     src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + PANEL_JS + MOBILE_JS + src[i:]
     src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
-    src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="wrap">', 1)
+    src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
     src = theme(name, src)
     out = ROOT / name / 'index.html'
