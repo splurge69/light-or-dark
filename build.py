@@ -162,7 +162,8 @@ const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
 function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=era?40:PX,vs=D.map((d,i)=>val(i));
   b0=Math.floor((Math.min(...vs)-(era?3:6))/10)*10;const b1=Math.ceil((Math.max(...vs)+(era?4:6))/10)*10,Hm=(b1-b0)*step;
   MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
-  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold';t.style.top=(a-b0)*step+'px';t.style.height=(c+1-a)*step+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
+  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold mzone';t.style.top=Math.max(0,(a-b0)*step)+'px';t.style.height=((c-Math.max(a,b0))*step)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
+  if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold';t.style.top=(a-b0)*step+'px';t.style.height=(c+1-a)*step+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
   for(let b=b0;b<=b1;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b-b0)*step+'px';t.innerHTML=`<span>${era?b+'s':(b===b0?b+' BPM':b)}</span>`;MPL.prepend(t)}
   const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
   const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,(val(i)-b0)*step]);
@@ -280,6 +281,7 @@ body>.vw button{padding:8px 14px;font-size:14px}
 #grid{transition:opacity .25s ease}
 body.era #pts .rg,body.era #mplot .rg{display:none}
 .mgold{position:absolute;left:40px;right:0;background:rgba(194,120,0,.07);border-top:1px solid rgba(194,120,0,.22);border-bottom:1px solid rgba(194,120,0,.22);pointer-events:none}
+.mzone{background:none;border-bottom:0;border-top:1px solid rgba(46,46,51,.45)}.mzone span{color:#9A988F!important}
 .mgold span{position:absolute;left:0;top:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;line-height:10px;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700;white-space:nowrap}
 #mplot .g{transition:left .5s ease,top .5s ease}
 @media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}

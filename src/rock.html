@@ -166,6 +166,9 @@ let g='';
 ylab.forEach((l,i)=>{const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #2E2E33"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#9A988F">${i*2} / 10</div></div>`});
 for(let b=60;b<=220;b+=20){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#9A988F;font-weight:500">${b}</div>`}
 g+=`<div class="ab" style="top:0;bottom:0;left:${X(195)}px;width:${W-X(195)}px;background:rgba(183,156,255,.08)"></div><div class="ab" style="top:-26px;left:${Math.round((X(195)+W)/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B79CFF;white-space:nowrap;font-weight:600">Blast-beat territory</div>`;
+// tempo zones: named bands across the top, split by faint lines (blast-beat territory is shaded above)
+const TZ=[[55,90,'Slow and heavy'],[90,115,'Head-nod groove'],[115,145,'Driving rock'],[145,195,'Fast and loud']];window.TEMPO_ZONES=TZ.concat([[195,225,'Blast-beat territory']]);
+TZ.forEach(([a,b,n])=>{if(a>55)g+=`<div class="ab" style="top:-30px;bottom:0;left:${X(a)}px;border-left:1px solid #2E2E33;opacity:.6"></div>`;g+=`<div class="ab" style="top:-26px;left:${Math.round((X(Math.max(a,60))+X(b))/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9A988F;white-space:nowrap;font-weight:600">${n}</div>`});
 $('grid').innerHTML=g;
 
 // points
