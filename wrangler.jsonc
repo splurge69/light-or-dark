@@ -5,6 +5,12 @@
   "observability": {
     "enabled": true
   },
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "lightordark.co.uk", "custom_domain": true },
+    { "pattern": "www.lightordark.co.uk", "custom_domain": true }
+  ],
   "assets": {
     "directory": "."
   }
