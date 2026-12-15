@@ -159,10 +159,12 @@ function build(){built=true;
     if(e.target.closest('#mplot')&&PIN!=null){PIN=null;stop();paint()}});
   new ResizeObserver(()=>{if(document.body.classList.contains('phone'))lay()}).observe(MP)}
 const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
+// a zone name too long for its strip drops a leading 'The', then shrinks
+function fitZone(t){const sp=t.firstChild,room=t.offsetHeight-12;if(sp.offsetHeight<=room)return;sp.textContent=sp.textContent.replace(/^The /,'');if(sp.offsetHeight>room)sp.style.fontSize=Math.max(7,9*room/sp.offsetHeight)+'px'}
 function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=era?40:PX,vs=D.map((d,i)=>val(i));
   b0=Math.floor((Math.min(...vs)-(era?3:6))/10)*10;const b1=Math.ceil((Math.max(...vs)+(era?4:6))/10)*10,Hm=(b1-b0)*step;
   MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
-  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold mzone';t.style.top=Math.max(0,(a-b0)*step)+'px';t.style.height=((c-Math.max(a,b0))*step)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
+  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold mzone';t.style.top=Math.max(0,(a-b0)*step)+'px';t.style.height=((c-Math.max(a,b0))*step)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t);fitZone(t)});
   if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold';t.style.top=(a-b0)*step+'px';t.style.height=(c+1-a)*step+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
   for(let b=b0;b<=b1;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b-b0)*step+'px';t.innerHTML=`<span>${era?b+'s':(b===b0?b+' BPM':b)}</span>`;MPL.prepend(t)}
   const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
