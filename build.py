@@ -210,17 +210,18 @@ body.phone #dusk{display:none}
 MOOD_JS = '''
 const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
 // the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
-function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
+function duskPlace(){const th=window.TREEHOST&&TREEHOST();if(th){const q=th.getBoundingClientRect();dusk.style.setProperty('--px',q.left+'px');dusk.style.setProperty('--py',q.top+'px');dusk.style.setProperty('--k',1);dusk.style.clipPath='none';return}
+  const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
   dusk.style.setProperty('--px',p.left+'px');dusk.style.setProperty('--py',p.top+'px');dusk.style.setProperty('--k',k);
   dusk.style.clipPath=`path(evenodd,'M0 0H${W}V${H}H0Z M${p.left} ${p.top}H${p.right}V${p.bottom}H${p.left}Z')`}
 addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
 function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
   if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
-  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
-  const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
+  const m=(D[i][2]-5)/5;sky.style.opacity=Math.max(0,m).toFixed(2);document.body.classList.toggle('lift',m>=.4);night.style.opacity=Math.max(0,-m).toFixed(2);const th=window.TREEHOST&&TREEHOST();dusk.style.opacity=(mpost.offsetWidth||th)?night.style.opacity:0;
+  const td=th&&TREEDOT(i),dot=td||document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=(th||mpost).getBoundingClientRect(),k=td?1:p.width/1600;
   const nx=((r.left-p.left)/k+60)+'px',ny=((r.top-p.top)/k)+'px';
   for(const el of [night,dusk]){el.style.setProperty('--nx',nx);el.style.setProperty('--ny',ny)}duskPlace()}
-document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g, #tplot .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
 document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
 '''
@@ -251,6 +252,101 @@ const _pp=paint;paint=function(){_pp();placePanel()};
 addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{const z=PNL.offsetWidth+'x'+PNL.offsetHeight;if(z!==lastSz){lastSz=z;placePanel()}}).observe(PNL);placePanel();if(document.fonts)document.fonts.ready.then(placePanel);
 '''
 
+
+YEARS = {k: v for k, v in json.loads((ROOT / 'src' / 'years.json').read_text()).items() if not k.startswith('_')}
+
+# Family tree: the same genres laid out by the year each took shape (down the page) and family (across).
+# Built from the chart's own buttons, so hover, click, the panel, sound and mood all work as they do on the chart.
+TREE_CSS = '''
+body>.vw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .2s}
+body.sheet>.vw{opacity:0;pointer-events:none}
+.vw button[aria-pressed=true]{background:#E3FF4A;color:#0E0E10}
+.vw{display:flex;border:1px solid #34343A;border-radius:18px;overflow:hidden;flex-shrink:0}
+#site .vw button,body>.vw button{background:none;border:0;color:#9A988F;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
+#site .vw button[aria-pressed=true]{background:#E3FF4A;color:#0E0E10}
+.vw .sm{display:none}
+#tree{display:none;position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:40px 40px 120px}
+body.treev #tree{display:block}body.treev #wrap,body.treev #m{display:none!important}
+#tree .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+#tree .lede{max-width:760px}
+.tband{position:sticky;top:52px;z-index:3;display:grid;margin:24px 0 0;padding:10px 0;background:#0E0E10;border-bottom:1px solid #2E2E33;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tband span{padding-left:12px;border-left:3px solid}
+#tplot{position:relative;margin-top:10px}
+.tt{position:absolute;left:0;right:0;border-top:1px dashed #232327}
+.tt span{position:absolute;left:0;top:-10px;font-size:13px;font-weight:600;line-height:20px;color:#9A988F;background:#0E0E10;padding-right:8px}
+.tl{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#tplot .g{position:absolute}#tplot .lab{top:0}
+body.treev:not(.phone) #panel{position:fixed!important;left:auto!important;right:24px!important;top:auto!important;bottom:24px!important;width:360px!important;z-index:60}
+@media(max-width:760px){#tree{padding:20px 12px 46vh}#tree .top{display:block}#tree h1{font-size:clamp(44px,14vw,64px)!important;line-height:1!important;margin:10px 0 14px!important}
+ #tree .legend{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:13px}.tband{font-size:10px;letter-spacing:.04em}.tband span{padding-left:6px}
+ #tplot .lab{font-size:13px;padding:2px 0}#tplot .rg{display:none}.vw button{padding:8px 14px!important;font-size:14px!important}.vw .lg{display:none}.vw .sm{display:inline}}
+'''
+TREE_JS = '''
+// family tree view (see TREE_CSS)
+(()=>{const YR=%s,PHQ=matchMedia('(max-width:760px)');
+const real=[...document.querySelectorAll('#pts .g')],fams=Object.keys(C),TV=document.createElement('div');TV.id='tree';
+const vw=document.createElement('div');vw.className='vw';vw.setAttribute('role','group');vw.setAttribute('aria-label','View');
+vw.innerHTML='<button type="button" data-v="chart">Chart</button><button type="button" data-v="tree" aria-label="Family tree"><span class="lg">Family tree</span><span class="sm">Tree</span></button>';
+const vwHome=()=>{if(PHQ.matches){if(vw.parentNode!==document.body)document.body.append(vw)}else if(vw.parentNode!==$('site'))$('site').insertBefore(vw,$('site').querySelector('.tabs').nextSibling)};vwHome();PHQ.addEventListener('change',vwHome);
+let built=false,tg=[],tl=[],TP=null,y0=0;
+function build(){built=true;
+  const top=document.querySelector('#poster .top').cloneNode(true);const ld=top.querySelector('.lede');
+  if(ld)ld.textContent='Time runs down the page, from the oldest scene to the newest. Lines show which genre grew out of which. Hover or tap a genre to hear its loop.';
+  TV.append(top);
+  const band=document.createElement('div');band.className='tband';
+  const names=[...document.querySelectorAll('#poster .legend div')].map(d=>d.textContent.trim());
+  band.innerHTML=fams.map((f,i)=>`<span style="border-color:${C[f]};color:${C[f]}">${names[i]||f}</span>`).join('');TV.append(band);
+  TP=document.createElement('div');TP.id='tplot';
+  const ys=D.map(d=>YR[d[0]]);y0=Math.floor(Math.min(...ys)/10)*10;
+  TP.innerHTML='<svg class="tl" width="100%%"></svg>';
+  const svg=TP.querySelector('svg');
+  tl=LK.map(()=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('fill','none');svg.append(p);return p});
+  tg=real.map(b=>{const c=b.cloneNode(true);c.removeAttribute('style');c.removeAttribute('id');TP.append(c);return c});
+  TV.append(TP);
+  const ft=document.querySelector('#poster .foot');if(ft)TV.append(ft.cloneNode(true));
+  TV.addEventListener('click',e=>{const b=e.target.closest('.g');
+    if(b){e.preventDefault();real[+b.dataset.i].click();return}
+    if(e.target.closest('#tplot')&&PIN!=null){PIN=null;stop();paint()}});
+  new ResizeObserver(()=>{if(on())lay()}).observe(TV)}
+const on=()=>document.body.classList.contains('treev');
+function lay(){if(!TP)return;const ph=PHQ.matches,W=TP.clientWidth,gl=ph?44:70,PY=ph?38:26,lw=(W-gl)/fams.length;
+  const y1=Math.max(...D.map(d=>YR[d[0]]))+3,H=(y1-y0)*PY+20;TP.style.height=H+'px';TP.querySelector('svg').setAttribute('height',H);
+  TP.querySelectorAll('.tt').forEach(t=>t.remove());
+  for(let y=y0;y<=y1;y+=10){const t=document.createElement('div');t.className='tt';t.style.top=((y-y0)*PY)+'px';t.innerHTML=`<span>${y}s</span>`;TP.prepend(t)}
+  $('tree').querySelector('.tband').style.gridTemplateColumns=`${gl}px repeat(${fams.length},minmax(0,1fr))`;
+  $('tree').querySelector('.tband').firstElementChild.style.gridColumn='2';
+  const placed=[],pos=[];
+  [...D.keys()].sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||a-b).forEach(i=>{const c=tg[i],lab=c.querySelector('.lab');
+    lab.style.cssText='left:14px;transform:translateY(-50%%)';const w=lab.offsetWidth,h=lab.offsetHeight,fi=fams.indexOf(D[i][3]);
+    const L0=gl+fi*lw+12,y=(YR[D[i][0]]-y0)*PY+10;let best=null;
+    // inside the family's lane first, then a little lower or higher, and only then spilling into the nearest free space
+    const xs=[];for(let x=L0;x<=Math.max(L0,gl+(fi+1)*lw-24);x+=10)xs.push(x);const xo=[];for(let x=gl+12;x<W-w-20;x+=10)if(!xs.includes(x))xo.push(x);xo.sort((a,b)=>Math.abs(a-L0)-Math.abs(b-L0));
+    for(const set of [xs,xo]){for(const dy of [0,7,-7,14,-14,21,-21,28,-28,35,42,49,56]){for(const x of set){
+      const box={l:x-9,r:x+14+w,t:y+dy-h/2,b:y+dy+h/2};if(box.r>W)break;
+      if(!placed.some(p=>box.l<p.r+6&&box.r>p.l-6&&box.t<p.b+1&&box.b>p.t-1)){best={x,y:y+dy,box};break}}if(best)break}if(best)break}
+    if(!best)best={x:L0,y,box:{l:L0-9,r:L0+14+w,t:y-h/2,b:y+h/2}};
+    placed.push(best.box);pos[i]=[best.x,best.y];c.style.left=best.x+'px';c.style.top=best.y+'px'});
+  tl.forEach((p,k)=>{const A=pos[LK[k].a],B=pos[LK[k].b],[a,b]=A[1]<=B[1]?[A,B]:[B,A],m=(a[1]+b[1])/2;
+    p.setAttribute('d',`M${a[0]} ${a[1]}C${a[0]} ${m} ${b[0]} ${m} ${b[0]} ${b[1]}`)});
+  sync()}
+function sync(){if(!built||!on())return;
+  tg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
+  tl.forEach((p,k)=>{const L=LK[k],lit=cur!=null&&(cur===L.a||cur===L.b);p.setAttribute('stroke',lit?C[D[cur===L.a?L.b:L.a][3]]:'#5A5A62');
+    p.setAttribute('stroke-width',lit?2.5:1.2);p.setAttribute('stroke-dasharray',lit?'':'4 5');p.setAttribute('opacity',lit?1:(cur==null?.45:.15))})}
+window.TREEDOT=i=>on()&&tg[i]?tg[i].querySelector('.dot'):null;window.TREEHOST=()=>on()?TP:null;
+const _tp=paint;paint=function(){_tp();sync()};
+function set(v){const t=v==='tree';try{localStorage.setItem('view',v)}catch(e){}
+  vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  if(t){if(!built)build();if(!TV.isConnected)$('wrap').after(TV);document.body.classList.add('treev');if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}
+  else{document.body.classList.remove('treev');if(!PHQ.matches&&PNL.parentNode!==PLOT){PLOT.insertBefore(PNL,$('pts'))}placePanel()}
+  dispatchEvent(new Event('resize'))}
+vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.v)});
+PHQ.addEventListener('change',()=>{if(on()){if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}});
+let v0='chart';try{v0=new URLSearchParams(location.search).get('view')||localStorage.getItem('view')||'chart'}catch(e){}
+set(v0==='tree'?'tree':'chart');if(document.fonts)document.fonts.ready.then(()=>{if(on())lay()});})();
+'''
+
+
 def build_page(name, title):
     missing = [r for r in re.findall(r"^\['([^']+)'", (ROOT / 'src' / f'{name}.html').read_text(), re.M) if r not in EXTRA[name]]
     assert not missing, (name, missing)
@@ -269,8 +365,12 @@ def build_page(name, title):
     # the page script is one {...} block: add the jump code inside it, before the closing brace
     i = src.rindex('}', 0, src.rindex('</script>'))
     loops = [r for r in EXTRA[name] if (ROOT / 'audio' / f'{slug(r)}.m4a').exists()]
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + PANEL_JS + MOBILE_JS + src[i:]
-    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + '</style>', 1)
+    tree = TREE_JS % json.dumps(YEARS[name], ensure_ascii=False) if name in YEARS else ''
+    if tree:
+        missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
+        assert not missing, (name, 'no year for', missing)
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + MOOD_JS + PANEL_JS + MOBILE_JS + tree + src[i:]
+    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (TREE_CSS if name in YEARS else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
