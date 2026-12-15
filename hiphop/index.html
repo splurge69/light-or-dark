@@ -651,7 +651,7 @@ paint();
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 if(location.hash.length>1)show(location.hash.slice(1));})();
 
-const AUD=new Set(["Chopped and screwed", "Memphis rap", "Lo-fi hip hop", "Crunk", "Horrorcore", "Abstract hip hop", "Boom bap", "Hardcore hip hop", "Jazz rap", "Gangsta rap", "Conscious hip hop", "G-funk", "UK hip hop", "Bounce", "Golden age hip hop", "Hyphy", "Old school hip hop", "Electro hip hop", "Phonk", "Miami bass", "Chicago drill", "Trap", "Cloud rap", "UK drill", "Brooklyn drill", "Emo rap", "Plugg", "Rage"]),ABUF={},_start=start,_stop=stop;
+const AUD=new Set(["Chopped and screwed", "Memphis rap", "Lo-fi hip hop", "Crunk", "Horrorcore", "Abstract hip hop", "Boom bap", "Hardcore hip hop", "Jazz rap", "Gangsta rap", "Conscious hip hop", "G-funk", "UK hip hop", "Bounce", "Golden age hip hop", "Hyphy", "Old school hip hop", "Electro hip hop", "Phonk", "Miami bass", "Chicago drill", "Trap", "Cloud rap", "UK drill", "Brooklyn drill", "Emo rap", "Plugg", "Rage", "Mafioso rap", "Dirty South", "Bling-era pop rap", "Alternative hip hop", "Toronto sound", "Road rap", "Afroswing"]),ABUF={},_start=start,_stop=stop;
 document.querySelectorAll('#pts .g').forEach(b=>b.classList.toggle('todo',!AUD.has(D[+b.dataset.i][0])));
 const slugOf=n=>n.toLowerCase().replace(/\u2019/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function getBuf(n){return ABUF[n]||(ABUF[n]=fetch('/audio/'+slugOf(n)+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).catch(e=>{delete ABUF[n];throw e}))}
