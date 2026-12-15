@@ -883,7 +883,8 @@
         "Gang Starr",
         "Pete Rock & CL Smooth",
         "Nas",
-        "Big L"
+        "Big L",
+        "Joey Bada$$"
       ]
     },
     "Hardcore hip hop": {
@@ -891,7 +892,9 @@
         "Mobb Deep",
         "Wu-Tang Clan",
         "Onyx",
-        "M.O.P."
+        "M.O.P.",
+        "Eminem",
+        "Run the Jewels"
       ]
     },
     "Jazz rap": {
@@ -907,7 +910,9 @@
         "N.W.A",
         "Ice-T",
         "Ice Cube",
-        "Schoolly D"
+        "Schoolly D",
+        "2Pac",
+        "50 Cent"
       ]
     },
     "Conscious hip hop": {
@@ -915,7 +920,9 @@
         "Public Enemy",
         "KRS-One",
         "Common",
-        "Talib Kweli"
+        "Talib Kweli",
+        "Kendrick Lamar",
+        "Mos Def"
       ]
     },
     "G-funk": {
@@ -931,7 +938,9 @@
         "London Posse",
         "Roots Manuva",
         "Blak Twang",
-        "Skinnyman"
+        "Skinnyman",
+        "Little Simz",
+        "The Streets"
       ]
     },
     "Bounce": {
@@ -948,7 +957,8 @@
         "Run-DMC",
         "Eric B. & Rakim",
         "Boogie Down Productions",
-        "LL Cool J"
+        "LL Cool J",
+        "Beastie Boys"
       ]
     },
     "Hyphy": {
@@ -1003,7 +1013,9 @@
         "T.I.",
         "Gucci Mane",
         "Jeezy",
-        "Migos"
+        "Migos",
+        "Future",
+        "Travis Scott"
       ],
       "q": "trap rap"
     },
@@ -1020,7 +1032,8 @@
         "67",
         "Headie One",
         "Digga D",
-        "Loski"
+        "Loski",
+        "Central Cee"
       ]
     },
     "Brooklyn drill": {
@@ -1055,6 +1068,68 @@
         "Ken Carson"
       ],
       "q": "rage rap"
+    },
+    "Mafioso rap": {
+      "a": [
+        "The Notorious B.I.G.",
+        "Jay-Z",
+        "Raekwon",
+        "Nas",
+        "Mobb Deep"
+      ]
+    },
+    "Dirty South": {
+      "a": [
+        "OutKast",
+        "UGK",
+        "Goodie Mob",
+        "Lil Wayne",
+        "Ludacris"
+      ]
+    },
+    "Bling-era pop rap": {
+      "a": [
+        "Puff Daddy",
+        "Missy Elliott",
+        "Nelly",
+        "Ja Rule",
+        "Nicki Minaj"
+      ]
+    },
+    "Alternative hip hop": {
+      "a": [
+        "Kanye West",
+        "Kid Cudi",
+        "Tyler, the Creator",
+        "Childish Gambino",
+        "Lupe Fiasco"
+      ]
+    },
+    "Toronto sound": {
+      "a": [
+        "Drake",
+        "PartyNextDoor",
+        "Majid Jordan",
+        "The Weeknd"
+      ]
+    },
+    "Road rap": {
+      "a": [
+        "Giggs",
+        "Nines",
+        "Krept & Konan",
+        "Potter Payper",
+        "Dave"
+      ]
+    },
+    "Afroswing": {
+      "a": [
+        "J Hus",
+        "Not3s",
+        "Kojo Funds",
+        "Yxng Bane",
+        "NSG"
+      ]
     }
   }
 }
