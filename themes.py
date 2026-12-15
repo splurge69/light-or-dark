@@ -77,7 +77,7 @@ body.lift #poster .kick{color:#fff}
         swap={'#0E0E10': '#151311', '#151518': '#1E1B18', '#2E2E33': '#3E3832', '#232327': '#2A2622', '#9A988F': '#A8A096',
               '#E3FF4A': '#FFC531', '#FFB547': '#FF8F4D', '#5CD3FF': '#4FD8C4'},
         css="""
-html,body{background:""" + BRICK + """ fixed}
+html,body{background:radial-gradient(ellipse 50% 40% at 90% 0%,rgba(255,197,49,.08),transparent 70%),radial-gradient(ellipse 45% 35% at 0% 100%,rgba(255,143,77,.06),transparent 70%),#151311 fixed}
 h1,#site .home{font-family:'Sedgwick Ave Display',cursive;font-weight:400;text-transform:none}
 h1{display:inline-block;margin:6px 0 20px;font-size:104px;line-height:.95;color:#F4F1EA;letter-spacing:.01em;transform:rotate(-3deg);
  -webkit-text-stroke:3px #000;paint-order:stroke fill;
