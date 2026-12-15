@@ -108,8 +108,9 @@ body.phone #m{display:block}body.phone #wrap{display:none}
 #m h1{font-size:clamp(44px,14vw,64px)!important;line-height:1!important;margin:10px 0 14px!important}
 #m .lede{font-size:17px;max-width:none}
 #m .legend{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:13px}
-.mband{position:sticky;top:52px;z-index:3;display:flex;justify-content:space-between;gap:12px;margin:14px -16px 0;padding:9px 16px;font-size:12px;font-weight:700;color:#5A544B;background:#ECE7DA;border-bottom:1px solid #141414}
+.mband{position:sticky;top:52px;z-index:3;display:flex;align-items:center;gap:10px;margin:14px -16px 0;padding:9px 16px;font-size:12px;font-weight:700;color:#5A544B;background:#ECE7DA;border-bottom:1px solid #141414}
 #mplot{position:relative;margin-top:18px}
+.mband i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#050506,#3A3A40 30%,#8A877E 62%,#FFF6D8);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
 .mt{position:absolute;left:0;right:0;border-top:1px dashed #D6CFBF}
 .mt span{position:absolute;left:0;top:-9px;font-size:12px;line-height:18px;color:#5A544B;background:#ECE7DA;padding-right:6px}
 .ml{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
@@ -147,11 +148,13 @@ body>.vw button{padding:8px 14px;font-size:14px}
 #pts .lab{transition:left .35s ease,top .35s ease,transform .35s ease}
 .lk{transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
 #grid{transition:opacity .25s ease}
-body.era #pts .rg,body.era #mplot .rg{display:none}
+body.era #pts .rg{display:none}
 .mgold{position:absolute;left:40px;right:0;background:rgba(194,120,0,.07);border-top:1px solid rgba(194,120,0,.22);border-bottom:1px solid rgba(194,120,0,.22);pointer-events:none}
 .mzone{background:none;border-bottom:0;border-top:1px solid rgba(46,46,51,.45)}.mzone span{color:#5A544B!important}
 .mgold span{position:absolute;left:0;top:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;line-height:10px;letter-spacing:.1em;text-transform:uppercase;color:#C27800;font-weight:700;white-space:nowrap}
 #mplot .g{transition:left .5s ease,top .5s ease}
+/* phones held sideways and small tablets: keep the top bar on one line */
+@media(min-width:761px) and (max-width:1000px){#site{gap:10px!important;padding:0 10px!important}#site .tabs{gap:10px!important}#site a,#site .home{white-space:nowrap}#site .tabs a{font-size:14px}#site .home{font-size:15px!important}#site .vw button{padding:6px 9px;font-size:12px}.opts{margin-left:6px}.fam{padding:0 8px;font-size:12px;gap:5px}}
 @media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}
 
 html,body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .04 0 0 0 0 .03 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#ECE7DA fixed;font-family:'Archivo Narrow',system-ui,sans-serif}
@@ -616,7 +619,7 @@ paint();
 
 // fit the poster to the window
 const wrap=$('wrap'),poster=$('poster');
-function fit(){const k=Math.min(1.25,Math.max(.55,Math.min(window.innerWidth/1600,(window.innerHeight-52)/1200)));poster.style.transform=`scale(${k})`;wrap.style.width=1600*k+'px';wrap.style.height=1200*k+'px'}
+function fit(){const k=Math.min(1.25,window.innerWidth/1600,Math.max(.55,(window.innerHeight-52)/1200));poster.style.transform=`scale(${k})`;wrap.style.width=1600*k+'px';wrap.style.height=1200*k+'px'}
 const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
 
 // site: jump list and #genre links
@@ -716,7 +719,7 @@ function build(){built=true;
   const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
   MP.append(top);
   const band=document.createElement('div');band.className='mband';const a=document.createElement('span'),z=document.createElement('span');
-  a.textContent='\u2190 '+ylab[0];z.textContent=ylab[ylab.length-1]+' \u2192';band.append(a,z);MP.append(band);
+  a.textContent='Dark';z.textContent='Light';band.append(a,document.createElement('i'),z);MP.append(band);
   MPL=document.createElement('div');MPL.id='mplot';MPL.innerHTML='<svg class="ml" width="100%"></svg>';
   const svg=MPL.querySelector('svg');
   mlines=LK.map(()=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');svg.append(l);return l});
@@ -731,14 +734,20 @@ function build(){built=true;
 const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
 // a zone name too long for its strip drops a leading 'The', then shrinks
 function fitZone(t){const sp=t.firstChild,room=t.offsetHeight-12;if(sp.offsetHeight<=room)return;sp.textContent=sp.textContent.replace(/^The /,'');if(sp.offsetHeight>room)sp.style.fontSize=Math.max(7,9*room/sp.offsetHeight)+'px'}
-function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=era?40:PX,vs=D.map((d,i)=>val(i));
-  b0=Math.floor((Math.min(...vs)-(era?3:6))/10)*10;const b1=Math.ceil((Math.max(...vs)+(era?4:6))/10)*10,Hm=(b1-b0)*step;
+window.MSTEP=window.MSTEP||[16,22];
+function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=PX,vs=D.map((d,i)=>val(i));
+  // era: a year with genres gets a full step, an empty year a thin slice, so long quiet stretches close up
+  const lo=Math.min(...vs),hi=Math.max(...vs),cnt={},cum=[0];vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);for(let y=lo;y<=hi;y++)cum.push(cum[cum.length-1]+(cnt[y]?window.MSTEP[0]+window.MSTEP[1]*cnt[y]:era?7:4));
+  const EY=y=>{y=Math.max(lo,Math.min(hi+1,y));const k=Math.min(Math.floor(y)-lo,cum.length-2);return 30+cum[k]+(y-lo-k)*(cum[k+1]-cum[k])};
+  b0=lo;const b1=hi+1,Hm=EY(hi+1)+30;
+  mg.forEach((c,i)=>{const r=c.querySelector('.rg');if(!r)return;if(!r.dataset.t)r.dataset.t=r.textContent;r.textContent=era?String(vs[i]):r.dataset.t});
   MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
-  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold mzone';t.style.top=Math.max(0,(a-b0)*step)+'px';t.style.height=((c-Math.max(a,b0))*step)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t);fitZone(t)});
-  if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold';t.style.top=(a-b0)*step+'px';t.style.height=(c+1-a)*step+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
-  for(let b=b0;b<=b1;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b-b0)*step+'px';t.innerHTML=`<span>${era?b+'s':(b===b0?b+' BPM':b)}</span>`;MPL.prepend(t)}
+  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{if(c<=lo||a>hi)return;const t=document.createElement('div');t.className='mgold mzone';const ta=a<=lo?0:EY(a);t.style.top=ta+'px';t.style.height=(EY(c)-ta)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t);fitZone(t)});
+  if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{if(c<lo||a>hi)return;const t=document.createElement('div');t.className='mgold';t.style.top=EY(a)+'px';t.style.height=(EY(c+1)-EY(a))+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
+  if(era){const d0=Math.floor(lo/10)*10;for(let b=d0;b<=hi;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b}s</span>`;MPL.prepend(t)}}
+  else{const d0=Math.floor(lo/10)*10;for(let b=d0;b<=hi;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b===d0?b+' BPM':b}</span>`;MPL.prepend(t)}}
   const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
-  const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,(val(i)-b0)*step]);
+  const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,EY(val(i)+.5)]);
   pos.forEach((p,i)=>{while(pos.slice(0,i).some(q=>Math.abs(q[0]-p[0])<18&&Math.abs(q[1]-p[1])<18))p[1]+=18});// dots that would sit on top of each other step down
   mg.forEach((c,i)=>{c.style.left=pos[i][0]+'px';c.style.top=pos[i][1]+'px'});
   mlines.forEach((l,k)=>{const A=pos[LK[k].a],B=pos[LK[k].b];l.setAttribute('x1',A[0]);l.setAttribute('y1',A[1]);l.setAttribute('x2',B[0]);l.setAttribute('y2',B[1])});
@@ -832,11 +841,11 @@ const ctl=document.createElement('div');ctl.className='ctl';
 const famBox=famw.querySelector('.fam input');try{famBox.checked=window.FAM_ALL=localStorage.getItem('tree')==='1'}catch(e){}
 famBox.addEventListener('change',()=>{window.FAM_ALL=famBox.checked;try{localStorage.setItem('tree',famBox.checked?'1':'0')}catch(e){}paint();if(window.MLAY)MLAY()});
 const home=()=>{if(PHQ.matches){if(vw.parentNode!==ctl){ctl.append(vw,famw);document.body.append(ctl)}}else if(vw.parentNode!==$('site')){const t=$('site').querySelector('.tabs').nextSibling;$('site').insertBefore(vw,t);$('site').insertBefore(famw,t);ctl.remove()}};
-function set(v,first){era=v==='era';try{localStorage.setItem('axis',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   if(first&&!era)return;if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
 vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
 home();PHQ.addEventListener('change',home);
-let v0='tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis')||'tempo'}catch(e){}
+let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}
 const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts&&v0==='era')document.fonts.ready.then(go);else go();})();
 }
 </script>
