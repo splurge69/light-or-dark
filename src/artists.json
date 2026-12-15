@@ -182,9 +182,7 @@
         "Congo Natty",
         "Shy FX",
         "Remarc",
-        "DJ Hype",
-        "Goldie",
-        "Roni Size"
+        "DJ Hype"
       ]
     },
     "Free party tekno": {
@@ -293,6 +291,40 @@
         "Leftfield",
         "Underworld",
         "Spooky"
+      ]
+    },
+    "Bleep techno": {
+      "a": [
+        "LFO",
+        "Sweet Exorcist",
+        "Nightmares on Wax",
+        "Unique 3",
+        "Forgemasters"
+      ]
+    },
+    "Ambient house": {
+      "a": [
+        "The Orb",
+        "The KLF",
+        "The Future Sound of London",
+        "System 7"
+      ]
+    },
+    "Drum and bass": {
+      "a": [
+        "Goldie",
+        "Roni Size & Reprazent",
+        "LTJ Bukem",
+        "Photek",
+        "Grooverider"
+      ]
+    },
+    "Tech house": {
+      "a": [
+        "Terry Francis",
+        "Eddie Richards",
+        "Mr C",
+        "Nathan Coles"
       ]
     }
   },
