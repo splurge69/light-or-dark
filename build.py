@@ -310,11 +310,15 @@ GOLD = _Y.get('_gold', {})
 # Dots, labels and lineage lines slide to their new places; the light-to-dark axis, zoom and panel stay as they are.
 ERA_CSS = '''
 .vw{display:flex;border:1px solid #34343A;border-radius:18px;overflow:hidden;flex-shrink:0}
-#site .vw button,body>.vw button{background:none;border:0;color:#9A988F;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
-#site .vw button[aria-pressed=true],body>.vw button[aria-pressed=true]{background:#E3FF4A;color:#0E0E10}
-.vw .fam{display:flex;align-items:center;gap:6px;border-left:1px solid #34343A;padding:0 12px;color:#9A988F;font:600 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.vw .fam input{accent-color:#E3FF4A;width:15px;height:15px;margin:0;cursor:pointer}
-body>.vw .fam{font-size:13px;padding:0 12px}
+#site .vw button,.ctl .vw button{background:none;border:0;color:#9A988F;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
+#site .vw button[aria-pressed=true],.ctl .vw button[aria-pressed=true]{background:#E3FF4A;color:#0E0E10}
+.fam{display:flex;align-items:center;gap:6px;border:1px solid #34343A;border-radius:18px;padding:0 12px;min-height:34px;flex-shrink:0;margin-left:10px;color:#9A988F;font:600 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.fam input{accent-color:#E3FF4A;width:15px;height:15px;margin:0;cursor:pointer}
+.ctl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:flex;gap:8px;transition:opacity .2s}
+.ctl>*{background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.ctl .fam{margin:0;min-height:38px;font-size:13px}
+body.sheet>.ctl{opacity:0;pointer-events:none}
+.ctl .vw button{padding:8px 14px;font-size:14px}
 .vw .vl{color:#77756E;font:600 12px 'Space Grotesk',system-ui,sans-serif;padding:0 4px 0 12px;align-self:center}
 body>.vw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .2s}
 body.sheet>.vw{opacity:0;pointer-events:none}
@@ -373,11 +377,14 @@ function apply(){
   if(fd)fd.textContent=era?fdT.replace(/^Dots sit at a typical tempo; small print shows the usual range\\./,'Dots sit at the year each genre took shape, shown in small print.'):fdT;
   setTimeout(()=>{placePanel();moodI=-1;mood()},750);if(window.MLAY)MLAY()}
 const vw=document.createElement('div');vw.className='vw';vw.setAttribute('role','group');vw.setAttribute('aria-label','Across the bottom');
-vw.innerHTML='<button type="button" data-v="tempo">Tempo</button><button type="button" data-v="era">Era</button><label class="fam"><input type="checkbox"> Whole family tree</label>';
+vw.innerHTML='<button type="button" data-v="tempo">Tempo</button><button type="button" data-v="era">Era</button>';
+const famw=document.createElement('label');famw.className='fam';famw.innerHTML='<input type="checkbox"> Whole family tree';
+// on phones both controls float together at the bottom, side by side
+const ctl=document.createElement('div');ctl.className='ctl';
 // unticked: a genre's parents and children; ticked: every ancestor and descendant, fading with distance
-const famBox=vw.querySelector('.fam input');try{famBox.checked=window.FAM_ALL=localStorage.getItem('tree')==='1'}catch(e){}
+const famBox=famw.querySelector('input');try{famBox.checked=window.FAM_ALL=localStorage.getItem('tree')==='1'}catch(e){}
 famBox.addEventListener('change',()=>{window.FAM_ALL=famBox.checked;try{localStorage.setItem('tree',famBox.checked?'1':'0')}catch(e){}paint();if(window.MLAY)MLAY()});
-const home=()=>{if(PHQ.matches){if(vw.parentNode!==document.body)document.body.append(vw)}else if(vw.parentNode!==$('site'))$('site').insertBefore(vw,$('site').querySelector('.tabs').nextSibling)};
+const home=()=>{if(PHQ.matches){if(vw.parentNode!==ctl){ctl.append(vw,famw);document.body.append(ctl)}}else if(vw.parentNode!==$('site')){const t=$('site').querySelector('.tabs').nextSibling;$('site').insertBefore(vw,t);$('site').insertBefore(famw,t);ctl.remove()}};
 function set(v,first){era=v==='era';try{localStorage.setItem('axis',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   if(first&&!era)return;if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
 vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
