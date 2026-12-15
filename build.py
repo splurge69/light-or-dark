@@ -138,7 +138,7 @@ body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
 MOBILE_JS = '''
 // phones: tempo down the page, dark to light across, panel as a bottom sheet
 (()=>{const PHQ=matchMedia('(max-width:760px)'),MP=document.createElement('div');MP.id='m';
-const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=16;
+const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=20;
 const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.textContent='Close';PNL.querySelector('.ph').append(mx);
 mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
 function build(){built=true;
@@ -162,6 +162,7 @@ const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
 function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=era?40:PX,vs=D.map((d,i)=>val(i));
   b0=Math.floor((Math.min(...vs)-(era?3:6))/10)*10;const b1=Math.ceil((Math.max(...vs)+(era?4:6))/10)*10,Hm=(b1-b0)*step;
   MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
+  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{const t=document.createElement('div');t.className='mgold';t.style.top=(a-b0)*step+'px';t.style.height=(c+1-a)*step+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
   for(let b=b0;b<=b1;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b-b0)*step+'px';t.innerHTML=`<span>${era?b+'s':(b===b0?b+' BPM':b)}</span>`;MPL.prepend(t)}
   const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
   const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,(val(i)-b0)*step]);
@@ -169,17 +170,21 @@ function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y
   mg.forEach((c,i)=>{c.style.left=pos[i][0]+'px';c.style.top=pos[i][1]+'px'});
   mlines.forEach((l,k)=>{const A=pos[LK[k].a],B=pos[LK[k].b];l.setAttribute('x1',A[0]);l.setAttribute('y1',A[1]);l.setAttribute('x2',B[0]);l.setAttribute('y2',B[1])});
   // labels: right of the dot unless that runs off screen, then left; shifted down past any label already placed
-  const placed=pos.map(([x,y],i)=>({l:x-10,r:x+24,t:y-10,b:y+10,d:i}));/* the space just right of a dot is kept for its own label */[...mg.keys()].sort((a,b)=>pos[a][1]-pos[b][1]).forEach(i=>{const lab=mg[i].querySelector('.lab');lab.style.cssText='';
+  // labels that find no room go first on the next try, up to four tries
+  let first=[];for(let t=0;t<4;t++){const fail=[];
+  const placed=pos.map(([x,y],i)=>({l:x-10,r:x+24,t:y-10,b:y+10,d:i}));/* the space just right of a dot is kept for its own label */
+  [...first,...[...mg.keys()].filter(i=>!first.includes(i)).sort((a,b)=>pos[a][1]-pos[b][1])].forEach(i=>{const lab=mg[i].querySelector('.lab');lab.style.cssText='';
     const w=lab.offsetWidth,h=lab.offsetHeight,[x,y]=pos[i];
     const sides=x+14+w<=W?['r','l']:['l','r'];let best=null;
     for(const sh of [0,24,48,72,96,120,144,168,192])for(const dy of DYS)for(const sd of sides){if(best)break;if(sh&&Math.abs(dy)>90)continue;
       const L=sd==='r'?x+14+sh:x-14-w-sh;if(sd==='l'&&L<gl-4)continue;if(sd==='r'&&L+w>W)continue;const T=y-h/2+dy;
       if(!placed.some(p=>p.d!==i&&L<p.r+4&&L+w>p.l-4&&T<p.b&&T+h>p.t)){best={sd,L,T,dy,sh}}}
-    if(!best)best={sd:sides[0],L:sides[0]==='r'?x+14:x-14-w,T:y-h/2,dy:0};
+    if(!best){fail.push(i);best={sd:sides[0],L:sides[0]==='r'?x+14:x-14-w,T:y-h/2,dy:0,sh:0}}
     lab.style.left=(best.L-x)+'px';lab.style.top=(best.T-y)+'px';lab.style.textAlign=best.sd==='r'?'left':'right';
     placed.push({l:best.L,r:best.L+w,t:best.T,b:best.T+h});
     const ld=mleads[i],far=Math.abs(best.dy)>10||best.sh>0;ld.style.display=far?'':'none';
     if(far){const ax=best.sd==='r'?best.L-2:best.L+w+2,ay=best.T+Math.min(h/2,11);ld.setAttribute('x1',x);ld.setAttribute('y1',y);ld.setAttribute('x2',ax);ld.setAttribute('y2',ay)}});
+  if(!fail.length)break;first=[...new Set([...fail,...first])]}
   sync()}
 function sync(){if(!built)return;
   mg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
@@ -274,6 +279,8 @@ body>.vw button{padding:8px 14px;font-size:14px}
 .lk{transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
 #grid{transition:opacity .25s ease}
 body.era #pts .rg,body.era #mplot .rg{display:none}
+.mgold{position:absolute;left:40px;right:0;background:rgba(194,120,0,.07);border-top:1px solid rgba(194,120,0,.22);border-bottom:1px solid rgba(194,120,0,.22);pointer-events:none}
+.mgold span{position:absolute;left:0;top:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;line-height:10px;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700;white-space:nowrap}
 #mplot .g{transition:left .5s ease,top .5s ease}
 @media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}
 '''
@@ -281,25 +288,33 @@ ERA_JS = '''
 // x axis: tempo or era (see ERA_CSS)
 (()=>{const YR=%s,PHQ=matchMedia('(max-width:760px)');
 const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XE=y=>Math.round((y-E0)/(E1-E0)*W);
-const EX=[];D.forEach((d,i)=>{let x=XE(YR[d[0]]);const y=Y(d[2]);while(EX.some((ex,j)=>Math.abs(ex-x)<16&&Math.abs(Y(D[j][2])-y)<16))x+=16;EX[i]=x});
+const EX=[];D.forEach((d,i)=>{let x=XE(YR[d[0]]);const y=Y(d[2]);while(EX.some((ex,j)=>Math.abs(ex-x)<26&&Math.abs(Y(D[j][2])-y)<20))x+=8;EX[i]=x});
 let era=false;window.ERA_ON=()=>era;window.ERA_Y=i=>YR[D[i][0]];
 const G=$('grid'),gT=G.innerHTML,tmp=document.createElement('div');tmp.innerHTML=gT;
 let gE=[...tmp.children].filter(e=>/left:0;right:0|left:-22px/.test(e.getAttribute('style'))).map(e=>e.outerHTML).join('');
-for(let y=E0;y<=E1;y+=10){const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%%);font-size:14px;color:#9A988F;font-weight:500">${y}s</div>`}
+// golden eras: faint bands behind the dots, named along the top
+const GOLD=[[1954,1959,'Rock and roll'],[1964,1975,'British Invasion and the album era'],[1976,1982,'Punk and new wave'],[1991,1997,'Alternative boom'],[2001,2007,'Indie revival']];window.ERA_GOLD=GOLD;
+GOLD.forEach(([a,b,n])=>{const l=XE(a),r=XE(b+1);gE+=`<div class="ab" style="top:0;bottom:0;left:${l}px;width:${r-l}px;background:rgba(194,120,0,.07);border-left:1px solid rgba(194,120,0,.22);border-right:1px solid rgba(194,120,0,.22)"></div><div class="ab" style="bottom:calc(100%% + 6px);left:${l}px;width:${r-l}px;text-align:center;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700">${n}</div>`});
+for(let y=E0;y<=E1;y+=10){const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%%);font-size:14px;color:#9A988F;font-weight:500">${y}s</div>`:'')}
 const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e.textContent)),axT=axt&&axt.textContent;
 const lede=document.querySelector('#poster .lede'),ledeT=lede&&lede.textContent;
 const fd=document.querySelector('#poster .foot>div'),fdT=fd&&fd.textContent;
 const gs=[...document.querySelectorAll('#pts .g')],labs=gs.map(g=>g.querySelector('.lab')),rgs=gs.map(g=>g.querySelector('.rg')),rgT=rgs.map(r=>r&&r.textContent);
 const sideT=labs.map(l=>({left:l.style.left,top:l.style.top,transform:l.style.transform,textAlign:l.style.textAlign}));let sideE=null;
-function placeEra(){// greedy: right of the dot, else left, nudged up or down; never over a dot or a label already placed
-  const boxes=D.map((d,i)=>{const x=EX[i],y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[];
-  [...D.keys()].sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||D[b][2]-D[a][2]).forEach(i=>{const x=EX[i],y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;let best=null;
-    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54]){for(const s of ['R','L']){const L=s==='R'?x+16:x-16-w,T=y-h/2+dy,bx={l:L,r:L+w,t:T,b:T+h};
-      if(bx.l<-4||bx.r>W+60||bx.t<-30||bx.b>H+20)continue;
+function placeEra(){// greedy: right of the dot, else left, nudged up or down; never over a dot or a label already placed.
+  // Labels that find no room go first on the next try, up to four tries.
+  let first=[],res=null;for(let t=0;t<4;t++){res=tryEra(first);if(!res.fail.length)break;first=[...new Set([...res.fail,...first])]}
+  res.fail.forEach(i=>console.warn('era label: no room for',D[i][0]));return res.out}
+function tryEra(first){
+  const boxes=D.map((d,i)=>{const x=EX[i],y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[],fail=[];
+  const rest=[...D.keys()].filter(i=>!first.includes(i)).sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||D[b][2]-D[a][2]);
+  [...first,...rest].forEach(i=>{const x=EX[i],y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;let best=null;
+    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54,-64,64,-76,76]){for(const s of ['R','L']){const L=s==='R'?x+16:x-16-w,T=y-h/2+dy,bx={l:L,r:L+w,t:T,b:T+h};
+      if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
       if(!placed.some(p=>p!==boxes[i]&&bx.l<p.r+4&&bx.r>p.l-4&&bx.t<p.b&&bx.b>p.t)){best={s,dy,bx};break}}if(best)break}
-    if(!best)best={s:'R',dy:0,bx:null};if(best.bx)placed.push(best.bx);
+    if(!best){fail.push(i);best={s:'R',dy:0,bx:null}}if(best.bx)placed.push(best.bx);
     out[i]={left:(best.s==='L'?-16:16)+'px',top:best.dy+'px',transform:best.s==='L'?'translate(-100%%,-50%%)':'translateY(-50%%)',textAlign:best.s==='L'?'right':''}});
-  return out}
+  return {out,fail}}
 function links(){LK.forEach((l,k)=>{const A=D[l.a],B=D[l.b],xa=era?EX[l.a]:X(A[1]),xb=era?EX[l.b]:X(B[1]),ay=Y(A[2]),dx=xb-xa,dy=Y(B[2])-ay,e=lkEls[k];
   e.style.left=xa+'px';e.style.top=ay+'px';e.style.width=Math.round(Math.hypot(dx,dy))+'px';e.style.transform=`rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)`})}
 function apply(){

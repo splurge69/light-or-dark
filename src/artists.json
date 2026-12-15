@@ -284,7 +284,8 @@
         "King Crimson",
         "Pink Floyd",
         "Yes",
-        "Genesis"
+        "Genesis",
+        "Rush"
       ]
     },
     "Psychedelic rock": {
@@ -292,7 +293,8 @@
         "Jefferson Airplane",
         "The Jimi Hendrix Experience",
         "The Doors",
-        "13th Floor Elevators"
+        "13th Floor Elevators",
+        "Jimi Hendrix"
       ]
     },
     "Folk rock": {
@@ -356,7 +358,10 @@
         "Deep Purple",
         "AC/DC",
         "Aerosmith",
-        "Guns N' Roses"
+        "Guns N' Roses",
+        "Kiss",
+        "Van Halen",
+        "Thin Lizzy"
       ]
     },
     "Krautrock": {
@@ -380,7 +385,8 @@
         "Joy Division",
         "Gang of Four",
         "Wire",
-        "Public Image Ltd"
+        "Public Image Ltd",
+        "Echo & the Bunnymen"
       ]
     },
     "New wave": {
@@ -388,7 +394,10 @@
         "Blondie",
         "Talking Heads",
         "Elvis Costello",
-        "The Cars"
+        "The Cars",
+        "The Police",
+        "New Order",
+        "Depeche Mode"
       ]
     },
     "Garage rock": {
@@ -396,7 +405,9 @@
         "The Sonics",
         "The Kingsmen",
         "The Seeds",
-        "The White Stripes"
+        "The White Stripes",
+        "The Black Keys",
+        "Royal Blood"
       ]
     },
     "Heavy metal": {
@@ -421,7 +432,8 @@
         "Dick Dale",
         "The Ventures",
         "The Chantays",
-        "The Surfaris"
+        "The Surfaris",
+        "The Beach Boys"
       ]
     },
     "Rock and roll": {
@@ -533,7 +545,8 @@
         "Big Star",
         "Cheap Trick",
         "Badfinger",
-        "The Raspberries"
+        "The Raspberries",
+        "Weezer"
       ]
     },
     "Dream pop": {
@@ -629,7 +642,154 @@
         "Fugazi",
         "Hüsker Dü",
         "At the Drive-In",
-        "Refused"
+        "Refused",
+        "Biffy Clyro"
+      ]
+    },
+    "Post-punk revival": {
+      "a": [
+        "The Strokes",
+        "Interpol",
+        "Franz Ferdinand",
+        "Arctic Monkeys",
+        "The Libertines",
+        "Kaiser Chiefs",
+        "Kasabian"
+      ]
+    },
+    "Emo pop": {
+      "a": [
+        "My Chemical Romance",
+        "Fall Out Boy",
+        "Paramore",
+        "Jimmy Eat World"
+      ]
+    },
+    "New rave": {
+      "a": [
+        "Klaxons",
+        "New Young Pony Club",
+        "Late of the Pier",
+        "Shitdisco"
+      ]
+    },
+    "Djent": {
+      "a": [
+        "Meshuggah",
+        "Periphery",
+        "Tesseract",
+        "Animals as Leaders"
+      ]
+    },
+    "Blackgaze": {
+      "a": [
+        "Deafheaven",
+        "Alcest",
+        "Lantlôs",
+        "Holy Fawn"
+      ]
+    },
+    "Midwest emo revival": {
+      "a": [
+        "American Football",
+        "The Hotelier",
+        "Modern Baseball",
+        "Snowing"
+      ]
+    },
+    "Pop punk revival": {
+      "a": [
+        "Machine Gun Kelly",
+        "Willow",
+        "Meet Me @ The Altar",
+        "Avril Lavigne"
+      ]
+    },
+    "Stadium rock": {
+      "a": [
+        "U2",
+        "Simple Minds",
+        "The Killers",
+        "Kings of Leon",
+        "Muse"
+      ]
+    },
+    "Post-Britpop": {
+      "a": [
+        "Coldplay",
+        "Travis",
+        "Keane",
+        "Snow Patrol",
+        "Elbow",
+        "Stereophonics"
+      ]
+    },
+    "Alternative rock": {
+      "a": [
+        "Radiohead",
+        "The Smashing Pumpkins",
+        "Placebo",
+        "The Cranberries",
+        "Garbage"
+      ]
+    },
+    "Heartland rock": {
+      "a": [
+        "Bruce Springsteen",
+        "Tom Petty and the Heartbreakers",
+        "John Mellencamp",
+        "Bob Seger"
+      ]
+    },
+    "Alternative metal": {
+      "a": [
+        "Rage Against the Machine",
+        "System of a Down",
+        "Tool",
+        "Deftones",
+        "Faith No More"
+      ]
+    },
+    "Post-grunge": {
+      "a": [
+        "Foo Fighters",
+        "Nickelback",
+        "Creed",
+        "Bush",
+        "Stone Temple Pilots"
+      ]
+    },
+    "Funk rock": {
+      "a": [
+        "Red Hot Chili Peppers",
+        "Faith No More",
+        "Jane's Addiction",
+        "Living Colour"
+      ]
+    },
+    "Proto-punk": {
+      "a": [
+        "The Velvet Underground",
+        "The Stooges",
+        "MC5",
+        "New York Dolls"
+      ]
+    },
+    "Mod": {
+      "a": [
+        "The Kinks",
+        "Small Faces",
+        "The Who",
+        "The Jam"
+      ]
+    },
+    "New UK post-punk": {
+      "a": [
+        "IDLES",
+        "Fontaines D.C.",
+        "Shame",
+        "Black Midi",
+        "Squid"
       ]
     }
   },
