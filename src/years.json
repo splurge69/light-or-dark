@@ -101,7 +101,16 @@
 "Jump-up": 1996,
 "UK hardcore": 1999,
 "Happy hardcore": 1994,
-"Liquid DnB": 2000
+"Liquid DnB": 2000,
+"Northern soul": 1968,
+"Brit-funk": 1979,
+"Hi-NRG": 1983,
+"Balearic": 1987,
+"Chicago house": 1985,
+"Detroit techno": 1987,
+"UK bass": 2010,
+"Deep house boom": 2013,
+"Jungle revival": 2021
 },
 "hiphop": {
 "Chopped and screwed": 1991,
@@ -169,6 +178,11 @@
 ]
 ],
 "dance": [
+[
+1970,
+1976,
+"Northern soul all-nighters"
+],
 [
 1987,
 1992,

@@ -61,6 +61,7 @@ h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-heig
       <div><span class="sw" style="background:#B79CFF"></span>140 and bass</div>
       <div><span class="sw" style="background:#FF9A4D"></span>Breaks, jungle and DnB</div>
       <div><span class="sw" style="background:#E3FF4A"></span>Rave, hard and techno</div>
+      <div><span class="sw" style="background:#FF6FA8"></span>Soul, funk and disco roots</div>
     </div>
   </div>
   <div class="chart">
@@ -84,7 +85,7 @@ h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-heig
 </div>
 <script>
 {
-const C={house:'#5CD3FF',bass:'#B79CFF',breaks:'#FF9A4D',rave:'#E3FF4A'};
+const C={house:'#5CD3FF',bass:'#B79CFF',breaks:'#FF9A4D',rave:'#E3FF4A',roots:'#FF6FA8'};
 // name, plotBpm, light, family, side, range, origin, ledTo, drums, bass, lead, playBpm
 const D=[
 ['Trip hop',90,3.0,'breaks','R','80–100 BPM','Bristol, early 1990s, out of sound system and hip hop crews','downtempo and a lot of film soundtracks','trip','sub','rhodes',90],
@@ -103,7 +104,7 @@ const D=[
 ['UK techno',135,3.0,'rave','L','130–140 BPM','Birmingham, 1990s, hard and stripped back','industrial and modern hard techno','tech','off','none',136],
 ['Grime',140,3.6,'bass','R','140 BPM','East London, early 2000s, garage MCs going harder','UK rap','grime','bounce','eski',140],
 ['Tearout dubstep',140,0.4,'bass','R','140–150 BPM','dubstep in the 2010s turning the wobble up to maximum','riddim','half','wobble','none',140],
-['Donk / bounce',145,9.0,'house','R','140–155 BPM','the North West, 2000s, from scouse house; Put a Donk on It made it famous','northern bounce nights','four','donk','supersaw',148],
+['Donk / bounce',150,9.8,'house','R','140–155 BPM','the North West, 2000s, from scouse house; Put a Donk on It made it famous','northern bounce nights','four','donk','supersaw',148],
 ['Hardcore ’92',148,7.4,'breaks','R','140–155 BPM','UK raves, 1990–92, breakbeats under house pianos','jungle, darkcore and happy hardcore','break','sub','piano',148],
 ['Hard house',151,6.0,'rave','R','145–150 BPM','London club nights, mid 1990s','hard dance and hardstyle crossover','four','off','hoover',150],
 ['Darkcore',157,0.8,'breaks','R','150–165 BPM','hardcore turning dark, 1993','jungle','break','reese','none',158],
@@ -114,9 +115,18 @@ const D=[
 ['Jump-up',174,4.4,'breaks','L','172–176 BPM','drum and bass, late 1990s, built for the rewind','today’s jump-up raves','dnb','wobble','none',174],
 ['UK hardcore',177,5.6,'rave','L','170–180 BPM','early 2000s, happy hardcore with harder kicks','freeform and modern hard dance','four','off','supersaw',176],
 ['Happy hardcore',176,9.6,'rave','L','165–180 BPM','UK hardcore, 1993–95, pianos and sped-up vocals','UK hardcore','four','off','piano',174],
-['Liquid DnB',174,7.0,'breaks','L','170–176 BPM','London drum and bass, early 2000s, soul and strings','today’s melodic DnB','dnb','sub','rhodes',174]
+['Liquid DnB',174,7.0,'breaks','L','170–176 BPM','London drum and bass, early 2000s, soul and strings','today’s melodic DnB','dnb','sub','rhodes',174],
+['Northern soul',112,9.0,'roots','L','100–125 BPM','the north of England, late 1960s, all-nighters spinning rare, fast American soul','the all-night rave culture of the late 1980s','four','roll','organ',112],
+['Brit-funk',109,7.6,'roots','L','105–125 BPM','London, late 1970s, British bands playing jazz-funk for the soul weekenders','broken beat and the Bristol sound','broken','roll','rhodes',116],
+['Hi-NRG',128,9.2,'roots','L','120–135 BPM','gay clubs in London and beyond, early 1980s, fast synthesised disco','hard house and the gay club sound of the 1990s','four','off','arp',128],
+['Balearic',108,8.2,'house','L','100–120 BPM','Ibiza and then London, 1987, eclectic sunset sets brought home after a summer holiday','acid house, trance and chill-out','four','sub','rhodes',110],
+['Chicago house',120,7.6,'house','L','118–126 BPM','Chicago, mid 1980s, drum machines and disco reborn, arriving in the UK on import records','acid house and UK garage','four','roll','piano',122],
+['Detroit techno',130,4.6,'rave','R','125–135 BPM','Detroit, late 1980s, futuristic machine soul, picked up first by British DJs and labels','UK techno and trance','tech','off','pad',130],
+['UK bass',130,3.8,'bass','L','125–140 BPM','London and Bristol, 2010, dubstep and garage producers breaking out of the 140 template','the leftfield club music of the 2010s','two','sub','pad',130],
+['Deep house boom',121,8.2,'house','L','118–125 BPM','the UK charts, 2013, deep house rebuilt for daytime radio','the 2020s house crossover','four','roll','organ',122],
+['Jungle revival',170,8.0,'breaks','R','160–175 BPM','London, 2021, a new generation reviving jungle breaks with a pop edge','the 2020s breakbeat wave','jungle','sub','piano',170]
 ];
-const TREE=[['Acid house','Hardcore ’92'],['Acid house','UK techno'],['Acid house','Hard house'],['Acid house','Free party tekno'],['Acid house','Big beat'],['Hardcore ’92','Darkcore'],['Hardcore ’92','Jungle'],['Hardcore ’92','Happy hardcore'],['Darkcore','Jungle'],['Happy hardcore','UK hardcore'],['Jungle','Neurofunk'],['Jungle','Jump-up'],['Jungle','Liquid DnB'],['Jungle','Speed garage'],['Jungle','Broken beat'],['Neurofunk','Halftime DnB'],['UK garage','2-step'],['UK garage','Speed garage'],['UK garage','UK funky'],['Speed garage','Bassline'],['Hard house','Donk / bounce'],['2-step','Grime'],['2-step','Early dubstep'],['Early dubstep','Tearout dubstep'],['Early dubstep','Future garage']];
+const TREE=[['Acid house','Hardcore ’92'],['Acid house','UK techno'],['Acid house','Hard house'],['Acid house','Free party tekno'],['Acid house','Big beat'],['Hardcore ’92','Darkcore'],['Hardcore ’92','Jungle'],['Hardcore ’92','Happy hardcore'],['Darkcore','Jungle'],['Happy hardcore','UK hardcore'],['Jungle','Neurofunk'],['Jungle','Jump-up'],['Jungle','Liquid DnB'],['Jungle','Speed garage'],['Jungle','Broken beat'],['Neurofunk','Halftime DnB'],['UK garage','2-step'],['UK garage','Speed garage'],['UK garage','UK funky'],['Speed garage','Bassline'],['Hard house','Donk / bounce'],['2-step','Grime'],['2-step','Early dubstep'],['Early dubstep','Tearout dubstep'],['Early dubstep','Future garage'],['Northern soul','Brit-funk'],['Northern soul','Hi-NRG'],['Hi-NRG','Hard house'],['Brit-funk','Broken beat'],['Brit-funk','Trip hop'],['Chicago house','Acid house'],['Balearic','Acid house'],['Balearic','Trance'],['Chicago house','UK garage'],['Chicago house','Hi-NRG'],['Detroit techno','UK techno'],['Detroit techno','Trance'],['Acid house','Trance'],['Trance','Makina'],['Early dubstep','UK bass'],['Future garage','UK bass'],['UK funky','UK bass'],['Chicago house','Deep house boom'],['UK garage','Deep house boom'],['Jungle','Jungle revival'],['Liquid DnB','Jungle revival'],['Chicago house','Balearic'],['Chicago house','Detroit techno']];
 const W=1300,H=740,X=b=>Math.round((b-80)/102*W),Y=v=>Math.round((10-v)/10*H);
 const $=id=>document.getElementById(id);
 const idx={};D.forEach((d,i)=>idx[d[0]]=i);

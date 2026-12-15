@@ -30,7 +30,8 @@
         "Phuture",
         "A Guy Called Gerald",
         "808 State",
-        "Danny Rampling"
+        "Danny Rampling",
+        "The KLF"
       ]
     },
     "Big beat": {
@@ -38,7 +39,8 @@
         "Fatboy Slim",
         "The Chemical Brothers",
         "Propellerheads",
-        "Bentley Rhythm Ace"
+        "Bentley Rhythm Ace",
+        "Leftfield"
       ]
     },
     "UK funky": {
@@ -54,7 +56,8 @@
         "Todd Edwards",
         "MJ Cole",
         "Artful Dodger",
-        "DJ EZ"
+        "DJ EZ",
+        "Fred again.."
       ]
     },
     "2-step": {
@@ -71,7 +74,8 @@
         "Armand Van Helden",
         "187 Lockdown",
         "Double 99",
-        "Tuff Jam"
+        "Tuff Jam",
+        "Basement Jaxx"
       ]
     },
     "Future garage": {
@@ -87,7 +91,8 @@
         "Paul Oakenfold",
         "Sasha",
         "Above & Beyond",
-        "Paul van Dyk"
+        "Paul van Dyk",
+        "Faithless"
       ]
     },
     "Early dubstep": {
@@ -113,7 +118,9 @@
         "Surgeon",
         "Regis",
         "Luke Slater",
-        "Blawan"
+        "Blawan",
+        "Underworld",
+        "Orbital"
       ]
     },
     "Grime": {
@@ -176,7 +183,9 @@
         "Congo Natty",
         "Shy FX",
         "Remarc",
-        "DJ Hype"
+        "DJ Hype",
+        "Goldie",
+        "Roni Size"
       ]
     },
     "Free party tekno": {
@@ -200,7 +209,8 @@
         "DJ Hype",
         "DJ Zinc",
         "Hazard",
-        "Macky Gee"
+        "Macky Gee",
+        "Chase & Status"
       ],
       "q": "jump up drum and bass"
     },
@@ -225,9 +235,93 @@
         "High Contrast",
         "LTJ Bukem",
         "Calibre",
-        "London Elektricity"
+        "London Elektricity",
+        "Rudimental",
+        "Sub Focus"
       ],
       "q": "liquid drum and bass"
+    },
+    "Northern soul": {
+      "a": [
+        "Dobie Gray",
+        "Frank Wilson",
+        "Gloria Jones",
+        "Edwin Starr",
+        "The Tams"
+      ]
+    },
+    "Brit-funk": {
+      "a": [
+        "Level 42",
+        "Light of the World",
+        "Linx",
+        "Hi-Tension",
+        "Freeez"
+      ]
+    },
+    "Hi-NRG": {
+      "a": [
+        "Hazell Dean",
+        "Divine",
+        "Dead or Alive",
+        "Bronski Beat",
+        "Stock Aitken Waterman"
+      ]
+    },
+    "Balearic": {
+      "a": [
+        "Alfredo",
+        "Paul Oakenfold",
+        "Danny Rampling",
+        "Nicky Holloway",
+        "Andrew Weatherall"
+      ]
+    },
+    "Chicago house": {
+      "a": [
+        "Frankie Knuckles",
+        "Marshall Jefferson",
+        "Larry Heard",
+        "Farley \"Jackmaster\" Funk",
+        "Steve \"Silk\" Hurley"
+      ]
+    },
+    "Detroit techno": {
+      "a": [
+        "Juan Atkins",
+        "Derrick May",
+        "Kevin Saunderson",
+        "Underground Resistance",
+        "Jeff Mills"
+      ]
+    },
+    "UK bass": {
+      "a": [
+        "Joy Orbison",
+        "Ramadanman",
+        "SBTRKT",
+        "Pearson Sound",
+        "Bok Bok"
+      ]
+    },
+    "Deep house boom": {
+      "a": [
+        "Disclosure",
+        "Duke Dumont",
+        "MK",
+        "Gorgon City",
+        "Route 94",
+        "Calvin Harris"
+      ]
+    },
+    "Jungle revival": {
+      "a": [
+        "Nia Archives",
+        "PinkPantheress",
+        "Sherelle",
+        "Coco Bryce",
+        "Tim Reaper"
+      ]
     }
   },
   "rock": {
