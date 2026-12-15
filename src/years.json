@@ -102,8 +102,6 @@
 "UK hardcore": 1999,
 "Happy hardcore": 1994,
 "Liquid DnB": 2000,
-"Northern soul": 1968,
-"Brit-funk": 1979,
 "Hi-NRG": 1983,
 "Balearic": 1987,
 "UK bass": 2010,
@@ -115,7 +113,7 @@
 "Memphis rap": 1991,
 "Lo-fi hip hop": 2013,
 "Crunk": 1997,
-"Horrorcore": 1994,
+"Horrorcore": 1991,
 "Abstract hip hop": 1995,
 "Boom bap": 1992,
 "Hardcore hip hop": 1986,
@@ -127,15 +125,15 @@
 "Bounce": 1991,
 "Golden age hip hop": 1986,
 "Hyphy": 2000,
-"Old school hip hop": 1979,
+"Old school hip hop": 1975,
 "Electro hip hop": 1982,
-"Phonk": 2014,
+"Phonk": 2012,
 "Miami bass": 1985,
 "Chicago drill": 2011,
 "Trap": 2003,
 "Cloud rap": 2010,
 "UK drill": 2013,
-"Brooklyn drill": 2019,
+"Brooklyn drill": 2017,
 "Emo rap": 2015,
 "Plugg": 2014,
 "Rage": 2020,
@@ -176,11 +174,6 @@
 ]
 ],
 "dance": [
-[
-1970,
-1976,
-"Northern soul all-nighters"
-],
 [
 1987,
 1992,

@@ -27,7 +27,7 @@
     },
     "Acid house": {
       "a": [
-        "Phuture",
+        "D Mob",
         "A Guy Called Gerald",
         "808 State",
         "Danny Rampling",
@@ -40,7 +40,7 @@
         "The Chemical Brothers",
         "Propellerheads",
         "Bentley Rhythm Ace",
-        "Leftfield"
+        "Lionrock"
       ]
     },
     "UK funky": {
@@ -57,7 +57,7 @@
         "MJ Cole",
         "Artful Dodger",
         "DJ EZ",
-        "Fred again.."
+        "Dreem Teem"
       ]
     },
     "2-step": {
@@ -75,13 +75,13 @@
         "187 Lockdown",
         "Double 99",
         "Tuff Jam",
-        "Basement Jaxx"
+        "Grant Nelson"
       ]
     },
     "Future garage": {
       "a": [
         "Burial",
-        "Sepalcure",
+        "Phaeleh",
         "Mount Kimbie",
         "Joy Orbison"
       ]
@@ -91,7 +91,7 @@
         "Paul Oakenfold",
         "Sasha",
         "Above & Beyond",
-        "Paul van Dyk",
+        "Judge Jules",
         "Faithless"
       ]
     },
@@ -199,9 +199,9 @@
     "Neurofunk": {
       "a": [
         "Ed Rush & Optical",
-        "Noisia",
-        "Phace",
-        "Black Sun Empire"
+        "Matrix",
+        "Bad Company UK",
+        "Noisia"
       ]
     },
     "Jump-up": {
@@ -237,27 +237,9 @@
         "Calibre",
         "London Elektricity",
         "Rudimental",
-        "Sub Focus"
+        "Logistics"
       ],
       "q": "liquid drum and bass"
-    },
-    "Northern soul": {
-      "a": [
-        "Dobie Gray",
-        "Frank Wilson",
-        "Gloria Jones",
-        "Edwin Starr",
-        "The Tams"
-      ]
-    },
-    "Brit-funk": {
-      "a": [
-        "Level 42",
-        "Light of the World",
-        "Linx",
-        "Hi-Tension",
-        "Freeez"
-      ]
     },
     "Hi-NRG": {
       "a": [
@@ -293,7 +275,7 @@
         "MK",
         "Gorgon City",
         "Route 94",
-        "Calvin Harris"
+        "Storm Queen"
       ]
     },
     "Jungle revival": {
@@ -301,7 +283,7 @@
         "Nia Archives",
         "PinkPantheress",
         "Sherelle",
-        "Coco Bryce",
+        "Sully",
         "Tim Reaper"
       ]
     }
@@ -370,7 +352,7 @@
         "The Jimi Hendrix Experience",
         "The Doors",
         "13th Floor Elevators",
-        "Jimi Hendrix"
+        "Grateful Dead"
       ]
     },
     "Folk rock": {
@@ -481,16 +463,16 @@
         "The Sonics",
         "The Kingsmen",
         "The Seeds",
-        "The Black Keys",
-        "Royal Blood"
+        "The Standells",
+        "? and the Mysterians"
       ]
     },
     "Heavy metal": {
       "a": [
+        "Black Sabbath",
         "Judas Priest",
         "Iron Maiden",
-        "Motörhead",
-        "Saxon"
+        "Motörhead"
       ]
     },
     "Emo": {
@@ -498,7 +480,7 @@
         "Rites of Spring",
         "Sunny Day Real Estate",
         "Jimmy Eat World",
-        "My Chemical Romance"
+        "Embrace"
       ],
       "q": "emo rock"
     },
@@ -766,7 +748,7 @@
     },
     "Midwest emo revival": {
       "a": [
-        "American Football",
+        "Tiny Moving Parts",
         "The Hotelier",
         "Modern Baseball",
         "Snowing"
@@ -878,7 +860,7 @@
     },
     "Landfill indie": {
       "a": [
-        "Arctic Monkeys",
+        "The Wombats",
         "Kaiser Chiefs",
         "The Kooks",
         "Razorlight",
@@ -1151,7 +1133,7 @@
         "Jay-Z",
         "Raekwon",
         "Nas",
-        "Mobb Deep"
+        "Kool G Rap"
       ]
     },
     "Dirty South": {
@@ -1166,10 +1148,10 @@
     "Bling-era pop rap": {
       "a": [
         "Puff Daddy",
+        "Mase",
         "Missy Elliott",
         "Nelly",
-        "Ja Rule",
-        "Nicki Minaj"
+        "Ja Rule"
       ]
     },
     "Alternative hip hop": {
@@ -1195,7 +1177,7 @@
         "Nines",
         "Krept & Konan",
         "Potter Payper",
-        "Dave"
+        "K Koke"
       ]
     },
     "Afroswing": {

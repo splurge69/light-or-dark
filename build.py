@@ -6,7 +6,7 @@ import json, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
 PAGES = [
-    ('dance', 'UK dance', 'From Northern soul to the jungle revival: 50 years of British club music.'),
+    ('dance', 'UK dance', 'From acid house to the jungle revival: the story of British club music.'),
     ('rock', 'Rock', 'From doom metal to surf rock: rock and its children, worldwide.'),
     ('hiphop', 'Hip hop', 'From Memphis rap to Miami bass: old school to drill.'),
 ]
