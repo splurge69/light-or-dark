@@ -84,7 +84,8 @@ body.lift #poster .kick{color:#fff}
 #panel a.ar{color:#141414;font-weight:600;text-decoration-color:#E2231A;text-decoration-thickness:2px}
 #panel a.ar:hover{background:#141414;color:#fff;text-decoration:none}
 #panel a.sp{border-radius:0;background:#141414;color:#fff;text-transform:uppercase;letter-spacing:.05em;font-size:13px;padding:9px 14px;box-shadow:3px 3px 0 #E2231A}
-#panel a.sp::before{content:'';width:9px;height:9px;border-radius:50%;background:#1DB954}
+#panel a.sp svg{color:#1DB954}
+#panel a.sp:hover svg{color:#fff}
 #panel a.sp:hover{background:#E2231A;box-shadow:3px 3px 0 #141414}
 #panel .pin{font-style:italic;color:#6E675D!important;font-size:12px!important;border-top:1px solid #CFC7B5;padding-top:8px}
 #panel.tag{padding:0;border-width:2px;border-radius:0}
