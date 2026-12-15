@@ -63,7 +63,7 @@ h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-heig
 #snd:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .foot{display:flex;justify-content:space-between;gap:40px;font-size:13px;color:#A19DB5;line-height:1.45}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.roots{margin:8px 0 0;max-width:760px;font-size:15px;line-height:1.45;color:#A19DB5}.roots b{color:#F2F0EA;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-right:8px}
+.roots{margin:8px 0 0;max-width:900px;font-size:14px;line-height:1.45;color:#A19DB5}.roots b{color:#F2F0EA;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-right:8px}
 
 .g.todo .dot{outline:1.5px dashed #A19DB5;outline-offset:5px}
 #site .key{margin-left:auto;display:flex;align-items:center;gap:9px;color:#A19DB5;font-size:13px;white-space:nowrap}
@@ -163,8 +163,28 @@ body.era #pts .rg{display:none}
 html,body{background:radial-gradient(ellipse 60% 45% at 88% 0%,rgba(150,70,255,.20),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(0,210,255,.10),transparent 70%),#0A0912 fixed}
 h1,#site .home{font-family:'Unbounded',sans-serif;font-weight:900}
 h1{font-size:66px;letter-spacing:-.01em;text-shadow:3px 0 0 rgba(255,60,200,.55),-3px 0 0 rgba(0,220,255,.45)}
-#panel{border-radius:4px;border-left:3px solid #E3FF4A}
 #site{background:rgba(10,9,18,.94);border-bottom-color:#241F38}
+/* the card as a rave flyer: acid-yellow header strip, chrome-split headline, pill info, line-up artists */
+#panel{border:0;border-radius:0;padding:0 0 14px;gap:0;overflow:hidden;background:#0F0D1A;box-shadow:0 0 0 1px #E3FF4A,0 0 26px rgba(227,255,74,.16),0 0 70px rgba(150,70,255,.28)}
+#panel .ph{background:#E3FF4A;padding:7px 10px 7px 14px;margin:0}
+#panel #pk{color:#0A0912!important;font-family:'Unbounded',sans-serif;font-weight:900!important;font-size:11px!important;letter-spacing:.18em!important}
+#snd{min-height:32px;border-radius:0;border:2px solid #0A0912;background:#0A0912;color:#E3FF4A;font:700 12px 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.08em}
+#snd.on{background:transparent;color:#0A0912}
+#pb{padding:14px 16px 0;font-size:14px!important}
+#pb>div:first-child{font-family:'Unbounded',sans-serif!important;font-weight:900;text-transform:uppercase;font-size:27px!important;line-height:1.02!important;letter-spacing:-.01em;color:#F7F5FF!important;text-shadow:2px 0 0 rgba(255,60,200,.75),-2px 0 0 rgba(0,220,255,.65);margin:0 0 10px!important}
+#pb>div:nth-child(2){display:inline-block;border:1.5px solid #E3FF4A;border-radius:999px;color:#E3FF4A!important;font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px!important;letter-spacing:.08em;padding:4px 11px;margin:0 0 4px!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px dashed #3A3355;padding-top:8px;margin-top:9px!important;color:#E9E6F5!important;font-size:14px!important}
+#pb>div>span{display:block;color:#E3FF4A!important;font-family:'Unbounded',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2px}
+#panel a.ar{color:#F7F5FF;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-decoration:none}
+#panel a.ar:hover{color:#FF5CD6}
+#panel a.sp{border-radius:0;background:#E3FF4A;color:#0A0912;font-family:'Unbounded',sans-serif;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;box-shadow:0 0 18px rgba(227,255,74,.35)}
+#panel a.sp:hover{background:#FF5CD6;box-shadow:0 0 18px rgba(255,92,214,.45)}
+#panel .pin{color:#8A84A3!important;font-size:11.5px!important;letter-spacing:.02em}
+#panel.tag{padding:0}
+#panel.tag #pb{padding:7px 11px}
+#panel.tag #pb>:first-child{font-size:15px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;padding:2px 8px;margin-top:5px!important}
+body.phone #panel{border-radius:0!important}
 </style>
 </head>
 <body>

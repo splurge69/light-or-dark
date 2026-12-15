@@ -35,8 +35,28 @@ THEMES = {
 html,body{background:radial-gradient(ellipse 60% 45% at 88% 0%,rgba(150,70,255,.20),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(0,210,255,.10),transparent 70%),#0A0912 fixed}
 h1,#site .home{font-family:'Unbounded',sans-serif;font-weight:900}
 h1{font-size:66px;letter-spacing:-.01em;text-shadow:3px 0 0 rgba(255,60,200,.55),-3px 0 0 rgba(0,220,255,.45)}
-#panel{border-radius:4px;border-left:3px solid #E3FF4A}
 #site{background:rgba(10,9,18,.94);border-bottom-color:#241F38}
+/* the card as a rave flyer: acid-yellow header strip, chrome-split headline, pill info, line-up artists */
+#panel{border:0;border-radius:0;padding:0 0 14px;gap:0;overflow:hidden;background:#0F0D1A;box-shadow:0 0 0 1px #E3FF4A,0 0 26px rgba(227,255,74,.16),0 0 70px rgba(150,70,255,.28)}
+#panel .ph{background:#E3FF4A;padding:7px 10px 7px 14px;margin:0}
+#panel #pk{color:#0A0912!important;font-family:'Unbounded',sans-serif;font-weight:900!important;font-size:11px!important;letter-spacing:.18em!important}
+#snd{min-height:32px;border-radius:0;border:2px solid #0A0912;background:#0A0912;color:#E3FF4A;font:700 12px 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.08em}
+#snd.on{background:transparent;color:#0A0912}
+#pb{padding:14px 16px 0;font-size:14px!important}
+#pb>div:first-child{font-family:'Unbounded',sans-serif!important;font-weight:900;text-transform:uppercase;font-size:27px!important;line-height:1.02!important;letter-spacing:-.01em;color:#F7F5FF!important;text-shadow:2px 0 0 rgba(255,60,200,.75),-2px 0 0 rgba(0,220,255,.65);margin:0 0 10px!important}
+#pb>div:nth-child(2){display:inline-block;border:1.5px solid #E3FF4A;border-radius:999px;color:#E3FF4A!important;font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px!important;letter-spacing:.08em;padding:4px 11px;margin:0 0 4px!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px dashed #3A3355;padding-top:8px;margin-top:9px!important;color:#E9E6F5!important;font-size:14px!important}
+#pb>div>span{display:block;color:#E3FF4A!important;font-family:'Unbounded',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2px}
+#panel a.ar{color:#F7F5FF;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-decoration:none}
+#panel a.ar:hover{color:#FF5CD6}
+#panel a.sp{border-radius:0;background:#E3FF4A;color:#0A0912;font-family:'Unbounded',sans-serif;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;box-shadow:0 0 18px rgba(227,255,74,.35)}
+#panel a.sp:hover{background:#FF5CD6;box-shadow:0 0 18px rgba(255,92,214,.45)}
+#panel .pin{color:#8A84A3!important;font-size:11.5px!important;letter-spacing:.02em}
+#panel.tag{padding:0}
+#panel.tag #pb{padding:7px 11px}
+#panel.tag #pb>:first-child{font-size:15px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;padding:2px 8px;margin-top:5px!important}
+body.phone #panel{border-radius:0!important}
 """),
     # Rock: a UK music weekly. Newsprint paper, black ink, a red masthead box, cover lines in black strips.
     # The page turns light here, so the dark greys swap to paper tones and the light ones to ink.
@@ -99,6 +119,7 @@ body.phone #panel{border-radius:0!important}
 body.phone .top::after{display:none}
 .legend{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.06em}
 .axt,.mgold span{font-family:'Anton',sans-serif!important;font-weight:400!important;letter-spacing:.1em!important}
+.axt{line-height:1!important}
 """),
     # Hip hop: a painted wall. Dark brick, spray glow in the family colours, a 3D graffiti piece for the title.
     'hiphop': dict(
@@ -113,10 +134,31 @@ h1{display:inline-block;margin:6px 0 20px;font-size:104px;line-height:.95;color:
  text-shadow:2px 2px 0 #000,4px 4px 0 #000,6px 6px 0 #000,8px 8px 0 #000,10px 10px 0 #FFC531,12px 12px 0 #FFC531,13px 13px 0 #000}
 .kick{font-family:'Permanent Marker',cursive;font-size:20px;letter-spacing:.02em;text-transform:none;color:#FFC531;transform:rotate(-1.5deg);display:table}
 .legend{font-family:'Permanent Marker',cursive;font-weight:400;font-size:17px}
-#panel{border:3px solid #000;border-radius:4px;background:#1E1B18;box-shadow:0 0 0 2px #FFC531,7px 7px 0 2px #000}
-#panel.tag{box-shadow:0 0 0 2px #FFC531,4px 4px 0 2px #000}
 #site{background:rgba(12,11,10,.95);border-bottom:2px solid #000}
 #site .home{font-size:22px;color:#FFC531;-webkit-text-stroke:1px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000}
+/* the card as a slap-tag sticker: gold header band, marker-pen headline on a cream sticker, slapped on at an angle */
+#panel{border:3px solid #000;border-radius:12px;background:#F4F1EA;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:6px 6px 0 #000,0 0 0 0 transparent}
+body:not(.phone) #panel{transform:rotate(-.9deg)}
+#panel .ph{background:#FFC531;padding:6px 10px 6px 14px;margin:0;border-bottom:3px solid #000}
+#panel #pk{color:#000!important;font-family:'Sedgwick Ave Display',cursive;font-weight:400!important;font-size:24px!important;letter-spacing:.01em!important;text-transform:none!important;line-height:1}
+#snd{min-height:34px;border-radius:999px;border:2px solid #000;background:#000;color:#FFC531;font:400 14px 'Permanent Marker',cursive;padding:0 14px}
+#snd.on{background:#F4F1EA;color:#000}
+#pb{padding:12px 16px 0;color:#1A1714!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Permanent Marker',cursive!important;font-weight:400;font-size:33px!important;line-height:1.05!important;color:#000!important;transform:rotate(-1.5deg);transform-origin:left;margin:2px 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;background:#000;color:#FFC531!important;font-weight:700;font-size:13px!important;letter-spacing:.04em;padding:3px 10px;border-radius:4px;margin:0 0 4px!important}
+#pb>div{color:#1A1714!important;font-size:15px!important;line-height:1.4!important}
+#pb>div>span{color:#C2410C!important;font-family:'Permanent Marker',cursive;font-size:15px;margin-right:3px}
+#panel a.ar{color:#000;font-weight:700;text-decoration-color:#FFC531;text-decoration-thickness:3px;text-underline-offset:2px}
+#panel a.ar:hover{background:#FFC531}
+#panel a.sp{border-radius:999px;background:#000;color:#fff;font-family:'Permanent Marker',cursive;font-weight:400;font-size:13.5px;padding:8px 14px;box-shadow:3px 3px 0 #FFC531}
+#panel a.sp svg{color:#1DB954}
+#panel a.sp:hover{background:#C2410C}
+#panel a.sp:hover svg{color:#fff}
+#panel .pin{color:#6B6259!important;font-size:12px!important;border-top:2px dashed #CFC6B8;padding-top:8px}
+#panel.tag{padding:0;border-width:2px;border-radius:8px;box-shadow:4px 4px 0 #000}
+#panel.tag #pb{padding:6px 11px 7px}
+#panel.tag #pb>:first-child{font-size:20px!important;transform:none}
+#panel.tag #pb>:nth-child(2){font-size:11px!important;margin-top:4px!important}
 """),
 }
 
