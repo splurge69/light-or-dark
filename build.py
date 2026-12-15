@@ -220,15 +220,15 @@ MOOD_CSS = '''
 body.lift #poster .lede,body.lift #poster .foot,body.lift #poster .axt,body.lift #poster .kick,body.lift #poster :not(#panel *)[style*="color:#9A988F"],body.lift #grid div{text-shadow:0 0 2px rgba(14,14,16,.85),0 0 7px rgba(14,14,16,.75)}
 body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)[style*="color:#9A988F"]{color:#EDEAE1!important}
 #dusk{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
- background:radial-gradient(circle calc(1100px*var(--k,1)) at calc(var(--px,0px) + var(--nx)*var(--k,1)) calc(var(--py,0px) + var(--ny)*var(--k,1)),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc((80px - 30px*var(--deep,0))*var(--k,1)),rgba(3,2,7,calc(.6 + .3*var(--deep,0))) calc((330px - 130px*var(--deep,0))*var(--k,1)),rgba(3,2,7,calc(.93 + .065*var(--deep,0))) calc((1100px - 400px*var(--deep,0))*var(--k,1)))}
+ background:radial-gradient(circle calc(1100px*var(--k,1)) at calc(var(--px,0px) + var(--nx)*var(--k,1)) calc(var(--py,0px) + var(--ny)*var(--k,1)),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc((80px - 30px*var(--deep,0))*var(--k,1)),rgba(3,2,7,calc(.6 + .15*var(--deep,0))) calc((330px - 60px*var(--deep,0))*var(--k,1)),rgba(3,2,7,.9) calc((1100px - 200px*var(--deep,0))*var(--k,1)))}
 body.phone #dusk{display:none}
 #night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
- background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc(80px - 30px*var(--deep,0)),rgba(3,2,7,calc(.6 + .3*var(--deep,0))) calc(330px - 130px*var(--deep,0)),rgba(3,2,7,calc(.93 + .065*var(--deep,0))) calc(1100px - 400px*var(--deep,0)))}
+ background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc(80px - 30px*var(--deep,0)),rgba(3,2,7,calc(.6 + .15*var(--deep,0))) calc(330px - 60px*var(--deep,0)),rgba(3,2,7,.9) calc(1100px - 200px*var(--deep,0)))}
 '''
 # Per-guide darkness curves (light level -> layer opacity). A guide without one keeps the straight line from 5.
 # deep: below this light level the spotlight tightens and the dark goes near-black (black metal).
 MOOD_CURVES = {
-    'rock': dict(night=[[0, 1], [1, .96], [2, .9], [3, .8], [4, .68], [5, .54], [6, .38], [7, .2], [8, .05], [8.5, 0], [10, 0]],
+    'rock': dict(night=[[0, .9], [1, .88], [2, .84], [3, .77], [4, .68], [5, .54], [6, .38], [7, .2], [8, .05], [8.5, 0], [10, 0]],
                  sky=[[0, 0], [8, 0], [8.6, .25], [9.2, .6], [10, 1]], deep=1.6),
 }
 
@@ -261,7 +261,7 @@ function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;co
   dusk.style.setProperty('--px',p.left+'px');dusk.style.setProperty('--py',p.top+'px');dusk.style.setProperty('--k',k);
   dusk.style.clipPath=`path(evenodd,'M0 0H${W}V${H}H0Z M${p.left} ${p.top}H${p.right}V${p.bottom}H${p.left}Z')`}
 addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
-function mood(){const i=hov!=null?hov:PIN;if(i===moodI)return;moodI=i;
+function mood(){const i=window.FX_OFF?null:(hov!=null?hov:PIN);if(i===moodI)return;moodI=i;
   if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
   const L=D[i][2],C=window.MOOD_CURVE,m=(L-5)/5,lerp=t=>{for(let j=1;j<t.length;j++)if(L<=t[j][0]){const[a,x]=t[j-1],[b,y]=t[j];return x+(y-x)*(L-a)/(b-a)}return t[t.length-1][1]};
   const sk=C?lerp(C.sky):Math.max(0,m),nt=C?lerp(C.night):Math.max(0,-m),dp=C?Math.max(0,Math.min(1,(C.deep-L)/C.deep)):0;
@@ -312,11 +312,14 @@ ERA_CSS = '''
 .vw{display:flex;border:1px solid #34343A;border-radius:18px;overflow:hidden;flex-shrink:0}
 #site .vw button,.ctl .vw button{background:none;border:0;color:#9A988F;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
 #site .vw button[aria-pressed=true],.ctl .vw button[aria-pressed=true]{background:#E3FF4A;color:#0E0E10}
-.fam{display:flex;align-items:center;gap:6px;border:1px solid #34343A;border-radius:18px;padding:0 12px;min-height:34px;flex-shrink:0;margin-left:10px;color:#9A988F;font:600 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.opts{display:flex;align-items:center;border:1px solid #34343A;border-radius:18px;min-height:34px;flex-shrink:0;margin-left:10px}
+.opts .fx{border-left:1px solid #34343A}
+.fam{display:flex;align-items:center;gap:6px;padding:0 12px;align-self:stretch;color:#9A988F;font:600 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .fam input{accent-color:#E3FF4A;width:15px;height:15px;margin:0;cursor:pointer}
 .ctl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:flex;gap:8px;transition:opacity .2s}
 .ctl>*{background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-.ctl .fam{margin:0;min-height:38px;font-size:13px}
+.ctl{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px)}
+.ctl .opts{margin:0;min-height:38px}.ctl .fam{font-size:13px}
 body.sheet>.ctl{opacity:0;pointer-events:none}
 .ctl .vw button{padding:8px 14px;font-size:14px}
 .vw .vl{color:#77756E;font:600 12px 'Space Grotesk',system-ui,sans-serif;padding:0 4px 0 12px;align-self:center}
@@ -378,11 +381,14 @@ function apply(){
   setTimeout(()=>{placePanel();moodI=-1;mood()},750);if(window.MLAY)MLAY()}
 const vw=document.createElement('div');vw.className='vw';vw.setAttribute('role','group');vw.setAttribute('aria-label','Across the bottom');
 vw.innerHTML='<button type="button" data-v="tempo">Tempo</button><button type="button" data-v="era">Era</button>';
-const famw=document.createElement('label');famw.className='fam';famw.innerHTML='<input type="checkbox"> Whole family tree';
+const famw=document.createElement('div');famw.className='opts';famw.innerHTML='<label class="fam"><input type="checkbox"> Whole family tree</label><label class="fam fx"><input type="checkbox" checked> Light effects</label>';
+// Light effects: the page brightening and darkening with each genre; off keeps the page plain
+const fxBox=famw.querySelector('.fx input');try{fxBox.checked=localStorage.getItem('fx')!=='0'}catch(e){}window.FX_OFF=!fxBox.checked;
+fxBox.addEventListener('change',()=>{window.FX_OFF=!fxBox.checked;try{localStorage.setItem('fx',fxBox.checked?'1':'0')}catch(e){}moodI=-1;mood()});
 // on phones both controls float together at the bottom, side by side
 const ctl=document.createElement('div');ctl.className='ctl';
 // unticked: a genre's parents and children; ticked: every ancestor and descendant, fading with distance
-const famBox=famw.querySelector('input');try{famBox.checked=window.FAM_ALL=localStorage.getItem('tree')==='1'}catch(e){}
+const famBox=famw.querySelector('.fam input');try{famBox.checked=window.FAM_ALL=localStorage.getItem('tree')==='1'}catch(e){}
 famBox.addEventListener('change',()=>{window.FAM_ALL=famBox.checked;try{localStorage.setItem('tree',famBox.checked?'1':'0')}catch(e){}paint();if(window.MLAY)MLAY()});
 const home=()=>{if(PHQ.matches){if(vw.parentNode!==ctl){ctl.append(vw,famw);document.body.append(ctl)}}else if(vw.parentNode!==$('site')){const t=$('site').querySelector('.tabs').nextSibling;$('site').insertBefore(vw,t);$('site').insertBefore(famw,t);ctl.remove()}};
 function set(v,first){era=v==='era';try{localStorage.setItem('axis',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
