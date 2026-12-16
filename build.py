@@ -137,27 +137,40 @@ const REC=%s;let REAL=false;try{const q=/[?&]rec=([01])/.exec(location.search);i
 const footEl=[...document.querySelectorAll('div,p')].find(e=>!e.children.length&&e.textContent.trim()==='Loops are generated, not real records.'),footT=footEl&&footEl.textContent;
 function recFoot(){if(footEl)footEl.textContent=REAL?'Real records: 30-second previews from Deezer.':footT}recFoot();
 window.isReal=()=>REAL;window.setReal=v=>{REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
-const _rs=start;start=function(i){if(REAL&&REC[D[i][0]]){stop();return}_rs(i)};
-const _rp=paint;paint=function(){_rp();if(!REAL||cur==null)return;const r=REC[D[cur][0]],pb=$('pb');
-  const w=document.createElement('div');w.className='rec';const k=document.createElement('div');k.className='rk';k.textContent='Real record';w.append(k);
-  if(!r){const n=document.createElement('div');n.className='rn';n.textContent='No pick yet, so this one plays the generated loop.';w.append(n);pb.append(w);return}
-  $('pk').textContent='Real record';
-  const t=document.createElement('div');t.className='rt';t.textContent=r.a+' – '+r.t+' ('+r.y+')';w.append(t);
-  // a click or tap on the dot holds the card: that click is the go-ahead, so the player loads and starts at once.
-  // A hover only shows a play button (browsers block sound without a click, and a player per hover is heavy).
-  const player=()=>{const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
-    f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
-    f.setAttribute('frameborder','0');f.width='100%%';f.height='152';return f};
-  if(PIN===cur){w.append(player());pb.append(w);return}
-  const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';w.append(b);
-  b.addEventListener('click',e=>{e.stopPropagation();b.replaceWith(player());try{placePanel()}catch(x){}});
-  pb.append(w)};
+// The record lives in its own box under the card text, which paint() leaves alone while the same genre is showing,
+// so the player is not torn down and reloaded on every mouse movement.
+const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb').after(RH);let recT=null;
+function recClear(){clearTimeout(recT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true}
+const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
+// moving onto empty page space lets go of a record that was only hovered, as it does for the loops
+document.addEventListener('mouseover',e=>{if(REAL&&PIN==null&&RH.dataset.k&&!e.target.closest('#pts .g')&&!e.target.closest('#panel'))recClear()});
+const _rs=start;start=function(i){if(REAL&&REC[D[i][0]]){_rst();return}_rs(i)};
+const player=r=>{const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
+  f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
+  f.setAttribute('frameborder','0');f.width='100%%';f.height='152';return f};
+const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
+  // Chrome lets a page start sound by itself once the visitor has clicked or tapped anywhere on it
+  const name=D[cur][0],r=REC[name],held=PIN===cur,live=held||!navigator.userActivation||navigator.userActivation.hasBeenActive,k=name+(held?'|held':live?'':'|wait');
+  if(r)$('pk').textContent='Now playing';
+  if(RH.dataset.k===k||(RH.dataset.k===name+'|held'&&!held))return;
+  if(RH.dataset.k===name&&held&&RH.querySelector('iframe'))return void(RH.dataset.k=k);
+  recClear();RH.hidden=false;RH.dataset.k=k;
+  const kk=document.createElement('div');kk.className='rk';kk.textContent=r&&(held||live)?'Now playing':'Real record';RH.append(kk);
+  if(!r){const n=document.createElement('div');n.className='rn';n.textContent='No pick yet, so this one plays the generated loop.';RH.append(n);return}
+  const t=document.createElement('div');t.className='rt';t.textContent=r.a+' – '+r.t+' ('+r.y+')';RH.append(t);
+  if(held){RH.append(player(r));return}
+  if(live){const ph=document.createElement('div');ph.className='rn';ph.textContent='Loading the record…';RH.append(ph);
+    recT=setTimeout(()=>{if(RH.dataset.k===k){ph.replaceWith(player(r));try{placePanel()}catch(x){}}},250);return}
+  const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';RH.append(b);
+  const n=document.createElement('div');n.className='rn';n.textContent='Click once anywhere and records will then play as you hover.';RH.append(n);
+  b.addEventListener('click',e=>{e.stopPropagation();b.replaceWith(player(r));n.remove();try{placePanel()}catch(x){}})};
 '''
 REC_UI = '''
 {const o=document.querySelector('.opts');if(o&&window.setReal){const l=document.createElement('label');l.className='fam rc';l.innerHTML='<input type="checkbox"> Real records';
 const c=l.querySelector('input');c.checked=window.isReal();c.addEventListener('change',()=>window.setReal(c.checked));o.append(l)}}
 '''
 REC_CSS = '''
+#panel .rec[hidden]{display:none}
 #panel .rec{margin-top:12px;padding-top:10px;border-top:1px solid #2E2E33}
 #panel .rec .rk{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E3FF4A}
 #panel .rec .rt{font-size:15px;line-height:1.35;margin:4px 0 8px;color:#F2F0EA}
