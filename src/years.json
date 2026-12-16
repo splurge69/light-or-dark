@@ -356,6 +356,51 @@
 "Postminimalism": 1985,
 "Modern classical": 2004
 },
+"electronic": {
+"Space age electronic": 1968,
+"Kosmische": 1971,
+"Motorik": 1972,
+"Berlin school": 1974,
+"Space disco": 1977,
+"Electropop": 1977,
+"EBM": 1981,
+"Italo disco": 1982,
+"Electro": 1982,
+"Ambient": 1978,
+"Kankyō ongaku": 1982,
+"New York garage": 1983,
+"Chicago house": 1984,
+"Detroit techno": 1985,
+"Deep house": 1986,
+"Chicago acid": 1987,
+"New beat": 1987,
+"Frankfurt trance": 1991,
+"Dark ambient": 1990,
+"Gabber": 1992,
+"Eurodance": 1992,
+"IDM": 1992,
+"Goa trance": 1994,
+"Minimal techno": 1994,
+"Glitch": 1994,
+"French touch": 1996,
+"Microhouse": 2000,
+"Baile funk": 2000,
+"Electroclash": 2001,
+"Berlin techno": 2005,
+"Synthwave": 2009,
+"Chillwave": 2009,
+"Footwork": 2010,
+"Brostep": 2010,
+"Witch house": 2010,
+"EDM": 2011,
+"Vaporwave": 2011,
+"Gqom": 2012,
+"Future bass": 2014,
+"Tropical house": 2014,
+"Deconstructed club": 2015,
+"Amapiano": 2016,
+"Hyperpop": 2019
+},
 "_gold": {
 "rock": [
 [
@@ -516,6 +561,23 @@
 1820,
 1909,
 "Romantic"
+]
+],
+"electronic": [
+[
+1977,
+1982,
+"Synth revolution"
+],
+[
+1984,
+1994,
+"House and techno"
+],
+[
+2009,
+2012,
+"Internet age"
 ]
 ]
 }

@@ -359,6 +359,45 @@ h1::first-line{color:#F3EBD8}
 #panel.tag #pb>:first-child{font-size:20px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    # Electronic: a synth front panel. Black, signal orange, monospace labels, hairline grid.
+    'electronic': dict(
+        font='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#0A0A0A', '#151518': '#111111', '#2E2E33': '#2A2A2A', '#232327': '#1C1C1C', '#9A988F': '#9C9C9C',
+              '#E3FF4A': '#FF5F1F'},
+        css="""
+html,body{background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 32px,#0A0A0A fixed}
+h1,#site .home{font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:-.03em}
+h1{margin:8px 0 14px;font-size:76px;line-height:.95;color:#F2F2F2}
+h1::first-line{color:#F2F2F2}
+.kick{display:table;color:#0A0A0A;background:#FF5F1F;padding:5px 10px;font-family:'IBM Plex Mono',monospace;letter-spacing:.18em;font-weight:700}
+.legend{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+#site{background:rgba(10,10,10,.96);border-bottom:1px solid #FF5F1F}
+#site .home{font-size:17px;color:#F2F2F2}
+#site a.on{box-shadow:inset 0 -2px 0 #FF5F1F}
+/* the card as a module: black panel, orange header strip, mono labels */
+#panel{border:1px solid #3A3A3A;border-radius:0;background:#0F0F0F;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:6px 6px 0 #FF5F1F}
+#panel .ph{background:#FF5F1F;padding:9px 12px 9px 16px;margin:0}
+#panel #pk{color:#0A0A0A!important;font-family:'IBM Plex Mono',monospace;font-weight:700!important;font-size:11px!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#D6D6D6!important;font-size:15px!important}
+#pb>div:first-child{font-family:'IBM Plex Mono',monospace!important;font-weight:700;font-size:30px!important;line-height:1.05!important;letter-spacing:-.02em;color:#F2F2F2!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#FF5F1F!important;font-family:'IBM Plex Mono',monospace;border:1px solid #FF5F1F;font-size:12px!important;padding:2px 8px;margin:0 0 6px!important}
+#pb>div{color:#D6D6D6!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid #2A2A2A;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#FF5F1F!important;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#F2F2F2;text-decoration-color:#FF5F1F;text-underline-offset:3px}
+#panel a.ar:hover{color:#FF5F1F}
+#panel a.sp{border-radius:0;background:#F2F2F2;color:#0A0A0A;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#FF5F1F}
+#panel .pin{color:#7A7A7A!important;font-size:12px!important}
+#panel .rec .rp{background:#FF5F1F;color:#0A0A0A}
+#panel .rec .rn{color:#9C9C9C}
+#panel .rec.box{border-top-color:#2A2A2A}
+#panel.tag{padding:0;box-shadow:4px 4px 0 #FF5F1F}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:3px solid #FF5F1F}
+#panel.tag #pb>:first-child{font-size:18px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -374,7 +413,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -405,4 +444,7 @@ HOME_CSS = """
 .t-classical{--bg:radial-gradient(ellipse 70% 80% at 50% -20%,rgba(212,178,106,.16),transparent 70%),#0B0F1A;--plot:#111727;--line:#2C3550;--axis:#2C3550;--acc:#D4B26A;border:1px solid rgba(212,178,106,.55);border-radius:2px}
 .t-classical h2{font-family:'Playfair Display',serif;font-weight:900;font-size:38px;color:#F3EBD8}
 .t-classical .go{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:16px;color:#D4B26A}
+.t-electronic{--bg:#0A0A0A;--plot:#111111;--line:#2A2A2A;--axis:#2A2A2A;--acc:#FF5F1F;border:1px solid #3A3A3A;border-radius:0;box-shadow:inset 0 4px 0 #FF5F1F}
+.t-electronic h2{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:34px;letter-spacing:-.03em;color:#F2F2F2}
+.t-electronic .go{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;color:#FF5F1F;text-transform:uppercase}
 """

@@ -3200,5 +3200,437 @@
         "Ludovico Einaudi"
       ]
     }
+  },
+  "electronic": {
+    "Space age electronic": {
+      "a": [
+        "Wendy Carlos",
+        "Perrey and Kingsley",
+        "Silver Apples",
+        "Beaver & Krause",
+        "Hot Butter",
+        "Tonto’s Expanding Head Band"
+      ]
+    },
+    "Kosmische": {
+      "a": [
+        "Cluster",
+        "Popol Vuh",
+        "Ash Ra Tempel",
+        "Harmonia",
+        "Klaus Schulze",
+        "Deuter"
+      ]
+    },
+    "Motorik": {
+      "a": [
+        "Neu!",
+        "La Düsseldorf",
+        "Harmonia",
+        "Michael Rother",
+        "Kraftwerk",
+        "Can"
+      ]
+    },
+    "Berlin school": {
+      "a": [
+        "Tangerine Dream",
+        "Klaus Schulze",
+        "Manuel Göttsching",
+        "Jean-Michel Jarre",
+        "Vangelis",
+        "Ashra"
+      ]
+    },
+    "Space disco": {
+      "a": [
+        "Giorgio Moroder",
+        "Cerrone",
+        "Space",
+        "Didier Marouani",
+        "Droids",
+        "Patrick Cowley"
+      ]
+    },
+    "Electropop": {
+      "a": [
+        "Kraftwerk",
+        "Yellow Magic Orchestra",
+        "Telex",
+        "Gary Numan",
+        "Ryuichi Sakamoto",
+        "Jean-Jacques Perrey"
+      ]
+    },
+    "EBM": {
+      "a": [
+        "Deutsch Amerikanische Freundschaft",
+        "Front 242",
+        "Nitzer Ebb",
+        "Liaisons Dangereuses",
+        "Die Krupps",
+        "Cabaret Voltaire"
+      ]
+    },
+    "Italo disco": {
+      "a": [
+        "Gazebo",
+        "Ryan Paris",
+        "Kano",
+        "Klein & M.B.O.",
+        "Doctor’s Cat",
+        "Savage"
+      ]
+    },
+    "Electro": {
+      "a": [
+        "Afrika Bambaataa & the Soulsonic Force",
+        "Cybotron",
+        "Egyptian Lover",
+        "Newcleus",
+        "Hashim",
+        "Mantronix"
+      ]
+    },
+    "Ambient": {
+      "a": [
+        "Brian Eno",
+        "Harold Budd",
+        "Laraaji",
+        "Jon Hassell",
+        "Suzanne Ciani",
+        "Pauline Oliveros"
+      ]
+    },
+    "Kankyō ongaku": {
+      "a": [
+        "Hiroshi Yoshimura",
+        "Midori Takada",
+        "Satoshi Ashikawa",
+        "Yoshio Ojima",
+        "Haruomi Hosono",
+        "Masahiro Sugaya"
+      ]
+    },
+    "New York garage": {
+      "a": [
+        "Larry Levan",
+        "Peech Boys",
+        "Ten City",
+        "Kerri Chandler",
+        "Masters at Work",
+        "Inner Life"
+      ]
+    },
+    "Chicago house": {
+      "a": [
+        "Frankie Knuckles",
+        "Marshall Jefferson",
+        "Jesse Saunders",
+        "Farley “Jackmaster” Funk",
+        "Steve “Silk” Hurley",
+        "Jamie Principle"
+      ]
+    },
+    "Detroit techno": {
+      "a": [
+        "Juan Atkins",
+        "Derrick May",
+        "Kevin Saunderson",
+        "Underground Resistance",
+        "Carl Craig",
+        "Jeff Mills"
+      ]
+    },
+    "Deep house": {
+      "a": [
+        "Larry Heard",
+        "Mr. Fingers",
+        "Kerri Chandler",
+        "Joe Smooth",
+        "Moodymann",
+        "Theo Parrish"
+      ]
+    },
+    "Chicago acid": {
+      "a": [
+        "Phuture",
+        "DJ Pierre",
+        "Armando",
+        "Adonis",
+        "Bam Bam",
+        "Sleezy D"
+      ]
+    },
+    "New beat": {
+      "a": [
+        "A Split-Second",
+        "Lords of Acid",
+        "Confetti’s",
+        "Amnesia",
+        "Tragic Error",
+        "Bassline Boy"
+      ]
+    },
+    "Frankfurt trance": {
+      "a": [
+        "Sven Väth",
+        "Jam & Spoon",
+        "Age of Love",
+        "Paul van Dyk",
+        "Robert Miles",
+        "Energy 52"
+      ]
+    },
+    "Dark ambient": {
+      "a": [
+        "Lustmord",
+        "Thomas Köner",
+        "Biosphere",
+        "Raison d’être",
+        "Deathprod",
+        "Mika Vainio"
+      ]
+    },
+    "Gabber": {
+      "a": [
+        "Rotterdam Termination Source",
+        "Euromasters",
+        "Neophyte",
+        "Paul Elstak",
+        "Human Resource",
+        "The Prophet"
+      ]
+    },
+    "Eurodance": {
+      "a": [
+        "2 Unlimited",
+        "Snap!",
+        "Culture Beat",
+        "Haddaway",
+        "Corona",
+        "Dr. Alban"
+      ]
+    },
+    "IDM": {
+      "a": [
+        "Aphex Twin",
+        "Autechre",
+        "Boards of Canada",
+        "Squarepusher",
+        "μ-Ziq",
+        "Plaid"
+      ]
+    },
+    "Goa trance": {
+      "a": [
+        "Astral Projection",
+        "Hallucinogen",
+        "Juno Reactor",
+        "Infected Mushroom",
+        "Goa Gil",
+        "Shpongle"
+      ]
+    },
+    "Minimal techno": {
+      "a": [
+        "Robert Hood",
+        "Plastikman",
+        "Richie Hawtin",
+        "Wolfgang Voigt",
+        "Daniel Bell",
+        "Ricardo Villalobos"
+      ]
+    },
+    "Glitch": {
+      "a": [
+        "Oval",
+        "Ryoji Ikeda",
+        "Alva Noto",
+        "Fennesz",
+        "Pole",
+        "Microstoria"
+      ]
+    },
+    "French touch": {
+      "a": [
+        "Daft Punk",
+        "Stardust",
+        "Cassius",
+        "Modjo",
+        "Bob Sinclar",
+        "Alan Braxe"
+      ]
+    },
+    "Microhouse": {
+      "a": [
+        "Akufen",
+        "Isolée",
+        "Luomo",
+        "Matthew Herbert",
+        "Michael Mayer",
+        "Ricardo Villalobos"
+      ]
+    },
+    "Baile funk": {
+      "a": [
+        "DJ Marlboro",
+        "Tati Quebra Barraco",
+        "MC Bin Laden",
+        "Furacão 2000",
+        "Bonde do Tigrão",
+        "Anitta"
+      ]
+    },
+    "Electroclash": {
+      "a": [
+        "Fischerspooner",
+        "Miss Kittin & The Hacker",
+        "Peaches",
+        "Felix da Housecat",
+        "Ladytron",
+        "Tiga"
+      ]
+    },
+    "Berlin techno": {
+      "a": [
+        "Ben Klock",
+        "Marcel Dettmann",
+        "Len Faki",
+        "Function",
+        "Paula Temple",
+        "Blawan"
+      ]
+    },
+    "Synthwave": {
+      "a": [
+        "Kavinsky",
+        "College",
+        "Perturbator",
+        "Carpenter Brut",
+        "The Midnight",
+        "Mitch Murder"
+      ]
+    },
+    "Chillwave": {
+      "a": [
+        "Washed Out",
+        "Toro y Moi",
+        "Neon Indian",
+        "Com Truise",
+        "Small Black",
+        "Memory Tapes"
+      ]
+    },
+    "Footwork": {
+      "a": [
+        "DJ Rashad",
+        "RP Boo",
+        "DJ Spinn",
+        "Traxman",
+        "DJ Nate",
+        "Jlin"
+      ]
+    },
+    "Brostep": {
+      "a": [
+        "Skrillex",
+        "Excision",
+        "Zomboy",
+        "Knife Party",
+        "Datsik",
+        "Virtual Riot"
+      ]
+    },
+    "Witch house": {
+      "a": [
+        "Salem",
+        "oOoOO",
+        "White Ring",
+        "Holy Other",
+        "Balam Acab",
+        "Crystal Castles"
+      ]
+    },
+    "EDM": {
+      "a": [
+        "Swedish House Mafia",
+        "Avicii",
+        "Martin Garrix",
+        "David Guetta",
+        "Hardwell",
+        "Calvin Harris"
+      ]
+    },
+    "Vaporwave": {
+      "a": [
+        "Macintosh Plus",
+        "Saint Pepsi",
+        "Blank Banshee",
+        "Chuck Person",
+        "HKE",
+        "2814"
+      ]
+    },
+    "Gqom": {
+      "a": [
+        "DJ Lag",
+        "Distruction Boyz",
+        "Babes Wodumo",
+        "Rudeboyz",
+        "Citizen Boy",
+        "Griffit Vigo"
+      ]
+    },
+    "Future bass": {
+      "a": [
+        "Flume",
+        "San Holo",
+        "Illenium",
+        "Louis the Child",
+        "Marshmello",
+        "Porter Robinson"
+      ]
+    },
+    "Tropical house": {
+      "a": [
+        "Kygo",
+        "Thomas Jack",
+        "Felix Jaehn",
+        "Robin Schulz",
+        "Lost Frequencies",
+        "Sam Feldt"
+      ]
+    },
+    "Deconstructed club": {
+      "a": [
+        "Arca",
+        "Lotic",
+        "Amnesia Scanner",
+        "Rabit",
+        "Elysia Crampton",
+        "SOPHIE"
+      ]
+    },
+    "Amapiano": {
+      "a": [
+        "Kabza De Small",
+        "DJ Maphorisa",
+        "Focalistic",
+        "Uncle Waffles",
+        "Major League DJz",
+        "Tyla"
+      ]
+    },
+    "Hyperpop": {
+      "a": [
+        "100 gecs",
+        "SOPHIE",
+        "A. G. Cook",
+        "Charli XCX",
+        "Dorian Electra",
+        "umru"
+      ]
+    }
   }
 }
