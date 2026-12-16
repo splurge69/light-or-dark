@@ -168,14 +168,12 @@ body.era #pts .rg{display:none}
 @media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}
 
 #panel .rec[hidden]{display:none}
-#panel .rec{margin-top:12px;padding-top:10px;border-top:1px solid #302B45}
-#panel .rec .rk{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E3FF4A}
-#panel .rec .rt{font-size:15px;line-height:1.35;margin:4px 0 8px;color:#F2F0EA}
-#panel .rec .rn{font-size:13px;color:#A19DB5;margin-top:4px}
-#panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#E3FF4A;color:#0A0912;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#panel .rec{position:relative;margin-top:10px;padding-top:9px;border-top:1px dashed #3A3355}
+#panel .rec .rk{font-family:'Unbounded','Space Grotesk',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#E3FF4A;margin-bottom:3px}
+#panel .rec .rt{font-size:14px;line-height:1.4;margin:0;color:#E9E6F5}
+#panel .rec .rn,#panel .rec .rv{font-size:12px;color:#A19DB5;margin-top:4px}
+#panel .rec .rp{margin-top:8px;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#E3FF4A;color:#0A0912;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
 #panel .rec iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:0;bottom:0}
-#panel .rec{position:relative}
-#panel .rec .rv{font-size:12px;color:#A19DB5;margin-top:2px}
 @media(max-width:440px){.ctl .opts{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}.ctl .fam{padding:0 7px;font-size:12px;gap:4px}}
 
 html,body{background:radial-gradient(ellipse 60% 45% at 88% 0%,rgba(150,70,255,.20),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(0,210,255,.10),transparent 70%),#0A0912 fixed}
@@ -639,7 +637,7 @@ function recFoot(){if(footEl)footEl.textContent=REAL?'Real records: 30-second pr
 window.isReal=()=>REAL;window.setReal=v=>{REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
 // The record lives in its own box under the card text, which paint() leaves alone while the same genre is showing,
 // so the player is not torn down and reloaded on every mouse movement.
-const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb').after(RH);let recT=null;
+const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb').after(RH);{const cs=getComputedStyle($('pb'));RH.style.marginLeft=cs.paddingLeft;RH.style.marginRight=cs.paddingRight}let recT=null;
 function recClear(){clearTimeout(recT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true}
 const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
 // moving onto empty page space lets go of a record that was only hovered, as it does for the loops
