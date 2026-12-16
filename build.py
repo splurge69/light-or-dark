@@ -11,7 +11,10 @@ PAGES = [
     ('hiphop', 'Hip hop', 'From Memphis rap to Miami bass: old school to drill.'),
     ('soul', 'Soul, funk and disco', 'From doo-wop to neo-soul: Motown, P-Funk, Studio 54 and Northern soul.'),
     ('jazz', 'Jazz', 'From ragtime to the London scene: 55 styles, from swing and bebop to Blue Note, the avant-garde and fusion.'),
+    ('reggae', 'Reggae', 'From mento and ska to roots, dub, lovers rock and dancehall, in Jamaica and Britain. Real records only.'),
 ]
+# guides that play only real records: no generated loops, no switch, no Sound button
+REC_ONLY = {'reggae'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -136,7 +139,8 @@ REC_JS = '''
 const REC=%s;let REAL=false;try{const q=/[?&]rec=([01])/.exec(location.search);if(q)localStorage.setItem('rec',q[1]);REAL=localStorage.getItem('rec')==='1'}catch(e){}
 const footEl=[...document.querySelectorAll('div,p')].find(e=>!e.children.length&&e.textContent.trim()==='Loops are generated, not real records.'),footT=footEl&&footEl.textContent;
 function recFoot(){if(footEl)footEl.textContent=REAL?'Real records: 30-second previews from Deezer.':footT}recFoot();
-window.isReal=()=>REAL;window.setReal=v=>{REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
+if(window.REC_ONLY)REAL=true;
+window.isReal=()=>REAL;window.setReal=v=>{if(window.REC_ONLY)return;REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
 // The record lives in its own box under the card text, which paint() leaves alone while the same genre is showing,
 // so the player is not torn down and reloaded on every mouse movement.
 const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb').after(RH);{const cs=getComputedStyle($('pb'));RH.style.marginLeft=cs.paddingLeft;RH.style.marginRight=cs.paddingRight}let recT=null;
@@ -148,7 +152,7 @@ function recClear(){$('pk').parentNode.classList.remove('hasrec');clearTimeout(r
 const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
 // moving onto empty page space lets go of a record that was only hovered, as it does for the loops
 document.addEventListener('mouseover',e=>{if(REAL&&PIN==null&&RH.dataset.k&&!e.target.closest('#pts .g')&&!e.target.closest('#panel'))recClear()});
-const _rs=start;start=function(i){const L=REC[D[i][0]];if(REAL&&L&&L.length){_rst();return}_rs(i)};
+const _rs=start;start=function(i){const L=REC[D[i][0]];if(window.REC_ONLY||(REAL&&L&&L.length)){_rst();return}_rs(i)};
 const player=r=>{clearTimeout(advT);advT=setTimeout(recNext,31500);const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
   f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
   f.setAttribute('frameborder','0');f.width='100%%';f.height='152';return f};
@@ -575,11 +579,13 @@ def build_page(name, title):
     if tree:
         missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
         assert not missing, (name, 'no year for', missing)
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC else '') + src[i:]
-    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + '</style>', 1)
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.REC_ONLY=1;\n' if name in REC_ONLY else '') + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC and name not in REC_ONLY else '') + src[i:]
+    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + ('#snd{display:none!important}' if name in REC_ONLY else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
+    if name in REC_ONLY:
+        src = src.replace('Tap a genre to hear its loop', 'Tap a genre to hear real records')
     src = theme(name, src)
     out = ROOT / name / 'index.html'
     out.parent.mkdir(exist_ok=True)
@@ -596,7 +602,7 @@ def home(data):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, and jazz.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, and jazz: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, jazz and reggae.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, jazz and reggae: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -632,7 +638,7 @@ summary:hover{{color:#F2F0EA}}
 <div class="brand">{MARK}<h1>Light or dark?</h1></div>
 <p class="lede">Every subgenre plotted by how light or dark it feels. Open a chart to hear a short loop for each one, see where it came from and what it led to.</p>
 <div class="cards">{cards}</div>
-<p class="foot">Loops are generated, not real records. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae guide plays. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>
 '''
 

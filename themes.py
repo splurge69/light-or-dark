@@ -238,6 +238,47 @@ h1::first-line{color:#F4F6F8}
 #panel.tag #pb>:first-child{font-size:24px!important}
 #panel.tag #pb>:nth-child(2){font-size:11px!important;margin-top:4px!important}
 """),
+    # Reggae: a hand-painted dancehall poster. Warm black, sign-writer gold, sound-system red, block letters.
+    'reggae': dict(
+        font='https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#0D0B08', '#151518': '#17130D', '#2E2E33': '#3A3226', '#232327': '#241F17', '#9A988F': '#A89F8C',
+              '#E3FF4A': '#FFC72C'},
+        css="""
+html,body{background:radial-gradient(ellipse 60% 50% at 100% 0%,rgba(255,90,78,.10),transparent 70%),radial-gradient(ellipse 50% 45% at 0% 100%,rgba(61,190,92,.09),transparent 70%),#0D0B08 fixed}
+h1,#site .home{font-family:'Bungee',sans-serif;font-weight:400;text-transform:uppercase}
+h1{display:inline-block;margin:8px 0 14px;font-size:84px;line-height:.92;color:#FFC72C;text-shadow:4px 4px 0 #FF5A4E,8px 8px 0 #0D0B08,9px 9px 0 #3DBE5C}
+h1::first-line{color:#FFC72C}
+.kick{display:table;background:#FF5A4E;color:#0D0B08;padding:6px 12px;letter-spacing:.2em;font-weight:700}
+.legend{font-family:'Bungee',sans-serif;font-size:14px;letter-spacing:.02em}
+#site{background:rgba(13,11,8,.96);border-bottom:0;box-shadow:0 3px 0 #3DBE5C,0 6px 0 #FFC72C,0 9px 0 #FF5A4E}
+#site .home{font-size:19px;color:#FFC72C}
+#site a.on{box-shadow:inset 0 -3px 0 #FFC72C}
+/* the card as a dancehall poster: gold board, red banner, block-letter title */
+#panel{border:3px solid #0D0B08;border-radius:0;background:#FFC72C;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:7px 7px 0 #FF5A4E,10px 10px 0 #0D0B08}
+#panel .ph{background:#FF5A4E;padding:9px 12px 9px 16px;margin:0;border-bottom:3px solid #0D0B08}
+#panel #pk{color:#0D0B08!important;font-family:'Bungee',sans-serif;font-weight:400!important;font-size:14px!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#1C1710!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Bungee',sans-serif!important;font-weight:400;font-size:34px!important;line-height:1!important;text-transform:uppercase;color:#0D0B08!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;background:#0D0B08;color:#FFC72C!important;font-family:'Bungee',sans-serif;font-size:13px!important;letter-spacing:.04em;padding:3px 10px;margin:0 0 6px!important}
+#pb>div{color:#1C1710!important;font-size:15px!important;line-height:1.42!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:2px dashed rgba(13,11,8,.35);padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#B3261E!important;font-family:'Bungee',sans-serif;font-size:12px;letter-spacing:.04em;margin-right:4px}
+#panel a.ar{color:#0D0B08;font-weight:700;text-decoration-color:#FF5A4E;text-decoration-thickness:2px;text-underline-offset:3px}
+#panel a.ar:hover{background:#0D0B08;color:#FFC72C}
+#panel a.sp{border-radius:0;background:#0D0B08;color:#FFC72C;font-family:'Bungee',sans-serif;font-size:13px;letter-spacing:.02em;padding:9px 14px;box-shadow:4px 4px 0 #3DBE5C}
+#panel a.sp svg{color:#1DB954}
+#panel a.sp:hover{background:#3DBE5C;color:#0D0B08}
+#panel a.sp:hover svg{color:#0D0B08}
+#panel .pin{color:#5A4A2E!important;font-size:12px!important}
+#panel .rec .rp{background:#0D0B08;color:#FFC72C}
+#panel .rec .rn{color:#4A3D27}
+#panel .rec.box{border-top-color:rgba(13,11,8,.35)}
+#panel.tag{padding:0;box-shadow:5px 5px 0 #FF5A4E}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:6px solid #FF5A4E}
+#panel.tag #pb>:first-child{font-size:20px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -253,7 +294,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -275,4 +316,7 @@ HOME_CSS = """
 .t-jazz{--bg:linear-gradient(90deg,#3D8BFF 0 10px,transparent 10px),#0C0E12;--plot:#13171E;--line:#2A3340;--axis:#2A3340;--acc:#3D8BFF;border:0;border-radius:0;padding-left:34px}
 .t-jazz h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:46px;letter-spacing:-.01em;color:#F4F6F8}
 .t-jazz .go{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.t-reggae{--bg:radial-gradient(ellipse 60% 70% at 100% 0%,rgba(255,90,78,.16),transparent 70%),#0D0B08;--plot:#17130D;--line:#3A3226;--axis:#3A3226;--acc:#FFC72C;border:0;border-radius:0;box-shadow:inset 0 5px 0 #3DBE5C,inset 0 10px 0 #FFC72C,inset 0 15px 0 #FF5A4E;padding-top:36px}
+.t-reggae h2{font-family:'Bungee',sans-serif;font-weight:400;font-size:38px;color:#FFC72C;text-shadow:3px 3px 0 #FF5A4E}
+.t-reggae .go{font-family:'Bungee',sans-serif;font-size:15px}
 """

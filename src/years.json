@@ -241,6 +241,38 @@
 "Broken beat": 1998,
 "Lo-fi jazz": 2015
 },
+"reggae": {
+"Mento": 1951,
+"Jamaican R&B": 1959,
+"Nyabinghi": 1959,
+"Ska": 1961,
+"Bluebeat": 1960,
+"Rocksteady": 1966,
+"Early reggae": 1968,
+"Skinhead reggae": 1969,
+"Deejay": 1970,
+"Roots reggae": 1972,
+"Dub": 1973,
+"Rockers": 1975,
+"Lovers rock": 1975,
+"UK roots": 1976,
+"Punky reggae": 1977,
+"Dub poetry": 1978,
+"Early dancehall": 1979,
+"African reggae": 1982,
+"UK fast chat": 1983,
+"Digital dancehall": 1985,
+"UK steppers": 1985,
+"Reggae en español": 1987,
+"Ragga": 1990,
+"Reggae fusion": 1992,
+"Conscious dancehall": 1993,
+"Dub techno": 1993,
+"Bashment": 1999,
+"Reggaeton": 2004,
+"Reggae revival": 2012,
+"Modern dancehall": 2010
+},
 "_gold": {
 "rock": [
 [
@@ -345,6 +377,23 @@
 2013,
 2020,
 "London"
+]
+],
+"reggae": [
+[
+1961,
+1968,
+"Ska to rocksteady"
+],
+[
+1972,
+1979,
+"Roots and dub"
+],
+[
+1985,
+1993,
+"Digital era"
 ]
 ]
 }

@@ -2104,5 +2104,307 @@
         "Philanthrope"
       ]
     }
+  },
+  "reggae": {
+    "Mento": {
+      "a": [
+        "Lord Flea",
+        "Count Lasher",
+        "The Jolly Boys",
+        "Stanley Beckford",
+        "Harold Richardson",
+        "Count Owen"
+      ]
+    },
+    "Jamaican R&B": {
+      "a": [
+        "Theophilus Beckford",
+        "Laurel Aitken",
+        "Owen Gray",
+        "Derrick Morgan",
+        "Clue J & His Blues Blasters",
+        "Higgs & Wilson"
+      ]
+    },
+    "Nyabinghi": {
+      "a": [
+        "Count Ossie",
+        "The Mystic Revelation of Rastafari",
+        "Ras Michael & the Sons of Negus",
+        "The Folkes Brothers",
+        "Bongo Herman",
+        "Rasta Ites"
+      ]
+    },
+    "Ska": {
+      "a": [
+        "The Skatalites",
+        "Prince Buster",
+        "Toots & the Maytals",
+        "Don Drummond",
+        "Millie Small",
+        "Jackie Mittoo"
+      ]
+    },
+    "Bluebeat": {
+      "a": [
+        "Prince Buster",
+        "Laurel Aitken",
+        "The Folkes Brothers",
+        "Derrick Morgan",
+        "Owen Gray",
+        "Rico Rodriguez"
+      ]
+    },
+    "Rocksteady": {
+      "a": [
+        "Alton Ellis",
+        "The Paragons",
+        "The Heptones",
+        "Ken Boothe",
+        "Phyllis Dillon",
+        "Hopeton Lewis"
+      ]
+    },
+    "Early reggae": {
+      "a": [
+        "Toots & the Maytals",
+        "The Pioneers",
+        "Desmond Dekker",
+        "The Upsetters",
+        "Jimmy Cliff",
+        "Dave & Ansel Collins"
+      ]
+    },
+    "Skinhead reggae": {
+      "a": [
+        "Symarip",
+        "Harry J All Stars",
+        "The Upsetters",
+        "Desmond Dekker",
+        "The Pioneers",
+        "The Maytals"
+      ]
+    },
+    "Deejay": {
+      "a": [
+        "U-Roy",
+        "I-Roy",
+        "Big Youth",
+        "Dennis Alcapone",
+        "Dillinger",
+        "Prince Far I"
+      ]
+    },
+    "Roots reggae": {
+      "a": [
+        "Bob Marley & the Wailers",
+        "Burning Spear",
+        "Culture",
+        "The Abyssinians",
+        "Peter Tosh",
+        "Israel Vibration"
+      ]
+    },
+    "Dub": {
+      "a": [
+        "King Tubby",
+        "Lee “Scratch” Perry",
+        "Augustus Pablo",
+        "Scientist",
+        "Errol Thompson",
+        "Prince Jammy"
+      ]
+    },
+    "Rockers": {
+      "a": [
+        "Sly & Robbie",
+        "The Revolutionaries",
+        "The Mighty Diamonds",
+        "Jacob Miller",
+        "Black Uhuru",
+        "Johnny Clarke"
+      ]
+    },
+    "Lovers rock": {
+      "a": [
+        "Janet Kay",
+        "Louisa Mark",
+        "Carroll Thompson",
+        "Dennis Bovell",
+        "Brown Sugar",
+        "Victor Romero Evans"
+      ]
+    },
+    "UK roots": {
+      "a": [
+        "Steel Pulse",
+        "Aswad",
+        "Misty in Roots",
+        "Matumbi",
+        "Black Slate",
+        "Reggae Regular"
+      ]
+    },
+    "Punky reggae": {
+      "a": [
+        "The Clash",
+        "The Ruts",
+        "The Slits",
+        "Bob Marley & the Wailers",
+        "Basement 5",
+        "The Police"
+      ]
+    },
+    "Dub poetry": {
+      "a": [
+        "Linton Kwesi Johnson",
+        "Mutabaruka",
+        "Oku Onuora",
+        "Benjamin Zephaniah",
+        "Jean Binta Breeze",
+        "Michael Smith"
+      ]
+    },
+    "Early dancehall": {
+      "a": [
+        "Yellowman",
+        "Barrington Levy",
+        "Eek-A-Mouse",
+        "Sugar Minott",
+        "General Echo",
+        "Gregory Isaacs"
+      ]
+    },
+    "African reggae": {
+      "a": [
+        "Alpha Blondy",
+        "Lucky Dube",
+        "Majek Fashek",
+        "Tiken Jah Fakoly",
+        "Sonny Okosuns",
+        "Ismaël Isaac"
+      ]
+    },
+    "UK fast chat": {
+      "a": [
+        "Smiley Culture",
+        "Tippa Irie",
+        "Papa Levi",
+        "Asher Senator",
+        "Macka B",
+        "Phillip Papa Levi"
+      ]
+    },
+    "Digital dancehall": {
+      "a": [
+        "Wayne Smith",
+        "King Jammy",
+        "Tenor Saw",
+        "Cocoa Tea",
+        "Admiral Bailey",
+        "Pinchers"
+      ]
+    },
+    "UK steppers": {
+      "a": [
+        "Jah Shaka",
+        "Mad Professor",
+        "Iration Steppas",
+        "Zion Train",
+        "Alpha & Omega",
+        "The Disciples"
+      ]
+    },
+    "Reggae en español": {
+      "a": [
+        "El General",
+        "Nando Boom",
+        "Renato",
+        "Chicho Man",
+        "Super Nandy",
+        "Vico C"
+      ]
+    },
+    "Ragga": {
+      "a": [
+        "Shabba Ranks",
+        "Buju Banton",
+        "Ninjaman",
+        "Super Cat",
+        "Bounty Killer",
+        "Capleton"
+      ]
+    },
+    "Reggae fusion": {
+      "a": [
+        "Shaggy",
+        "Chaka Demus & Pliers",
+        "Maxi Priest",
+        "UB40",
+        "Diana King",
+        "Inner Circle"
+      ]
+    },
+    "Conscious dancehall": {
+      "a": [
+        "Garnett Silk",
+        "Luciano",
+        "Sizzla",
+        "Tony Rebel",
+        "Anthony B",
+        "Capleton"
+      ]
+    },
+    "Dub techno": {
+      "a": [
+        "Basic Channel",
+        "Rhythm & Sound",
+        "Maurizio",
+        "Deepchord",
+        "Monolake",
+        "Vladislav Delay"
+      ]
+    },
+    "Bashment": {
+      "a": [
+        "Sean Paul",
+        "Elephant Man",
+        "Beenie Man",
+        "Mr. Vegas",
+        "Lady Saw",
+        "Vybz Kartel"
+      ]
+    },
+    "Reggaeton": {
+      "a": [
+        "Daddy Yankee",
+        "Don Omar",
+        "Tego Calderón",
+        "Ivy Queen",
+        "Wisin & Yandel",
+        "Bad Bunny"
+      ]
+    },
+    "Reggae revival": {
+      "a": [
+        "Chronixx",
+        "Protoje",
+        "Koffee",
+        "Jah9",
+        "Kabaka Pyramid",
+        "Jesse Royal"
+      ]
+    },
+    "Modern dancehall": {
+      "a": [
+        "Popcaan",
+        "Vybz Kartel",
+        "Spice",
+        "Alkaline",
+        "Shenseea",
+        "Skillibeng"
+      ]
+    }
   }
 }
