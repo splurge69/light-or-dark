@@ -4024,5 +4024,427 @@
         "Grupo Frontera"
       ]
     }
+  },
+  "pop": {
+    "Tin Pan Alley": {
+      "a": [
+        "Irving Berlin",
+        "George Gershwin",
+        "Cole Porter",
+        "Jerome Kern",
+        "Al Jolson",
+        "Harry Von Tilzer"
+      ]
+    },
+    "Torch song": {
+      "a": [
+        "Billie Holiday",
+        "Judy Garland",
+        "Julie London",
+        "Peggy Lee",
+        "Libby Holman",
+        "Dinah Washington"
+      ]
+    },
+    "Traditional pop": {
+      "a": [
+        "Frank Sinatra",
+        "Bing Crosby",
+        "Doris Day",
+        "Nat King Cole",
+        "Perry Como",
+        "Rosemary Clooney"
+      ]
+    },
+    "Teen idol": {
+      "a": [
+        "Paul Anka",
+        "Ricky Nelson",
+        "Bobby Darin",
+        "Connie Francis",
+        "Frankie Avalon",
+        "Brenda Lee"
+      ]
+    },
+    "Brill Building": {
+      "a": [
+        "Carole King",
+        "Neil Sedaka",
+        "Gene Pitney",
+        "Little Eva",
+        "The Drifters",
+        "Bobby Vee"
+      ]
+    },
+    "Girl groups": {
+      "a": [
+        "The Ronettes",
+        "The Shirelles",
+        "The Crystals",
+        "The Shangri-Las",
+        "The Chiffons",
+        "Martha and the Vandellas"
+      ]
+    },
+    "Wall of Sound": {
+      "a": [
+        "The Ronettes",
+        "Ike & Tina Turner",
+        "The Righteous Brothers",
+        "The Crystals",
+        "Darlene Love",
+        "The Walker Brothers"
+      ]
+    },
+    "Easy listening": {
+      "a": [
+        "Dionne Warwick",
+        "Burt Bacharach",
+        "Dusty Springfield",
+        "The Carpenters",
+        "Andy Williams",
+        "Herb Alpert"
+      ]
+    },
+    "Sunshine pop": {
+      "a": [
+        "The Mamas & the Papas",
+        "The Association",
+        "The Turtles",
+        "The 5th Dimension",
+        "The Free Design",
+        "Harpers Bizarre"
+      ]
+    },
+    "Baroque pop": {
+      "a": [
+        "The Beach Boys",
+        "The Left Banke",
+        "Scott Walker",
+        "Love",
+        "Nico",
+        "The Zombies"
+      ]
+    },
+    "Bubblegum": {
+      "a": [
+        "The Archies",
+        "1910 Fruitgum Company",
+        "Ohio Express",
+        "The Monkees",
+        "The Osmonds",
+        "The Partridge Family"
+      ]
+    },
+    "Chanson": {
+      "a": [
+        "Édith Piaf",
+        "Jacques Brel",
+        "Charles Aznavour",
+        "Barbara",
+        "Serge Gainsbourg",
+        "Juliette Gréco"
+      ]
+    },
+    "Filmi": {
+      "a": [
+        "Lata Mangeshkar",
+        "Mohammed Rafi",
+        "Asha Bhosle",
+        "Kishore Kumar",
+        "R. D. Burman",
+        "A. R. Rahman"
+      ]
+    },
+    "Canzone italiana": {
+      "a": [
+        "Domenico Modugno",
+        "Mina",
+        "Adriano Celentano",
+        "Rita Pavone",
+        "Lucio Battisti",
+        "Patty Pravo"
+      ]
+    },
+    "Yé-yé": {
+      "a": [
+        "France Gall",
+        "Françoise Hardy",
+        "Sylvie Vartan",
+        "Jacques Dutronc",
+        "Sheila",
+        "Chantal Goya"
+      ]
+    },
+    "Schlager": {
+      "a": [
+        "Udo Jürgens",
+        "Roy Black",
+        "Heino",
+        "Helene Fischer",
+        "Roland Kaiser",
+        "Andrea Berg"
+      ]
+    },
+    "Europop": {
+      "a": [
+        "ABBA",
+        "Boney M.",
+        "Baccara",
+        "Brotherhood of Man",
+        "Bucks Fizz",
+        "Modern Talking"
+      ]
+    },
+    "City pop": {
+      "a": [
+        "Tatsuro Yamashita",
+        "Mariya Takeuchi",
+        "Anri",
+        "Taeko Ohnuki",
+        "Miki Matsubara",
+        "Toshiki Kadomatsu"
+      ]
+    },
+    "Mandopop": {
+      "a": [
+        "Teresa Teng",
+        "Faye Wong",
+        "Jay Chou",
+        "Jacky Cheung",
+        "A-Mei",
+        "Leslie Cheung"
+      ]
+    },
+    "Synth-pop": {
+      "a": [
+        "The Human League",
+        "Depeche Mode",
+        "Pet Shop Boys",
+        "Soft Cell",
+        "Yazoo",
+        "Eurythmics"
+      ]
+    },
+    "Japanese idol pop": {
+      "a": [
+        "Seiko Matsuda",
+        "Akina Nakamori",
+        "Kyōko Koizumi",
+        "Momoe Yamaguchi",
+        "Onyanko Club",
+        "Morning Musume"
+      ]
+    },
+    "Dance-pop": {
+      "a": [
+        "Madonna",
+        "Janet Jackson",
+        "Whitney Houston",
+        "Paula Abdul",
+        "Cyndi Lauper",
+        "Kylie Minogue"
+      ]
+    },
+    "Freestyle": {
+      "a": [
+        "Lisa Lisa and Cult Jam",
+        "Exposé",
+        "Stevie B",
+        "Cover Girls",
+        "TKA",
+        "Debbie Deb"
+      ]
+    },
+    "Sophisti-pop": {
+      "a": [
+        "Sade",
+        "Prefab Sprout",
+        "Everything but the Girl",
+        "The Style Council",
+        "Swing Out Sister",
+        "The Blue Nile"
+      ]
+    },
+    "Big ballad": {
+      "a": [
+        "Whitney Houston",
+        "Celine Dion",
+        "Mariah Carey",
+        "Bonnie Tyler",
+        "Lionel Richie",
+        "Bryan Adams"
+      ]
+    },
+    "Indie pop": {
+      "a": [
+        "The Pastels",
+        "Belle and Sebastian",
+        "Camera Obscura",
+        "The Field Mice",
+        "Talulah Gosh",
+        "The Shop Assistants"
+      ]
+    },
+    "Hit Factory pop": {
+      "a": [
+        "Kylie Minogue",
+        "Rick Astley",
+        "Bananarama",
+        "Jason Donovan",
+        "Sinitta",
+        "Dead or Alive"
+      ]
+    },
+    "Boy bands": {
+      "a": [
+        "New Kids on the Block",
+        "Take That",
+        "Backstreet Boys",
+        "*NSYNC",
+        "Westlife",
+        "One Direction"
+      ]
+    },
+    "J-pop": {
+      "a": [
+        "Utada Hikaru",
+        "Mr. Children",
+        "Ayumi Hamasaki",
+        "Namie Amuro",
+        "Spitz",
+        "Kenshi Yonezu"
+      ]
+    },
+    "Shibuya-kei": {
+      "a": [
+        "Pizzicato Five",
+        "Flipper’s Guitar",
+        "Cornelius",
+        "Kahimi Karie",
+        "Fantastic Plastic Machine",
+        "Takako Minekawa"
+      ]
+    },
+    "Girl power": {
+      "a": [
+        "Spice Girls",
+        "All Saints",
+        "Destiny’s Child",
+        "Sugababes",
+        "Girls Aloud",
+        "Little Mix"
+      ]
+    },
+    "K-pop": {
+      "a": [
+        "BTS",
+        "BLACKPINK",
+        "BIGBANG",
+        "Girls’ Generation",
+        "TWICE",
+        "NewJeans"
+      ]
+    },
+    "Bubblegum dance": {
+      "a": [
+        "Aqua",
+        "Vengaboys",
+        "Smile.dk",
+        "Toy-Box",
+        "Daze",
+        "Cartoons"
+      ]
+    },
+    "Teen pop": {
+      "a": [
+        "Britney Spears",
+        "Christina Aguilera",
+        "Jessica Simpson",
+        "Miley Cyrus",
+        "Hilary Duff",
+        "Ariana Grande"
+      ]
+    },
+    "Scandipop": {
+      "a": [
+        "Robyn",
+        "Lykke Li",
+        "Annie",
+        "Sigrid",
+        "Tove Lo",
+        "Röyksopp"
+      ]
+    },
+    "Retro soul pop": {
+      "a": [
+        "Amy Winehouse",
+        "Adele",
+        "Duffy",
+        "Paloma Faith",
+        "Sam Smith",
+        "Lana Del Rey"
+      ]
+    },
+    "Club pop": {
+      "a": [
+        "Lady Gaga",
+        "Kesha",
+        "Katy Perry",
+        "Rihanna",
+        "Britney Spears",
+        "LMFAO"
+      ]
+    },
+    "Vocaloid": {
+      "a": [
+        "Hatsune Miku",
+        "Supercell",
+        "Kenshi Yonezu",
+        "Kikuo",
+        "DECO*27",
+        "Ado"
+      ]
+    },
+    "Sad girl pop": {
+      "a": [
+        "Lana Del Rey",
+        "Lorde",
+        "Halsey",
+        "Mitski",
+        "Phoebe Bridgers",
+        "Olivia Rodrigo"
+      ]
+    },
+    "Bedroom pop": {
+      "a": [
+        "Clairo",
+        "Rex Orange County",
+        "girl in red",
+        "Cuco",
+        "Beabadoobee",
+        "Steve Lacy"
+      ]
+    },
+    "Dark pop": {
+      "a": [
+        "Billie Eilish",
+        "Finneas",
+        "Lorde",
+        "Halsey",
+        "Banks",
+        "Melanie Martinez"
+      ]
+    },
+    "Disco-pop revival": {
+      "a": [
+        "Dua Lipa",
+        "The Weeknd",
+        "Doja Cat",
+        "Jessie Ware",
+        "Kylie Minogue",
+        "Harry Styles"
+      ]
+    }
   }
 }

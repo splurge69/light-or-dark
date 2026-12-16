@@ -442,6 +442,50 @@
 "Urbano pop": 2017,
 "Corridos tumbados": 2019
 },
+"pop": {
+"Tin Pan Alley": 1905,
+"Torch song": 1930,
+"Traditional pop": 1945,
+"Teen idol": 1958,
+"Brill Building": 1961,
+"Girl groups": 1961,
+"Wall of Sound": 1963,
+"Easy listening": 1963,
+"Sunshine pop": 1966,
+"Baroque pop": 1966,
+"Bubblegum": 1968,
+"Chanson": 1935,
+"Filmi": 1950,
+"Canzone italiana": 1958,
+"Yé-yé": 1963,
+"Schlager": 1968,
+"Europop": 1974,
+"City pop": 1978,
+"Mandopop": 1978,
+"Synth-pop": 1980,
+"Japanese idol pop": 1980,
+"Dance-pop": 1983,
+"Freestyle": 1984,
+"Sophisti-pop": 1984,
+"Big ballad": 1985,
+"Indie pop": 1986,
+"Hit Factory pop": 1987,
+"Boy bands": 1989,
+"J-pop": 1992,
+"Shibuya-kei": 1993,
+"Girl power": 1996,
+"K-pop": 1996,
+"Bubblegum dance": 1997,
+"Teen pop": 1998,
+"Scandipop": 2005,
+"Retro soul pop": 2006,
+"Club pop": 2008,
+"Vocaloid": 2008,
+"Sad girl pop": 2012,
+"Bedroom pop": 2017,
+"Dark pop": 2019,
+"Disco-pop revival": 2020
+},
 "_gold": {
 "rock": [
 [
@@ -641,6 +685,23 @@
 2004,
 2017,
 "Reggaeton"
+]
+],
+"pop": [
+[
+1961,
+1966,
+"Brill Building"
+],
+[
+1983,
+1989,
+"MTV"
+],
+[
+1997,
+2001,
+"Teen pop boom"
 ]
 ]
 }

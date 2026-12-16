@@ -435,6 +435,43 @@ h1{margin:8px 0 14px;font-size:84px;line-height:.92;color:#FFC93C;text-shadow:4p
 #panel.tag #pb>:first-child{font-size:20px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    # Pop: a teen-magazine pull-out. Deep violet, bubblegum pink and sky blue, round friendly type.
+    'pop': dict(
+        font='https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#170F2B', '#151518': '#1E1537', '#2E2E33': '#3A2D5C', '#232327': '#2A1F47', '#9A988F': '#ACA2C9',
+              '#E3FF4A': '#FF77C8'},
+        css="""
+html,body{background:radial-gradient(circle at 90% 0%,rgba(255,119,200,.18),transparent 45%),radial-gradient(circle at 0% 90%,rgba(92,200,255,.14),transparent 45%),#170F2B fixed}
+h1,#site .home{font-family:'Fredoka',sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{margin:8px 0 14px;font-size:84px;line-height:.92;color:#FFE3F1;-webkit-text-stroke:2px #FF77C8;text-shadow:5px 5px 0 #5CC8FF}
+.kick{display:table;color:#170F2B;background:#FF77C8;padding:5px 12px;border-radius:999px;letter-spacing:.14em;font-weight:700}
+.legend{font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600}
+#site{background:rgba(23,15,43,.95);border-bottom:3px solid #FF77C8}
+#site .home{font-size:21px;color:#FFE3F1;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #FF77C8}
+#panel{border:3px solid #FF77C8;border-radius:22px;background:#FFF2F8;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:6px 6px 0 #5CC8FF}
+#panel .ph{background:#FF77C8;padding:9px 12px 9px 16px;margin:0}
+#panel #pk{color:#170F2B!important;font-weight:700!important;font-size:11px!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#3B2C55!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Fredoka',sans-serif!important;font-weight:700;font-size:34px!important;line-height:1!important;color:#C2187A!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#170F2B!important;background:#BDE9FF;border-radius:999px;font-weight:700;font-size:12px!important;padding:3px 10px;margin:0 0 6px!important}
+#pb>div{color:#3B2C55!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:2px dashed #F5C2DD;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#C2187A!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#170F2B;text-decoration-color:#FF77C8;text-underline-offset:3px}
+#panel a.ar:hover{color:#C2187A}
+#panel a.sp{border-radius:999px;background:#170F2B;color:#FFF2F8;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#C2187A}
+#panel .pin{color:#8C7BA6!important;font-size:12px!important}
+#panel .rec .rp{background:#FF77C8;color:#170F2B}
+#panel .rec .rn{color:#6E5C8C}
+#panel .rec.box{border-top-color:#F5C2DD}
+#panel.tag{padding:0;box-shadow:4px 4px 0 #5CC8FF}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px}
+#panel.tag #pb>:first-child{font-size:20px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -450,7 +487,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -487,4 +524,7 @@ HOME_CSS = """
 .t-latin{--bg:#1A0B16;--plot:#220F1D;--line:#3D2236;--axis:#3D2236;--acc:#FF3D8B;border:0;box-shadow:inset 0 4px 0 #FF3D8B,inset 0 8px 0 #FFC93C}
 .t-latin h2{font-family:'Lilita One',sans-serif;font-weight:400;font-size:40px;color:#FFC93C;text-shadow:2px 2px 0 #FF3D8B}
 .t-latin .go{font-family:'Lilita One',sans-serif;font-size:16px;color:#00C2AE}
+.t-pop{--bg:#170F2B;--plot:#1E1537;--line:#3A2D5C;--axis:#3A2D5C;--acc:#FF77C8;border:3px solid #FF77C8;border-radius:22px}
+.t-pop h2{font-family:'Fredoka',sans-serif;font-weight:700;font-size:40px;color:#FFE3F1;text-shadow:3px 3px 0 #5CC8FF}
+.t-pop .go{font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;color:#FF77C8}
 """

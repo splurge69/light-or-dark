@@ -16,9 +16,10 @@ PAGES = [
     ('classical', 'Classical', 'From Gregorian chant to modern classical: Baroque, Romantic, minimalism and more, laid out by year. Real recordings only.'),
     ('electronic', 'Electronic', 'Electronic music worldwide: Kraftwerk to Chicago house, Detroit techno, trance, ambient, EDM, amapiano and hyperpop. Real records only.'),
     ('latin', 'Latin', 'Latin American music: son, mambo and salsa to samba, bossa nova, tango, cumbia, reggaeton and corridos tumbados. Real records only.'),
+    ('pop', 'Pop', 'Pop worldwide: Tin Pan Alley and girl groups to ABBA, Madonna, boy bands, Britney, K-pop, J-pop and Billie Eilish. Real records only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin'}
+REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -62,7 +63,8 @@ def label(p, t):
 GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic']),
           ('Rock and roots', 'Roots', ['rock', 'country']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae', 'latin']),
-          ('Concert hall', 'Concert', ['jazz', 'classical'])]
+          ('Concert hall', 'Concert', ['jazz', 'classical']),
+          ('Pop', 'Pop', ['pop'])]
 NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
 const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
 gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
@@ -78,6 +80,9 @@ def nav(current):
         on = current in ps
         items = ''.join(f'<a href="../{p}/"{" class=on" if p == current else ""}>{html.escape(names[p])}</a>' for p in ps)
         cur = f'<span class="cur">{html.escape(names[current])}</span>' if on else ''
+        if len(ps) == 1:
+            out += f'<a class="solo{" on" if on else ""}" href="../{ps[0]}/">{html.escape(full)}</a>'
+            continue
         out += (f'<div class="grp"><a class="gb{" on" if on else ""}" href="../{ps[0]}/" aria-haspopup="true" aria-expanded="false">'
                 f'<span class="lf">{html.escape(full)}</span><span class="ls">{html.escape(short)}</span>{cur}</a><div class="gm">{items}</div></div>')
     return f'''<nav id="site"><a class="home" href="../" aria-label="Light or dark? Home">{MARK}<span>Light or dark?</span></a><div class="tabs">{out}</div></nav>''' + NAV_JS
@@ -110,6 +115,7 @@ NAV_CSS = '''
 #site .grp.open .gm{display:flex}
 @media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
 @media(max-width:1180px){#site .gb .cur{display:none}}
+@media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
 @media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
 #site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
 #panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
@@ -642,7 +648,7 @@ def home(data):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, classical, electronic and Latin.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, classical, electronic and Latin: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, classical, electronic, Latin and pop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, classical, electronic, Latin and pop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -678,7 +684,7 @@ summary:hover{{color:#F2F0EA}}
 <div class="brand">{MARK}<h1>Light or dark?</h1></div>
 <p class="lede">Every subgenre plotted by how light or dark it feels. Open a chart to hear a short loop for each one, see where it came from and what it led to.</p>
 <div class="cards">{cards}</div>
-<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country, classical, electronic and Latin guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country, classical, electronic, Latin and pop guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>
 '''
 
