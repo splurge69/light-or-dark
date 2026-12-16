@@ -129,6 +129,41 @@ start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
   .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
 '''
 
+# Real records (dance guide first): a switch that swaps the generated loop for a 30-second preview of a real record,
+# played in Deezer's own widget (their terms allow audio only through it). ?rec=1 turns it on; the choice is remembered.
+REC = json.loads((ROOT / 'src' / 'records.json').read_text())
+REC_JS = '''
+const REC=%s;let REAL=false;try{const q=/[?&]rec=([01])/.exec(location.search);if(q)localStorage.setItem('rec',q[1]);REAL=localStorage.getItem('rec')==='1'}catch(e){}
+const footEl=[...document.querySelectorAll('div,p')].find(e=>!e.children.length&&e.textContent.trim()==='Loops are generated, not real records.'),footT=footEl&&footEl.textContent;
+function recFoot(){if(footEl)footEl.textContent=REAL?'Real records: 30-second previews from Deezer.':footT}recFoot();
+window.isReal=()=>REAL;window.setReal=v=>{REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
+const _rs=start;start=function(i){if(REAL&&REC[D[i][0]]){stop();return}_rs(i)};
+const _rp=paint;paint=function(){_rp();if(!REAL||cur==null)return;const r=REC[D[cur][0]],pb=$('pb');
+  const w=document.createElement('div');w.className='rec';const k=document.createElement('div');k.className='rk';k.textContent='Real record';w.append(k);
+  if(!r){const n=document.createElement('div');n.className='rn';n.textContent='No pick yet, so this one plays the generated loop.';w.append(n);pb.append(w);return}
+  $('pk').textContent='Real record';
+  const t=document.createElement('div');t.className='rt';t.textContent=r.a+' – '+r.t+' ('+r.y+')';w.append(t);
+  const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';w.append(b);
+  b.addEventListener('click',e=>{e.stopPropagation();const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
+    f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=true&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
+    f.setAttribute('frameborder','0');f.width='100%%';f.height='152';b.replaceWith(f);try{placePanel()}catch(x){}});
+  pb.append(w)};
+'''
+REC_UI = '''
+{const o=document.querySelector('.opts');if(o&&window.setReal){const l=document.createElement('label');l.className='fam rc';l.innerHTML='<input type="checkbox"> Real records';
+const c=l.querySelector('input');c.checked=window.isReal();c.addEventListener('change',()=>window.setReal(c.checked));o.append(l)}}
+'''
+REC_CSS = '''
+#panel .rec{margin-top:12px;padding-top:10px;border-top:1px solid #2E2E33}
+#panel .rec .rk{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E3FF4A}
+#panel .rec .rt{font-size:15px;line-height:1.35;margin:4px 0 8px;color:#F2F0EA}
+#panel .rec .rn{font-size:13px;color:#9A988F;margin-top:4px}
+#panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#E3FF4A;color:#0E0E10;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#panel .rec iframe{display:block;border:0;border-radius:10px;margin-top:2px}
+@media(max-width:440px){.ctl .opts{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}.ctl .fam{padding:0 7px;font-size:12px;gap:4px}}
+'''
+
+
 # Mood: hovering (or holding) a light genre lifts the page towards daylight; a dark one dims everything
 # except a pool of light around the dot. Neutral (today's look) when nothing is hovered or held.
 # Phones: the chart turned on its side. Tempo runs down the page so you scroll through it, dark to light runs across,
@@ -506,8 +541,8 @@ def build_page(name, title):
     if tree:
         missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
         assert not missing, (name, 'no year for', missing)
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + PANEL_JS + MOBILE_JS + tree + src[i:]
-    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + '</style>', 1)
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC else '') + src[i:]
+    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
