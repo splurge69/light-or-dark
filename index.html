@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Light or dark?">
 <meta property="og:title" content="Light or dark? Field guides to music">
-<meta property="og:description" content="Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock and hip hop.">
+<meta property="og:description" content="Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, and soul, funk and disco.">
 <meta property="og:url" content="https://lightordark.co.uk/">
 <meta property="og:image" content="https://lightordark.co.uk/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -17,11 +17,11 @@
 <meta property="og:image:alt" content="Light or dark? Field guides to music: genres plotted by tempo against how light or dark they feel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Light or dark? Field guides to music">
-<meta name="twitter:description" content="Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock and hip hop.">
+<meta name="twitter:description" content="Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, and soul, funk and disco.">
 <meta name="twitter:image" content="https://lightordark.co.uk/og/home.png">
-<meta name="description" content="Interactive charts of UK dance music, rock and hip hop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, and soul, funk and disco: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}
 body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
@@ -31,7 +31,7 @@ main{max-width:1180px;margin:0 auto;padding:64px 28px 80px}
 .brand{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:12px 0}.brand .lg{width:clamp(56px,9vw,96px);height:auto;flex:none}
 h1{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.95;text-transform:uppercase}
 .lede{margin:0 0 48px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:760px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .card{border:1px solid #26262B;border-radius:14px;padding:24px;background:#111114}
 .head{display:flex;flex-direction:column;gap:20px;color:inherit;text-decoration:none}
 .head svg{width:100%;height:auto;display:block}
@@ -61,6 +61,8 @@ summary:hover{color:#F2F0EA}
 .t-hiphop{--bg:radial-gradient(ellipse 34% 28% at 8% 12%,rgba(255,143,77,.16),transparent 70%),radial-gradient(ellipse 30% 26% at 92% 6%,rgba(255,111,168,.14),transparent 70%),radial-gradient(ellipse 36% 30% at 85% 95%,rgba(79,216,196,.12),transparent 70%),radial-gradient(ellipse 30% 26% at 10% 92%,rgba(183,156,255,.12),transparent 70%),linear-gradient(#0B0A09 3px,transparent 3px) 0 0/120px 44px,linear-gradient(90deg,#0B0A09 3px,transparent 3px) 0 0/120px 88px,linear-gradient(90deg,#0B0A09 3px,transparent 3px) 60px 44px/120px 88px,linear-gradient(180deg,#25201B,#1A1714);--plot:#1E1B18;--line:#3E3832;--axis:#4E4033;--acc:#FFC531;border:3px solid #000;border-radius:4px;box-shadow:0 0 0 2px #FFC531,7px 7px 0 2px #000}
 .t-hiphop h2{font-family:'Sedgwick Ave Display',cursive;font-weight:400;font-size:44px;color:#F4F1EA;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000,5px 5px 0 #FFC531,6px 6px 0 #000;transform:rotate(-2deg)}
 .t-hiphop .go{font-family:'Permanent Marker',cursive;font-size:17px}
+.t-soul{--bg:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,120,40,.16),transparent 70%),#1A100C;--plot:#24160F;--line:#4A3122;--axis:#5A3B28;--acc:#FFB13B;border:0;border-radius:6px;box-shadow:0 -6px 0 #FFB13B,0 -12px 0 #F0702A,0 -18px 0 #D23C2A;margin-top:18px}
+.t-soul h2{font-family:'Shrikhand',cursive;font-weight:400;font-size:36px;text-transform:none;color:#FFF1DC;text-shadow:2px 2px 0 #F0702A,4px 4px 0 #D23C2A}
 .foot{color:#77756E;font-size:14px;margin-top:40px;line-height:1.5}
 @media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
@@ -75,6 +77,8 @@ summary:hover{color:#F2F0EA}
   <a class="head" href="rock/"><div><h2>Rock</h2><p>From doom metal to surf rock: rock and its children, worldwide.</p><span class="go">71 genres · open the chart →</span></div></a>
 </section><section class="card t-hiphop">
   <a class="head" href="hiphop/"><div><h2>Hip hop</h2><p>From Memphis rap to Miami bass: old school to drill.</p><span class="go">35 genres · open the chart →</span></div></a>
+</section><section class="card t-soul">
+  <a class="head" href="soul/"><div><h2>Soul, funk and disco</h2><p>From doo-wop to neo-soul: Motown, P-Funk, Studio 54 and Northern soul.</p><span class="go">32 genres · open the chart →</span></div></a>
 </section></div>
 <p class="foot">Loops are generated, not real records. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>

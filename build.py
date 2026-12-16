@@ -9,6 +9,7 @@ PAGES = [
     ('dance', 'UK dance', 'From acid house to the jungle revival: the story of British club music.'),
     ('rock', 'Rock', 'From doom metal to surf rock: rock and its children, worldwide.'),
     ('hiphop', 'Hip hop', 'From Memphis rap to Miami bass: old school to drill.'),
+    ('soul', 'Soul, funk and disco', 'From doo-wop to neo-soul: Motown, P-Funk, Studio 54 and Northern soul.'),
 ]
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
@@ -41,9 +42,17 @@ FAVICON = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect wi
 (ROOT / 'favicon.svg').write_text(FAVICON)
 
 
+# long guide names get a short nav label on narrow screens
+SHORT = {'soul': 'Soul'}
+
+
+def label(p, t):
+    return f'<span class="lf">{html.escape(t)}</span><span class="ls">{html.escape(SHORT[p])}</span>' if p in SHORT else html.escape(t)
+
+
 def nav(current):
     links = ''.join(
-        f'<a href="../{p}/"{" class=on" if p == current else ""}>{html.escape(t)}</a>' for p, t, _ in PAGES)
+        f'<a href="../{p}/"{" class=on" if p == current else ""}>{label(p, t)}</a>' for p, t, _ in PAGES)
     return f'''<nav id="site"><a class="home" href="../" aria-label="Light or dark? Home">{MARK}<span>Light or dark?</span></a><div class="tabs">{links}</div></nav>'''
 
 
@@ -55,6 +64,8 @@ NAV_CSS = '''
 @media(max-width:820px){#site .key{display:none}#site .key+.jump{margin-left:auto}}
 #site{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(14,14,16,.94);border-bottom:1px solid #26262B;backdrop-filter:blur(6px);font-family:'Space Grotesk',system-ui,sans-serif}
 #site a{color:#9A988F;text-decoration:none;font-weight:600;font-size:15px}
+#site a{white-space:nowrap}#site .ls{display:none}
+@media(max-width:960px){#site .lf{display:none}#site .ls{display:inline}}
 #site a:hover,#site a.on{color:#F2F0EA}
 #site a.on{box-shadow:inset 0 -2px 0 #E3FF4A;padding-bottom:4px}
 #site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#E3FF4A;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
@@ -506,7 +517,7 @@ def home(data):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock and hip hop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock and hip hop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, and soul, funk and disco.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, and soul, funk and disco: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -518,7 +529,7 @@ main{{max-width:1180px;margin:0 auto;padding:64px 28px 80px}}
 .brand{{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:12px 0}}.brand .lg{{width:clamp(56px,9vw,96px);height:auto;flex:none}}
 h1{{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.95;text-transform:uppercase}}
 .lede{{margin:0 0 48px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:760px}}
-.cards{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}}
+.cards{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}}
 .card{{border:1px solid #26262B;border-radius:14px;padding:24px;background:#111114}}
 .head{{display:flex;flex-direction:column;gap:20px;color:inherit;text-decoration:none}}
 .head svg{{width:100%;height:auto;display:block}}

@@ -1230,5 +1230,327 @@
         "NSG"
       ]
     }
+  },
+  "soul": {
+    "Doo-wop": {
+      "a": [
+        "The Orioles",
+        "The Penguins",
+        "The Platters",
+        "Frankie Lymon & the Teenagers",
+        "The Drifters",
+        "The Flamingos"
+      ]
+    },
+    "Early soul": {
+      "a": [
+        "Ray Charles",
+        "Sam Cooke",
+        "James Brown",
+        "Jackie Wilson",
+        "Etta James",
+        "Solomon Burke"
+      ]
+    },
+    "Motown": {
+      "a": [
+        "The Supremes",
+        "Marvin Gaye",
+        "Stevie Wonder",
+        "The Temptations",
+        "Smokey Robinson & the Miracles",
+        "Martha and the Vandellas"
+      ]
+    },
+    "Southern soul": {
+      "a": [
+        "Otis Redding",
+        "Booker T. & the M.G.’s",
+        "Sam & Dave",
+        "Wilson Pickett",
+        "Aretha Franklin",
+        "Percy Sledge"
+      ]
+    },
+    "Chicago soul": {
+      "a": [
+        "The Impressions",
+        "Curtis Mayfield",
+        "Jerry Butler",
+        "Gene Chandler",
+        "Major Lance",
+        "The Chi-Lites"
+      ]
+    },
+    "Northern soul": {
+      "a": [
+        "Frank Wilson",
+        "Gloria Jones",
+        "Dobie Gray",
+        "Edwin Starr",
+        "R. Dean Taylor",
+        "The Tams"
+      ]
+    },
+    "Philly soul": {
+      "a": [
+        "The O’Jays",
+        "Harold Melvin & the Blue Notes",
+        "MFSB",
+        "The Three Degrees",
+        "The Stylistics",
+        "Teddy Pendergrass"
+      ]
+    },
+    "Quiet storm": {
+      "a": [
+        "Smokey Robinson",
+        "Luther Vandross",
+        "Anita Baker",
+        "Sade",
+        "Freddie Jackson",
+        "Teena Marie"
+      ]
+    },
+    "UK soul": {
+      "a": [
+        "Soul II Soul",
+        "Loose Ends",
+        "Omar",
+        "Mica Paris",
+        "Young Disciples",
+        "Lisa Stansfield"
+      ]
+    },
+    "Funk": {
+      "a": [
+        "James Brown",
+        "The Meters",
+        "Kool & the Gang",
+        "Tower of Power",
+        "Ohio Players",
+        "The Isley Brothers"
+      ]
+    },
+    "Psychedelic soul": {
+      "a": [
+        "Sly and the Family Stone",
+        "The Temptations",
+        "The Chambers Brothers",
+        "The Undisputed Truth",
+        "Rotary Connection",
+        "Edwin Starr"
+      ]
+    },
+    "P-Funk": {
+      "a": [
+        "Parliament",
+        "Funkadelic",
+        "George Clinton",
+        "Bootsy’s Rubber Band",
+        "Bernie Worrell",
+        "The Brides of Funkenstein"
+      ]
+    },
+    "Blaxploitation soul": {
+      "a": [
+        "Isaac Hayes",
+        "Curtis Mayfield",
+        "Bobby Womack",
+        "Willie Hutch",
+        "Roy Ayers",
+        "Marvin Gaye"
+      ]
+    },
+    "Jazz-funk": {
+      "a": [
+        "Herbie Hancock",
+        "Donald Byrd",
+        "The Crusaders",
+        "Lonnie Liston Smith",
+        "Grover Washington Jr.",
+        "Ronnie Laws"
+      ]
+    },
+    "Brit-funk": {
+      "a": [
+        "Light of the World",
+        "Linx",
+        "Level 42",
+        "Central Line",
+        "Freeez",
+        "Beggar & Co"
+      ]
+    },
+    "Go-go": {
+      "a": [
+        "Chuck Brown & the Soul Searchers",
+        "Trouble Funk",
+        "Experience Unlimited",
+        "Rare Essence",
+        "Junkyard Band",
+        "Little Benny & the Masters"
+      ]
+    },
+    "Minneapolis sound": {
+      "a": [
+        "Prince",
+        "The Time",
+        "Jimmy Jam & Terry Lewis",
+        "Sheila E.",
+        "Vanity 6",
+        "Alexander O’Neal"
+      ]
+    },
+    "Electro-funk": {
+      "a": [
+        "Zapp",
+        "Roger Troutman",
+        "The Gap Band",
+        "Mtume",
+        "Midnight Star",
+        "Cameo"
+      ]
+    },
+    "Rare groove": {
+      "a": [
+        "Lyn Collins",
+        "Maceo & the Macks",
+        "Bobby Byrd",
+        "Fred Wesley & the J.B.’s",
+        "Marva Whitney",
+        "The Fatback Band"
+      ]
+    },
+    "Acid jazz": {
+      "a": [
+        "Jamiroquai",
+        "The Brand New Heavies",
+        "Galliano",
+        "Incognito",
+        "The James Taylor Quartet",
+        "Corduroy"
+      ]
+    },
+    "Disco": {
+      "a": [
+        "Donna Summer",
+        "Chic",
+        "Gloria Gaynor",
+        "Sister Sledge",
+        "Bee Gees",
+        "The Trammps"
+      ]
+    },
+    "Eurodisco": {
+      "a": [
+        "Giorgio Moroder",
+        "Donna Summer",
+        "Cerrone",
+        "Boney M.",
+        "Silver Convention",
+        "Space"
+      ]
+    },
+    "Cosmic disco": {
+      "a": [
+        "Daniele Baldelli",
+        "Beppe Loda",
+        "Lindstrøm",
+        "Prins Thomas",
+        "Kraftwerk",
+        "Lexx"
+      ]
+    },
+    "Boogie": {
+      "a": [
+        "Kashif",
+        "Evelyn “Champagne” King",
+        "Change",
+        "Imagination",
+        "Shalamar",
+        "D Train"
+      ]
+    },
+    "Italo disco": {
+      "a": [
+        "Gazebo",
+        "Ryan Paris",
+        "Den Harrow",
+        "Baltimora",
+        "Savage",
+        "Kano"
+      ]
+    },
+    "Nu-disco": {
+      "a": [
+        "Todd Terje",
+        "Breakbot",
+        "Tensnake",
+        "Escort",
+        "Purple Disco Machine",
+        "Aeroplane"
+      ]
+    },
+    "Disco revival": {
+      "a": [
+        "Dua Lipa",
+        "Jessie Ware",
+        "Daft Punk",
+        "Kylie Minogue",
+        "Doja Cat",
+        "Silk Sonic"
+      ]
+    },
+    "New jack swing": {
+      "a": [
+        "Teddy Riley",
+        "Guy",
+        "Bobby Brown",
+        "Bell Biv DeVoe",
+        "Keith Sweat",
+        "Johnny Kemp"
+      ]
+    },
+    "90s R&B": {
+      "a": [
+        "Mary J. Blige",
+        "TLC",
+        "Aaliyah",
+        "Boyz II Men",
+        "Brandy",
+        "SWV"
+      ]
+    },
+    "Neo-soul": {
+      "a": [
+        "D’Angelo",
+        "Erykah Badu",
+        "Lauryn Hill",
+        "Jill Scott",
+        "Maxwell",
+        "Musiq Soulchild"
+      ]
+    },
+    "Modern funk": {
+      "a": [
+        "Dâm-Funk",
+        "Chromeo",
+        "Vulfpeck",
+        "Tuxedo",
+        "Anderson .Paak",
+        "Thundercat"
+      ]
+    },
+    "Alternative R&B": {
+      "a": [
+        "The Weeknd",
+        "Frank Ocean",
+        "SZA",
+        "Solange",
+        "FKA twigs",
+        "Miguel"
+      ]
+    }
   }
 }

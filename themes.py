@@ -160,6 +160,45 @@ body:not(.phone) #panel{transform:rotate(-.9deg)}
 #panel.tag #pb>:first-child{font-size:20px!important;transform:none}
 #panel.tag #pb>:nth-child(2){font-size:11px!important;margin-top:4px!important}
 """),
+    # Soul, funk and disco: a 70s soul LP sleeve. Warm brown, cream, sunset stripes, chunky Shrikhand script.
+    'soul': dict(
+        font='https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#1A100C', '#151518': '#24160F', '#2E2E33': '#4A3122', '#232327': '#33231A', '#9A988F': '#B5A18C',
+              '#E3FF4A': '#FFB13B'},
+        css="""
+html,body{background:repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,177,59,.035) 0 4deg,transparent 4deg 8deg),radial-gradient(ellipse 60% 45% at 50% 0%,rgba(255,120,40,.12),transparent 70%),#1A100C fixed}
+h1,#site .home{font-family:'Shrikhand',cursive;font-weight:400;text-transform:none}
+h1{display:inline-block;margin:8px 0 22px;font-size:92px;line-height:1;color:#FFF1DC;letter-spacing:.005em;transform:skewX(-4deg);
+ text-shadow:3px 3px 0 #FFB13B,6px 6px 0 #F0702A,9px 9px 0 #D23C2A,12px 12px 0 #7A2E12}
+.kick{color:#FFB13B;letter-spacing:.22em}
+.legend{font-weight:600}
+#site{background:rgba(22,13,9,.95);border-bottom:0;box-shadow:0 2px 0 #FFB13B,0 4px 0 #F0702A,0 6px 0 #D23C2A}
+#site .home{font-size:21px;color:#FFF1DC;text-shadow:2px 2px 0 #D23C2A}
+#site a.on{box-shadow:inset 0 -3px 0 #FFB13B}
+/* the card as an LP sleeve: cream board, sunset stripes across the top, script title, a gold price-sticker tempo */
+#panel{border:0;border-radius:6px;background:#FFF1DC;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:0 0 0 2px #7A2E12,6px 6px 0 #7A2E12}
+#panel .ph{padding:16px 12px 8px 16px;margin:0;background:linear-gradient(#FFB13B 0 6px,#F0702A 6px 12px,#D23C2A 12px 18px,#7A2E12 18px 24px,transparent 24px)}
+#panel #pk{color:#7A2E12!important;font-family:'Shrikhand',cursive;font-weight:400!important;font-size:17px!important;letter-spacing:.02em!important;text-transform:none!important;line-height:1;padding-top:12px}
+#snd{min-height:34px;margin-top:12px;border-radius:999px;border:2px solid #7A2E12;background:#7A2E12;color:#FFF1DC;font:700 13px 'Space Grotesk',sans-serif;padding:0 14px}
+#snd.on{background:#FFF1DC;color:#7A2E12}
+#pb{padding:4px 16px 0;color:#3A2418!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Shrikhand',cursive!important;font-weight:400;font-size:34px!important;line-height:1.05!important;color:#D23C2A!important;margin:2px 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;background:#FFB13B;color:#3A1A0C!important;font-weight:700;font-size:13px!important;letter-spacing:.04em;padding:3px 11px;border-radius:999px;box-shadow:2px 2px 0 #7A2E12;margin:0 0 6px!important}
+#pb>div{color:#3A2418!important;font-size:15px!important;line-height:1.42!important}
+#pb>div>span{color:#C2501E!important;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:4px}
+#panel a.ar{color:#3A1A0C;font-weight:700;text-decoration-color:#F0702A;text-decoration-thickness:2px;text-underline-offset:3px}
+#panel a.ar:hover{background:#FFB13B}
+#panel a.sp{border-radius:999px;background:#3A1A0C;color:#FFF1DC;font-weight:700;font-size:13.5px;padding:8px 15px;box-shadow:3px 3px 0 #F0702A}
+#panel a.sp svg{color:#1DB954}
+#panel a.sp:hover{background:#D23C2A}
+#panel a.sp:hover svg{color:#fff}
+#panel .pin{color:#8A7360!important;font-size:12px!important;border-top:1px solid #E5CFB0;padding-top:8px}
+#panel.tag{padding:0;box-shadow:0 0 0 2px #7A2E12,4px 4px 0 #7A2E12}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:6px solid #F0702A}
+#panel.tag #pb>:first-child{font-size:21px!important}
+#panel.tag #pb>:nth-child(2){font-size:11px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -175,7 +214,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -192,4 +231,6 @@ HOME_CSS = """
 .t-hiphop{--bg:""" + BRICK + """;--plot:#1E1B18;--line:#3E3832;--axis:#4E4033;--acc:#FFC531;border:3px solid #000;border-radius:4px;box-shadow:0 0 0 2px #FFC531,7px 7px 0 2px #000}
 .t-hiphop h2{font-family:'Sedgwick Ave Display',cursive;font-weight:400;font-size:44px;color:#F4F1EA;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000,5px 5px 0 #FFC531,6px 6px 0 #000;transform:rotate(-2deg)}
 .t-hiphop .go{font-family:'Permanent Marker',cursive;font-size:17px}
+.t-soul{--bg:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,120,40,.16),transparent 70%),#1A100C;--plot:#24160F;--line:#4A3122;--axis:#5A3B28;--acc:#FFB13B;border:0;border-radius:6px;box-shadow:0 -6px 0 #FFB13B,0 -12px 0 #F0702A,0 -18px 0 #D23C2A;margin-top:18px}
+.t-soul h2{font-family:'Shrikhand',cursive;font-weight:400;font-size:36px;text-transform:none;color:#FFF1DC;text-shadow:2px 2px 0 #F0702A,4px 4px 0 #D23C2A}
 """

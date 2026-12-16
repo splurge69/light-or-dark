@@ -150,6 +150,40 @@
 "Road rap": 2007,
 "Afroswing": 2016
 },
+"soul": {
+"Doo-wop": 1952,
+"Early soul": 1955,
+"Motown": 1961,
+"Southern soul": 1962,
+"Chicago soul": 1963,
+"Northern soul": 1970,
+"Philly soul": 1971,
+"Quiet storm": 1976,
+"UK soul": 1988,
+"Funk": 1967,
+"Psychedelic soul": 1968,
+"P-Funk": 1970,
+"Blaxploitation soul": 1971,
+"Jazz-funk": 1973,
+"Brit-funk": 1978,
+"Go-go": 1978,
+"Minneapolis sound": 1981,
+"Electro-funk": 1981,
+"Rare groove": 1985,
+"Acid jazz": 1987,
+"Disco": 1974,
+"Eurodisco": 1976,
+"Cosmic disco": 1979,
+"Boogie": 1980,
+"Italo disco": 1982,
+"Nu-disco": 2005,
+"Disco revival": 2020,
+"New jack swing": 1987,
+"90s R&B": 1992,
+"Neo-soul": 1995,
+"Modern funk": 2009,
+"Alternative R&B": 2011
+},
 "_gold": {
 "rock": [
 [
@@ -220,6 +254,23 @@
 2013,
 2020,
 "Trap and streaming era"
+]
+],
+"soul": [
+[
+1961,
+1967,
+"Hitsville and Stax"
+],
+[
+1974,
+1979,
+"Disco fever"
+],
+[
+1987,
+1995,
+"New jack to neo-soul"
 ]
 ]
 }
