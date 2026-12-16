@@ -1,220 +1,725 @@
 {
  "dance": {
-  "Hi-NRG": {
-   "dz": 124992706,
-   "a": "Hazell Dean",
-   "t": "Searchin' (I Gotta Find a Man)",
-   "y": 1984
-  },
-  "Acid house": {
-   "dz": 4331480702,
-   "a": "A Guy Called Gerald",
-   "t": "Voodoo Ray",
-   "y": 1988
-  },
-  "Balearic": {
-   "dz": 3375877781,
-   "a": "The Beloved",
-   "t": "The Sun Rising",
-   "y": 1989
-  },
-  "Bleep techno": {
-   "dz": 29389171,
-   "a": "LFO",
-   "t": "LFO",
-   "y": 1990
-  },
-  "Ambient house": {
-   "dz": 2157805,
-   "a": "The Orb",
-   "t": "Little Fluffy Clouds",
-   "y": 1990
-  },
-  "Trip hop": {
-   "dz": 3157624,
-   "a": "Massive Attack",
-   "t": "Unfinished Sympathy",
-   "y": 1991
-  },
-  "Hardcore ’92": {
-   "dz": 128973850,
-   "a": "The Prodigy",
-   "t": "Out of Space",
-   "y": 1992
-  },
-  "Darkcore": {
-   "dz": 2933616641,
-   "a": "Goldie (Rufige Kru)",
-   "t": "Terminator",
-   "y": 1992
-  },
-  "Progressive house": {
-   "dz": 870307,
-   "a": "Leftfield",
-   "t": "Song of Life",
-   "y": 1992
-  },
-  "Trance": {
-   "dz": 55073951,
-   "a": "Chicane",
-   "t": "Offshore",
-   "y": 1996
-  },
-  "UK techno": {
-   "dz": 3788177102,
-   "a": "Dave Clarke",
-   "t": "Red 2 (Wisdom to the Wise)",
-   "y": 1995
-  },
-  "Jungle": {
-   "dz": 4481741,
-   "a": "M-Beat feat. General Levy",
-   "t": "Incredible",
-   "y": 1994
-  },
-  "Free party tekno": {
-   "dz": 2234739977,
-   "a": "Spiral Tribe",
-   "t": "Forward the Revolution",
-   "y": 1992
-  },
-  "UK garage": {
-   "dz": 1023801182,
-   "a": "Tina Moore",
-   "t": "Never Gonna Let You Go (Kelly G mix)",
-   "y": 1997
-  },
-  "Happy hardcore": {
-   "dz": 3302159671,
-   "a": "Force & Styles",
-   "t": "Heart of Gold",
-   "y": 1996
-  },
-  "Big beat": {
-   "dz": 3801561892,
-   "a": "Fatboy Slim",
-   "t": "The Rockafeller Skank",
-   "y": 1998
-  },
-  "Hard house": {
-   "dz": 64017604,
-   "a": "Tony De Vit",
-   "t": "Burning Up",
-   "y": 1995
-  },
-  "Drum and bass": {
-   "dz": 2133889207,
-   "a": "Roni Size / Reprazent",
-   "t": "Brown Paper Bag",
-   "y": 1997
-  },
-  "Speed garage": {
-   "dz": 3808858922,
-   "a": "Double 99",
-   "t": "RIP Groove",
-   "y": 1997
-  },
-  "Jump-up": {
-   "dz": 3808803562,
-   "a": "Shimon & Andy C",
-   "t": "Bodyrock",
-   "y": 1999
-  },
-  "2-step": {
-   "dz": 2787097302,
-   "a": "Artful Dodger feat. Craig David",
-   "t": "Re-Rewind",
-   "y": 1999
-  },
-  "Neurofunk": {
-   "dz": 408267762,
-   "a": "Ed Rush & Optical",
-   "t": "Funktion",
-   "y": 1998
-  },
-  "Tech house": {
-   "dz": 997450742,
-   "a": "Eats Everything",
-   "t": "Heard That",
-   "y": 2011
-  },
-  "Broken beat": {
-   "dz": 4193905,
-   "a": "Bugz in the Attic",
-   "t": "Booty La La",
-   "y": 2006
-  },
-  "UK hardcore": {
-   "dz": 541457342,
-   "a": "Darren Styles",
-   "t": "Come Running",
-   "y": 2005
-  },
-  "Early dubstep": {
-   "dz": 3187288361,
-   "a": "Skream",
-   "t": "Midnight Request Line",
-   "y": 2005
-  },
-  "Grime": {
-   "dz": 128973816,
-   "a": "Wiley",
-   "t": "Wot Do U Call It?",
-   "y": 2004
-  },
-  "Bassline": {
-   "dz": 144388566,
-   "a": "T2 feat. Jodie Aysha",
-   "t": "Heartbroken",
-   "y": 2007
-  },
-  "Donk / bounce": {
-   "dz": 1584495,
-   "a": "The Blackout Crew",
-   "t": "Put a Donk on It",
-   "y": 2008
-  },
-  "UK funky": {
-   "dz": 10811240,
-   "a": "Crazy Cousinz feat. Kyla",
-   "t": "Do You Mind",
-   "y": 2008
-  },
-  "Future garage": {
-   "dz": 10733586,
-   "a": "Burial",
-   "t": "Archangel",
-   "y": 2007
-  },
-  "Tearout dubstep": {
-   "dz": 130257622,
-   "a": "Rusko",
-   "t": "Cockney Thug",
-   "y": 2007
-  },
-  "UK bass": {
-   "dz": 90840549,
-   "a": "Joy Orbison",
-   "t": "Hyph Mngo",
-   "y": 2009
-  },
-  "Halftime DnB": {
-   "dz": 2516293161,
-   "a": "Ivy Lab",
-   "t": "Sunday Crunk",
-   "y": 2014
-  },
-  "Deep house boom": {
-   "dz": 1247597782,
-   "a": "Duke Dumont",
-   "t": "Need U (100%)",
-   "y": 2013
-  },
-  "Jungle revival": {
-   "dz": 1926908957,
-   "a": "Nia Archives",
-   "t": "Baianá",
-   "y": 2022
-  }
+  "Hi-NRG": [
+   {
+    "dz": 124992706,
+    "a": "Hazell Dean",
+    "t": "Searchin' (I Gotta Find a Man)",
+    "y": 1984
+   },
+   {
+    "dz": 70847278,
+    "a": "Evelyn Thomas",
+    "t": "High Energy",
+    "y": 1984
+   },
+   {
+    "dz": 958021,
+    "a": "Dead or Alive",
+    "t": "You Spin Me Round",
+    "y": 1984
+   }
+  ],
+  "Acid house": [
+   {
+    "dz": 4331480702,
+    "a": "A Guy Called Gerald",
+    "t": "Voodoo Ray",
+    "y": 1988
+   },
+   {
+    "dz": 1476820812,
+    "a": "808 State",
+    "t": "Pacific State",
+    "y": 1989
+   },
+   {
+    "dz": 811951582,
+    "a": "D Mob",
+    "t": "We Call It Acieed",
+    "y": 1988
+   }
+  ],
+  "Balearic": [
+   {
+    "dz": 3375877781,
+    "a": "The Beloved",
+    "t": "The Sun Rising",
+    "y": 1989
+   },
+   {
+    "dz": 895661,
+    "a": "Primal Scream",
+    "t": "Loaded",
+    "y": 1990
+   },
+   {
+    "dz": 90866167,
+    "a": "A Man Called Adam",
+    "t": "Barefoot in the Head",
+    "y": 1990
+   }
+  ],
+  "Bleep techno": [
+   {
+    "dz": 29389171,
+    "a": "LFO",
+    "t": "LFO",
+    "y": 1990
+   },
+   {
+    "dz": 29374891,
+    "a": "Sweet Exorcist",
+    "t": "Testone",
+    "y": 1990
+   },
+   {
+    "dz": 29389211,
+    "a": "Nightmares on Wax",
+    "t": "Aftermath",
+    "y": 1990
+   }
+  ],
+  "Ambient house": [
+   {
+    "dz": 2157805,
+    "a": "The Orb",
+    "t": "Little Fluffy Clouds",
+    "y": 1990
+   },
+   {
+    "dz": 115462356,
+    "a": "The Future Sound of London",
+    "t": "Papua New Guinea",
+    "y": 1991
+   },
+   {
+    "dz": 111482358,
+    "a": "The Grid",
+    "t": "Floatation",
+    "y": 1990
+   }
+  ],
+  "Trip hop": [
+   {
+    "dz": 3157624,
+    "a": "Massive Attack",
+    "t": "Unfinished Sympathy",
+    "y": 1991
+   },
+   {
+    "dz": 982678,
+    "a": "Portishead",
+    "t": "Glory Box",
+    "y": 1994
+   },
+   {
+    "dz": 712526,
+    "a": "Morcheeba",
+    "t": "Trigger Hippie",
+    "y": 1996
+   }
+  ],
+  "Hardcore ’92": [
+   {
+    "dz": 128973850,
+    "a": "The Prodigy",
+    "t": "Out of Space",
+    "y": 1992
+   },
+   {
+    "dz": 104366936,
+    "a": "SL2",
+    "t": "On a Ragga Tip",
+    "y": 1992
+   },
+   {
+    "dz": 983618112,
+    "a": "Altern-8",
+    "t": "Activ-8",
+    "y": 1991
+   }
+  ],
+  "Darkcore": [
+   {
+    "dz": 2933616641,
+    "a": "Goldie (Rufige Kru)",
+    "t": "Terminator",
+    "y": 1992
+   },
+   {
+    "dz": 3782897352,
+    "a": "Origin Unknown",
+    "t": "Valley of the Shadows",
+    "y": 1993
+   },
+   {
+    "dz": 2373249955,
+    "a": "4hero",
+    "t": "Mr Kirk's Nightmare",
+    "y": 1990
+   }
+  ],
+  "Progressive house": [
+   {
+    "dz": 870307,
+    "a": "Leftfield",
+    "t": "Song of Life",
+    "y": 1992
+   },
+   {
+    "dz": 82265248,
+    "a": "Underworld",
+    "t": "Born Slippy",
+    "y": 1995
+   },
+   {
+    "dz": 995973,
+    "a": "Sasha",
+    "t": "Xpander",
+    "y": 1999
+   }
+  ],
+  "Trance": [
+   {
+    "dz": 55073951,
+    "a": "Chicane",
+    "t": "Offshore",
+    "y": 1996
+   },
+   {
+    "dz": 15641322,
+    "a": "Faithless",
+    "t": "Insomnia",
+    "y": 1995
+   },
+   {
+    "dz": 832107772,
+    "a": "Binary Finary",
+    "t": "1998",
+    "y": 1998
+   }
+  ],
+  "UK techno": [
+   {
+    "dz": 3788177102,
+    "a": "Dave Clarke",
+    "t": "Red 2 (Wisdom to the Wise)",
+    "y": 1995
+   },
+   {
+    "dz": 3749572,
+    "a": "Slam",
+    "t": "Positive Education",
+    "y": 1993
+   },
+   {
+    "dz": 73105677,
+    "a": "Luke Slater",
+    "t": "Love",
+    "y": 1999
+   }
+  ],
+  "Jungle": [
+   {
+    "dz": 4481741,
+    "a": "M-Beat feat. General Levy",
+    "t": "Incredible",
+    "y": 1994
+   },
+   {
+    "dz": 2206934357,
+    "a": "Remarc",
+    "t": "R.I.P.",
+    "y": 1994
+   },
+   {
+    "dz": 3763401682,
+    "a": "Congo Natty",
+    "t": "Code Red",
+    "y": 1994
+   }
+  ],
+  "Free party tekno": [
+   {
+    "dz": 2234739977,
+    "a": "Spiral Tribe",
+    "t": "Forward the Revolution",
+    "y": 1992
+   },
+   {
+    "dz": 2234740007,
+    "a": "Spiral Tribe",
+    "t": "World Traveller Adventurer"
+   }
+  ],
+  "UK garage": [
+   {
+    "dz": 1023801182,
+    "a": "Tina Moore",
+    "t": "Never Gonna Let You Go (Kelly G mix)",
+    "y": 1997
+   },
+   {
+    "dz": 109217960,
+    "a": "MJ Cole",
+    "t": "Sincere",
+    "y": 1998
+   },
+   {
+    "dz": 3703421432,
+    "a": "Tuff Jam",
+    "t": "Need Good Love",
+    "y": 1997
+   }
+  ],
+  "Happy hardcore": [
+   {
+    "dz": 3302159671,
+    "a": "Force & Styles",
+    "t": "Heart of Gold",
+    "y": 1996
+   },
+   {
+    "dz": 1377971412,
+    "a": "Hixxy",
+    "t": "Return to Toytown",
+    "y": 1996
+   },
+   {
+    "dz": 64964819,
+    "a": "Scott Brown",
+    "t": "Elysium Plus",
+    "y": 1997
+   }
+  ],
+  "Big beat": [
+   {
+    "dz": 3801561892,
+    "a": "Fatboy Slim",
+    "t": "The Rockafeller Skank",
+    "y": 1998
+   },
+   {
+    "dz": 3252242,
+    "a": "The Chemical Brothers",
+    "t": "Block Rockin' Beats",
+    "y": 1997
+   },
+   {
+    "dz": 510698742,
+    "a": "Propellerheads",
+    "t": "Spybreak!",
+    "y": 1997
+   }
+  ],
+  "Hard house": [
+   {
+    "dz": 64017604,
+    "a": "Tony De Vit",
+    "t": "Burning Up",
+    "y": 1995
+   },
+   {
+    "dz": 684603172,
+    "a": "Lisa Lashes",
+    "t": "Unbelievable",
+    "y": 2000
+   },
+   {
+    "dz": 1706770187,
+    "a": "BK",
+    "t": "Revolution",
+    "y": 2000
+   }
+  ],
+  "Drum and bass": [
+   {
+    "dz": 2133889207,
+    "a": "Roni Size / Reprazent",
+    "t": "Brown Paper Bag",
+    "y": 1997
+   },
+   {
+    "dz": 541148552,
+    "a": "Goldie",
+    "t": "Inner City Life",
+    "y": 1994
+   },
+   {
+    "dz": 4209149332,
+    "a": "Dillinja",
+    "t": "The Angels Fell",
+    "y": 1995
+   }
+  ],
+  "Speed garage": [
+   {
+    "dz": 3808858922,
+    "a": "Double 99",
+    "t": "RIP Groove",
+    "y": 1997
+   },
+   {
+    "dz": 77661131,
+    "a": "Dem 2",
+    "t": "Destiny",
+    "y": 1997
+   },
+   {
+    "dz": 387421961,
+    "a": "187 Lockdown",
+    "t": "Kung-Fu",
+    "y": 1998
+   }
+  ],
+  "Jump-up": [
+   {
+    "dz": 3808803562,
+    "a": "Shimon & Andy C",
+    "t": "Bodyrock",
+    "y": 1999
+   },
+   {
+    "dz": 23611291,
+    "a": "DJ Hazard",
+    "t": "Mr Happy",
+    "y": 2008
+   },
+   {
+    "dz": 3139956661,
+    "a": "DJ Zinc",
+    "t": "Super Sharp Shooter",
+    "y": 1996
+   }
+  ],
+  "2-step": [
+   {
+    "dz": 2787097302,
+    "a": "Artful Dodger feat. Craig David",
+    "t": "Re-Rewind",
+    "y": 1999
+   },
+   {
+    "dz": 143169092,
+    "a": "Craig David",
+    "t": "Fill Me In",
+    "y": 2000
+   },
+   {
+    "dz": 103655850,
+    "a": "Sweet Female Attitude",
+    "t": "Flowers",
+    "y": 2000
+   }
+  ],
+  "Neurofunk": [
+   {
+    "dz": 408267762,
+    "a": "Ed Rush & Optical",
+    "t": "Funktion",
+    "y": 1998
+   },
+   {
+    "dz": 127596687,
+    "a": "Noisia",
+    "t": "Machine Gun",
+    "y": 2010
+   },
+   {
+    "dz": 552567672,
+    "a": "Black Sun Empire",
+    "t": "Arrakis",
+    "y": 2004
+   }
+  ],
+  "Tech house": [
+   {
+    "dz": 997450742,
+    "a": "Eats Everything",
+    "t": "Heard That",
+    "y": 2011
+   },
+   {
+    "dz": 2202505457,
+    "a": "Patrick Topping",
+    "t": "Forget",
+    "y": 2014
+   },
+   {
+    "dz": 3463503611,
+    "a": "Hot Since 82",
+    "t": "Like You",
+    "y": 2013
+   }
+  ],
+  "Broken beat": [
+   {
+    "dz": 4193905,
+    "a": "Bugz in the Attic",
+    "t": "Booty La La",
+    "y": 2006
+   },
+   {
+    "dz": 2133824107,
+    "a": "4hero",
+    "t": "Les Fleur",
+    "y": 2001
+   },
+   {
+    "dz": 4193891,
+    "a": "Bugz in the Attic",
+    "t": "Move Aside",
+    "y": 2003
+   }
+  ],
+  "UK hardcore": [
+   {
+    "dz": 541457342,
+    "a": "Darren Styles",
+    "t": "Come Running",
+    "y": 2005
+   },
+   {
+    "dz": 675355582,
+    "a": "Darren Styles",
+    "t": "Save Me",
+    "y": 2006
+   },
+   {
+    "dz": 16245553,
+    "a": "Scott Brown",
+    "t": "Neckbreaker",
+    "y": 2004
+   }
+  ],
+  "Early dubstep": [
+   {
+    "dz": 3187288361,
+    "a": "Skream",
+    "t": "Midnight Request Line",
+    "y": 2005
+   },
+   {
+    "dz": 3187289481,
+    "a": "Benga",
+    "t": "Night",
+    "y": 2007
+   },
+   {
+    "dz": 10519888,
+    "a": "Burial",
+    "t": "Distant Lights",
+    "y": 2006
+   }
+  ],
+  "Grime": [
+   {
+    "dz": 128973816,
+    "a": "Wiley",
+    "t": "Wot Do U Call It?",
+    "y": 2004
+   },
+   {
+    "dz": 567655752,
+    "a": "Dizzee Rascal",
+    "t": "I Luv U",
+    "y": 2003
+   },
+   {
+    "dz": 686786,
+    "a": "Kano",
+    "t": "P's & Q's",
+    "y": 2005
+   }
+  ],
+  "Bassline": [
+   {
+    "dz": 144388566,
+    "a": "T2 feat. Jodie Aysha",
+    "t": "Heartbroken",
+    "y": 2007
+   },
+   {
+    "dz": 144536904,
+    "a": "H Two O",
+    "t": "What's It Gonna Be",
+    "y": 2008
+   },
+   {
+    "dz": 3995127271,
+    "a": "Delinquent",
+    "t": "My Destiny",
+    "y": 2008
+   }
+  ],
+  "Donk / bounce": [
+   {
+    "dz": 1584495,
+    "a": "The Blackout Crew",
+    "t": "Put a Donk on It",
+    "y": 2008
+   }
+  ],
+  "UK funky": [
+   {
+    "dz": 10811240,
+    "a": "Crazy Cousinz feat. Kyla",
+    "t": "Do You Mind",
+    "y": 2008
+   },
+   {
+    "dz": 63908199,
+    "a": "Donaeo",
+    "t": "Party Hard",
+    "y": 2008
+   },
+   {
+    "dz": 359342801,
+    "a": "Ill Blu",
+    "t": "Meltdown",
+    "y": 2009
+   }
+  ],
+  "Future garage": [
+   {
+    "dz": 10733586,
+    "a": "Burial",
+    "t": "Archangel",
+    "y": 2007
+   },
+   {
+    "dz": 138545425,
+    "a": "Jamie xx",
+    "t": "Far Nearer",
+    "y": 2011
+   },
+   {
+    "dz": 74686854,
+    "a": "Mount Kimbie",
+    "t": "Maybes",
+    "y": 2009
+   }
+  ],
+  "Tearout dubstep": [
+   {
+    "dz": 130257622,
+    "a": "Rusko",
+    "t": "Cockney Thug",
+    "y": 2007
+   },
+   {
+    "dz": 2942220821,
+    "a": "Flux Pavilion",
+    "t": "I Can't Stop",
+    "y": 2011
+   },
+   {
+    "dz": 130257576,
+    "a": "Caspa",
+    "t": "Louder VIP",
+    "y": 2009
+   }
+  ],
+  "UK bass": [
+   {
+    "dz": 90840549,
+    "a": "Joy Orbison",
+    "t": "Hyph Mngo",
+    "y": 2009
+   },
+   {
+    "dz": 2617525822,
+    "a": "James Blake",
+    "t": "CMYK",
+    "y": 2010
+   },
+   {
+    "dz": 12292186,
+    "a": "SBTRKT",
+    "t": "Wildfire",
+    "y": 2011
+   }
+  ],
+  "Halftime DnB": [
+   {
+    "dz": 2516293161,
+    "a": "Ivy Lab",
+    "t": "Sunday Crunk",
+    "y": 2014
+   },
+   {
+    "dz": 1426476992,
+    "a": "Alix Perez",
+    "t": "Burning Babylon",
+    "y": 2017
+   },
+   {
+    "dz": 4209149312,
+    "a": "Om Unit",
+    "t": "Timelines",
+    "y": 2013
+   }
+  ],
+  "Deep house boom": [
+   {
+    "dz": 1247597782,
+    "a": "Duke Dumont",
+    "t": "Need U (100%)",
+    "y": 2013
+   },
+   {
+    "dz": 2252792407,
+    "a": "Route 94",
+    "t": "My Love",
+    "y": 2014
+   },
+   {
+    "dz": 75526535,
+    "a": "Disclosure",
+    "t": "Latch",
+    "y": 2012
+   }
+  ],
+  "Jungle revival": [
+   {
+    "dz": 1926908957,
+    "a": "Nia Archives",
+    "t": "Baianá",
+    "y": 2022
+   },
+   {
+    "dz": 1506054082,
+    "a": "Nia Archives",
+    "t": "Forbidden Feelingz",
+    "y": 2022
+   },
+   {
+    "dz": 2206548597,
+    "a": "Sherelle",
+    "t": "160 Down the A406",
+    "y": 2021
+   }
+  ],
+  "Liquid DnB": [
+   {
+    "dz": 82178020,
+    "a": "Calibre",
+    "t": "Even If",
+    "y": 2003
+   },
+   {
+    "dz": 1061280752,
+    "a": "High Contrast",
+    "t": "Racing Green",
+    "y": 2004
+   },
+   {
+    "dz": 2253390207,
+    "a": "London Elektricity",
+    "t": "Remember the Future",
+    "y": 2003
+   }
+  ]
  }
 }

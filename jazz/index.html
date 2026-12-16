@@ -829,6 +829,15 @@ addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{cons
 const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=20;
 const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.textContent='Close';PNL.querySelector('.ph').append(mx);
 mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
+// Close takes the colour of the bar's own Sound button, so it shows on any bar colour
+const mxc=()=>{const sb=document.getElementById('snd');if(sb)mx.style.color=getComputedStyle(sb).color};
+// swipe the sheet down to close it: from the top bar, or from anywhere once its text is scrolled to the top
+{let sy=null,dy=0;const T=v=>{PNL.style.setProperty('transition',v?'none':'','important');PNL.style.transform=v?'translateY('+v+'px)':''};
+ PNL.addEventListener('touchstart',e=>{sy=null;dy=0;if(!document.body.classList.contains('sheet')||e.touches.length>1||e.target.closest('button,a,label,input'))return;
+   if(e.target.closest('.ph')||PNL.scrollTop<=0)sy=e.touches[0].clientY},{passive:true});
+ PNL.addEventListener('touchmove',e=>{if(sy==null)return;dy=e.touches[0].clientY-sy;if(dy>0){T(dy);if(e.cancelable)e.preventDefault()}else if(!e.target.closest('.ph')){sy=null;T(0)}},{passive:false});
+ PNL.addEventListener('touchend',()=>{if(sy==null)return;sy=null;T(0);if(dy>70)mx.click()});
+ PNL.addEventListener('touchcancel',()=>{sy=null;T(0)})}
 function build(){built=true;
   const top=document.querySelector('#poster .top').cloneNode(true);
   const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
@@ -892,7 +901,7 @@ function sync(){if(!built)return;
       const near=famNear(k)==='a',[s0,s1]=g.children;['x1','y1','x2','y2'].forEach(a=>g.setAttribute(a,l.getAttribute(a)));
       s0.setAttribute('stop-color',c);s1.setAttribute('stop-color',c);s0.setAttribute('stop-opacity',famOp(near?d-1:d));s1.setAttribute('stop-opacity',famOp(near?d:d-1));st=`url(#${id})`}
     l.setAttribute('stroke',st);l.setAttribute('stroke-width',lit?(d===1?2:1.5):1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?1:(cur==null?.3:.12))});
-  document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);
+  document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);mxc();
 }
 const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
 window.MLAY=()=>{if(document.body.classList.contains('phone'))lay()};

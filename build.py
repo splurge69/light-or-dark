@@ -140,30 +140,34 @@ window.isReal=()=>REAL;window.setReal=v=>{REAL=v;try{localStorage.setItem('rec',
 // The record lives in its own box under the card text, which paint() leaves alone while the same genre is showing,
 // so the player is not torn down and reloaded on every mouse movement.
 const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb').after(RH);{const cs=getComputedStyle($('pb'));RH.style.marginLeft=cs.paddingLeft;RH.style.marginRight=cs.paddingRight}let recT=null;
-function recClear(){clearTimeout(recT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true;RH.classList.remove('box');$('pk').classList.remove('rpk')}
+// several records per genre: Next in the top bar, and the card moves on by itself when a 30-second clip ends
+const IDX={};let advT=null;const NX=document.createElement('button');NX.type='button';NX.className='rnx';NX.hidden=true;NX.textContent='Next ›';
+$('pk').after(NX);NX.addEventListener('click',e=>{e.stopPropagation();recNext()});
+function recNext(){if(cur==null)return;const L=REC[D[cur][0]];if(!L||L.length<2)return;IDX[D[cur][0]]=((IDX[D[cur][0]]||0)+1)%%L.length;RH.dataset.k='';paint()}
+function recClear(){$('pk').parentNode.classList.remove('hasrec');clearTimeout(recT);clearTimeout(advT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true;RH.classList.remove('box');$('pk').classList.remove('rpk');NX.hidden=true}
 const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
 // moving onto empty page space lets go of a record that was only hovered, as it does for the loops
 document.addEventListener('mouseover',e=>{if(REAL&&PIN==null&&RH.dataset.k&&!e.target.closest('#pts .g')&&!e.target.closest('#panel'))recClear()});
-const _rs=start;start=function(i){if(REAL&&REC[D[i][0]]){_rst();return}_rs(i)};
-const player=r=>{const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
+const _rs=start;start=function(i){const L=REC[D[i][0]];if(REAL&&L&&L.length){_rst();return}_rs(i)};
+const player=r=>{clearTimeout(advT);advT=setTimeout(recNext,31500);const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
   f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
   f.setAttribute('frameborder','0');f.width='100%%';f.height='152';return f};
 const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
   // Chrome lets a page start sound by itself once the visitor has clicked or tapped anywhere on it
-  const name=D[cur][0],r=REC[name],held=PIN===cur,live=held||!navigator.userActivation||navigator.userActivation.hasBeenActive,k=name+(held?'|held':live?'':'|wait');
+  const name=D[cur][0],L=REC[name]||[],ix=(IDX[name]||0)%%(L.length||1),r=L[ix],base=name+'#'+ix,held=PIN===cur,live=held||!navigator.userActivation||navigator.userActivation.hasBeenActive,k=base+(held?'|held':live?'':'|wait');
   // the record goes in the card's top bar; the Deezer player itself is hidden (George's call, 16 Dec)
-  const pk=$('pk');pk.classList.add('rpk');const kick=r?(held||live?'Now playing · via Deezer':'Real record · via Deezer'):'No real record yet';
-  pk.innerHTML='';const a=document.createElement('span');a.className='rk';a.textContent=kick;const t=document.createElement('span');t.className='rt';t.textContent=r?r.a+' – '+r.t+' ('+r.y+')':'Playing the generated loop';pk.append(a,t);
-  if(RH.dataset.k===k||(RH.dataset.k===name+'|held'&&!held))return;
-  if(RH.dataset.k===name&&held&&RH.querySelector('iframe'))return void(RH.dataset.k=k);
-  recClear();pk.classList.add('rpk');RH.dataset.k=k;if(!r)return;
+  const pk=$('pk');pk.classList.add('rpk');const of=L.length>1?' '+(ix+1)+'/'+L.length:'',kick=r?(held||live?'Now playing'+of+' · Deezer':'Real record'+of+' · Deezer'):'No real record yet';
+  pk.innerHTML='';const a=document.createElement('span');a.className='rk';a.textContent=kick;const t=document.createElement('span');t.className='rt';t.textContent=r?r.a+' – '+r.t+(r.y?' ('+r.y+')':''):'Playing the generated loop';pk.append(a,t);pk.parentNode.classList.toggle('hasrec',!!r);NX.style.color=getComputedStyle($('snd')).color;NX.hidden=!(r&&L.length>1&&(held||live));
+  if(RH.dataset.k===k||(RH.dataset.k===base+'|held'&&!held))return;
+  if(RH.dataset.k===base&&held&&RH.querySelector('iframe'))return void(RH.dataset.k=k);
+  recClear();pk.classList.add('rpk');pk.parentNode.classList.toggle('hasrec',!!r);NX.hidden=!(r&&L.length>1&&(held||live));RH.dataset.k=k;if(!r)return;
   if(held){RH.append(player(r));return}
   if(live){recT=setTimeout(()=>{if(RH.dataset.k===k)RH.append(player(r))},250);return}
   RH.hidden=false;RH.classList.add('box');
   const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';RH.append(b);
   const n=document.createElement('div');n.className='rn';n.textContent='Click once anywhere and records will then play as you hover.';RH.append(n);
   b.addEventListener('click',e=>{e.stopPropagation();RH.classList.remove('box');RH.hidden=true;RH.innerHTML='';RH.append(player(r));
-    if(pk.firstChild)pk.firstChild.textContent='Now playing · via Deezer';try{placePanel()}catch(x){}})};
+    if(pk.firstChild)pk.firstChild.textContent='Now playing'+of+' · Deezer';NX.hidden=L.length<2;try{placePanel()}catch(x){}})};
 '''
 REC_UI = '''
 {const o=document.querySelector('.opts');if(o&&window.setReal){const l=document.createElement('label');l.className='fam rc';l.innerHTML='<input type="checkbox"> Real records';
@@ -176,6 +180,8 @@ REC_CSS = '''
 #panel .rec .rn{font-size:12px;color:#9A988F;margin-top:6px}
 #panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#E3FF4A;color:#0E0E10;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
 #panel .rec iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:0;bottom:0}
+#panel .ph .rnx{flex:none;min-height:32px;padding:0 12px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:700 12px 'Space Grotesk',sans-serif;cursor:pointer;white-space:nowrap}
+#panel .ph .rnx[hidden],#panel .ph.hasrec #snd{display:none!important}
 #panel #pk.rpk{display:flex!important;flex-direction:column;gap:2px;min-width:0;text-transform:none!important;letter-spacing:0!important}
 #panel #pk.rpk .rk{display:block;font-size:9px!important;letter-spacing:.18em!important;text-transform:uppercase!important;opacity:.7}
 #panel #pk.rpk .rt{display:block;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;font-size:13px!important;line-height:1.25;letter-spacing:0!important;text-transform:none!important}
@@ -219,6 +225,15 @@ MOBILE_JS = '''
 const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=20;
 const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.textContent='Close';PNL.querySelector('.ph').append(mx);
 mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
+// Close takes the colour of the bar's own Sound button, so it shows on any bar colour
+const mxc=()=>{const sb=document.getElementById('snd');if(sb)mx.style.color=getComputedStyle(sb).color};
+// swipe the sheet down to close it: from the top bar, or from anywhere once its text is scrolled to the top
+{let sy=null,dy=0;const T=v=>{PNL.style.setProperty('transition',v?'none':'','important');PNL.style.transform=v?'translateY('+v+'px)':''};
+ PNL.addEventListener('touchstart',e=>{sy=null;dy=0;if(!document.body.classList.contains('sheet')||e.touches.length>1||e.target.closest('button,a,label,input'))return;
+   if(e.target.closest('.ph')||PNL.scrollTop<=0)sy=e.touches[0].clientY},{passive:true});
+ PNL.addEventListener('touchmove',e=>{if(sy==null)return;dy=e.touches[0].clientY-sy;if(dy>0){T(dy);if(e.cancelable)e.preventDefault()}else if(!e.target.closest('.ph')){sy=null;T(0)}},{passive:false});
+ PNL.addEventListener('touchend',()=>{if(sy==null)return;sy=null;T(0);if(dy>70)mx.click()});
+ PNL.addEventListener('touchcancel',()=>{sy=null;T(0)})}
 function build(){built=true;
   const top=document.querySelector('#poster .top').cloneNode(true);
   const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
@@ -282,7 +297,7 @@ function sync(){if(!built)return;
       const near=famNear(k)==='a',[s0,s1]=g.children;['x1','y1','x2','y2'].forEach(a=>g.setAttribute(a,l.getAttribute(a)));
       s0.setAttribute('stop-color',c);s1.setAttribute('stop-color',c);s0.setAttribute('stop-opacity',famOp(near?d-1:d));s1.setAttribute('stop-opacity',famOp(near?d:d-1));st=`url(#${id})`}
     l.setAttribute('stroke',st);l.setAttribute('stroke-width',lit?(d===1?2:1.5):1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?1:(cur==null?.3:.12))});
-  document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);
+  document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);mxc();
 }
 const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
 window.MLAY=()=>{if(document.body.classList.contains('phone'))lay()};
