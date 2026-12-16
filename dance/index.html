@@ -173,7 +173,9 @@ body.era #pts .rg{display:none}
 #panel .rec .rt{font-size:15px;line-height:1.35;margin:4px 0 8px;color:#F2F0EA}
 #panel .rec .rn{font-size:13px;color:#A19DB5;margin-top:4px}
 #panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#E3FF4A;color:#0A0912;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
-#panel .rec iframe{display:block;border:0;border-radius:10px;margin-top:2px}
+#panel .rec iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:0;bottom:0}
+#panel .rec{position:relative}
+#panel .rec .rv{font-size:12px;color:#A19DB5;margin-top:2px}
 @media(max-width:440px){.ctl .opts{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}.ctl .fam{padding:0 7px;font-size:12px;gap:4px}}
 
 html,body{background:radial-gradient(ellipse 60% 45% at 88% 0%,rgba(150,70,255,.20),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(0,210,255,.10),transparent 70%),#0A0912 fixed}
@@ -656,12 +658,14 @@ const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
   const kk=document.createElement('div');kk.className='rk';kk.textContent=r&&(held||live)?'Now playing':'Real record';RH.append(kk);
   if(!r){const n=document.createElement('div');n.className='rn';n.textContent='No pick yet, so this one plays the generated loop.';RH.append(n);return}
   const t=document.createElement('div');t.className='rt';t.textContent=r.a+' – '+r.t+' ('+r.y+')';RH.append(t);
-  if(held){RH.append(player(r));return}
-  if(live){const ph=document.createElement('div');ph.className='rn';ph.textContent='Loading the record…';RH.append(ph);
-    recT=setTimeout(()=>{if(RH.dataset.k===k){ph.replaceWith(player(r));try{placePanel()}catch(x){}}},250);return}
+  // the Deezer player is hidden (George's call, 16 Dec); a small credit stays
+  const via=()=>{const v=document.createElement('div');v.className='rv';v.textContent='30-second preview via Deezer';return v};
+  if(held){RH.append(player(r),via());return}
+  if(live){const ph=document.createElement('div');ph.className='rv';ph.textContent='Loading…';RH.append(ph);
+    recT=setTimeout(()=>{if(RH.dataset.k===k){ph.replaceWith(player(r),via());try{placePanel()}catch(x){}}},250);return}
   const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';RH.append(b);
   const n=document.createElement('div');n.className='rn';n.textContent='Click once anywhere and records will then play as you hover.';RH.append(n);
-  b.addEventListener('click',e=>{e.stopPropagation();b.replaceWith(player(r));n.remove();try{placePanel()}catch(x){}})};
+  b.addEventListener('click',e=>{e.stopPropagation();b.replaceWith(player(r),via());n.remove();try{placePanel()}catch(x){}})};
 
 let famFor=-2,famUp=new Map(),famDown=new Map();
 function famLit(k){if(cur==null)return 0;if(famFor!==cur){famFor=cur;famUp=new Map();famDown=new Map();
