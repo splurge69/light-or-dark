@@ -273,6 +273,44 @@
 "Reggae revival": 2012,
 "Modern dancehall": 2010
 },
+"country": {
+"Old-time": 1923,
+"Mountain ballads": 1925,
+"Early country": 1927,
+"Western swing": 1935,
+"Singing cowboy": 1935,
+"Honky tonk": 1941,
+"Bluegrass": 1945,
+"Dust Bowl folk": 1940,
+"Nashville sound": 1957,
+"Folk boom": 1958,
+"British folk revival": 1958,
+"American primitive": 1959,
+"Protest folk": 1962,
+"Irish trad": 1962,
+"Bakersfield sound": 1963,
+"Folk rock": 1965,
+"Folk baroque": 1965,
+"Countrypolitan": 1967,
+"Psych folk": 1967,
+"Country rock": 1968,
+"British folk rock": 1969,
+"Singer-songwriter": 1970,
+"Newgrass": 1971,
+"Outlaw country": 1973,
+"Country pop": 1977,
+"Neotraditional": 1981,
+"Celtic punk": 1984,
+"Anti-folk": 1985,
+"New country": 1990,
+"Alt-country": 1990,
+"Americana": 2000,
+"Freak folk": 2004,
+"Indie folk": 2007,
+"Nu-folk": 2008,
+"Bro-country": 2012,
+"New trad": 2017
+},
 "_gold": {
 "rock": [
 [
@@ -394,6 +432,23 @@
 1985,
 1993,
 "Digital era"
+]
+],
+"country": [
+[
+1958,
+1965,
+"Folk boom"
+],
+[
+1968,
+1975,
+"Country rock and outlaws"
+],
+[
+2004,
+2012,
+"Indie folk"
 ]
 ]
 }

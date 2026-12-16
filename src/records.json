@@ -5179,5 +5179,727 @@
     "y": 2014
    }
   ]
+ },
+ "country": {
+  "Old-time": [
+   {
+    "dz": 75627379,
+    "a": "Gid Tanner & His Skillet Lickers",
+    "t": "Soldier's Joy",
+    "y": 1929
+   },
+   {
+    "dz": 1969726,
+    "a": "Charlie Poole",
+    "t": "White House Blues",
+    "y": 1926
+   },
+   {
+    "dz": 2014732,
+    "a": "Fiddlin' John Carson",
+    "t": "The Little Old Log Cabin in the Lane",
+    "y": 1923
+   }
+  ],
+  "Mountain ballads": [
+   {
+    "dz": 1376418652,
+    "a": "Clarence Ashley",
+    "t": "The Coo Coo Bird",
+    "y": 1929
+   },
+   {
+    "dz": 4332799,
+    "a": "Dock Boggs",
+    "t": "Country Blues",
+    "y": 1927
+   },
+   {
+    "dz": 1473173822,
+    "a": "Jean Ritchie",
+    "t": "Black Waters",
+    "y": 1971
+   }
+  ],
+  "Early country": [
+   {
+    "dz": 72388991,
+    "a": "The Carter Family",
+    "t": "Wildwood Flower",
+    "y": 1928
+   },
+   {
+    "dz": 964401,
+    "a": "Jimmie Rodgers",
+    "t": "Blue Yodel (T for Texas)",
+    "y": 1927
+   },
+   {
+    "dz": 854279,
+    "a": "The Carter Family",
+    "t": "Can the Circle Be Unbroken",
+    "y": 1935
+   }
+  ],
+  "Western swing": [
+   {
+    "dz": 370914941,
+    "a": "Bob Wills & His Texas Playboys",
+    "t": "San Antonio Rose",
+    "y": 1938
+   },
+   {
+    "dz": 3668573,
+    "a": "Bob Wills & His Texas Playboys",
+    "t": "Take Me Back to Tulsa",
+    "y": 1941
+   },
+   {
+    "dz": 1473154902,
+    "a": "Milton Brown",
+    "t": "Right or Wrong",
+    "y": 1936
+   }
+  ],
+  "Singing cowboy": [
+   {
+    "dz": 7675342,
+    "a": "Gene Autry",
+    "t": "Back in the Saddle Again",
+    "y": 1939
+   },
+   {
+    "dz": 740472452,
+    "a": "Sons of the Pioneers",
+    "t": "Tumbling Tumbleweeds",
+    "y": 1934
+   },
+   {
+    "dz": 2351457,
+    "a": "Roy Rogers",
+    "t": "Don't Fence Me In",
+    "y": 1944
+   }
+  ],
+  "Honky tonk": [
+   {
+    "dz": 90172609,
+    "a": "Hank Williams",
+    "t": "Your Cheatin' Heart",
+    "y": 1953
+   },
+   {
+    "dz": 3982445,
+    "a": "Ernest Tubb",
+    "t": "Walking the Floor Over You",
+    "y": 1941
+   },
+   {
+    "dz": 1028200,
+    "a": "Lefty Frizzell",
+    "t": "If You've Got the Money I've Got the Time",
+    "y": 1950
+   }
+  ],
+  "Bluegrass": [
+   {
+    "dz": 92983118,
+    "a": "Flatt & Scruggs",
+    "t": "Foggy Mountain Breakdown",
+    "y": 1949
+   },
+   {
+    "dz": 553750102,
+    "a": "Bill Monroe",
+    "t": "Blue Moon of Kentucky",
+    "y": 1947
+   },
+   {
+    "dz": 4324375772,
+    "a": "The Stanley Brothers",
+    "t": "I Am a Man of Constant Sorrow",
+    "y": 1951
+   }
+  ],
+  "Dust Bowl folk": [
+   {
+    "dz": 4410460,
+    "a": "Woody Guthrie",
+    "t": "This Land Is Your Land",
+    "y": 1944
+   },
+   {
+    "dz": 689974352,
+    "a": "Lead Belly",
+    "t": "Goodnight, Irene",
+    "y": 1933
+   },
+   {
+    "dz": 15397442,
+    "a": "Woody Guthrie",
+    "t": "Do Re Mi",
+    "y": 1940
+   }
+  ],
+  "Nashville sound": [
+   {
+    "dz": 910546232,
+    "a": "Patsy Cline",
+    "t": "Crazy",
+    "y": 1961
+   },
+   {
+    "dz": 995204,
+    "a": "Jim Reeves",
+    "t": "He'll Have to Go",
+    "y": 1959
+   },
+   {
+    "dz": 1044571,
+    "a": "Skeeter Davis",
+    "t": "The End of the World",
+    "y": 1962
+   }
+  ],
+  "Folk boom": [
+   {
+    "dz": 347378851,
+    "a": "The Kingston Trio",
+    "t": "Tom Dooley",
+    "y": 1958
+   },
+   {
+    "dz": 92858338,
+    "a": "Peter, Paul and Mary",
+    "t": "If I Had a Hammer",
+    "y": 1962
+   },
+   {
+    "dz": 10387898,
+    "a": "The Highwaymen",
+    "t": "Michael (Row the Boat Ashore)",
+    "y": 1960
+   }
+  ],
+  "British folk revival": [
+   {
+    "dz": 1269997242,
+    "a": "Ewan MacColl",
+    "t": "The Manchester Rambler",
+    "y": 1958
+   },
+   {
+    "dz": 1699527917,
+    "a": "Shirley Collins",
+    "t": "The Blacksmith Courted Me",
+    "y": 1959
+   },
+   {
+    "dz": 1698914657,
+    "a": "Anne Briggs",
+    "t": "Blackwaterside",
+    "y": 1963
+   }
+  ],
+  "American primitive": [
+   {
+    "dz": 4111592,
+    "a": "John Fahey",
+    "t": "Sunflower River Blues",
+    "y": 1964
+   },
+   {
+    "dz": 3978832371,
+    "a": "Robbie Basho",
+    "t": "Blue Crystal Fire",
+    "y": 1978
+   },
+   {
+    "dz": 13198913,
+    "a": "Leo Kottke",
+    "t": "Vaseline Machine Gun",
+    "y": 1969
+   }
+  ],
+  "Protest folk": [
+   {
+    "dz": 75768709,
+    "a": "Bob Dylan",
+    "t": "Blowin' in the Wind",
+    "y": 1963
+   },
+   {
+    "dz": 749995,
+    "a": "Phil Ochs",
+    "t": "I Ain't Marching Anymore",
+    "y": 1965
+   },
+   {
+    "dz": 3405726,
+    "a": "Buffy Sainte-Marie",
+    "t": "Universal Soldier",
+    "y": 1964
+   }
+  ],
+  "Irish trad": [
+   {
+    "dz": 10058391,
+    "a": "The Dubliners",
+    "t": "Seven Drunken Nights",
+    "y": 1967
+   },
+   {
+    "dz": 1357034602,
+    "a": "Planxty",
+    "t": "Raggle Taggle Gypsy",
+    "y": 1973
+   },
+   {
+    "dz": 628949792,
+    "a": "The Bothy Band",
+    "t": "The Salamanca",
+    "y": 1975
+   }
+  ],
+  "Bakersfield sound": [
+   {
+    "dz": 103470968,
+    "a": "Buck Owens",
+    "t": "Act Naturally",
+    "y": 1963
+   },
+   {
+    "dz": 2590774,
+    "a": "Merle Haggard",
+    "t": "Mama Tried",
+    "y": 1968
+   },
+   {
+    "dz": 3519932571,
+    "a": "Wynn Stewart",
+    "t": "It's Such a Pretty World Today",
+    "y": 1967
+   }
+  ],
+  "Folk rock": [
+   {
+    "dz": 1015090,
+    "a": "The Byrds",
+    "t": "Mr. Tambourine Man",
+    "y": 1965
+   },
+   {
+    "dz": 1013046,
+    "a": "The Byrds",
+    "t": "Turn! Turn! Turn!",
+    "y": 1965
+   },
+   {
+    "dz": 2468570,
+    "a": "Simon & Garfunkel",
+    "t": "The Sound of Silence",
+    "y": 1965
+   }
+  ],
+  "Folk baroque": [
+   {
+    "dz": 347503891,
+    "a": "Davy Graham",
+    "t": "Anji",
+    "y": 1962
+   },
+   {
+    "dz": 3761250722,
+    "a": "Bert Jansch",
+    "t": "Needle of Death",
+    "y": 1965
+   },
+   {
+    "dz": 3786480422,
+    "a": "Pentangle",
+    "t": "Light Flight",
+    "y": 1969
+   }
+  ],
+  "Countrypolitan": [
+   {
+    "dz": 2166997,
+    "a": "Tammy Wynette",
+    "t": "Stand by Your Man",
+    "y": 1968
+   },
+   {
+    "dz": 3167218,
+    "a": "Glen Campbell",
+    "t": "Wichita Lineman",
+    "y": 1968
+   },
+   {
+    "dz": 853786,
+    "a": "Charlie Rich",
+    "t": "Behind Closed Doors",
+    "y": 1973
+   }
+  ],
+  "Psych folk": [
+   {
+    "dz": 7446715,
+    "a": "The Incredible String Band",
+    "t": "A Very Cellular Song",
+    "y": 1968
+   },
+   {
+    "dz": 1552686822,
+    "a": "Donovan",
+    "t": "Sunshine Superman",
+    "y": 1966
+   },
+   {
+    "dz": 14416499,
+    "a": "Vashti Bunyan",
+    "t": "Diamond Day",
+    "y": 1970
+   }
+  ],
+  "Country rock": [
+   {
+    "dz": 432951192,
+    "a": "The Flying Burrito Brothers",
+    "t": "Sin City",
+    "y": 1969
+   },
+   {
+    "dz": 2812385,
+    "a": "Gram Parsons",
+    "t": "Return of the Grievous Angel",
+    "y": 1974
+   },
+   {
+    "dz": 4288122,
+    "a": "Emmylou Harris",
+    "t": "Boulder to Birmingham",
+    "y": 1975
+   }
+  ],
+  "British folk rock": [
+   {
+    "dz": 1152458,
+    "a": "Fairport Convention",
+    "t": "Matty Groves",
+    "y": 1969
+   },
+   {
+    "dz": 1582415,
+    "a": "Fairport Convention",
+    "t": "Who Knows Where the Time Goes?",
+    "y": 1969
+   },
+   {
+    "dz": 1787588987,
+    "a": "Steeleye Span",
+    "t": "All Around My Hat",
+    "y": 1975
+   }
+  ],
+  "Singer-songwriter": [
+   {
+    "dz": 2607675,
+    "a": "Joni Mitchell",
+    "t": "A Case of You",
+    "y": 1971
+   },
+   {
+    "dz": 725235,
+    "a": "James Taylor",
+    "t": "Fire and Rain",
+    "y": 1970
+   },
+   {
+    "dz": 1054253552,
+    "a": "Townes Van Zandt",
+    "t": "Pancho & Lefty",
+    "y": 1972
+   }
+  ],
+  "Newgrass": [
+   {
+    "dz": 3324207,
+    "a": "New Grass Revival",
+    "t": "Can't Stop Now",
+    "y": 1987
+   },
+   {
+    "dz": 4761023,
+    "a": "Tony Rice",
+    "t": "Church Street Blues",
+    "y": 1983
+   },
+   {
+    "dz": 93182978,
+    "a": "Alison Krauss",
+    "t": "When You Say Nothing at All",
+    "y": 1995
+   }
+  ],
+  "Outlaw country": [
+   {
+    "dz": 861065,
+    "a": "Willie Nelson",
+    "t": "Blue Eyes Crying in the Rain",
+    "y": 1975
+   },
+   {
+    "dz": 13165858,
+    "a": "Waylon Jennings",
+    "t": "Luckenbach, Texas",
+    "y": 1977
+   },
+   {
+    "dz": 102241052,
+    "a": "Waylon Jennings",
+    "t": "Honky Tonk Heroes",
+    "y": 1973
+   }
+  ],
+  "Country pop": [
+   {
+    "dz": 114422238,
+    "a": "Dolly Parton",
+    "t": "Jolene",
+    "y": 1973
+   },
+   {
+    "dz": 3108438,
+    "a": "Kenny Rogers",
+    "t": "The Gambler",
+    "y": 1978
+   },
+   {
+    "dz": 3145339,
+    "a": "Crystal Gayle",
+    "t": "Don't It Make My Brown Eyes Blue",
+    "y": 1977
+   }
+  ],
+  "Neotraditional": [
+   {
+    "dz": 7379463,
+    "a": "George Strait",
+    "t": "Amarillo by Morning",
+    "y": 1982
+   },
+   {
+    "dz": 7172209,
+    "a": "Randy Travis",
+    "t": "Forever and Ever, Amen",
+    "y": 1987
+   },
+   {
+    "dz": 672005,
+    "a": "Dwight Yoakam",
+    "t": "Guitars, Cadillacs",
+    "y": 1986
+   }
+  ],
+  "Celtic punk": [
+   {
+    "dz": 4094366,
+    "a": "The Pogues",
+    "t": "The Irish Rover",
+    "y": 1987
+   },
+   {
+    "dz": 4094365,
+    "a": "The Pogues",
+    "t": "Dirty Old Town",
+    "y": 1985
+   },
+   {
+    "dz": 378350101,
+    "a": "Dropkick Murphys",
+    "t": "I'm Shipping Up to Boston",
+    "y": 2005
+   }
+  ],
+  "Anti-folk": [
+   {
+    "dz": 140740479,
+    "a": "The Moldy Peaches",
+    "t": "Anyone Else but You",
+    "y": 2001
+   },
+   {
+    "dz": 3273158521,
+    "a": "Jeffrey Lewis",
+    "t": "The Last Time I Did Acid I Went Insane",
+    "y": 2001
+   },
+   {
+    "dz": 1791653297,
+    "a": "Kimya Dawson",
+    "t": "Loose Lips",
+    "y": 2006
+   }
+  ],
+  "New country": [
+   {
+    "dz": 537991732,
+    "a": "Shania Twain",
+    "t": "Man! I Feel Like a Woman!",
+    "y": 1997
+   },
+   {
+    "dz": 4210978,
+    "a": "Brooks & Dunn",
+    "t": "Boot Scootin' Boogie",
+    "y": 1992
+   },
+   {
+    "dz": 531967,
+    "a": "Alan Jackson",
+    "t": "Chattahoochee",
+    "y": 1993
+   }
+  ],
+  "Alt-country": [
+   {
+    "dz": 608706,
+    "a": "Uncle Tupelo",
+    "t": "Graveyard Shift",
+    "y": 1990
+   },
+   {
+    "dz": 916611,
+    "a": "Whiskeytown",
+    "t": "16 Days",
+    "y": 1997
+   },
+   {
+    "dz": 109840632,
+    "a": "Son Volt",
+    "t": "Windfall",
+    "y": 1995
+   }
+  ],
+  "Americana": [
+   {
+    "dz": 485652342,
+    "a": "Gillian Welch",
+    "t": "Look at Miss Ohio",
+    "y": 2003
+   },
+   {
+    "dz": 134827744,
+    "a": "Sturgill Simpson",
+    "t": "Turtles All the Way Down",
+    "y": 2014
+   },
+   {
+    "dz": 98975170,
+    "a": "Chris Stapleton",
+    "t": "Tennessee Whiskey",
+    "y": 2015
+   }
+  ],
+  "Freak folk": [
+   {
+    "dz": 3240131831,
+    "a": "Devendra Banhart",
+    "t": "At the Hop",
+    "y": 2004
+   },
+   {
+    "dz": 477792592,
+    "a": "Joanna Newsom",
+    "t": "Sprout and the Bean",
+    "y": 2004
+   },
+   {
+    "dz": 125964817,
+    "a": "CocoRosie",
+    "t": "By Your Side",
+    "y": 2004
+   }
+  ],
+  "Indie folk": [
+   {
+    "dz": 69001877,
+    "a": "Fleet Foxes",
+    "t": "White Winter Hymnal",
+    "y": 2008
+   },
+   {
+    "dz": 73916142,
+    "a": "Bon Iver",
+    "t": "Skinny Love",
+    "y": 2007
+   },
+   {
+    "dz": 1137187802,
+    "a": "Iron & Wine",
+    "t": "Naked as We Came",
+    "y": 2004
+   }
+  ],
+  "Nu-folk": [
+   {
+    "dz": 3356822,
+    "a": "Laura Marling",
+    "t": "Ghosts",
+    "y": 2008
+   },
+   {
+    "dz": 2161060,
+    "a": "Noah and the Whale",
+    "t": "5 Years Time",
+    "y": 2008
+   },
+   {
+    "dz": 4256008,
+    "a": "Mumford & Sons",
+    "t": "Little Lion Man",
+    "y": 2009
+   }
+  ],
+  "Bro-country": [
+   {
+    "dz": 72517585,
+    "a": "Florida Georgia Line",
+    "t": "Cruise",
+    "y": 2012
+   },
+   {
+    "dz": 1614081222,
+    "a": "Luke Bryan",
+    "t": "Country Girl (Shake It for Me)",
+    "y": 2011
+   },
+   {
+    "dz": 3786129632,
+    "a": "Jason Aldean",
+    "t": "Dirt Road Anthem",
+    "y": 2011
+   }
+  ],
+  "New trad": [
+   {
+    "dz": 769544652,
+    "a": "Lankum",
+    "t": "The Wild Rover",
+    "y": 2019
+   },
+   {
+    "dz": 596601652,
+    "a": "The Unthanks",
+    "t": "Magpie",
+    "y": 2015
+   },
+   {
+    "dz": 3658472122,
+    "a": "Sam Lee",
+    "t": "The Moon Shines Bright",
+    "y": 2020
+   }
+  ]
  }
 }

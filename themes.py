@@ -279,6 +279,47 @@ h1::first-line{color:#FFC72C}
 #panel.tag #pb>:first-child{font-size:20px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    # Country and folk: a letterpress show poster. Dark wood, cream stock, barn red, slab wood type.
+    'country': dict(
+        font='https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#100D0A', '#151518': '#18130F', '#2E2E33': '#3B3128', '#232327': '#251E18', '#9A988F': '#A99C88',
+              '#E3FF4A': '#F1E3C2'},
+        css="""
+html,body{background:radial-gradient(ellipse 60% 50% at 100% 0%,rgba(226,81,59,.10),transparent 70%),radial-gradient(ellipse 50% 45% at 0% 100%,rgba(91,155,213,.08),transparent 70%),#100D0A fixed}
+h1,#site .home{font-family:'Alfa Slab One',serif;font-weight:400}
+h1{display:inline-block;margin:8px 0 14px;font-size:80px;line-height:.95;color:#F1E3C2;text-shadow:4px 4px 0 #C8372D}
+h1::first-line{color:#F1E3C2}
+.kick{display:table;background:#C8372D;color:#F1E3C2;padding:6px 12px;letter-spacing:.2em;font-weight:700}
+.legend{font-family:'Alfa Slab One',serif;font-size:14px;letter-spacing:.02em}
+#site{background:rgba(16,13,10,.96);border-bottom:3px double #C8372D}
+#site .home{font-size:19px;color:#F1E3C2}
+#site a.on{box-shadow:inset 0 -3px 0 #C8372D}
+/* the card as a show poster: cream stock, red banner, slab title */
+#panel{border:3px solid #100D0A;border-radius:0;background:#F1E3C2;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:7px 7px 0 #C8372D,10px 10px 0 #100D0A}
+#panel .ph{background:#C8372D;padding:9px 12px 9px 16px;margin:0;border-bottom:3px solid #100D0A}
+#panel #pk{color:#F1E3C2!important;font-family:'Alfa Slab One',serif;font-weight:400!important;font-size:14px!important;letter-spacing:.04em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#2A2119!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Alfa Slab One',serif!important;font-weight:400;font-size:34px!important;line-height:1.02!important;color:#100D0A!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;background:#100D0A;color:#F1E3C2!important;font-family:'Alfa Slab One',serif;font-size:13px!important;letter-spacing:.04em;padding:3px 10px;margin:0 0 6px!important}
+#pb>div{color:#2A2119!important;font-size:15px!important;line-height:1.42!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:2px solid rgba(16,13,10,.18);padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#A62B22!important;font-family:'Alfa Slab One',serif;font-size:12px;letter-spacing:.04em;margin-right:4px}
+#panel a.ar{color:#100D0A;font-weight:700;text-decoration-color:#C8372D;text-decoration-thickness:2px;text-underline-offset:3px}
+#panel a.ar:hover{background:#100D0A;color:#F1E3C2}
+#panel a.sp{border-radius:0;background:#100D0A;color:#F1E3C2;font-family:'Alfa Slab One',serif;font-size:13px;letter-spacing:.02em;padding:9px 14px;box-shadow:4px 4px 0 #5B9BD5}
+#panel a.sp svg{color:#1DB954}
+#panel a.sp:hover{background:#C8372D;color:#F1E3C2}
+#panel a.sp:hover svg{color:#F1E3C2}
+#panel .pin{color:#6A5A44!important;font-size:12px!important}
+#panel .rec .rp{background:#100D0A;color:#F1E3C2}
+#panel .rec .rn{color:#5A4A36}
+#panel .rec.box{border-top-color:rgba(16,13,10,.3)}
+#panel.tag{padding:0;box-shadow:5px 5px 0 #C8372D}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:6px solid #C8372D}
+#panel.tag #pb>:first-child{font-size:20px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -294,7 +335,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -319,4 +360,7 @@ HOME_CSS = """
 .t-reggae{--bg:radial-gradient(ellipse 60% 70% at 100% 0%,rgba(255,90,78,.16),transparent 70%),#0D0B08;--plot:#17130D;--line:#3A3226;--axis:#3A3226;--acc:#FFC72C;border:0;border-radius:0;box-shadow:inset 0 5px 0 #3DBE5C,inset 0 10px 0 #FFC72C,inset 0 15px 0 #FF5A4E;padding-top:36px}
 .t-reggae h2{font-family:'Bungee',sans-serif;font-weight:400;font-size:38px;color:#FFC72C;text-shadow:3px 3px 0 #FF5A4E}
 .t-reggae .go{font-family:'Bungee',sans-serif;font-size:15px}
+.t-country{--bg:radial-gradient(ellipse 60% 70% at 100% 0%,rgba(200,55,45,.14),transparent 70%),#100D0A;--plot:#18130F;--line:#3B3128;--axis:#3B3128;--acc:#F1E3C2;border:0;border-radius:0;border-top:3px double #C8372D;border-bottom:3px double #C8372D}
+.t-country h2{font-family:'Alfa Slab One',serif;font-weight:400;font-size:36px;color:#F1E3C2;text-shadow:3px 3px 0 #C8372D}
+.t-country .go{font-family:'Alfa Slab One',serif;font-size:15px;color:#E2513B}
 """

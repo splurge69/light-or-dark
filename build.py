@@ -12,9 +12,10 @@ PAGES = [
     ('soul', 'Soul, funk and disco', 'From doo-wop to neo-soul: Motown, P-Funk, Studio 54 and Northern soul.'),
     ('jazz', 'Jazz', 'From ragtime to the London scene: 55 styles, from swing and bebop to Blue Note, the avant-garde and fusion.'),
     ('reggae', 'Reggae', 'From mento and ska to roots, dub, lovers rock and dancehall, in Jamaica and Britain. Real records only.'),
+    ('country', 'Country and folk', 'From old-time string bands and mountain ballads to bluegrass, outlaw country, the British folk revival and indie folk. Real records only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae'}
+REC_ONLY = {'reggae', 'country'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -580,7 +581,7 @@ def build_page(name, title):
         missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
         assert not missing, (name, 'no year for', missing)
     src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.REC_ONLY=1;\n' if name in REC_ONLY else '') + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC and name not in REC_ONLY else '') + src[i:]
-    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + ('#snd{display:none!important}' if name in REC_ONLY else '') + '</style>', 1)
+    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + ('#snd,.foot{display:none!important}.g.todo .dot{outline:none!important}' if name in REC_ONLY else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
@@ -602,7 +603,7 @@ def home(data):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, jazz and reggae.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, jazz and reggae: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, jazz, reggae, and country and folk.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, jazz, reggae, and country and folk: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -638,7 +639,7 @@ summary:hover{{color:#F2F0EA}}
 <div class="brand">{MARK}<h1>Light or dark?</h1></div>
 <p class="lede">Every subgenre plotted by how light or dark it feels. Open a chart to hear a short loop for each one, see where it came from and what it led to.</p>
 <div class="cards">{cards}</div>
-<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae guide plays. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae and country guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>
 '''
 

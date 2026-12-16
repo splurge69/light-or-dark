@@ -2406,5 +2406,367 @@
         "Skillibeng"
       ]
     }
+  },
+  "country": {
+    "Old-time": {
+      "a": [
+        "Fiddlin’ John Carson",
+        "Gid Tanner & His Skillet Lickers",
+        "Charlie Poole",
+        "Uncle Dave Macon",
+        "Dock Boggs",
+        "Tommy Jarrell"
+      ]
+    },
+    "Mountain ballads": {
+      "a": [
+        "Clarence Ashley",
+        "Dock Boggs",
+        "Jean Ritchie",
+        "Roscoe Holcomb",
+        "Texas Gladden",
+        "Frank Proffitt"
+      ]
+    },
+    "Early country": {
+      "a": [
+        "The Carter Family",
+        "Jimmie Rodgers",
+        "Vernon Dalhart",
+        "The Delmore Brothers",
+        "Roy Acuff",
+        "Bradley Kincaid"
+      ]
+    },
+    "Western swing": {
+      "a": [
+        "Bob Wills & His Texas Playboys",
+        "Milton Brown",
+        "Spade Cooley",
+        "Hank Thompson",
+        "Asleep at the Wheel",
+        "Adolph Hofner"
+      ]
+    },
+    "Singing cowboy": {
+      "a": [
+        "Gene Autry",
+        "Roy Rogers",
+        "Sons of the Pioneers",
+        "Tex Ritter",
+        "Patsy Montana",
+        "Marty Robbins"
+      ]
+    },
+    "Honky tonk": {
+      "a": [
+        "Hank Williams",
+        "Ernest Tubb",
+        "Lefty Frizzell",
+        "Kitty Wells",
+        "Webb Pierce",
+        "George Jones"
+      ]
+    },
+    "Bluegrass": {
+      "a": [
+        "Bill Monroe",
+        "Flatt & Scruggs",
+        "The Stanley Brothers",
+        "Jimmy Martin",
+        "The Osborne Brothers",
+        "Reno & Smiley"
+      ]
+    },
+    "Dust Bowl folk": {
+      "a": [
+        "Woody Guthrie",
+        "Lead Belly",
+        "Pete Seeger",
+        "The Almanac Singers",
+        "Cisco Houston",
+        "Aunt Molly Jackson"
+      ]
+    },
+    "Nashville sound": {
+      "a": [
+        "Patsy Cline",
+        "Jim Reeves",
+        "Eddy Arnold",
+        "Don Gibson",
+        "Skeeter Davis",
+        "Floyd Cramer"
+      ]
+    },
+    "Folk boom": {
+      "a": [
+        "The Kingston Trio",
+        "Peter, Paul and Mary",
+        "The Weavers",
+        "Joan Baez",
+        "The Brothers Four",
+        "The Highwaymen"
+      ]
+    },
+    "British folk revival": {
+      "a": [
+        "Ewan MacColl",
+        "Shirley Collins",
+        "Martin Carthy",
+        "The Watersons",
+        "Anne Briggs",
+        "A. L. Lloyd"
+      ]
+    },
+    "American primitive": {
+      "a": [
+        "John Fahey",
+        "Robbie Basho",
+        "Leo Kottke",
+        "Jack Rose",
+        "Peter Walker",
+        "Sandy Bull"
+      ]
+    },
+    "Protest folk": {
+      "a": [
+        "Bob Dylan",
+        "Phil Ochs",
+        "Joan Baez",
+        "Buffy Sainte-Marie",
+        "Tom Paxton",
+        "Odetta"
+      ]
+    },
+    "Irish trad": {
+      "a": [
+        "The Chieftains",
+        "The Dubliners",
+        "Planxty",
+        "The Bothy Band",
+        "The Clancy Brothers",
+        "Christy Moore"
+      ]
+    },
+    "Bakersfield sound": {
+      "a": [
+        "Buck Owens",
+        "Merle Haggard",
+        "Wynn Stewart",
+        "Tommy Collins",
+        "Red Simpson",
+        "Susan Raye"
+      ]
+    },
+    "Folk rock": {
+      "a": [
+        "The Byrds",
+        "Simon & Garfunkel",
+        "The Mamas & the Papas",
+        "The Lovin’ Spoonful",
+        "Buffalo Springfield",
+        "The Turtles"
+      ]
+    },
+    "Folk baroque": {
+      "a": [
+        "Bert Jansch",
+        "Davy Graham",
+        "John Renbourn",
+        "Pentangle",
+        "Nick Drake",
+        "Martin Carthy"
+      ]
+    },
+    "Countrypolitan": {
+      "a": [
+        "Tammy Wynette",
+        "Glen Campbell",
+        "Charlie Rich",
+        "Lynn Anderson",
+        "Kenny Rogers",
+        "Bobbie Gentry"
+      ]
+    },
+    "Psych folk": {
+      "a": [
+        "The Incredible String Band",
+        "Donovan",
+        "Vashti Bunyan",
+        "Comus",
+        "Trees",
+        "Dr. Strangely Strange"
+      ]
+    },
+    "Country rock": {
+      "a": [
+        "Gram Parsons",
+        "The Flying Burrito Brothers",
+        "Emmylou Harris",
+        "Poco",
+        "Linda Ronstadt",
+        "The Eagles"
+      ]
+    },
+    "British folk rock": {
+      "a": [
+        "Fairport Convention",
+        "Steeleye Span",
+        "Sandy Denny",
+        "Richard & Linda Thompson",
+        "Lindisfarne",
+        "The Albion Band"
+      ]
+    },
+    "Singer-songwriter": {
+      "a": [
+        "Joni Mitchell",
+        "James Taylor",
+        "Townes Van Zandt",
+        "Jackson Browne",
+        "Cat Stevens",
+        "Carole King"
+      ]
+    },
+    "Newgrass": {
+      "a": [
+        "New Grass Revival",
+        "Sam Bush",
+        "David Grisman",
+        "Tony Rice",
+        "Alison Krauss",
+        "Punch Brothers"
+      ]
+    },
+    "Outlaw country": {
+      "a": [
+        "Waylon Jennings",
+        "Willie Nelson",
+        "Billy Joe Shaver",
+        "Jessi Colter",
+        "David Allan Coe",
+        "Tompall Glaser"
+      ]
+    },
+    "Country pop": {
+      "a": [
+        "Dolly Parton",
+        "Kenny Rogers",
+        "Crystal Gayle",
+        "Anne Murray",
+        "Eddie Rabbitt",
+        "John Denver"
+      ]
+    },
+    "Neotraditional": {
+      "a": [
+        "George Strait",
+        "Randy Travis",
+        "Dwight Yoakam",
+        "Reba McEntire",
+        "Ricky Skaggs",
+        "Keith Whitley"
+      ]
+    },
+    "Celtic punk": {
+      "a": [
+        "The Pogues",
+        "The Men They Couldn’t Hang",
+        "The Levellers",
+        "Dropkick Murphys",
+        "Flogging Molly",
+        "The Waterboys"
+      ]
+    },
+    "Anti-folk": {
+      "a": [
+        "Michelle Shocked",
+        "The Moldy Peaches",
+        "Kimya Dawson",
+        "Jeffrey Lewis",
+        "Regina Spektor",
+        "Adam Green"
+      ]
+    },
+    "New country": {
+      "a": [
+        "Garth Brooks",
+        "Shania Twain",
+        "Brooks & Dunn",
+        "Faith Hill",
+        "Tim McGraw",
+        "Alan Jackson"
+      ]
+    },
+    "Alt-country": {
+      "a": [
+        "Uncle Tupelo",
+        "Whiskeytown",
+        "Son Volt",
+        "Lucinda Williams",
+        "Wilco",
+        "Steve Earle"
+      ]
+    },
+    "Americana": {
+      "a": [
+        "Jason Isbell",
+        "Gillian Welch",
+        "Sturgill Simpson",
+        "Chris Stapleton",
+        "Brandi Carlile",
+        "Margo Price"
+      ]
+    },
+    "Freak folk": {
+      "a": [
+        "Devendra Banhart",
+        "Joanna Newsom",
+        "CocoRosie",
+        "Vetiver",
+        "Akron/Family",
+        "Espers"
+      ]
+    },
+    "Indie folk": {
+      "a": [
+        "Fleet Foxes",
+        "Bon Iver",
+        "Iron & Wine",
+        "Sufjan Stevens",
+        "Phoebe Bridgers",
+        "The Tallest Man on Earth"
+      ]
+    },
+    "Nu-folk": {
+      "a": [
+        "Mumford & Sons",
+        "Laura Marling",
+        "Noah and the Whale",
+        "Johnny Flynn",
+        "Emmy the Great",
+        "Stornoway"
+      ]
+    },
+    "Bro-country": {
+      "a": [
+        "Florida Georgia Line",
+        "Luke Bryan",
+        "Jason Aldean",
+        "Sam Hunt",
+        "Thomas Rhett",
+        "Morgan Wallen"
+      ]
+    },
+    "New trad": {
+      "a": [
+        "Lankum",
+        "Stick in the Wheel",
+        "The Unthanks",
+        "Sam Lee",
+        "Brìghde Chaimbeul",
+        "Shovel Dance Collective"
+      ]
+    }
   }
 }
