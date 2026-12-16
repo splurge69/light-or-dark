@@ -168,12 +168,14 @@ body.era #pts .rg{display:none}
 @media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}
 
 #panel .rec[hidden]{display:none}
-#panel .rec{position:relative;margin-top:10px;padding-top:9px;border-top:1px dashed #3A3355}
-#panel .rec .rk{font-family:'Unbounded','Space Grotesk',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#E3FF4A;margin-bottom:3px}
-#panel .rec .rt{font-size:14px;line-height:1.4;margin:0;color:#E9E6F5}
-#panel .rec .rn,#panel .rec .rv{font-size:12px;color:#A19DB5;margin-top:4px}
-#panel .rec .rp{margin-top:8px;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#E3FF4A;color:#0A0912;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#panel .rec{position:relative}
+#panel .rec.box{margin-top:10px;padding-top:9px;border-top:1px dashed #3A3355}
+#panel .rec .rn{font-size:12px;color:#A19DB5;margin-top:6px}
+#panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#E3FF4A;color:#0A0912;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
 #panel .rec iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:0;bottom:0}
+#panel #pk.rpk{display:flex!important;flex-direction:column;gap:2px;min-width:0;text-transform:none!important;letter-spacing:0!important}
+#panel #pk.rpk .rk{display:block;font-size:9px!important;letter-spacing:.18em!important;text-transform:uppercase!important;opacity:.7}
+#panel #pk.rpk .rt{display:block;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;font-size:13px!important;line-height:1.25;letter-spacing:0!important;text-transform:none!important}
 @media(max-width:440px){.ctl .opts{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}.ctl .fam{padding:0 7px;font-size:12px;gap:4px}}
 
 html,body{background:radial-gradient(ellipse 60% 45% at 88% 0%,rgba(150,70,255,.20),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(0,210,255,.10),transparent 70%),#0A0912 fixed}
@@ -609,7 +611,7 @@ const base=paint;paint=function(){base();if(cur==null)return;const d=D[cur],x=EX
   if(x.a&&x.a.length){const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.5;margin-top:6px';const k=document.createElement('span');k.style.color='#A19DB5';k.textContent='Key artists ';r.append(k);
     x.a.forEach((n,j)=>{if(j)r.append(', ');const a=document.createElement('a');a.className='ar';a.href=sp(n,'artists');a.target='_blank';a.rel='noopener';a.textContent=n;r.append(a)});pb.append(r)}
   const b=document.createElement('a');b.className='sp';b.href=x.pl||sp(x.q||d[0],'playlists');b.target='_blank';b.rel='noopener';b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';b.append(x.pl?'Play the playlist on Spotify':'Find '+d[0]+' playlists on Spotify');pb.append(b);
-  const h=document.createElement('div');h.className='pin';h.textContent='Held here. Click the dot again, or empty space, to let go.';pb.append(h)};
+};
 $('plot').addEventListener('click',e=>{if(PIN!=null&&!e.target.closest('.g')&&!e.target.closest('#panel')){PIN=null;paint()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PIN!=null){PIN=null;paint()}});
 jump.addEventListener('change',()=>{if(jump.value)PIN=cur});
@@ -638,7 +640,7 @@ window.isReal=()=>REAL;window.setReal=v=>{REAL=v;try{localStorage.setItem('rec',
 // The record lives in its own box under the card text, which paint() leaves alone while the same genre is showing,
 // so the player is not torn down and reloaded on every mouse movement.
 const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb').after(RH);{const cs=getComputedStyle($('pb'));RH.style.marginLeft=cs.paddingLeft;RH.style.marginRight=cs.paddingRight}let recT=null;
-function recClear(){clearTimeout(recT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true}
+function recClear(){clearTimeout(recT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true;RH.classList.remove('box');$('pk').classList.remove('rpk')}
 const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
 // moving onto empty page space lets go of a record that was only hovered, as it does for the loops
 document.addEventListener('mouseover',e=>{if(REAL&&PIN==null&&RH.dataset.k&&!e.target.closest('#pts .g')&&!e.target.closest('#panel'))recClear()});
@@ -649,21 +651,19 @@ const player=r=>{const f=document.createElement('iframe');f.title=r.a+' – '+r.
 const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
   // Chrome lets a page start sound by itself once the visitor has clicked or tapped anywhere on it
   const name=D[cur][0],r=REC[name],held=PIN===cur,live=held||!navigator.userActivation||navigator.userActivation.hasBeenActive,k=name+(held?'|held':live?'':'|wait');
-  if(r)$('pk').textContent='Now playing';
+  // the record goes in the card's top bar; the Deezer player itself is hidden (George's call, 16 Dec)
+  const pk=$('pk');pk.classList.add('rpk');const kick=r?(held||live?'Now playing · via Deezer':'Real record · via Deezer'):'No real record yet';
+  pk.innerHTML='';const a=document.createElement('span');a.className='rk';a.textContent=kick;const t=document.createElement('span');t.className='rt';t.textContent=r?r.a+' – '+r.t+' ('+r.y+')':'Playing the generated loop';pk.append(a,t);
   if(RH.dataset.k===k||(RH.dataset.k===name+'|held'&&!held))return;
   if(RH.dataset.k===name&&held&&RH.querySelector('iframe'))return void(RH.dataset.k=k);
-  recClear();RH.hidden=false;RH.dataset.k=k;
-  const kk=document.createElement('div');kk.className='rk';kk.textContent=r&&(held||live)?'Now playing':'Real record';RH.append(kk);
-  if(!r){const n=document.createElement('div');n.className='rn';n.textContent='No pick yet, so this one plays the generated loop.';RH.append(n);return}
-  const t=document.createElement('div');t.className='rt';t.textContent=r.a+' – '+r.t+' ('+r.y+')';RH.append(t);
-  // the Deezer player is hidden (George's call, 16 Dec); a small credit stays
-  const via=()=>{const v=document.createElement('div');v.className='rv';v.textContent='30-second preview via Deezer';return v};
-  if(held){RH.append(player(r),via());return}
-  if(live){const ph=document.createElement('div');ph.className='rv';ph.textContent='Loading…';RH.append(ph);
-    recT=setTimeout(()=>{if(RH.dataset.k===k){ph.replaceWith(player(r),via());try{placePanel()}catch(x){}}},250);return}
+  recClear();pk.classList.add('rpk');RH.dataset.k=k;if(!r)return;
+  if(held){RH.append(player(r));return}
+  if(live){recT=setTimeout(()=>{if(RH.dataset.k===k)RH.append(player(r))},250);return}
+  RH.hidden=false;RH.classList.add('box');
   const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';RH.append(b);
   const n=document.createElement('div');n.className='rn';n.textContent='Click once anywhere and records will then play as you hover.';RH.append(n);
-  b.addEventListener('click',e=>{e.stopPropagation();b.replaceWith(player(r),via());n.remove();try{placePanel()}catch(x){}})};
+  b.addEventListener('click',e=>{e.stopPropagation();RH.classList.remove('box');RH.hidden=true;RH.innerHTML='';RH.append(player(r));
+    if(pk.firstChild)pk.firstChild.textContent='Now playing · via Deezer';try{placePanel()}catch(x){}})};
 
 let famFor=-2,famUp=new Map(),famDown=new Map();
 function famLit(k){if(cur==null)return 0;if(famFor!==cur){famFor=cur;famUp=new Map();famDown=new Map();
@@ -784,7 +784,7 @@ function sync(){if(!built)return;
       s0.setAttribute('stop-color',c);s1.setAttribute('stop-color',c);s0.setAttribute('stop-opacity',famOp(near?d-1:d));s1.setAttribute('stop-opacity',famOp(near?d:d-1));st=`url(#${id})`}
     l.setAttribute('stroke',st);l.setAttribute('stroke-width',lit?(d===1?2:1.5):1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?1:(cur==null?.3:.12))});
   document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);
-  PNL.querySelectorAll('.pin').forEach(p=>{if(/Held here/.test(p.textContent))p.textContent='Tap Close, or empty space, to let go.'})}
+}
 const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
 window.MLAY=()=>{if(document.body.classList.contains('phone'))lay()};
 // a finger scrolling over a dot should not start it playing
