@@ -184,6 +184,38 @@
 "Modern funk": 2009,
 "Alternative R&B": 2011
 },
+"jazz": {
+"Ragtime": 1897,
+"New Orleans jazz": 1910,
+"Stride": 1921,
+"Chicago jazz": 1923,
+"Boogie-woogie": 1928,
+"Kansas City jazz": 1930,
+"Swing": 1935,
+"Gypsy jazz": 1934,
+"Vocal jazz": 1937,
+"Bebop": 1944,
+"Afro-Cuban jazz": 1947,
+"Cool jazz": 1949,
+"West Coast jazz": 1952,
+"Hard bop": 1954,
+"Third stream": 1957,
+"Soul jazz": 1958,
+"Modal jazz": 1959,
+"Bossa nova": 1959,
+"Post-bop": 1964,
+"Free jazz": 1959,
+"Avant-garde jazz": 1965,
+"Spiritual jazz": 1965,
+"Ethio-jazz": 1969,
+"Dark jazz": 1994,
+"Jazz-rock": 1969,
+"ECM jazz": 1971,
+"Smooth jazz": 1980,
+"Brit jazz": 1986,
+"Nu jazz": 1997,
+"UK jazz revival": 2015
+},
 "_gold": {
 "rock": [
 [
@@ -271,6 +303,23 @@
 1987,
 1995,
 "New jack to neo-soul"
+]
+],
+"jazz": [
+[
+1935,
+1945,
+"Swing era"
+],
+[
+1955,
+1965,
+"Blue Note years"
+],
+[
+2013,
+2020,
+"London"
 ]
 ]
 }

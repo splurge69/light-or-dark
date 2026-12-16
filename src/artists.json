@@ -1552,5 +1552,307 @@
         "Miguel"
       ]
     }
+  },
+  "jazz": {
+    "Ragtime": {
+      "a": [
+        "Scott Joplin",
+        "James Scott",
+        "Joseph Lamb",
+        "Eubie Blake",
+        "Tom Turpin",
+        "Scott Hayden"
+      ]
+    },
+    "New Orleans jazz": {
+      "a": [
+        "King Oliver",
+        "Louis Armstrong",
+        "Jelly Roll Morton",
+        "Sidney Bechet",
+        "Kid Ory",
+        "Original Dixieland Jass Band"
+      ]
+    },
+    "Stride": {
+      "a": [
+        "James P. Johnson",
+        "Fats Waller",
+        "Willie “The Lion” Smith",
+        "Art Tatum",
+        "Luckey Roberts",
+        "Donald Lambert"
+      ]
+    },
+    "Chicago jazz": {
+      "a": [
+        "Louis Armstrong",
+        "Bix Beiderbecke",
+        "Earl Hines",
+        "Jimmie Noone",
+        "Eddie Condon",
+        "Frank Teschemacher"
+      ]
+    },
+    "Boogie-woogie": {
+      "a": [
+        "Pinetop Smith",
+        "Meade Lux Lewis",
+        "Albert Ammons",
+        "Pete Johnson",
+        "Jimmy Yancey",
+        "Cripple Clarence Lofton"
+      ]
+    },
+    "Kansas City jazz": {
+      "a": [
+        "Count Basie",
+        "Bennie Moten",
+        "Lester Young",
+        "Mary Lou Williams",
+        "Jay McShann",
+        "Big Joe Turner"
+      ]
+    },
+    "Swing": {
+      "a": [
+        "Benny Goodman",
+        "Duke Ellington",
+        "Glenn Miller",
+        "Artie Shaw",
+        "Chick Webb",
+        "Fletcher Henderson"
+      ]
+    },
+    "Gypsy jazz": {
+      "a": [
+        "Django Reinhardt",
+        "Stéphane Grappelli",
+        "Biréli Lagrène",
+        "Stochelo Rosenberg",
+        "Fapy Lafertin",
+        "Angelo Debarre"
+      ]
+    },
+    "Vocal jazz": {
+      "a": [
+        "Billie Holiday",
+        "Ella Fitzgerald",
+        "Sarah Vaughan",
+        "Nat King Cole",
+        "Nina Simone",
+        "Frank Sinatra"
+      ]
+    },
+    "Bebop": {
+      "a": [
+        "Charlie Parker",
+        "Dizzy Gillespie",
+        "Thelonious Monk",
+        "Bud Powell",
+        "Max Roach",
+        "Kenny Clarke"
+      ]
+    },
+    "Afro-Cuban jazz": {
+      "a": [
+        "Machito",
+        "Chano Pozo",
+        "Mario Bauzá",
+        "Tito Puente",
+        "Cal Tjader",
+        "Chucho Valdés"
+      ]
+    },
+    "Cool jazz": {
+      "a": [
+        "Miles Davis",
+        "Gil Evans",
+        "Gerry Mulligan",
+        "Lee Konitz",
+        "Lennie Tristano",
+        "Dave Brubeck"
+      ]
+    },
+    "West Coast jazz": {
+      "a": [
+        "Chet Baker",
+        "Art Pepper",
+        "Shorty Rogers",
+        "Shelly Manne",
+        "Jimmy Giuffre",
+        "Bud Shank"
+      ]
+    },
+    "Hard bop": {
+      "a": [
+        "Art Blakey & the Jazz Messengers",
+        "Horace Silver",
+        "Clifford Brown",
+        "Lee Morgan",
+        "Sonny Rollins",
+        "Cannonball Adderley"
+      ]
+    },
+    "Third stream": {
+      "a": [
+        "Gunther Schuller",
+        "Modern Jazz Quartet",
+        "John Lewis",
+        "George Russell",
+        "Bill Russo",
+        "Orchestra U.S.A."
+      ]
+    },
+    "Soul jazz": {
+      "a": [
+        "Jimmy Smith",
+        "Jimmy McGriff",
+        "Lou Donaldson",
+        "Shirley Scott",
+        "Richard “Groove” Holmes",
+        "Big John Patton"
+      ]
+    },
+    "Modal jazz": {
+      "a": [
+        "Miles Davis",
+        "John Coltrane",
+        "Bill Evans",
+        "McCoy Tyner",
+        "Paul Chambers",
+        "Jimmy Cobb"
+      ]
+    },
+    "Bossa nova": {
+      "a": [
+        "João Gilberto",
+        "Antônio Carlos Jobim",
+        "Astrud Gilberto",
+        "Stan Getz",
+        "Luiz Bonfá",
+        "Elis Regina"
+      ]
+    },
+    "Post-bop": {
+      "a": [
+        "Wayne Shorter",
+        "Herbie Hancock",
+        "Tony Williams",
+        "Joe Henderson",
+        "Freddie Hubbard",
+        "Andrew Hill"
+      ]
+    },
+    "Free jazz": {
+      "a": [
+        "Ornette Coleman",
+        "Cecil Taylor",
+        "Don Cherry",
+        "Albert Ayler",
+        "Eric Dolphy",
+        "Charles Mingus"
+      ]
+    },
+    "Avant-garde jazz": {
+      "a": [
+        "Art Ensemble of Chicago",
+        "Sun Ra",
+        "Anthony Braxton",
+        "Muhal Richard Abrams",
+        "Archie Shepp",
+        "Roscoe Mitchell"
+      ]
+    },
+    "Spiritual jazz": {
+      "a": [
+        "John Coltrane",
+        "Pharoah Sanders",
+        "Alice Coltrane",
+        "Yusef Lateef",
+        "Kamasi Washington",
+        "Lonnie Liston Smith"
+      ]
+    },
+    "Ethio-jazz": {
+      "a": [
+        "Mulatu Astatke",
+        "Getatchew Mekurya",
+        "Hailu Mergia",
+        "Mahmoud Ahmed",
+        "Alemayehu Eshete",
+        "Tlahoun Gèssèssè"
+      ]
+    },
+    "Dark jazz": {
+      "a": [
+        "Bohren & der Club of Gore",
+        "The Kilimanjaro Darkjazz Ensemble",
+        "Dale Cooper Quartet",
+        "Angelo Badalamenti",
+        "Mount Fuji Doomjazz Corporation",
+        "Ulver"
+      ]
+    },
+    "Jazz-rock": {
+      "a": [
+        "Miles Davis",
+        "Mahavishnu Orchestra",
+        "Weather Report",
+        "Return to Forever",
+        "Soft Machine",
+        "The Tony Williams Lifetime"
+      ]
+    },
+    "ECM jazz": {
+      "a": [
+        "Keith Jarrett",
+        "Jan Garbarek",
+        "Pat Metheny",
+        "Ralph Towner",
+        "Eberhard Weber",
+        "Tomasz Stańko"
+      ]
+    },
+    "Smooth jazz": {
+      "a": [
+        "George Benson",
+        "David Sanborn",
+        "Grover Washington Jr.",
+        "Spyro Gyra",
+        "Bob James",
+        "Kenny G"
+      ]
+    },
+    "Brit jazz": {
+      "a": [
+        "Courtney Pine",
+        "The Jazz Warriors",
+        "Steve Williamson",
+        "Cleveland Watkiss",
+        "Django Bates",
+        "Tommy Smith"
+      ]
+    },
+    "Nu jazz": {
+      "a": [
+        "St Germain",
+        "The Cinematic Orchestra",
+        "Jazzanova",
+        "Nicola Conte",
+        "Bugge Wesseltoft",
+        "Kruder & Dorfmeister"
+      ]
+    },
+    "UK jazz revival": {
+      "a": [
+        "Shabaka Hutchings",
+        "Ezra Collective",
+        "Moses Boyd",
+        "Nubya Garcia",
+        "Kokoroko",
+        "Yussef Dayes"
+      ]
+    }
   }
 }

@@ -199,6 +199,45 @@ h1{display:inline-block;margin:8px 0 22px;font-size:92px;line-height:1;color:#FF
 #panel.tag #pb>:first-child{font-size:21px!important}
 #panel.tag #pb>:nth-child(2){font-size:11px!important;margin-top:4px!important}
 """),
+    # Jazz: a Blue Note sleeve. Near-black, one flat blue, heavy condensed capitals set tight, lots of air.
+    'jazz': dict(
+        font='https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#0C0E12', '#151518': '#13171E', '#2E2E33': '#2A3340', '#232327': '#1C222B', '#9A988F': '#9CA6B4',
+              '#E3FF4A': '#3D8BFF'},
+        css="""
+html,body{background:linear-gradient(90deg,rgba(61,139,255,.05) 0 1px,transparent 1px) 0 0/200px 100%,#0C0E12 fixed}
+h1,#site .home{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase}
+h1{display:inline-block;margin:8px 0 14px;font-size:96px;line-height:.86;letter-spacing:-.015em;color:#F4F6F8}
+h1::first-line{color:#F4F6F8}
+.kick{display:table;background:#3D8BFF;color:#0C0E12;padding:6px 12px;letter-spacing:.24em;font-weight:700}
+.legend{font-family:'Oswald',sans-serif;font-weight:500;font-size:17px;text-transform:uppercase;letter-spacing:.04em}
+#site{background:rgba(10,12,16,.96);border-bottom:4px solid #3D8BFF}
+#site .home{font-size:22px;color:#F4F6F8;letter-spacing:.01em}
+#site a.on{box-shadow:inset 0 -3px 0 #3D8BFF}
+/* the card as a Blue Note back cover: white board, a solid blue band, a heavy condensed title */
+#panel{border:0;border-radius:0;background:#F4F6F8;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:8px 8px 0 #3D8BFF}
+#panel .ph{background:#0C0E12;padding:10px 12px 10px 16px;margin:0;border-bottom:8px solid #3D8BFF}
+#panel #pk{color:#F4F6F8!important;font-family:'Oswald',sans-serif;font-weight:700!important;font-size:17px!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+#snd{min-height:32px;border-radius:0;border:2px solid #3D8BFF;background:#3D8BFF;color:#0C0E12;font:700 13px 'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:0 12px}
+#snd.on{background:transparent;color:#3D8BFF}
+#pb{padding:12px 16px 0;color:#1A1F27!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Oswald',sans-serif!important;font-weight:700;font-size:40px!important;line-height:.95!important;text-transform:uppercase;letter-spacing:-.01em;color:#0C0E12!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;background:#0C0E12;color:#F4F6F8!important;font-family:'Oswald',sans-serif;font-weight:500;font-size:14px!important;letter-spacing:.08em;padding:3px 10px;margin:0 0 6px!important}
+#pb>div{color:#1A1F27!important;font-size:15px!important;line-height:1.42!important}
+#pb>div>span{color:#1F63D6!important;font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.08em;margin-right:4px}
+#panel a.ar{color:#0C0E12;font-weight:700;text-decoration-color:#3D8BFF;text-decoration-thickness:2px;text-underline-offset:3px}
+#panel a.ar:hover{background:#3D8BFF;color:#fff}
+#panel a.sp{border-radius:0;background:#0C0E12;color:#F4F6F8;font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;box-shadow:4px 4px 0 #3D8BFF}
+#panel a.sp svg{color:#1DB954}
+#panel a.sp:hover{background:#1F63D6}
+#panel a.sp:hover svg{color:#fff}
+#panel .pin{color:#6B7685!important;font-size:12px!important;border-top:1px solid #D5DBE3;padding-top:8px}
+#panel.tag{padding:0;box-shadow:5px 5px 0 #3D8BFF}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:6px solid #3D8BFF}
+#panel.tag #pb>:first-child{font-size:24px!important}
+#panel.tag #pb>:nth-child(2){font-size:11px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -214,7 +253,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -233,4 +272,7 @@ HOME_CSS = """
 .t-hiphop .go{font-family:'Permanent Marker',cursive;font-size:17px}
 .t-soul{--bg:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,120,40,.16),transparent 70%),#1A100C;--plot:#24160F;--line:#4A3122;--axis:#5A3B28;--acc:#FFB13B;border:0;border-radius:6px;box-shadow:0 -6px 0 #FFB13B,0 -12px 0 #F0702A,0 -18px 0 #D23C2A;margin-top:18px}
 .t-soul h2{font-family:'Shrikhand',cursive;font-weight:400;font-size:36px;text-transform:none;color:#FFF1DC;text-shadow:2px 2px 0 #F0702A,4px 4px 0 #D23C2A}
+.t-jazz{--bg:linear-gradient(90deg,#3D8BFF 0 10px,transparent 10px),#0C0E12;--plot:#13171E;--line:#2A3340;--axis:#2A3340;--acc:#3D8BFF;border:0;border-radius:0;padding-left:34px}
+.t-jazz h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:46px;letter-spacing:-.01em;color:#F4F6F8}
+.t-jazz .go{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
 """
