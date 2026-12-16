@@ -1853,6 +1853,256 @@
         "Kokoroko",
         "Yussef Dayes"
       ]
+    },
+    "Classic blues": {
+      "a": [
+        "Bessie Smith",
+        "Ma Rainey",
+        "Mamie Smith",
+        "Ethel Waters",
+        "Ida Cox",
+        "Alberta Hunter"
+      ]
+    },
+    "Harlem jungle style": {
+      "a": [
+        "Duke Ellington",
+        "Bubber Miley",
+        "Tricky Sam Nanton",
+        "Sonny Greer",
+        "Barney Bigard",
+        "Cootie Williams"
+      ]
+    },
+    "Western swing": {
+      "a": [
+        "Bob Wills and His Texas Playboys",
+        "Milton Brown",
+        "Spade Cooley",
+        "Adolph Hofner",
+        "Hank Thompson",
+        "Asleep at the Wheel"
+      ]
+    },
+    "Jump blues": {
+      "a": [
+        "Louis Jordan",
+        "Wynonie Harris",
+        "Big Joe Turner",
+        "Roy Brown",
+        "Amos Milburn",
+        "Lionel Hampton"
+      ]
+    },
+    "Trad jazz revival": {
+      "a": [
+        "Chris Barber",
+        "Acker Bilk",
+        "Kenny Ball",
+        "Ken Colyer",
+        "Humphrey Lyttelton",
+        "Monty Sunshine"
+      ]
+    },
+    "Swing revival": {
+      "a": [
+        "Big Bad Voodoo Daddy",
+        "Brian Setzer Orchestra",
+        "Cherry Poppin’ Daddies",
+        "Royal Crown Revue",
+        "Squirrel Nut Zippers",
+        "Lavay Smith"
+      ]
+    },
+    "Progressive big band": {
+      "a": [
+        "Stan Kenton",
+        "Boyd Raeburn",
+        "Woody Herman",
+        "Pete Rugolo",
+        "Maynard Ferguson",
+        "Bill Holman"
+      ]
+    },
+    "Latin jazz": {
+      "a": [
+        "Mongo Santamaría",
+        "Ray Barretto",
+        "Eddie Palmieri",
+        "Willie Bobo",
+        "Poncho Sanchez",
+        "Arturo Sandoval"
+      ]
+    },
+    "Mainstream jazz": {
+      "a": [
+        "Coleman Hawkins",
+        "Ben Webster",
+        "Buck Clayton",
+        "Oscar Peterson",
+        "Roy Eldridge",
+        "Jimmy Rushing"
+      ]
+    },
+    "British modern jazz": {
+      "a": [
+        "Tubby Hayes",
+        "Stan Tracey",
+        "Ronnie Scott",
+        "Joe Harriott",
+        "Michael Garrick",
+        "Kenny Wheeler"
+      ]
+    },
+    "Jazz samba": {
+      "a": [
+        "Charlie Byrd",
+        "Stan Getz",
+        "Sérgio Mendes",
+        "Herbie Mann",
+        "Vince Guaraldi",
+        "Laurindo Almeida"
+      ]
+    },
+    "Indo-jazz fusion": {
+      "a": [
+        "Joe Harriott",
+        "John Mayer",
+        "John McLaughlin",
+        "Shakti",
+        "Don Ellis",
+        "Amancio D’Silva"
+      ]
+    },
+    "Neo-bop": {
+      "a": [
+        "Wynton Marsalis",
+        "Branford Marsalis",
+        "Terence Blanchard",
+        "Roy Hargrove",
+        "Marcus Roberts",
+        "Joshua Redman"
+      ]
+    },
+    "Cosmic jazz": {
+      "a": [
+        "Sun Ra",
+        "Marshall Allen",
+        "John Gilmore",
+        "June Tyson",
+        "Phil Cohran",
+        "Sun Ra Arkestra"
+      ]
+    },
+    "South African exile jazz": {
+      "a": [
+        "Chris McGregor",
+        "Dudu Pukwana",
+        "Louis Moholo",
+        "Mongezi Feza",
+        "Johnny Dyani",
+        "Brotherhood of Breath"
+      ]
+    },
+    "Free improvisation": {
+      "a": [
+        "Derek Bailey",
+        "AMM",
+        "Spontaneous Music Ensemble",
+        "Evan Parker",
+        "John Stevens",
+        "Peter Brötzmann"
+      ]
+    },
+    "Loft jazz": {
+      "a": [
+        "Sam Rivers",
+        "David Murray",
+        "Arthur Blythe",
+        "Julius Hemphill",
+        "Henry Threadgill",
+        "Oliver Lake"
+      ]
+    },
+    "Free funk": {
+      "a": [
+        "Ornette Coleman’s Prime Time",
+        "James Blood Ulmer",
+        "Ronald Shannon Jackson",
+        "Jamaaladeen Tacuma",
+        "Bern Nix",
+        "Material"
+      ]
+    },
+    "M-Base": {
+      "a": [
+        "Steve Coleman",
+        "Greg Osby",
+        "Cassandra Wilson",
+        "Gary Thomas",
+        "Robin Eubanks",
+        "Geri Allen"
+      ]
+    },
+    "Crossover jazz": {
+      "a": [
+        "Wes Montgomery",
+        "George Benson",
+        "Freddie Hubbard",
+        "Deodato",
+        "Hubert Laws",
+        "Bob James"
+      ]
+    },
+    "Canterbury scene": {
+      "a": [
+        "Soft Machine",
+        "Caravan",
+        "Hatfield and the North",
+        "National Health",
+        "Robert Wyatt",
+        "Gilgamesh"
+      ]
+    },
+    "Japanese jazz fusion": {
+      "a": [
+        "Casiopea",
+        "T-Square",
+        "Masayoshi Takanaka",
+        "Sadao Watanabe",
+        "Hiroshi Suzuki",
+        "Kazumi Watanabe"
+      ]
+    },
+    "Punk jazz": {
+      "a": [
+        "The Lounge Lizards",
+        "James Chance and the Contortions",
+        "The Pop Group",
+        "John Zorn",
+        "Defunkt",
+        "Naked City"
+      ]
+    },
+    "Broken beat": {
+      "a": [
+        "4hero",
+        "Bugz in the Attic",
+        "IG Culture",
+        "Dego",
+        "Kaidi Tatham",
+        "Restless Soul"
+      ]
+    },
+    "Lo-fi jazz": {
+      "a": [
+        "Nujabes",
+        "Jinsang",
+        "Tomppabeats",
+        "Idealism",
+        "Kupla",
+        "Philanthrope"
+      ]
     }
   }
 }

@@ -10,7 +10,7 @@ PAGES = [
     ('rock', 'Rock', 'From doom metal to surf rock: rock and its children, worldwide.'),
     ('hiphop', 'Hip hop', 'From Memphis rap to Miami bass: old school to drill.'),
     ('soul', 'Soul, funk and disco', 'From doo-wop to neo-soul: Motown, P-Funk, Studio 54 and Northern soul.'),
-    ('jazz', 'Jazz', 'From ragtime to the London scene: swing, bebop, Blue Note and beyond.'),
+    ('jazz', 'Jazz', 'From ragtime to the London scene: 55 styles, from swing and bebop to Blue Note, the avant-garde and fusion.'),
 ]
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
