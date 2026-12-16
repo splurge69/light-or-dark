@@ -640,10 +640,14 @@ const _rp=paint;paint=function(){_rp();if(!REAL||cur==null)return;const r=REC[D[
   if(!r){const n=document.createElement('div');n.className='rn';n.textContent='No pick yet, so this one plays the generated loop.';w.append(n);pb.append(w);return}
   $('pk').textContent='Real record';
   const t=document.createElement('div');t.className='rt';t.textContent=r.a+' – '+r.t+' ('+r.y+')';w.append(t);
+  // a click or tap on the dot holds the card: that click is the go-ahead, so the player loads and starts at once.
+  // A hover only shows a play button (browsers block sound without a click, and a player per hover is heavy).
+  const player=()=>{const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
+    f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
+    f.setAttribute('frameborder','0');f.width='100%';f.height='152';return f};
+  if(PIN===cur){w.append(player());pb.append(w);return}
   const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';w.append(b);
-  b.addEventListener('click',e=>{e.stopPropagation();const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
-    f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=true&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
-    f.setAttribute('frameborder','0');f.width='100%';f.height='152';b.replaceWith(f);try{placePanel()}catch(x){}});
+  b.addEventListener('click',e=>{e.stopPropagation();b.replaceWith(player());try{placePanel()}catch(x){}});
   pb.append(w)};
 
 let famFor=-2,famUp=new Map(),famDown=new Map();
