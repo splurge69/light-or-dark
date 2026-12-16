@@ -401,6 +401,47 @@
 "Amapiano": 2016,
 "Hyperpop": 2019
 },
+"latin": {
+"Danzón": 1879,
+"Rumba": 1900,
+"Son cubano": 1920,
+"Plena": 1920,
+"Bolero": 1930,
+"Mambo": 1949,
+"Cha-cha-chá": 1953,
+"Merengue": 1955,
+"Bachata": 1962,
+"Boogaloo": 1966,
+"Salsa": 1971,
+"Salsa romántica": 1985,
+"Choro": 1870,
+"Samba": 1917,
+"Forró": 1946,
+"Bossa nova": 1958,
+"MPB": 1966,
+"Tropicália": 1968,
+"Pagode": 1980,
+"Axé": 1985,
+"Sertanejo": 1990,
+"Tango": 1910,
+"Mariachi and ranchera": 1934,
+"Norteño": 1936,
+"Cumbia": 1945,
+"Vallenato": 1950,
+"Nuevo tango": 1955,
+"Nueva canción": 1965,
+"Chicha": 1968,
+"Tejano": 1980,
+"Rock en español": 1985,
+"Latin pop": 1984,
+"Banda": 1990,
+"Reggaeton": 2004,
+"Digital cumbia": 2008,
+"Dembow": 2010,
+"Latin trap": 2016,
+"Urbano pop": 2017,
+"Corridos tumbados": 2019
+},
 "_gold": {
 "rock": [
 [
@@ -578,6 +619,28 @@
 2009,
 2012,
 "Internet age"
+]
+],
+"latin": [
+[
+1949,
+1957,
+"Mambo craze"
+],
+[
+1958,
+1966,
+"Bossa nova"
+],
+[
+1971,
+1979,
+"Fania salsa"
+],
+[
+2004,
+2017,
+"Reggaeton"
 ]
 ]
 }

@@ -15,9 +15,10 @@ PAGES = [
     ('country', 'Country and folk', 'From old-time string bands and mountain ballads to bluegrass, outlaw country, the British folk revival and indie folk. Real records only.'),
     ('classical', 'Classical', 'From Gregorian chant to modern classical: Baroque, Romantic, minimalism and more, laid out by year. Real recordings only.'),
     ('electronic', 'Electronic', 'Electronic music worldwide: Kraftwerk to Chicago house, Detroit techno, trance, ambient, EDM, amapiano and hyperpop. Real records only.'),
+    ('latin', 'Latin', 'Latin American music: son, mambo and salsa to samba, bossa nova, tango, cumbia, reggaeton and corridos tumbados. Real records only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae', 'country', 'classical', 'electronic'}
+REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -60,7 +61,7 @@ def label(p, t):
 # the top bar groups the guides into four short menus; the current guide shows beside its group
 GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic']),
           ('Rock and roots', 'Roots', ['rock', 'country']),
-          ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
+          ('Groove', 'Groove', ['soul', 'hiphop', 'reggae', 'latin']),
           ('Concert hall', 'Concert', ['jazz', 'classical'])]
 NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
 const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
@@ -641,7 +642,7 @@ def home(data):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, classical and electronic.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, classical and electronic: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, classical, electronic and Latin.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, classical, electronic and Latin: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -677,7 +678,7 @@ summary:hover{{color:#F2F0EA}}
 <div class="brand">{MARK}<h1>Light or dark?</h1></div>
 <p class="lede">Every subgenre plotted by how light or dark it feels. Open a chart to hear a short loop for each one, see where it came from and what it led to.</p>
 <div class="cards">{cards}</div>
-<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country, classical and electronic guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country, classical, electronic and Latin guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>
 '''
 

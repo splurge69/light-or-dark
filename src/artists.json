@@ -3632,5 +3632,397 @@
         "umru"
       ]
     }
+  },
+  "latin": {
+    "Danzón": {
+      "a": [
+        "Miguel Faílde",
+        "Antonio María Romeu",
+        "Orquesta Aragón",
+        "Acerina",
+        "Barbarito Diez",
+        "Arcaño y sus Maravillas"
+      ]
+    },
+    "Rumba": {
+      "a": [
+        "Los Muñequitos de Matanzas",
+        "Los Papines",
+        "Yoruba Andabo",
+        "Clave y Guaguancó",
+        "Carlos Embale",
+        "Tata Güines"
+      ]
+    },
+    "Son cubano": {
+      "a": [
+        "Trío Matamoros",
+        "Septeto Nacional Ignacio Piñeiro",
+        "Arsenio Rodríguez",
+        "Compay Segundo",
+        "Buena Vista Social Club",
+        "Benny Moré"
+      ]
+    },
+    "Plena": {
+      "a": [
+        "Manuel Jiménez",
+        "César Concepción",
+        "Mon Rivera",
+        "Plena Libre",
+        "Los Pleneros de la 21",
+        "Ismael Rivera"
+      ]
+    },
+    "Bolero": {
+      "a": [
+        "Trío Los Panchos",
+        "Agustín Lara",
+        "Lucho Gatica",
+        "Olga Guillot",
+        "Armando Manzanero",
+        "Luis Miguel"
+      ]
+    },
+    "Mambo": {
+      "a": [
+        "Pérez Prado",
+        "Tito Puente",
+        "Machito",
+        "Tito Rodríguez",
+        "Beny Moré",
+        "Israel “Cachao” López"
+      ]
+    },
+    "Cha-cha-chá": {
+      "a": [
+        "Orquesta Aragón",
+        "Enrique Jorrín",
+        "Orquesta América",
+        "Fajardo y sus Estrellas",
+        "Tito Puente",
+        "José Fajardo"
+      ]
+    },
+    "Merengue": {
+      "a": [
+        "Johnny Ventura",
+        "Juan Luis Guerra",
+        "Wilfrido Vargas",
+        "Los Hermanos Rosario",
+        "Fernando Villalona",
+        "Elvis Crespo"
+      ]
+    },
+    "Bachata": {
+      "a": [
+        "José Manuel Calderón",
+        "Blas Durán",
+        "Anthony Santos",
+        "Raulín Rodríguez",
+        "Aventura",
+        "Romeo Santos"
+      ]
+    },
+    "Boogaloo": {
+      "a": [
+        "Joe Cuba Sextet",
+        "Pete Rodríguez",
+        "Ricardo Ray",
+        "Joe Bataan",
+        "Johnny Colón",
+        "Willie Colón"
+      ]
+    },
+    "Salsa": {
+      "a": [
+        "Héctor Lavoe",
+        "Willie Colón",
+        "Celia Cruz",
+        "Rubén Blades",
+        "Fania All-Stars",
+        "Eddie Palmieri"
+      ]
+    },
+    "Salsa romántica": {
+      "a": [
+        "Eddie Santiago",
+        "Frankie Ruiz",
+        "Lalo Rodríguez",
+        "Gilberto Santa Rosa",
+        "Marc Anthony",
+        "Víctor Manuelle"
+      ]
+    },
+    "Choro": {
+      "a": [
+        "Pixinguinha",
+        "Jacob do Bandolim",
+        "Waldir Azevedo",
+        "Ernesto Nazareth",
+        "Altamiro Carrilho",
+        "Época de Ouro"
+      ]
+    },
+    "Samba": {
+      "a": [
+        "Cartola",
+        "Noel Rosa",
+        "Clara Nunes",
+        "Beth Carvalho",
+        "Paulinho da Viola",
+        "Martinho da Vila"
+      ]
+    },
+    "Forró": {
+      "a": [
+        "Luiz Gonzaga",
+        "Jackson do Pandeiro",
+        "Dominguinhos",
+        "Marinês",
+        "Elba Ramalho",
+        "Trio Nordestino"
+      ]
+    },
+    "Bossa nova": {
+      "a": [
+        "João Gilberto",
+        "Antônio Carlos Jobim",
+        "Astrud Gilberto",
+        "Nara Leão",
+        "Sérgio Mendes",
+        "Elis Regina"
+      ]
+    },
+    "MPB": {
+      "a": [
+        "Chico Buarque",
+        "Milton Nascimento",
+        "Elis Regina",
+        "Gal Costa",
+        "Djavan",
+        "Maria Bethânia"
+      ]
+    },
+    "Tropicália": {
+      "a": [
+        "Caetano Veloso",
+        "Gilberto Gil",
+        "Os Mutantes",
+        "Gal Costa",
+        "Tom Zé",
+        "Jorge Ben"
+      ]
+    },
+    "Pagode": {
+      "a": [
+        "Zeca Pagodinho",
+        "Fundo de Quintal",
+        "Jorge Aragão",
+        "Almir Guineto",
+        "Exaltasamba",
+        "Grupo Revelação"
+      ]
+    },
+    "Axé": {
+      "a": [
+        "Daniela Mercury",
+        "Ivete Sangalo",
+        "Olodum",
+        "Chiclete com Banana",
+        "Banda Eva",
+        "Timbalada"
+      ]
+    },
+    "Sertanejo": {
+      "a": [
+        "Chitãozinho & Xororó",
+        "Zezé Di Camargo & Luciano",
+        "Leandro & Leonardo",
+        "Marília Mendonça",
+        "Jorge & Mateus",
+        "Gusttavo Lima"
+      ]
+    },
+    "Tango": {
+      "a": [
+        "Carlos Gardel",
+        "Juan D’Arienzo",
+        "Aníbal Troilo",
+        "Osvaldo Pugliese",
+        "Francisco Canaro",
+        "Carlos Di Sarli"
+      ]
+    },
+    "Mariachi and ranchera": {
+      "a": [
+        "Jorge Negrete",
+        "Pedro Infante",
+        "José Alfredo Jiménez",
+        "Lola Beltrán",
+        "Vicente Fernández",
+        "Mariachi Vargas de Tecalitlán"
+      ]
+    },
+    "Norteño": {
+      "a": [
+        "Los Alegres de Terán",
+        "Los Tigres del Norte",
+        "Ramón Ayala",
+        "Los Tucanes de Tijuana",
+        "Intocable",
+        "Grupo Pesado"
+      ]
+    },
+    "Cumbia": {
+      "a": [
+        "Lucho Bermúdez",
+        "Los Corraleros de Majagual",
+        "Andrés Landero",
+        "Totó la Momposina",
+        "Los Ángeles Azules",
+        "La Sonora Dinamita"
+      ]
+    },
+    "Vallenato": {
+      "a": [
+        "Alejo Durán",
+        "Diomedes Díaz",
+        "Los Hermanos Zuleta",
+        "Jorge Oñate",
+        "Carlos Vives",
+        "Binomio de Oro"
+      ]
+    },
+    "Nuevo tango": {
+      "a": [
+        "Astor Piazzolla",
+        "Horacio Salgán",
+        "Amelita Baltar",
+        "Quinteto Real",
+        "Dino Saluzzi",
+        "Rodolfo Mederos"
+      ]
+    },
+    "Nueva canción": {
+      "a": [
+        "Víctor Jara",
+        "Violeta Parra",
+        "Mercedes Sosa",
+        "Inti-Illimani",
+        "Quilapayún",
+        "Silvio Rodríguez"
+      ]
+    },
+    "Chicha": {
+      "a": [
+        "Los Destellos",
+        "Los Mirlos",
+        "Juaneco y su Combo",
+        "Los Shapis",
+        "Chacalón",
+        "Los Hijos del Sol"
+      ]
+    },
+    "Tejano": {
+      "a": [
+        "Selena",
+        "La Mafia",
+        "Emilio Navaira",
+        "Little Joe y la Familia",
+        "Mazz",
+        "A.B. Quintanilla y los Kumbia Kings"
+      ]
+    },
+    "Rock en español": {
+      "a": [
+        "Soda Stereo",
+        "Caifanes",
+        "Maná",
+        "Café Tacvba",
+        "Héroes del Silencio",
+        "Los Fabulosos Cadillacs"
+      ]
+    },
+    "Latin pop": {
+      "a": [
+        "Gloria Estefan",
+        "Julio Iglesias",
+        "Ricky Martin",
+        "Shakira",
+        "Enrique Iglesias",
+        "Luis Fonsi"
+      ]
+    },
+    "Banda": {
+      "a": [
+        "Banda El Recodo",
+        "Banda MS",
+        "Jenni Rivera",
+        "Banda El Limón",
+        "Julión Álvarez",
+        "Calibre 50"
+      ]
+    },
+    "Reggaeton": {
+      "a": [
+        "Daddy Yankee",
+        "Don Omar",
+        "Wisin & Yandel",
+        "Tego Calderón",
+        "Ivy Queen",
+        "J Balvin"
+      ]
+    },
+    "Digital cumbia": {
+      "a": [
+        "Chancha Vía Circuito",
+        "El Remolón",
+        "Bomba Estéreo",
+        "Systema Solar",
+        "Nicola Cruz",
+        "Frikstailers"
+      ]
+    },
+    "Dembow": {
+      "a": [
+        "El Alfa",
+        "Chimbala",
+        "Rochy RD",
+        "Tokischa",
+        "Bulin 47",
+        "La Materialista"
+      ]
+    },
+    "Latin trap": {
+      "a": [
+        "Bad Bunny",
+        "Anuel AA",
+        "Arcángel",
+        "Bryant Myers",
+        "Ozuna",
+        "Eladio Carrión"
+      ]
+    },
+    "Urbano pop": {
+      "a": [
+        "Luis Fonsi",
+        "J Balvin",
+        "Karol G",
+        "Bad Bunny",
+        "Rosalía",
+        "Maluma"
+      ]
+    },
+    "Corridos tumbados": {
+      "a": [
+        "Natanael Cano",
+        "Peso Pluma",
+        "Junior H",
+        "Fuerza Regida",
+        "Eslabon Armado",
+        "Grupo Frontera"
+      ]
+    }
   }
 }

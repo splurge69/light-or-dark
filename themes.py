@@ -398,6 +398,43 @@ h1::first-line{color:#F2F2F2}
 #panel.tag #pb>:first-child{font-size:18px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    # Latin: a Fania-era record sleeve. Deep plum, hot pink and sunshine yellow, chunky rounded type.
+    'latin': dict(
+        font='https://fonts.googleapis.com/css2?family=Lilita+One&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#1A0B16', '#151518': '#220F1D', '#2E2E33': '#3D2236', '#232327': '#2D1627', '#9A988F': '#B79AAE',
+              '#E3FF4A': '#FF3D8B'},
+        css="""
+html,body{background:radial-gradient(circle at 85% -10%,rgba(255,196,0,.16),transparent 45%),radial-gradient(circle at 0% 100%,rgba(0,190,170,.12),transparent 40%),#1A0B16 fixed}
+h1,#site .home{font-family:'Lilita One',sans-serif;font-weight:400;letter-spacing:.01em}
+h1{margin:8px 0 14px;font-size:84px;line-height:.92;color:#FFC93C;text-shadow:4px 4px 0 #FF3D8B,8px 8px 0 #00B3A4}
+.kick{display:table;color:#1A0B16;background:#00C2AE;padding:5px 11px;border-radius:999px;letter-spacing:.14em;font-weight:700}
+.legend{font-family:'Lilita One',sans-serif;font-size:14px;letter-spacing:.03em}
+#site{background:rgba(26,11,22,.95);border-bottom:0;box-shadow:0 3px 0 #FF3D8B,0 6px 0 #FFC93C,0 9px 0 #00B3A4}
+#site .home{font-size:22px;color:#FFC93C;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #FF3D8B}
+#panel{border:0;border-radius:18px;background:#FFF4E0;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:7px 7px 0 #FF3D8B}
+#panel .ph{background:#00B3A4;padding:9px 12px 9px 16px;margin:0}
+#panel #pk{color:#1A0B16!important;font-weight:700!important;font-size:11px!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#3A2333!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Lilita One',sans-serif!important;font-weight:400;font-size:34px!important;line-height:1!important;color:#C21E63!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#1A0B16!important;background:#FFC93C;border-radius:999px;font-weight:700;font-size:12px!important;padding:3px 10px;margin:0 0 6px!important}
+#pb>div{color:#3A2333!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:2px dotted #E9C9B5;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#00877A!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#1A0B16;text-decoration-color:#FF3D8B;text-underline-offset:3px}
+#panel a.ar:hover{color:#C21E63}
+#panel a.sp{border-radius:999px;background:#1A0B16;color:#FFF4E0;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#C21E63}
+#panel .pin{color:#8A6C7E!important;font-size:12px!important}
+#panel .rec .rp{background:#FF3D8B;color:#fff}
+#panel .rec .rn{color:#6E5265}
+#panel .rec.box{border-top-color:#E9C9B5}
+#panel.tag{padding:0;box-shadow:4px 4px 0 #FF3D8B}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:4px solid #00B3A4}
+#panel.tag #pb>:first-child{font-size:20px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -413,7 +450,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -447,4 +484,7 @@ HOME_CSS = """
 .t-electronic{--bg:#0A0A0A;--plot:#111111;--line:#2A2A2A;--axis:#2A2A2A;--acc:#FF5F1F;border:1px solid #3A3A3A;border-radius:0;box-shadow:inset 0 4px 0 #FF5F1F}
 .t-electronic h2{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:34px;letter-spacing:-.03em;color:#F2F2F2}
 .t-electronic .go{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;color:#FF5F1F;text-transform:uppercase}
+.t-latin{--bg:#1A0B16;--plot:#220F1D;--line:#3D2236;--axis:#3D2236;--acc:#FF3D8B;border:0;box-shadow:inset 0 4px 0 #FF3D8B,inset 0 8px 0 #FFC93C}
+.t-latin h2{font-family:'Lilita One',sans-serif;font-weight:400;font-size:40px;color:#FFC93C;text-shadow:2px 2px 0 #FF3D8B}
+.t-latin .go{font-family:'Lilita One',sans-serif;font-size:16px;color:#00C2AE}
 """
