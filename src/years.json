@@ -311,6 +311,51 @@
 "Bro-country": 2012,
 "New trad": 2017
 },
+"classical": {
+"Gregorian chant": 900,
+"Troubadour song": 1150,
+"Notre Dame school": 1170,
+"Ars nova": 1320,
+"Franco-Flemish polyphony": 1450,
+"Tudor church music": 1540,
+"Renaissance madrigal": 1530,
+"Venetian polychoral": 1585,
+"Lute song": 1597,
+"Early opera": 1607,
+"Oratorio": 1640,
+"French Baroque": 1673,
+"Baroque concerto": 1711,
+"Fugue and counterpoint": 1722,
+"Opera buffa": 1733,
+"Galant style": 1740,
+"Classical symphony": 1765,
+"Sturm und Drang": 1768,
+"String quartet": 1772,
+"Lieder": 1814,
+"Bel canto opera": 1816,
+"Romantic piano": 1830,
+"Programme music": 1830,
+"Italian Romantic opera": 1842,
+"Music drama": 1865,
+"Viennese waltz": 1867,
+"Nationalism": 1874,
+"Late Romantic symphony": 1888,
+"Verismo": 1890,
+"Impressionism": 1894,
+"Expressionism": 1909,
+"English pastoral": 1910,
+"Primitivism": 1913,
+"Neoclassicism": 1920,
+"Film music": 1933,
+"Soviet symphony": 1937,
+"Musique concrète": 1948,
+"Total serialism": 1951,
+"Minimalism": 1964,
+"Spectralism": 1975,
+"Holy minimalism": 1977,
+"Postminimalism": 1985,
+"Modern classical": 2004
+},
 "_gold": {
 "rock": [
 [
@@ -449,6 +494,28 @@
 2004,
 2012,
 "Indie folk"
+]
+],
+"classical": [
+[
+1400,
+1599,
+"Renaissance"
+],
+[
+1600,
+1749,
+"Baroque"
+],
+[
+1750,
+1819,
+"Classical"
+],
+[
+1820,
+1909,
+"Romantic"
 ]
 ]
 }

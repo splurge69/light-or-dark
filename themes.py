@@ -320,6 +320,45 @@ h1::first-line{color:#F1E3C2}
 #panel.tag #pb>:first-child{font-size:20px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    # Classical: a concert-hall programme. Midnight blue, gold leaf, high-contrast serif.
+    'classical': dict(
+        font='https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#0B0F1A', '#151518': '#111727', '#2E2E33': '#2C3550', '#232327': '#1E2539', '#9A988F': '#A3A8B8',
+              '#E3FF4A': '#D4B26A'},
+        css="""
+html,body{background:radial-gradient(ellipse 70% 55% at 50% -10%,rgba(212,178,106,.13),transparent 70%),#0B0F1A fixed}
+h1,#site .home{font-family:'Playfair Display',serif;font-weight:900}
+h1{margin:8px 0 14px;font-size:82px;line-height:.95;letter-spacing:-.01em;color:#F3EBD8}
+h1::first-line{color:#F3EBD8}
+.kick{display:table;color:#D4B26A;border-top:1px solid #D4B26A;border-bottom:1px solid #D4B26A;padding:5px 0;letter-spacing:.32em;font-weight:600}
+.legend{font-family:'Playfair Display',serif;font-style:italic;font-size:15px}
+#site{background:rgba(11,15,26,.95);border-bottom:1px solid #D4B26A}
+#site .home{font-size:20px;color:#F3EBD8}
+#site a.on{box-shadow:inset 0 -2px 0 #D4B26A}
+/* the card as a programme page: midnight with gold rules, serif title */
+#panel{border:1px solid #D4B26A;border-radius:2px;background:#111727;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:0 0 0 5px #0B0F1A,0 0 0 6px rgba(212,178,106,.45),0 18px 40px rgba(0,0,0,.5)}
+#panel .ph{background:#D4B26A;padding:9px 12px 9px 16px;margin:0}
+#panel #pk{color:#0B0F1A!important;font-weight:600!important;font-size:11px!important;letter-spacing:.16em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#D8DAE2!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Playfair Display',serif!important;font-weight:700;font-style:italic;font-size:34px!important;line-height:1.05!important;color:#F3EBD8!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#D4B26A!important;border:1px solid #D4B26A;font-size:12px!important;letter-spacing:.14em;padding:2px 9px;margin:0 0 6px!important}
+#pb>div{color:#D8DAE2!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid rgba(212,178,106,.3);padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#D4B26A!important;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:14px;margin-right:4px}
+#panel a.ar{color:#F3EBD8;text-decoration-color:rgba(212,178,106,.7);text-underline-offset:3px}
+#panel a.ar:hover{color:#D4B26A}
+#panel a.sp{border-radius:2px;background:transparent;color:#D4B26A;border:1px solid #D4B26A;font-weight:600;font-size:13px;padding:9px 14px}
+#panel a.sp:hover{background:#D4B26A;color:#0B0F1A}
+#panel .pin{color:#8A90A3!important;font-size:12px!important}
+#panel .rec .rp{background:#D4B26A;color:#0B0F1A}
+#panel .rec .rn{color:#A3A8B8}
+#panel .rec.box{border-top-color:rgba(212,178,106,.3)}
+#panel.tag{padding:0}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:3px solid #D4B26A}
+#panel.tag #pb>:first-child{font-size:20px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -335,7 +374,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -363,4 +402,7 @@ HOME_CSS = """
 .t-country{--bg:radial-gradient(ellipse 60% 70% at 100% 0%,rgba(200,55,45,.14),transparent 70%),#100D0A;--plot:#18130F;--line:#3B3128;--axis:#3B3128;--acc:#F1E3C2;border:0;border-radius:0;border-top:3px double #C8372D;border-bottom:3px double #C8372D}
 .t-country h2{font-family:'Alfa Slab One',serif;font-weight:400;font-size:36px;color:#F1E3C2;text-shadow:3px 3px 0 #C8372D}
 .t-country .go{font-family:'Alfa Slab One',serif;font-size:15px;color:#E2513B}
+.t-classical{--bg:radial-gradient(ellipse 70% 80% at 50% -20%,rgba(212,178,106,.16),transparent 70%),#0B0F1A;--plot:#111727;--line:#2C3550;--axis:#2C3550;--acc:#D4B26A;border:1px solid rgba(212,178,106,.55);border-radius:2px}
+.t-classical h2{font-family:'Playfair Display',serif;font-weight:900;font-size:38px;color:#F3EBD8}
+.t-classical .go{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:16px;color:#D4B26A}
 """

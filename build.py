@@ -13,9 +13,10 @@ PAGES = [
     ('jazz', 'Jazz', 'From ragtime to the London scene: 55 styles, from swing and bebop to Blue Note, the avant-garde and fusion.'),
     ('reggae', 'Reggae', 'From mento and ska to roots, dub, lovers rock and dancehall, in Jamaica and Britain. Real records only.'),
     ('country', 'Country and folk', 'From old-time string bands and mountain ballads to bluegrass, outlaw country, the British folk revival and indie folk. Real records only.'),
+    ('classical', 'Classical', 'From Gregorian chant to modern classical: Baroque, Romantic, minimalism and more, laid out by year. Real recordings only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae', 'country'}
+REC_ONLY = {'reggae', 'country', 'classical'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -262,14 +263,14 @@ function fitZone(t){const sp=t.firstChild,room=t.offsetHeight-12;if(sp.offsetHei
 window.MSTEP=window.MSTEP||[16,22];
 function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=PX,vs=D.map((d,i)=>val(i));
   // era: a year with genres gets a full step, an empty year a thin slice, so long quiet stretches close up
-  const lo=Math.min(...vs),hi=Math.max(...vs),cnt={},cum=[0];vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);for(let y=lo;y<=hi;y++)cum.push(cum[cum.length-1]+(cnt[y]?window.MSTEP[0]+window.MSTEP[1]*cnt[y]:era?7:4));
+  const lo=Math.min(...vs),hi=Math.max(...vs),cnt={},cum=[0];vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);for(let y=lo;y<=hi;y++)cum.push(cum[cum.length-1]+(cnt[y]?window.MSTEP[0]+window.MSTEP[1]*cnt[y]:era?(window.ERA_EMPTY||7):4));
   const EY=y=>{y=Math.max(lo,Math.min(hi+1,y));const k=Math.min(Math.floor(y)-lo,cum.length-2);return 30+cum[k]+(y-lo-k)*(cum[k+1]-cum[k])};
   b0=lo;const b1=hi+1,Hm=EY(hi+1)+30;
   mg.forEach((c,i)=>{const r=c.querySelector('.rg');if(!r)return;if(!r.dataset.t)r.dataset.t=r.textContent;r.textContent=era?String(vs[i]):r.dataset.t});
   MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
   MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{if(c<=lo||a>hi)return;const t=document.createElement('div');t.className='mgold mzone';const ta=a<=lo?0:EY(a);t.style.top=ta+'px';t.style.height=(EY(c)-ta)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t);fitZone(t)});
   if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{if(c<lo||a>hi)return;const t=document.createElement('div');t.className='mgold';t.style.top=EY(a)+'px';t.style.height=(EY(c+1)-EY(a))+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
-  if(era){const d0=Math.floor(lo/10)*10;for(let b=d0;b<=hi;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b}s</span>`;MPL.prepend(t)}}
+  if(era){const st=window.ERA_STEP||10,d0=Math.floor(lo/st)*st;for(let b=d0;b<=hi;b+=st){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b}${window.ERA_STEP?'':'s'}</span>`;MPL.prepend(t)}}
   else{const d0=Math.floor(lo/10)*10;for(let b=d0;b<=hi;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b===d0?b+' BPM':b}</span>`;MPL.prepend(t)}}
   const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
   const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,EY(val(i)+.5)]);
@@ -451,7 +452,7 @@ body.era #pts .rg{display:none}
 ERA_JS = '''
 // x axis: tempo or era (see ERA_CSS)
 (()=>{const YR=%s,GOLD=%s,PHQ=matchMedia('(max-width:760px)');
-const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XE=y=>Math.round((y-E0)/(E1-E0)*W);
+const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XE=y=>Math.round((window.ERA_WARP?ERA_WARP(y):(y-E0)/(E1-E0))*W);
 // dots that would sit on each other are nudged sideways, the smallest move either way, earliest year first; a nudge may never put a genre before its parent or after its child
 const EX=[],done=[],yr=i=>YR[D[i][0]];[...D.keys()].sort((a,b)=>yr(a)-yr(b)||a-b).forEach(i=>{const x0=XE(yr(i)),y=Y(D[i][2]);let x=x0;for(let k=0;k<60;k++){const c=x0+(k%%2?1:-1)*Math.ceil(k/2)*8;if(done.some(j=>Math.abs(EX[j]-c)<26&&Math.abs(Y(D[j][2])-y)<20))continue;if(TREE.some(([p,q])=>(q===D[i][0]&&idx[p]!=null&&EX[idx[p]]!=null&&yr(idx[p])<yr(i)&&EX[idx[p]]>=c)||(p===D[i][0]&&idx[q]!=null&&EX[idx[q]]!=null&&yr(idx[q])>yr(i)&&EX[idx[q]]<=c)))continue;x=c;break}EX[i]=x;done.push(i)});
 let era=false;window.ERA_ON=()=>era;window.ERA_Y=i=>YR[D[i][0]];
@@ -460,7 +461,7 @@ let gE=[...tmp.children].filter(e=>/left:0;right:0|left:-22px/.test(e.getAttribu
 // golden eras: faint bands behind the dots, named along the top
 window.ERA_GOLD=GOLD;
 GOLD.forEach(([a,b,n])=>{const l=XE(a),r=XE(b+1);gE+=`<div class="ab" style="top:0;bottom:0;left:${l}px;width:${r-l}px;background:rgba(194,120,0,.07);border-left:1px solid rgba(194,120,0,.22);border-right:1px solid rgba(194,120,0,.22)"></div><div class="ab" style="bottom:calc(100%% + 6px);left:${l}px;width:${r-l}px;text-align:center;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700">${n}</div>`});
-for(let y=E0;y<=E1;y+=10){const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%%);font-size:14px;color:#9A988F;font-weight:500">${y}s</div>`:'')}
+(window.ERA_TICKS||[...Array(Math.round((E1-E0)/10)+1).keys()].map(k=>E0+k*10)).forEach(y=>{const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%%);font-size:14px;color:#9A988F;font-weight:500">${y}${window.ERA_TICKS?'':'s'}</div>`:'')})
 const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e.textContent)),axT=axt&&axt.textContent;
 const lede=document.querySelector('#poster .lede'),ledeT=lede&&lede.textContent;
 const fd=document.querySelector('#poster .foot>div'),fdT=fd&&fd.textContent;
@@ -521,7 +522,7 @@ function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v
   if(first&&!era)return;if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
 vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
 home();BQ.addEventListener('change',home);
-let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}
+let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';
 const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts&&v0==='era')document.fonts.ready.then(go);else go();})();
 '''
 
@@ -581,15 +582,19 @@ def build_page(name, title):
         missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
         assert not missing, (name, 'no year for', missing)
     src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.REC_ONLY=1;\n' if name in REC_ONLY else '') + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC and name not in REC_ONLY else '') + src[i:]
-    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + ('#snd,.foot{display:none!important}.g.todo .dot{outline:none!important}' if name in REC_ONLY else '') + '</style>', 1)
+    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + ('#snd,.foot{display:none!important}.g.todo .dot{outline:none!important}' if name in REC_ONLY else '') + ('.vw{display:none!important}' if name == 'classical' else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
     if name in REC_ONLY:
         src = src.replace('Tap a genre to hear its loop', 'Tap a genre to hear real records')
+    if name == 'classical':
+        src = src.replace('Tap a genre to hear real records', 'Tap a style to hear real recordings')
     src = theme(name, src)
     out = ROOT / name / 'index.html'
     out.parent.mkdir(exist_ok=True)
+    if name == 'classical':
+        src = src.replace('Key artists', 'Key composers')
     out.write_text(src)
     return read_data(src)
 
@@ -603,7 +608,7 @@ def home(data):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, jazz, reggae, and country and folk.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, jazz, reggae, and country and folk: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, and classical.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, hip hop, soul, funk and disco, jazz, reggae, country and folk, and classical: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -639,7 +644,7 @@ summary:hover{{color:#F2F0EA}}
 <div class="brand">{MARK}<h1>Light or dark?</h1></div>
 <p class="lede">Every subgenre plotted by how light or dark it feels. Open a chart to hear a short loop for each one, see where it came from and what it led to.</p>
 <div class="cards">{cards}</div>
-<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae and country guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country and classical guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>
 '''
 

@@ -2768,5 +2768,437 @@
         "Shovel Dance Collective"
       ]
     }
+  },
+  "classical": {
+    "Gregorian chant": {
+      "a": [
+        "Hildegard of Bingen",
+        "The Benedictine monks of Silos",
+        "Anonymous",
+        "Notker the Stammerer",
+        "Guido of Arezzo",
+        "Adémar de Chabannes"
+      ]
+    },
+    "Troubadour song": {
+      "a": [
+        "Bernart de Ventadorn",
+        "Guiraut Riquier",
+        "Beatriz de Dia",
+        "Raimbaut de Vaqueiras",
+        "Adam de la Halle",
+        "Thibaut de Champagne"
+      ]
+    },
+    "Notre Dame school": {
+      "a": [
+        "Pérotin",
+        "Léonin",
+        "Anonymous IV",
+        "Philippe the Chancellor",
+        "Walter of Châtillon",
+        "Anonymous"
+      ]
+    },
+    "Ars nova": {
+      "a": [
+        "Guillaume de Machaut",
+        "Philippe de Vitry",
+        "Francesco Landini",
+        "Johannes Ciconia",
+        "Solage",
+        "Jacopo da Bologna"
+      ]
+    },
+    "Franco-Flemish polyphony": {
+      "a": [
+        "Josquin des Prez",
+        "Guillaume Du Fay",
+        "Johannes Ockeghem",
+        "Orlande de Lassus",
+        "Jacob Obrecht",
+        "Gilles Binchois"
+      ]
+    },
+    "Tudor church music": {
+      "a": [
+        "Thomas Tallis",
+        "William Byrd",
+        "John Taverner",
+        "Orlando Gibbons",
+        "Christopher Tye",
+        "Robert White"
+      ]
+    },
+    "Renaissance madrigal": {
+      "a": [
+        "Claudio Monteverdi",
+        "Carlo Gesualdo",
+        "Luca Marenzio",
+        "Thomas Morley",
+        "Jacques Arcadelt",
+        "Thomas Weelkes"
+      ]
+    },
+    "Venetian polychoral": {
+      "a": [
+        "Giovanni Gabrieli",
+        "Andrea Gabrieli",
+        "Adrian Willaert",
+        "Claudio Monteverdi",
+        "Heinrich Schütz",
+        "Giovanni Croce"
+      ]
+    },
+    "Lute song": {
+      "a": [
+        "John Dowland",
+        "Thomas Campion",
+        "Robert Johnson",
+        "Philip Rosseter",
+        "John Danyel",
+        "Robert Jones"
+      ]
+    },
+    "Early opera": {
+      "a": [
+        "Claudio Monteverdi",
+        "Francesco Cavalli",
+        "Jacopo Peri",
+        "Barbara Strozzi",
+        "Antonio Cesti",
+        "Stefano Landi"
+      ]
+    },
+    "Oratorio": {
+      "a": [
+        "George Frideric Handel",
+        "Giacomo Carissimi",
+        "Alessandro Stradella",
+        "Marc-Antoine Charpentier",
+        "Johann Sebastian Bach",
+        "Antonio Vivaldi"
+      ]
+    },
+    "French Baroque": {
+      "a": [
+        "Jean-Baptiste Lully",
+        "François Couperin",
+        "Jean-Philippe Rameau",
+        "Marin Marais",
+        "Marc-Antoine Charpentier",
+        "Jean-Marie Leclair"
+      ]
+    },
+    "Baroque concerto": {
+      "a": [
+        "Antonio Vivaldi",
+        "Arcangelo Corelli",
+        "Johann Sebastian Bach",
+        "Georg Philipp Telemann",
+        "Tomaso Albinoni",
+        "Giuseppe Torelli"
+      ]
+    },
+    "Fugue and counterpoint": {
+      "a": [
+        "Johann Sebastian Bach",
+        "Dieterich Buxtehude",
+        "Johann Pachelbel",
+        "Johann Jakob Froberger",
+        "Georg Böhm",
+        "Jan Pieterszoon Sweelinck"
+      ]
+    },
+    "Opera buffa": {
+      "a": [
+        "Wolfgang Amadeus Mozart",
+        "Giovanni Battista Pergolesi",
+        "Domenico Cimarosa",
+        "Giovanni Paisiello",
+        "Baldassare Galuppi",
+        "Niccolò Piccinni"
+      ]
+    },
+    "Galant style": {
+      "a": [
+        "Carl Philipp Emanuel Bach",
+        "Johann Christian Bach",
+        "Domenico Scarlatti",
+        "Giovanni Battista Sammartini",
+        "Johann Stamitz",
+        "Baldassare Galuppi"
+      ]
+    },
+    "Classical symphony": {
+      "a": [
+        "Joseph Haydn",
+        "Wolfgang Amadeus Mozart",
+        "Ludwig van Beethoven",
+        "Johann Stamitz",
+        "Carl Stamitz",
+        "Luigi Boccherini"
+      ]
+    },
+    "Sturm und Drang": {
+      "a": [
+        "Joseph Haydn",
+        "Wolfgang Amadeus Mozart",
+        "Christoph Willibald Gluck",
+        "Johann Baptist Wanhal",
+        "Carl Philipp Emanuel Bach",
+        "Joseph Martin Kraus"
+      ]
+    },
+    "String quartet": {
+      "a": [
+        "Joseph Haydn",
+        "Wolfgang Amadeus Mozart",
+        "Ludwig van Beethoven",
+        "Franz Schubert",
+        "Luigi Boccherini",
+        "Felix Mendelssohn"
+      ]
+    },
+    "Lieder": {
+      "a": [
+        "Franz Schubert",
+        "Robert Schumann",
+        "Johannes Brahms",
+        "Hugo Wolf",
+        "Clara Schumann",
+        "Fanny Mendelssohn"
+      ]
+    },
+    "Bel canto opera": {
+      "a": [
+        "Gioachino Rossini",
+        "Vincenzo Bellini",
+        "Gaetano Donizetti",
+        "Saverio Mercadante",
+        "Giovanni Pacini",
+        "Luigi Ricci"
+      ]
+    },
+    "Romantic piano": {
+      "a": [
+        "Frédéric Chopin",
+        "Franz Liszt",
+        "Robert Schumann",
+        "Felix Mendelssohn",
+        "Clara Schumann",
+        "Johannes Brahms"
+      ]
+    },
+    "Programme music": {
+      "a": [
+        "Hector Berlioz",
+        "Franz Liszt",
+        "Richard Strauss",
+        "Camille Saint-Saëns",
+        "Paul Dukas",
+        "Modest Mussorgsky"
+      ]
+    },
+    "Italian Romantic opera": {
+      "a": [
+        "Giuseppe Verdi",
+        "Amilcare Ponchielli",
+        "Arrigo Boito",
+        "Gaetano Donizetti",
+        "Saverio Mercadante",
+        "Alfredo Catalani"
+      ]
+    },
+    "Music drama": {
+      "a": [
+        "Richard Wagner",
+        "Engelbert Humperdinck",
+        "Anton Bruckner",
+        "Hugo Wolf",
+        "Peter Cornelius",
+        "Hans Pfitzner"
+      ]
+    },
+    "Viennese waltz": {
+      "a": [
+        "Johann Strauss II",
+        "Johann Strauss I",
+        "Josef Lanner",
+        "Franz Lehár",
+        "Joseph Strauss",
+        "Emil Waldteufel"
+      ]
+    },
+    "Nationalism": {
+      "a": [
+        "Bedřich Smetana",
+        "Edvard Grieg",
+        "Antonín Dvořák",
+        "Modest Mussorgsky",
+        "Jean Sibelius",
+        "Nikolai Rimsky-Korsakov"
+      ]
+    },
+    "Late Romantic symphony": {
+      "a": [
+        "Gustav Mahler",
+        "Anton Bruckner",
+        "Pyotr Ilyich Tchaikovsky",
+        "Johannes Brahms",
+        "Richard Strauss",
+        "Sergei Rachmaninoff"
+      ]
+    },
+    "Verismo": {
+      "a": [
+        "Giacomo Puccini",
+        "Pietro Mascagni",
+        "Ruggero Leoncavallo",
+        "Umberto Giordano",
+        "Francesco Cilea",
+        "Ermanno Wolf-Ferrari"
+      ]
+    },
+    "Impressionism": {
+      "a": [
+        "Claude Debussy",
+        "Maurice Ravel",
+        "Erik Satie",
+        "Lili Boulanger",
+        "Gabriel Fauré",
+        "Paul Dukas"
+      ]
+    },
+    "Expressionism": {
+      "a": [
+        "Arnold Schoenberg",
+        "Alban Berg",
+        "Anton Webern",
+        "Alexander Zemlinsky",
+        "Ernst Krenek",
+        "Egon Wellesz"
+      ]
+    },
+    "English pastoral": {
+      "a": [
+        "Ralph Vaughan Williams",
+        "Gustav Holst",
+        "Frederick Delius",
+        "George Butterworth",
+        "Gerald Finzi",
+        "Edward Elgar"
+      ]
+    },
+    "Primitivism": {
+      "a": [
+        "Igor Stravinsky",
+        "Béla Bartók",
+        "Sergei Prokofiev",
+        "Edgard Varèse",
+        "Heitor Villa-Lobos",
+        "Carl Orff"
+      ]
+    },
+    "Neoclassicism": {
+      "a": [
+        "Igor Stravinsky",
+        "Francis Poulenc",
+        "Darius Milhaud",
+        "Paul Hindemith",
+        "Sergei Prokofiev",
+        "Aaron Copland"
+      ]
+    },
+    "Film music": {
+      "a": [
+        "Max Steiner",
+        "Erich Wolfgang Korngold",
+        "Bernard Herrmann",
+        "John Williams",
+        "Ennio Morricone",
+        "Hans Zimmer"
+      ]
+    },
+    "Soviet symphony": {
+      "a": [
+        "Dmitri Shostakovich",
+        "Sergei Prokofiev",
+        "Aram Khachaturian",
+        "Mieczysław Weinberg",
+        "Nikolai Myaskovsky",
+        "Alfred Schnittke"
+      ]
+    },
+    "Musique concrète": {
+      "a": [
+        "Pierre Schaeffer",
+        "Pierre Henry",
+        "Iannis Xenakis",
+        "Luc Ferrari",
+        "Bernard Parmegiani",
+        "Karlheinz Stockhausen"
+      ]
+    },
+    "Total serialism": {
+      "a": [
+        "Pierre Boulez",
+        "Karlheinz Stockhausen",
+        "Luigi Nono",
+        "Milton Babbitt",
+        "Olivier Messiaen",
+        "Bruno Maderna"
+      ]
+    },
+    "Minimalism": {
+      "a": [
+        "Steve Reich",
+        "Philip Glass",
+        "Terry Riley",
+        "La Monte Young",
+        "Michael Nyman",
+        "Louis Andriessen"
+      ]
+    },
+    "Spectralism": {
+      "a": [
+        "Gérard Grisey",
+        "Tristan Murail",
+        "Kaija Saariaho",
+        "Hugues Dufourt",
+        "Horațiu Rădulescu",
+        "Georg Friedrich Haas"
+      ]
+    },
+    "Holy minimalism": {
+      "a": [
+        "Arvo Pärt",
+        "Henryk Górecki",
+        "John Tavener",
+        "Giya Kancheli",
+        "Pēteris Vasks",
+        "Vladimír Godár"
+      ]
+    },
+    "Postminimalism": {
+      "a": [
+        "John Adams",
+        "Philip Glass",
+        "Michael Torke",
+        "David Lang",
+        "Julia Wolfe",
+        "Caroline Shaw"
+      ]
+    },
+    "Modern classical": {
+      "a": [
+        "Max Richter",
+        "Nils Frahm",
+        "Ólafur Arnalds",
+        "Jóhann Jóhannsson",
+        "Hildur Guðnadóttir",
+        "Ludovico Einaudi"
+      ]
+    }
   }
 }
