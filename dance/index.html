@@ -167,6 +167,13 @@ body.era #pts .rg{display:none}
 @media(min-width:761px) and (max-width:1000px){#site{gap:10px!important;padding:0 10px!important}#site .tabs{gap:10px!important}#site a,#site .home{white-space:nowrap}#site .tabs a{font-size:14px}#site .home{font-size:15px!important}#site .vw button{padding:6px 9px;font-size:12px}.opts{margin-left:6px}.fam{padding:0 8px;font-size:12px;gap:5px}}
 @media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}
 
+#panel .rec{margin-top:12px;padding-top:10px;border-top:1px solid #302B45}
+#panel .rec .rk{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E3FF4A}
+#panel .rec .rt{font-size:15px;line-height:1.35;margin:4px 0 8px;color:#F2F0EA}
+#panel .rec .rn{font-size:13px;color:#A19DB5;margin-top:4px}
+#panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#E3FF4A;color:#0A0912;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#panel .rec iframe{display:block;border:0;border-radius:10px;margin-top:2px}
+
 html,body{background:radial-gradient(ellipse 60% 45% at 88% 0%,rgba(150,70,255,.20),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(0,210,255,.10),transparent 70%),#0A0912 fixed}
 h1,#site .home{font-family:'Unbounded',sans-serif;font-weight:900}
 h1{font-size:66px;letter-spacing:-.01em;text-shadow:3px 0 0 rgba(255,60,200,.55),-3px 0 0 rgba(0,220,255,.45)}
@@ -622,6 +629,22 @@ start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
     s.connect(bus);const t=ctx.currentTime+.02;s.start(t);bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(.9,t+.04);L.src=s})
   .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
 
+const REC={"Hi-NRG": {"dz": 124992706, "a": "Hazell Dean", "t": "Searchin' (I Gotta Find a Man)", "y": 1984}, "Acid house": {"dz": 4331480702, "a": "A Guy Called Gerald", "t": "Voodoo Ray", "y": 1988}, "Balearic": {"dz": 3375877781, "a": "The Beloved", "t": "The Sun Rising", "y": 1989}, "Bleep techno": {"dz": 29389171, "a": "LFO", "t": "LFO", "y": 1990}, "Ambient house": {"dz": 2157805, "a": "The Orb", "t": "Little Fluffy Clouds", "y": 1990}, "Trip hop": {"dz": 3157624, "a": "Massive Attack", "t": "Unfinished Sympathy", "y": 1991}, "Hardcore ’92": {"dz": 128973850, "a": "The Prodigy", "t": "Out of Space", "y": 1992}, "Darkcore": {"dz": 2933616641, "a": "Goldie (Rufige Kru)", "t": "Terminator", "y": 1992}, "Progressive house": {"dz": 870307, "a": "Leftfield", "t": "Song of Life", "y": 1992}, "Trance": {"dz": 55073951, "a": "Chicane", "t": "Offshore", "y": 1996}, "UK techno": {"dz": 3788177102, "a": "Dave Clarke", "t": "Red 2 (Wisdom to the Wise)", "y": 1995}, "Jungle": {"dz": 4481741, "a": "M-Beat feat. General Levy", "t": "Incredible", "y": 1994}, "Free party tekno": {"dz": 2234739977, "a": "Spiral Tribe", "t": "Forward the Revolution", "y": 1992}, "UK garage": {"dz": 1023801182, "a": "Tina Moore", "t": "Never Gonna Let You Go (Kelly G mix)", "y": 1997}, "Happy hardcore": {"dz": 3302159671, "a": "Force & Styles", "t": "Heart of Gold", "y": 1996}, "Big beat": {"dz": 3801561892, "a": "Fatboy Slim", "t": "The Rockafeller Skank", "y": 1998}, "Hard house": {"dz": 64017604, "a": "Tony De Vit", "t": "Burning Up", "y": 1995}, "Drum and bass": {"dz": 2133889207, "a": "Roni Size / Reprazent", "t": "Brown Paper Bag", "y": 1997}, "Speed garage": {"dz": 3808858922, "a": "Double 99", "t": "RIP Groove", "y": 1997}, "Jump-up": {"dz": 3808803562, "a": "Shimon & Andy C", "t": "Bodyrock", "y": 1999}, "2-step": {"dz": 2787097302, "a": "Artful Dodger feat. Craig David", "t": "Re-Rewind", "y": 1999}, "Neurofunk": {"dz": 408267762, "a": "Ed Rush & Optical", "t": "Funktion", "y": 1998}, "Tech house": {"dz": 997450742, "a": "Eats Everything", "t": "Heard That", "y": 2011}, "Broken beat": {"dz": 4193905, "a": "Bugz in the Attic", "t": "Booty La La", "y": 2006}, "UK hardcore": {"dz": 541457342, "a": "Darren Styles", "t": "Come Running", "y": 2005}, "Early dubstep": {"dz": 3187288361, "a": "Skream", "t": "Midnight Request Line", "y": 2005}, "Grime": {"dz": 128973816, "a": "Wiley", "t": "Wot Do U Call It?", "y": 2004}, "Bassline": {"dz": 144388566, "a": "T2 feat. Jodie Aysha", "t": "Heartbroken", "y": 2007}, "Donk / bounce": {"dz": 1584495, "a": "The Blackout Crew", "t": "Put a Donk on It", "y": 2008}, "UK funky": {"dz": 10811240, "a": "Crazy Cousinz feat. Kyla", "t": "Do You Mind", "y": 2008}, "Future garage": {"dz": 10733586, "a": "Burial", "t": "Archangel", "y": 2007}, "Tearout dubstep": {"dz": 130257622, "a": "Rusko", "t": "Cockney Thug", "y": 2007}, "UK bass": {"dz": 90840549, "a": "Joy Orbison", "t": "Hyph Mngo", "y": 2009}, "Halftime DnB": {"dz": 2516293161, "a": "Ivy Lab", "t": "Sunday Crunk", "y": 2014}, "Deep house boom": {"dz": 1247597782, "a": "Duke Dumont", "t": "Need U (100%)", "y": 2013}, "Jungle revival": {"dz": 1926908957, "a": "Nia Archives", "t": "Baianá", "y": 2022}};let REAL=false;try{const q=/[?&]rec=([01])/.exec(location.search);if(q)localStorage.setItem('rec',q[1]);REAL=localStorage.getItem('rec')==='1'}catch(e){}
+const footEl=[...document.querySelectorAll('div,p')].find(e=>!e.children.length&&e.textContent.trim()==='Loops are generated, not real records.'),footT=footEl&&footEl.textContent;
+function recFoot(){if(footEl)footEl.textContent=REAL?'Real records: 30-second previews from Deezer.':footT}recFoot();
+window.isReal=()=>REAL;window.setReal=v=>{REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
+const _rs=start;start=function(i){if(REAL&&REC[D[i][0]]){stop();return}_rs(i)};
+const _rp=paint;paint=function(){_rp();if(!REAL||cur==null)return;const r=REC[D[cur][0]],pb=$('pb');
+  const w=document.createElement('div');w.className='rec';const k=document.createElement('div');k.className='rk';k.textContent='Real record';w.append(k);
+  if(!r){const n=document.createElement('div');n.className='rn';n.textContent='No pick yet, so this one plays the generated loop.';w.append(n);pb.append(w);return}
+  $('pk').textContent='Real record';
+  const t=document.createElement('div');t.className='rt';t.textContent=r.a+' – '+r.t+' ('+r.y+')';w.append(t);
+  const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';w.append(b);
+  b.addEventListener('click',e=>{e.stopPropagation();const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
+    f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=true&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
+    f.setAttribute('frameborder','0');f.width='100%';f.height='152';b.replaceWith(f);try{placePanel()}catch(x){}});
+  pb.append(w)};
+
 let famFor=-2,famUp=new Map(),famDown=new Map();
 function famLit(k){if(cur==null)return 0;if(famFor!==cur){famFor=cur;famUp=new Map();famDown=new Map();
     const walk=(m,from,to)=>{let q=[cur],d=0;while(q.length){d++;const nx=[];for(const n of q)LK.forEach(l=>{if(l[from]===n&&!m.has(l[to])&&l[to]!==cur){m.set(l[to],d);nx.push(l[to])}});q=nx}};
@@ -825,6 +848,9 @@ vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.datas
 home();BQ.addEventListener('change',home);
 let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}
 const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts&&v0==='era')document.fonts.ready.then(go);else go();})();
+
+{const o=document.querySelector('.opts');if(o&&window.setReal){const l=document.createElement('label');l.className='fam rc';l.innerHTML='<input type="checkbox"> Real records';
+const c=l.querySelector('input');c.checked=window.isReal();c.addEventListener('change',()=>window.setReal(c.checked));o.append(l)}}
 }
 </script>
 </body>
