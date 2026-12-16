@@ -132,8 +132,8 @@ body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
 @media (prefers-reduced-motion:reduce){body.phone #panel{transition:none!important}}
 
 .vw{display:flex;border:1px solid #34343A;border-radius:18px;overflow:hidden;flex-shrink:0}
-#site .vw button,.ctl .vw button{background:none;border:0;color:#A8A096;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
-#site .vw button[aria-pressed=true],.ctl .vw button[aria-pressed=true]{background:#FFC531;color:#151311}
+#site .vw button,.ctl .vw button,.bar .vw button{background:none;border:0;color:#A8A096;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
+#site .vw button[aria-pressed=true],.ctl .vw button[aria-pressed=true],.bar .vw button[aria-pressed=true]{background:#FFC531;color:#151311}
 .opts{display:flex;align-items:center;border:1px solid #34343A;border-radius:18px;min-height:34px;flex-shrink:0;margin-left:10px}
 .opts .fx{border-left:1px solid #34343A}
 .fam{display:flex;align-items:center;gap:6px;padding:0 12px;align-self:stretch;color:#A8A096;font:600 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
@@ -144,6 +144,10 @@ body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
 .ctl .opts{margin:0;min-height:38px}.ctl .fam{font-size:13px}
 body.sheet>.ctl{opacity:0;pointer-events:none}
 .ctl .vw button{padding:8px 14px;font-size:14px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:22px;flex-shrink:0}
+.bar{display:flex;gap:10px;align-items:center}
+.bar .vw{border-radius:22px}.bar .vw button{padding:9px 18px;font-size:15px;min-height:42px}
+.bar .opts{margin:0;min-height:42px;border-radius:22px}.bar .fam{font-size:15px;padding:0 16px;gap:8px}.bar .fam input{width:17px;height:17px}
 .vw .vl{color:#77756E;font:600 12px 'Space Grotesk',system-ui,sans-serif;padding:0 4px 0 12px;align-self:center}
 body>.vw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .2s}
 body.sheet>.vw{opacity:0;pointer-events:none}
@@ -903,11 +907,16 @@ const ctl=document.createElement('div');ctl.className='ctl';
 // unticked: a genre's parents and children; ticked: every ancestor and descendant, fading with distance
 const famBox=famw.querySelector('.fam input');try{famBox.checked=window.FAM_ALL=localStorage.getItem('tree')==='1'}catch(e){}
 famBox.addEventListener('change',()=>{window.FAM_ALL=famBox.checked;try{localStorage.setItem('tree',famBox.checked?'1':'0')}catch(e){}paint();if(window.MLAY)MLAY()});
-const home=()=>{if(PHQ.matches){if(vw.parentNode!==ctl){ctl.append(vw,famw);document.body.append(ctl)}}else if(vw.parentNode!==$('site')){const t=$('site').querySelector('.tabs').nextSibling;$('site').insertBefore(vw,t);$('site').insertBefore(famw,t);ctl.remove()}};
+// on bigger screens they sit in the poster, under the legend, just above the chart
+const bar=document.createElement('div');bar.className='bar';const lg=document.querySelector('#poster .legend');let side=null;
+if(lg){side=document.createElement('div');side.className='side';lg.before(side);side.append(lg,bar)}
+// below 1200px the poster shrinks too far for the controls to be tappable, so they float at the bottom as on phones
+const BQ=matchMedia('(max-width:1199px)');
+const home=()=>{if(BQ.matches){if(vw.parentNode!==ctl){ctl.append(vw,famw);document.body.append(ctl)}}else if(vw.parentNode!==bar){bar.append(vw,famw);ctl.remove()}};
 function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   if(first&&!era)return;if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
 vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
-home();PHQ.addEventListener('change',home);
+home();BQ.addEventListener('change',home);
 let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}
 const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts&&v0==='era')document.fonts.ready.then(go);else go();})();
 }
