@@ -57,10 +57,29 @@ def label(p, t):
     return f'<span class="lf">{html.escape(t)}</span><span class="ls">{html.escape(SHORT[p])}</span>' if p in SHORT else html.escape(t)
 
 
+# the top bar groups the guides into four short menus; the current guide shows beside its group
+GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic']),
+          ('Rock and roots', 'Roots', ['rock', 'country']),
+          ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
+          ('Concert hall', 'Concert', ['jazz', 'classical'])]
+NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
+const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
+gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('#site .grp'))gs.forEach(shut)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});})();</script>"""
+
+
 def nav(current):
-    links = ''.join(
-        f'<a href="../{p}/"{" class=on" if p == current else ""}>{label(p, t)}</a>' for p, t, _ in PAGES)
-    return f'''<nav id="site"><a class="home" href="../" aria-label="Light or dark? Home">{MARK}<span>Light or dark?</span></a><div class="tabs">{links}</div></nav>'''
+    names = {p: t for p, t, _ in PAGES}
+    assert sorted(p for _, _, ps in GROUPS for p in ps) == sorted(names), 'every guide needs a nav group'
+    out = ''
+    for full, short, ps in GROUPS:
+        on = current in ps
+        items = ''.join(f'<a href="../{p}/"{" class=on" if p == current else ""}>{html.escape(names[p])}</a>' for p in ps)
+        cur = f'<span class="cur">{html.escape(names[current])}</span>' if on else ''
+        out += (f'<div class="grp"><a class="gb{" on" if on else ""}" href="../{ps[0]}/" aria-haspopup="true" aria-expanded="false">'
+                f'<span class="lf">{html.escape(full)}</span><span class="ls">{html.escape(short)}</span>{cur}</a><div class="gm">{items}</div></div>')
+    return f'''<nav id="site"><a class="home" href="../" aria-label="Light or dark? Home">{MARK}<span>Light or dark?</span></a><div class="tabs">{out}</div></nav>''' + NAV_JS
 
 
 NAV_CSS = '''
@@ -77,6 +96,20 @@ NAV_CSS = '''
 #site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#E3FF4A;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
 #site .lg{width:30px;height:auto;flex:none;display:block}
 #site .tabs{display:flex;gap:22px}
+#site .grp{position:relative}
+#site .gb{display:inline-flex;align-items:center;gap:7px}
+#site .gb .cur{font-weight:500;opacity:.75}
+#site .gb .cur::before{content:'· ';opacity:.6}
+#site .gb::after{content:'';width:5px;height:5px;margin-left:1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6}
+#site .gm{position:absolute;top:calc(100% + 16px);left:-12px;min-width:210px;display:none;flex-direction:column;gap:2px;padding:8px;background:#17171A;border:1px solid #303036;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:60}
+#site .gm::before{content:'';position:absolute;left:0;right:0;top:-18px;height:18px}
+#site .gm a{padding:9px 12px;border-radius:6px;box-shadow:none!important;font-size:15px}
+#site .gm a:hover{background:rgba(255,255,255,.06)}
+#site .gm a.on{background:rgba(255,255,255,.09)}
+#site .grp.open .gm{display:flex}
+@media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
+@media(max-width:1180px){#site .gb .cur{display:none}}
+@media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
 #site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
 #panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
 #panel a.sp:hover{background:#3BE477}
