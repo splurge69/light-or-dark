@@ -157,7 +157,7 @@ const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
   const name=D[cur][0],L=REC[name]||[],ix=(IDX[name]||0)%%(L.length||1),r=L[ix],base=name+'#'+ix,held=PIN===cur,live=held||!navigator.userActivation||navigator.userActivation.hasBeenActive,k=base+(held?'|held':live?'':'|wait');
   // the record goes in the card's top bar; the Deezer player itself is hidden (George's call, 16 Dec)
   const pk=$('pk');pk.classList.add('rpk');const of=L.length>1?' '+(ix+1)+'/'+L.length:'',kick=r?(held||live?'Now playing'+of+' · Deezer':'Real record'+of+' · Deezer'):'No real record yet';
-  pk.innerHTML='';const a=document.createElement('span');a.className='rk';a.textContent=kick;const t=document.createElement('span');t.className='rt';t.textContent=r?r.a+' – '+r.t+(r.y?' ('+r.y+')':''):'Playing the generated loop';pk.append(a,t);pk.parentNode.classList.toggle('hasrec',!!r);NX.style.color=getComputedStyle($('snd')).color;NX.hidden=!(r&&L.length>1&&(held||live));
+  pk.innerHTML='';const a=document.createElement('span');a.className='rk';a.textContent=kick;const t=document.createElement('span');t.className='rt';t.textContent=r?r.a+' – '+r.t+(r.y?' ('+r.y+')':''):'Playing the generated loop';pk.append(a,t);pk.parentNode.classList.toggle('hasrec',!!r);NX.style.color=getComputedStyle($('pk')).color;NX.hidden=!(r&&L.length>1&&(held||live));
   if(RH.dataset.k===k||(RH.dataset.k===base+'|held'&&!held))return;
   if(RH.dataset.k===base&&held&&RH.querySelector('iframe'))return void(RH.dataset.k=k);
   recClear();pk.classList.add('rpk');pk.parentNode.classList.toggle('hasrec',!!r);NX.hidden=!(r&&L.length>1&&(held||live));RH.dataset.k=k;if(!r)return;
@@ -225,8 +225,8 @@ MOBILE_JS = '''
 const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=20;
 const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.textContent='Close';PNL.querySelector('.ph').append(mx);
 mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
-// Close takes the colour of the bar's own Sound button, so it shows on any bar colour
-const mxc=()=>{const sb=document.getElementById('snd');if(sb)mx.style.color=getComputedStyle(sb).color};
+// Close takes the colour of the bar's own label, so it shows on any bar colour
+const mxc=()=>{const k=document.getElementById('pk');if(k)mx.style.color=getComputedStyle(k).color};
 // swipe the sheet down to close it: from the top bar, or from anywhere once its text is scrolled to the top
 {let sy=null,dy=0;const T=v=>{PNL.style.setProperty('transition',v?'none':'','important');PNL.style.transform=v?'translateY('+v+'px)':''};
  PNL.addEventListener('touchstart',e=>{sy=null;dy=0;if(!document.body.classList.contains('sheet')||e.touches.length>1||e.target.closest('button,a,label,input'))return;

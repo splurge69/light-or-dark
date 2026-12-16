@@ -721,5 +721,3861 @@
     "y": 2003
    }
   ]
+ },
+ "rock": {
+  "Doom metal": [
+   {
+    "dz": 3783101502,
+    "a": "Black Sabbath",
+    "t": "Black Sabbath",
+    "y": 1970
+   },
+   {
+    "dz": 138788341,
+    "a": "Candlemass",
+    "t": "Solitude",
+    "y": 1986
+   },
+   {
+    "dz": 689145272,
+    "a": "Electric Wizard",
+    "t": "Funeralopolis",
+    "y": 2000
+   }
+  ],
+  "Stoner rock": [
+   {
+    "dz": 3858775,
+    "a": "Kyuss",
+    "t": "Green Machine",
+    "y": 1992
+   },
+   {
+    "dz": 7179758,
+    "a": "Queens of the Stone Age",
+    "t": "No One Knows",
+    "y": 2002
+   },
+   {
+    "dz": 1762495867,
+    "a": "Fu Manchu",
+    "t": "Evil Eye",
+    "y": 1997
+   }
+  ],
+  "Blues rock": [
+   {
+    "dz": 1175615,
+    "a": "Cream",
+    "t": "Sunshine of Your Love",
+    "y": 1967
+   },
+   {
+    "dz": 929222,
+    "a": "Free",
+    "t": "All Right Now",
+    "y": 1970
+   },
+   {
+    "dz": 4952899,
+    "a": "The Jimi Hendrix Experience",
+    "t": "Voodoo Child (Slight Return)",
+    "y": 1968
+   }
+  ],
+  "Nu metal": [
+   {
+    "dz": 134523750,
+    "a": "Korn",
+    "t": "Freak on a Leash",
+    "y": 1998
+   },
+   {
+    "dz": 94613616,
+    "a": "Limp Bizkit",
+    "t": "Break Stuff",
+    "y": 1999
+   },
+   {
+    "dz": 676162,
+    "a": "Linkin Park",
+    "t": "One Step Closer",
+    "y": 2000
+   }
+  ],
+  "Post-rock": [
+   {
+    "dz": 3970369,
+    "a": "Mogwai",
+    "t": "Mogwai Fear Satan",
+    "y": 1997
+   },
+   {
+    "dz": 72000138,
+    "a": "Explosions in the Sky",
+    "t": "Your Hand in Mine",
+    "y": 2003
+   },
+   {
+    "dz": 3113981,
+    "a": "Sigur Rós",
+    "t": "Hoppípolla",
+    "y": 2005
+   }
+  ],
+  "Shoegaze": [
+   {
+    "dz": 1265932462,
+    "a": "My Bloody Valentine",
+    "t": "Only Shallow",
+    "y": 1991
+   },
+   {
+    "dz": 7599569,
+    "a": "Slowdive",
+    "t": "Alison",
+    "y": 1993
+   },
+   {
+    "dz": 106804906,
+    "a": "Ride",
+    "t": "Vapour Trail",
+    "y": 1990
+   }
+  ],
+  "Prog rock": [
+   {
+    "dz": 716219,
+    "a": "Yes",
+    "t": "Roundabout",
+    "y": 1971
+   },
+   {
+    "dz": 586566222,
+    "a": "King Crimson",
+    "t": "21st Century Schizoid Man",
+    "y": 1969
+   },
+   {
+    "dz": 14638657,
+    "a": "Genesis",
+    "t": "Watcher of the Skies",
+    "y": 1972
+   }
+  ],
+  "Psychedelic rock": [
+   {
+    "dz": 614593,
+    "a": "Jefferson Airplane",
+    "t": "White Rabbit",
+    "y": 1967
+   },
+   {
+    "dz": 1911653,
+    "a": "The 13th Floor Elevators",
+    "t": "You're Gonna Miss Me",
+    "y": 1966
+   },
+   {
+    "dz": 3614129,
+    "a": "The Doors",
+    "t": "Light My Fire",
+    "y": 1967
+   }
+  ],
+  "Folk rock": [
+   {
+    "dz": 1015090,
+    "a": "The Byrds",
+    "t": "Mr. Tambourine Man",
+    "y": 1965
+   },
+   {
+    "dz": 1152458,
+    "a": "Fairport Convention",
+    "t": "Matty Groves",
+    "y": 1969
+   },
+   {
+    "dz": 2468570,
+    "a": "Simon & Garfunkel",
+    "t": "The Sound of Silence",
+    "y": 1965
+   }
+  ],
+  "Madchester": [
+   {
+    "dz": 3960802,
+    "a": "The Stone Roses",
+    "t": "Fools Gold",
+    "y": 1989
+   },
+   {
+    "dz": 428849902,
+    "a": "Happy Mondays",
+    "t": "Step On",
+    "y": 1990
+   },
+   {
+    "dz": 3785266562,
+    "a": "Inspiral Carpets",
+    "t": "This Is How It Feels",
+    "y": 1990
+   }
+  ],
+  "Britpop": [
+   {
+    "dz": 910074,
+    "a": "Pulp",
+    "t": "Common People",
+    "y": 1995
+   },
+   {
+    "dz": 3102134,
+    "a": "Blur",
+    "t": "Parklife",
+    "y": 1994
+   },
+   {
+    "dz": 11977782,
+    "a": "Suede",
+    "t": "Animal Nitrate",
+    "y": 1993
+   }
+  ],
+  "Classic rock": [
+   {
+    "dz": 78671026,
+    "a": "Led Zeppelin",
+    "t": "Whole Lotta Love",
+    "y": 1969
+   },
+   {
+    "dz": 4125582,
+    "a": "The Rolling Stones",
+    "t": "Brown Sugar",
+    "y": 1971
+   },
+   {
+    "dz": 2121805,
+    "a": "The Who",
+    "t": "Baba O'Riley",
+    "y": 1971
+   }
+  ],
+  "Grunge": [
+   {
+    "dz": 13791930,
+    "a": "Nirvana",
+    "t": "Smells Like Teen Spirit",
+    "y": 1991
+   },
+   {
+    "dz": 78631539,
+    "a": "Soundgarden",
+    "t": "Black Hole Sun",
+    "y": 1994
+   },
+   {
+    "dz": 7675130,
+    "a": "Pearl Jam",
+    "t": "Alive",
+    "y": 1991
+   }
+  ],
+  "Goth rock": [
+   {
+    "dz": 559910652,
+    "a": "Bauhaus",
+    "t": "Bela Lugosi's Dead",
+    "y": 1979
+   },
+   {
+    "dz": 1148491,
+    "a": "Siouxsie and the Banshees",
+    "t": "Spellbound",
+    "y": 1981
+   },
+   {
+    "dz": 397107082,
+    "a": "The Sisters of Mercy",
+    "t": "Temple of Love",
+    "y": 1983
+   }
+  ],
+  "Indie rock": [
+   {
+    "dz": 948331,
+    "a": "Pavement",
+    "t": "Cut Your Hair",
+    "y": 1994
+   },
+   {
+    "dz": 5093604,
+    "a": "The Smiths",
+    "t": "This Charming Man",
+    "y": 1983
+   },
+   {
+    "dz": 945378,
+    "a": "Pixies",
+    "t": "Debaser",
+    "y": 1989
+   }
+  ],
+  "Hard rock": [
+   {
+    "dz": 92719900,
+    "a": "AC/DC",
+    "t": "Highway to Hell",
+    "y": 1979
+   },
+   {
+    "dz": 60840053,
+    "a": "Deep Purple",
+    "t": "Highway Star",
+    "y": 1972
+   },
+   {
+    "dz": 1101200,
+    "a": "Thin Lizzy",
+    "t": "The Boys Are Back in Town",
+    "y": 1976
+   }
+  ],
+  "Krautrock": [
+   {
+    "dz": 70880350,
+    "a": "Can",
+    "t": "Mother Sky",
+    "y": 1970
+   },
+   {
+    "dz": 4262733,
+    "a": "Kraftwerk",
+    "t": "Autobahn",
+    "y": 1974
+   },
+   {
+    "dz": 105597462,
+    "a": "Harmonia",
+    "t": "Watussi",
+    "y": 1974
+   }
+  ],
+  "Glam rock": [
+   {
+    "dz": 12161724,
+    "a": "T. Rex",
+    "t": "20th Century Boy",
+    "y": 1973
+   },
+   {
+    "dz": 107471936,
+    "a": "David Bowie",
+    "t": "Ziggy Stardust",
+    "y": 1972
+   },
+   {
+    "dz": 4184904382,
+    "a": "Slade",
+    "t": "Cum On Feel the Noize",
+    "y": 1973
+   }
+  ],
+  "Post-punk": [
+   {
+    "dz": 797403,
+    "a": "Joy Division",
+    "t": "Transmission",
+    "y": 1979
+   },
+   {
+    "dz": 3466896,
+    "a": "Gang of Four",
+    "t": "Damaged Goods",
+    "y": 1979
+   },
+   {
+    "dz": 472878712,
+    "a": "Wire",
+    "t": "Outdoor Miner",
+    "y": 1979
+   }
+  ],
+  "New wave": [
+   {
+    "dz": 3121608,
+    "a": "Blondie",
+    "t": "Heart of Glass",
+    "y": 1979
+   },
+   {
+    "dz": 5093672,
+    "a": "Talking Heads",
+    "t": "Once in a Lifetime",
+    "y": 1980
+   },
+   {
+    "dz": 1110982,
+    "a": "Elvis Costello",
+    "t": "Pump It Up",
+    "y": 1978
+   }
+  ],
+  "Garage rock": [
+   {
+    "dz": 65748669,
+    "a": "The Sonics",
+    "t": "Psycho",
+    "y": 1965
+   },
+   {
+    "dz": 1601661,
+    "a": "The Kingsmen",
+    "t": "Louie Louie",
+    "y": 1963
+   },
+   {
+    "dz": 906556,
+    "a": "The Troggs",
+    "t": "Wild Thing",
+    "y": 1966
+   }
+  ],
+  "Heavy metal": [
+   {
+    "dz": 3155089,
+    "a": "Iron Maiden",
+    "t": "The Trooper",
+    "y": 1983
+   },
+   {
+    "dz": 557625,
+    "a": "Judas Priest",
+    "t": "Breaking the Law",
+    "y": 1980
+   },
+   {
+    "dz": 5169799,
+    "a": "Motörhead",
+    "t": "Ace of Spades",
+    "y": 1980
+   }
+  ],
+  "Emo": [
+   {
+    "dz": 1137158402,
+    "a": "Sunny Day Real Estate",
+    "t": "Seven",
+    "y": 1994
+   },
+   {
+    "dz": 1717956527,
+    "a": "Rites of Spring",
+    "t": "For Want Of",
+    "y": 1985
+   },
+   {
+    "dz": 1982411167,
+    "a": "American Football",
+    "t": "Never Meant",
+    "y": 1999
+   }
+  ],
+  "Surf rock": [
+   {
+    "dz": 2915013771,
+    "a": "Dick Dale",
+    "t": "Misirlou",
+    "y": 1962
+   },
+   {
+    "dz": 123048748,
+    "a": "The Chantays",
+    "t": "Pipeline",
+    "y": 1962
+   },
+   {
+    "dz": 474644972,
+    "a": "The Surfaris",
+    "t": "Wipe Out",
+    "y": 1963
+   }
+  ],
+  "Rock and roll": [
+   {
+    "dz": 2689636,
+    "a": "Chuck Berry",
+    "t": "Johnny B. Goode",
+    "y": 1958
+   },
+   {
+    "dz": 2203627,
+    "a": "Little Richard",
+    "t": "Tutti Frutti",
+    "y": 1955
+   },
+   {
+    "dz": 1749949,
+    "a": "Bill Haley & His Comets",
+    "t": "Rock Around the Clock",
+    "y": 1954
+   }
+  ],
+  "Power metal": [
+   {
+    "dz": 3803078882,
+    "a": "Helloween",
+    "t": "I Want Out",
+    "y": 1988
+   },
+   {
+    "dz": 4437434071,
+    "a": "Blind Guardian",
+    "t": "Valhalla",
+    "y": 1989
+   },
+   {
+    "dz": 2213095667,
+    "a": "DragonForce",
+    "t": "Through the Fire and Flames",
+    "y": 2006
+   }
+  ],
+  "Punk rock": [
+   {
+    "dz": 33255551,
+    "a": "Sex Pistols",
+    "t": "Anarchy in the U.K.",
+    "y": 1976
+   },
+   {
+    "dz": 69984808,
+    "a": "The Clash",
+    "t": "White Riot",
+    "y": 1977
+   },
+   {
+    "dz": 131744724,
+    "a": "Ramones",
+    "t": "Blitzkrieg Bop",
+    "y": 1976
+   }
+  ],
+  "Pop punk": [
+   {
+    "dz": 678044,
+    "a": "Green Day",
+    "t": "Basket Case",
+    "y": 1994
+   },
+   {
+    "dz": 552496552,
+    "a": "Blink-182",
+    "t": "What's My Age Again?",
+    "y": 1999
+   },
+   {
+    "dz": 378299601,
+    "a": "The Offspring",
+    "t": "Self Esteem",
+    "y": 1994
+   }
+  ],
+  "Hardcore punk": [
+   {
+    "dz": 1602535,
+    "a": "Black Flag",
+    "t": "Rise Above",
+    "y": 1981
+   },
+   {
+    "dz": 1717941127,
+    "a": "Minor Threat",
+    "t": "Minor Threat",
+    "y": 1981
+   },
+   {
+    "dz": 413398132,
+    "a": "Bad Brains",
+    "t": "Pay to Cum",
+    "y": 1980
+   }
+  ],
+  "Thrash metal": [
+   {
+    "dz": 424562692,
+    "a": "Metallica",
+    "t": "Master of Puppets",
+    "y": 1986
+   },
+   {
+    "dz": 65690449,
+    "a": "Slayer",
+    "t": "Raining Blood",
+    "y": 1986
+   },
+   {
+    "dz": 12565751,
+    "a": "Megadeth",
+    "t": "Peace Sells",
+    "y": 1986
+   }
+  ],
+  "Death metal": [
+   {
+    "dz": 76415524,
+    "a": "Death",
+    "t": "Pull the Plug",
+    "y": 1988
+   },
+   {
+    "dz": 70978034,
+    "a": "Morbid Angel",
+    "t": "God of Emptiness",
+    "y": 1993
+   },
+   {
+    "dz": 70877831,
+    "a": "Cannibal Corpse",
+    "t": "Hammer Smashed Face",
+    "y": 1992
+   }
+  ],
+  "Black metal": [
+   {
+    "dz": 627302522,
+    "a": "Mayhem",
+    "t": "Freezing Moon",
+    "y": 1994
+   },
+   {
+    "dz": 2065499,
+    "a": "Darkthrone",
+    "t": "Transilvanian Hunger",
+    "y": 1994
+   },
+   {
+    "dz": 2141802377,
+    "a": "Emperor",
+    "t": "I Am the Black Wizards",
+    "y": 1994
+   }
+  ],
+  "Rockabilly": [
+   {
+    "dz": 960077,
+    "a": "Elvis Presley",
+    "t": "That's All Right",
+    "y": 1954
+   },
+   {
+    "dz": 1293085,
+    "a": "Carl Perkins",
+    "t": "Blue Suede Shoes",
+    "y": 1956
+   },
+   {
+    "dz": 1681081,
+    "a": "Gene Vincent",
+    "t": "Be-Bop-A-Lula",
+    "y": 1956
+   }
+  ],
+  "Skiffle": [
+   {
+    "dz": 61635777,
+    "a": "Lonnie Donegan",
+    "t": "Rock Island Line",
+    "y": 1955
+   },
+   {
+    "dz": 3177852,
+    "a": "The Vipers",
+    "t": "Don't You Rock Me Daddy-O",
+    "y": 1957
+   },
+   {
+    "dz": 2461191415,
+    "a": "Chas McDevitt",
+    "t": "Freight Train",
+    "y": 1957
+   }
+  ],
+  "Merseybeat": [
+   {
+    "dz": 116348596,
+    "a": "The Beatles",
+    "t": "She Loves You",
+    "y": 1963
+   },
+   {
+    "dz": 3164733,
+    "a": "Gerry and the Pacemakers",
+    "t": "How Do You Do It?",
+    "y": 1963
+   },
+   {
+    "dz": 73488981,
+    "a": "The Searchers",
+    "t": "Needles and Pins",
+    "y": 1964
+   }
+  ],
+  "Southern rock": [
+   {
+    "dz": 24949681,
+    "a": "Lynyrd Skynyrd",
+    "t": "Sweet Home Alabama",
+    "y": 1974
+   },
+   {
+    "dz": 549286852,
+    "a": "The Allman Brothers Band",
+    "t": "Jessica",
+    "y": 1973
+   },
+   {
+    "dz": 694980152,
+    "a": "ZZ Top",
+    "t": "La Grange",
+    "y": 1973
+   }
+  ],
+  "Soft rock": [
+   {
+    "dz": 63480987,
+    "a": "Fleetwood Mac",
+    "t": "Dreams",
+    "y": 1977
+   },
+   {
+    "dz": 426703682,
+    "a": "Eagles",
+    "t": "Hotel California",
+    "y": 1976
+   },
+   {
+    "dz": 1581601,
+    "a": "10cc",
+    "t": "I'm Not in Love",
+    "y": 1975
+   }
+  ],
+  "Power pop": [
+   {
+    "dz": 4307747,
+    "a": "Big Star",
+    "t": "September Gurls",
+    "y": 1974
+   },
+   {
+    "dz": 13165306,
+    "a": "Cheap Trick",
+    "t": "Surrender",
+    "y": 1978
+   },
+   {
+    "dz": 3246490,
+    "a": "The Raspberries",
+    "t": "Go All the Way",
+    "y": 1972
+   }
+  ],
+  "Dream pop": [
+   {
+    "dz": 942505,
+    "a": "Cocteau Twins",
+    "t": "Heaven or Las Vegas",
+    "y": 1990
+   },
+   {
+    "dz": 69000252,
+    "a": "Beach House",
+    "t": "Myth",
+    "y": 2012
+   },
+   {
+    "dz": 3360821,
+    "a": "Mazzy Star",
+    "t": "Fade into You",
+    "y": 1993
+   }
+  ],
+  "2 Tone": [
+   {
+    "dz": 1798538807,
+    "a": "The Specials",
+    "t": "Ghost Town",
+    "y": 1981
+   },
+   {
+    "dz": 3069857841,
+    "a": "Madness",
+    "t": "One Step Beyond",
+    "y": 1979
+   },
+   {
+    "dz": 1787674107,
+    "a": "The Selecter",
+    "t": "On My Radio",
+    "y": 1979
+   }
+  ],
+  "Glam metal": [
+   {
+    "dz": 3788403482,
+    "a": "Mötley Crüe",
+    "t": "Kickstart My Heart",
+    "y": 1989
+   },
+   {
+    "dz": 447552822,
+    "a": "Def Leppard",
+    "t": "Pour Some Sugar on Me",
+    "y": 1987
+   },
+   {
+    "dz": 538660022,
+    "a": "Bon Jovi",
+    "t": "Livin' on a Prayer",
+    "y": 1986
+   }
+  ],
+  "Grindcore": [
+   {
+    "dz": 40581651,
+    "a": "Napalm Death",
+    "t": "Scum",
+    "y": 1987
+   },
+   {
+    "dz": 73166390,
+    "a": "Carcass",
+    "t": "Reek of Putrefaction",
+    "y": 1988
+   },
+   {
+    "dz": 70977920,
+    "a": "Terrorizer",
+    "t": "Fear of Napalm",
+    "y": 1989
+   }
+  ],
+  "Math rock": [
+   {
+    "dz": 125979177,
+    "a": "Slint",
+    "t": "Good Morning, Captain",
+    "y": 1991
+   },
+   {
+    "dz": 5785866,
+    "a": "Battles",
+    "t": "Atlas",
+    "y": 2007
+   },
+   {
+    "dz": 125989193,
+    "a": "Don Caballero",
+    "t": "Fire Back About Your New Baby's Sex",
+    "y": 1993
+   }
+  ],
+  "Metalcore": [
+   {
+    "dz": 847236,
+    "a": "Killswitch Engage",
+    "t": "My Last Serenade",
+    "y": 2002
+   },
+   {
+    "dz": 16002373,
+    "a": "Converge",
+    "t": "Jane Doe",
+    "y": 2001
+   },
+   {
+    "dz": 398093262,
+    "a": "Architects",
+    "t": "Doomsday",
+    "y": 2017
+   }
+  ],
+  "Ska punk": [
+   {
+    "dz": 378300031,
+    "a": "Operation Ivy",
+    "t": "Knowledge",
+    "y": 1989
+   },
+   {
+    "dz": 2485997701,
+    "a": "The Mighty Mighty Bosstones",
+    "t": "The Impression That I Get",
+    "y": 1997
+   },
+   {
+    "dz": 127245037,
+    "a": "Sublime",
+    "t": "What I Got",
+    "y": 1996
+   }
+  ],
+  "Pub rock": [
+   {
+    "dz": 3115618,
+    "a": "Dr. Feelgood",
+    "t": "Roxette",
+    "y": 1974
+   },
+   {
+    "dz": 10595501,
+    "a": "Brinsley Schwarz",
+    "t": "(What's So Funny 'Bout) Peace, Love and Understanding",
+    "y": 1974
+   },
+   {
+    "dz": 69295899,
+    "a": "Ducks Deluxe",
+    "t": "Fireball",
+    "y": 1974
+   }
+  ],
+  "Psychobilly": [
+   {
+    "dz": 3105726,
+    "a": "The Cramps",
+    "t": "Human Fly",
+    "y": 1978
+   },
+   {
+    "dz": 3803584072,
+    "a": "The Meteors",
+    "t": "Wreckin' Crew",
+    "y": 1983
+   },
+   {
+    "dz": 867184482,
+    "a": "Demented Are Go",
+    "t": "Holy Hack Jack",
+    "y": 1986
+   }
+  ],
+  "Sludge metal": [
+   {
+    "dz": 6628334,
+    "a": "Melvins",
+    "t": "Honey Bucket",
+    "y": 1993
+   },
+   {
+    "dz": 108566216,
+    "a": "Eyehategod",
+    "t": "Sisterfucker",
+    "y": 1993
+   },
+   {
+    "dz": 66021899,
+    "a": "Crowbar",
+    "t": "All I Had (I Gave)",
+    "y": 1993
+   }
+  ],
+  "Industrial rock": [
+   {
+    "dz": 384667091,
+    "a": "Nine Inch Nails",
+    "t": "Head Like a Hole",
+    "y": 1989
+   },
+   {
+    "dz": 724881,
+    "a": "Ministry",
+    "t": "N.W.O.",
+    "y": 1992
+   },
+   {
+    "dz": 87938845,
+    "a": "Marilyn Manson",
+    "t": "The Beautiful People",
+    "y": 1996
+   }
+  ],
+  "Post-hardcore": [
+   {
+    "dz": 1717942497,
+    "a": "Fugazi",
+    "t": "Waiting Room",
+    "y": 1988
+   },
+   {
+    "dz": 2202119247,
+    "a": "At the Drive-In",
+    "t": "One Armed Scissor",
+    "y": 2000
+   },
+   {
+    "dz": 378236081,
+    "a": "Refused",
+    "t": "New Noise",
+    "y": 1998
+   }
+  ],
+  "Post-punk revival": [
+   {
+    "dz": 958109,
+    "a": "The Strokes",
+    "t": "Last Nite",
+    "y": 2001
+   },
+   {
+    "dz": 4315684,
+    "a": "Franz Ferdinand",
+    "t": "Take Me Out",
+    "y": 2004
+   },
+   {
+    "dz": 10291277,
+    "a": "Interpol",
+    "t": "Obstacle 1",
+    "y": 2002
+   }
+  ],
+  "Emo pop": [
+   {
+    "dz": 623714212,
+    "a": "Jimmy Eat World",
+    "t": "The Middle",
+    "y": 2001
+   },
+   {
+    "dz": 661533112,
+    "a": "Dashboard Confessional",
+    "t": "Hands Down",
+    "y": 2003
+   },
+   {
+    "dz": 3802993732,
+    "a": "The Get Up Kids",
+    "t": "Holiday",
+    "y": 1999
+   }
+  ],
+  "New rave": [
+   {
+    "dz": 1142763,
+    "a": "Klaxons",
+    "t": "Golden Skans",
+    "y": 2007
+   },
+   {
+    "dz": 1146112,
+    "a": "New Young Pony Club",
+    "t": "Ice Cream",
+    "y": 2006
+   },
+   {
+    "dz": 941421852,
+    "a": "Hadouken!",
+    "t": "That Boy That Girl",
+    "y": 2007
+   }
+  ],
+  "Djent": [
+   {
+    "dz": 2823618322,
+    "a": "Periphery",
+    "t": "Icarus Lives!",
+    "y": 2010
+   },
+   {
+    "dz": 3065403241,
+    "a": "Meshuggah",
+    "t": "Bleed",
+    "y": 2008
+   },
+   {
+    "dz": 108644294,
+    "a": "TesseracT",
+    "t": "Concealing Fate, Pt. 1: Acceptance",
+    "y": 2011
+   }
+  ],
+  "Blackgaze": [
+   {
+    "dz": 67646716,
+    "a": "Deafheaven",
+    "t": "Dream House",
+    "y": 2013
+   },
+   {
+    "dz": 1977464747,
+    "a": "Alcest",
+    "t": "Autre temps",
+    "y": 2012
+   },
+   {
+    "dz": 521176732,
+    "a": "Deafheaven",
+    "t": "Honeycomb",
+    "y": 2018
+   }
+  ],
+  "Midwest emo revival": [
+   {
+    "dz": 1277715462,
+    "a": "The Hotelier",
+    "t": "Your Deep Rest",
+    "y": 2014
+   },
+   {
+    "dz": 856051622,
+    "a": "Modern Baseball",
+    "t": "Your Graduation",
+    "y": 2014
+   },
+   {
+    "dz": 574799262,
+    "a": "The World Is a Beautiful Place & I Am No Longer Afraid to Die",
+    "t": "Getting Sodas",
+    "y": 2013
+   }
+  ],
+  "New UK post-punk": [
+   {
+    "dz": 508124132,
+    "a": "IDLES",
+    "t": "Danny Nedelko",
+    "y": 2018
+   },
+   {
+    "dz": 440367672,
+    "a": "Shame",
+    "t": "One Rizla",
+    "y": 2018
+   },
+   {
+    "dz": 731723442,
+    "a": "Fontaines D.C.",
+    "t": "Boys in the Better Land",
+    "y": 2019
+   }
+  ],
+  "Pop punk revival": [
+   {
+    "dz": 1085153582,
+    "a": "Machine Gun Kelly",
+    "t": "my ex's best friend",
+    "y": 2020
+   },
+   {
+    "dz": 1378342622,
+    "a": "Olivia Rodrigo",
+    "t": "good 4 u",
+    "y": 2021
+   },
+   {
+    "dz": 1352253102,
+    "a": "Willow",
+    "t": "t r a n s p a r e n t s o u l",
+    "y": 2021
+   }
+  ],
+  "Stadium rock": [
+   {
+    "dz": 347363351,
+    "a": "U2",
+    "t": "Where the Streets Have No Name",
+    "y": 1987
+   },
+   {
+    "dz": 4092312801,
+    "a": "Queen",
+    "t": "We Will Rock You",
+    "y": 1977
+   },
+   {
+    "dz": 15586213,
+    "a": "Bruce Springsteen",
+    "t": "Born in the U.S.A.",
+    "y": 1984
+   }
+  ],
+  "Post-Britpop": [
+   {
+    "dz": 3128096,
+    "a": "Coldplay",
+    "t": "Yellow",
+    "y": 2000
+   },
+   {
+    "dz": 657189912,
+    "a": "Travis",
+    "t": "Why Does It Always Rain on Me?",
+    "y": 1999
+   },
+   {
+    "dz": 3087978,
+    "a": "Doves",
+    "t": "There Goes the Fear",
+    "y": 2002
+   }
+  ],
+  "Alternative rock": [
+   {
+    "dz": 3154047,
+    "a": "R.E.M.",
+    "t": "The One I Love",
+    "y": 1987
+   },
+   {
+    "dz": 138539973,
+    "a": "Radiohead",
+    "t": "Paranoid Android",
+    "y": 1997
+   },
+   {
+    "dz": 68976286,
+    "a": "Smashing Pumpkins",
+    "t": "1979",
+    "y": 1995
+   }
+  ],
+  "Heartland rock": [
+   {
+    "dz": 71136901,
+    "a": "Bruce Springsteen",
+    "t": "Born to Run",
+    "y": 1975
+   },
+   {
+    "dz": 588236252,
+    "a": "Tom Petty and the Heartbreakers",
+    "t": "American Girl",
+    "y": 1976
+   },
+   {
+    "dz": 79980128,
+    "a": "John Mellencamp",
+    "t": "Jack & Diane",
+    "y": 1982
+   }
+  ],
+  "Alternative metal": [
+   {
+    "dz": 3590156,
+    "a": "Faith No More",
+    "t": "Epic",
+    "y": 1989
+   },
+   {
+    "dz": 778452,
+    "a": "Deftones",
+    "t": "My Own Summer (Shove It)",
+    "y": 1997
+   },
+   {
+    "dz": 722078532,
+    "a": "Tool",
+    "t": "Schism",
+    "y": 2001
+   }
+  ],
+  "Post-grunge": [
+   {
+    "dz": 4762041,
+    "a": "Foo Fighters",
+    "t": "Everlong",
+    "y": 1997
+   },
+   {
+    "dz": 361116571,
+    "a": "Bush",
+    "t": "Glycerine",
+    "y": 1994
+   },
+   {
+    "dz": 97311938,
+    "a": "Silverchair",
+    "t": "Tomorrow",
+    "y": 1994
+   }
+  ],
+  "Funk rock": [
+   {
+    "dz": 725837,
+    "a": "Red Hot Chili Peppers",
+    "t": "Give It Away",
+    "y": 1991
+   },
+   {
+    "dz": 62082829,
+    "a": "Rage Against the Machine",
+    "t": "Killing in the Name",
+    "y": 1992
+   },
+   {
+    "dz": 3590157,
+    "a": "Faith No More",
+    "t": "Falling to Pieces",
+    "y": 1990
+   }
+  ],
+  "Proto-punk": [
+   {
+    "dz": 7230321,
+    "a": "The Stooges",
+    "t": "I Wanna Be Your Dog",
+    "y": 1969
+   },
+   {
+    "dz": 768138,
+    "a": "MC5",
+    "t": "Kick Out the Jams",
+    "y": 1969
+   },
+   {
+    "dz": 61292500,
+    "a": "The Velvet Underground",
+    "t": "I'm Waiting for the Man",
+    "y": 1967
+   }
+  ],
+  "Mod": [
+   {
+    "dz": 136341550,
+    "a": "The Who",
+    "t": "My Generation",
+    "y": 1965
+   },
+   {
+    "dz": 2286550867,
+    "a": "Small Faces",
+    "t": "All or Nothing",
+    "y": 1966
+   },
+   {
+    "dz": 2319633175,
+    "a": "The Jam",
+    "t": "Going Underground",
+    "y": 1980
+   }
+  ],
+  "Garage rock revival": [
+   {
+    "dz": 1153182282,
+    "a": "The White Stripes",
+    "t": "Seven Nation Army",
+    "y": 2003
+   },
+   {
+    "dz": 378310131,
+    "a": "The Hives",
+    "t": "Hate to Say I Told You So",
+    "y": 2000
+   },
+   {
+    "dz": 14932098,
+    "a": "The Black Keys",
+    "t": "Lonely Boy",
+    "y": 2011
+   }
+  ],
+  "Landfill indie": [
+   {
+    "dz": 140008283,
+    "a": "The Pigeon Detectives",
+    "t": "I Found Out",
+    "y": 2007
+   },
+   {
+    "dz": 3158004,
+    "a": "The Kooks",
+    "t": "Naive",
+    "y": 2006
+   },
+   {
+    "dz": 1138633,
+    "a": "The Fratellis",
+    "t": "Chelsea Dagger",
+    "y": 2006
+   }
+  ],
+  "Dance-punk": [
+   {
+    "dz": 3095118,
+    "a": "LCD Soundsystem",
+    "t": "Daft Punk Is Playing at My House",
+    "y": 2005
+   },
+   {
+    "dz": 2622365322,
+    "a": "The Rapture",
+    "t": "House of Jealous Lovers",
+    "y": 2002
+   },
+   {
+    "dz": 2435996,
+    "a": "Liquid Liquid",
+    "t": "Optimo",
+    "y": 1983
+   }
+  ],
+  "Indie folk": [
+   {
+    "dz": 69001877,
+    "a": "Fleet Foxes",
+    "t": "White Winter Hymnal",
+    "y": 2008
+   },
+   {
+    "dz": 73916142,
+    "a": "Bon Iver",
+    "t": "Skinny Love",
+    "y": 2007
+   },
+   {
+    "dz": 62743219,
+    "a": "Sufjan Stevens",
+    "t": "Chicago",
+    "y": 2005
+   }
+  ]
+ },
+ "hiphop": {
+  "Chopped and screwed": [
+   {
+    "dz": 3869540,
+    "a": "Paul Wall",
+    "t": "Sittin' Sidewayz",
+    "y": 2005
+   },
+   {
+    "dz": 790424,
+    "a": "Mike Jones",
+    "t": "Still Tippin'",
+    "y": 2004
+   },
+   {
+    "dz": 102288384,
+    "a": "Slim Thug",
+    "t": "Still Tippin'",
+    "y": 2004
+   }
+  ],
+  "Memphis rap": [
+   {
+    "dz": 472047332,
+    "a": "Three 6 Mafia",
+    "t": "Tear da Club Up '97",
+    "y": 1997
+   },
+   {
+    "dz": 9586667,
+    "a": "Gangsta Pat",
+    "t": "Gangsta Boogie",
+    "y": 1991
+   },
+   {
+    "dz": 1915431057,
+    "a": "Project Pat",
+    "t": "Chickenhead",
+    "y": 2001
+   }
+  ],
+  "Lo-fi hip hop": [
+   {
+    "dz": 2791873032,
+    "a": "Nujabes",
+    "t": "Feather",
+    "y": 2005
+   },
+   {
+    "dz": 445960982,
+    "a": "J Dilla",
+    "t": "Don't Cry",
+    "y": 2006
+   },
+   {
+    "dz": 3711015562,
+    "a": "Jinsang",
+    "t": "Affection",
+    "y": 2016
+   }
+  ],
+  "Crunk": [
+   {
+    "dz": 2591105,
+    "a": "Lil Jon & the East Side Boyz",
+    "t": "Get Low",
+    "y": 2002
+   },
+   {
+    "dz": 4562939,
+    "a": "Ying Yang Twins",
+    "t": "Salt Shaker",
+    "y": 2003
+   },
+   {
+    "dz": 2591129,
+    "a": "Lil Jon & the East Side Boyz",
+    "t": "Put Yo Hood Up",
+    "y": 2001
+   }
+  ],
+  "Horrorcore": [
+   {
+    "dz": 3356970351,
+    "a": "Geto Boys",
+    "t": "Mind of a Lunatic",
+    "y": 1989
+   },
+   {
+    "dz": 11061223,
+    "a": "Brotha Lynch Hung",
+    "t": "Return of Da Baby Killa",
+    "y": 1993
+   },
+   {
+    "dz": 141468367,
+    "a": "Insane Clown Posse",
+    "t": "Chicken Huntin'",
+    "y": 1997
+   }
+  ],
+  "Abstract hip hop": [
+   {
+    "dz": 446028242,
+    "a": "Madvillain",
+    "t": "Accordion",
+    "y": 2004
+   },
+   {
+    "dz": 1748786737,
+    "a": "Aesop Rock",
+    "t": "Daylight",
+    "y": 2001
+   },
+   {
+    "dz": 2075952607,
+    "a": "Cannibal Ox",
+    "t": "Iron Galaxy",
+    "y": 2001
+   }
+  ],
+  "Boom bap": [
+   {
+    "dz": 3130920,
+    "a": "Gang Starr",
+    "t": "Mass Appeal",
+    "y": 1994
+   },
+   {
+    "dz": 77096688,
+    "a": "Nas",
+    "t": "N.Y. State of Mind",
+    "y": 1994
+   },
+   {
+    "dz": 719754,
+    "a": "Pete Rock & C.L. Smooth",
+    "t": "They Reminisce Over You (T.R.O.Y.)",
+    "y": 1992
+   }
+  ],
+  "Hardcore hip hop": [
+   {
+    "dz": 1123744,
+    "a": "Onyx",
+    "t": "Slam",
+    "y": 1993
+   },
+   {
+    "dz": 582212,
+    "a": "M.O.P.",
+    "t": "Ante Up",
+    "y": 2000
+   },
+   {
+    "dz": 541327,
+    "a": "Wu-Tang Clan",
+    "t": "Protect Ya Neck",
+    "y": 1993
+   }
+  ],
+  "Jazz rap": [
+   {
+    "dz": 13159670,
+    "a": "A Tribe Called Quest",
+    "t": "Electric Relaxation",
+    "y": 1993
+   },
+   {
+    "dz": 3440374,
+    "a": "Digable Planets",
+    "t": "Rebirth of Slick (Cool Like Dat)",
+    "y": 1993
+   },
+   {
+    "dz": 3121911,
+    "a": "Guru",
+    "t": "Loungin'",
+    "y": 1993
+   }
+  ],
+  "Gangsta rap": [
+   {
+    "dz": 105364500,
+    "a": "N.W.A",
+    "t": "Straight Outta Compton",
+    "y": 1988
+   },
+   {
+    "dz": 6681276,
+    "a": "Ice-T",
+    "t": "6 in the Mornin'",
+    "y": 1986
+   },
+   {
+    "dz": 827451072,
+    "a": "Eazy-E",
+    "t": "Boyz-n-the-Hood",
+    "y": 1987
+   }
+  ],
+  "Conscious hip hop": [
+   {
+    "dz": 2120901,
+    "a": "Public Enemy",
+    "t": "Fight the Power",
+    "y": 1989
+   },
+   {
+    "dz": 2112363,
+    "a": "Mos Def",
+    "t": "Mathematics",
+    "y": 1999
+   },
+   {
+    "dz": 13186889,
+    "a": "Common",
+    "t": "I Used to Love H.E.R.",
+    "y": 1994
+   }
+  ],
+  "G-funk": [
+   {
+    "dz": 2182776347,
+    "a": "Dr. Dre",
+    "t": "Nuthin' but a 'G' Thang",
+    "y": 1992
+   },
+   {
+    "dz": 2463406,
+    "a": "Warren G",
+    "t": "Regulate",
+    "y": 1994
+   },
+   {
+    "dz": 2182691847,
+    "a": "Snoop Doggy Dogg",
+    "t": "Gin and Juice",
+    "y": 1993
+   }
+  ],
+  "UK hip hop": [
+   {
+    "dz": 10237000,
+    "a": "Roots Manuva",
+    "t": "Witness (1 Hope)",
+    "y": 2001
+   },
+   {
+    "dz": 3687432052,
+    "a": "London Posse",
+    "t": "How's Life in London",
+    "y": 1990
+   },
+   {
+    "dz": 2140395,
+    "a": "The Streets",
+    "t": "Has It Come to This?",
+    "y": 2001
+   }
+  ],
+  "Bounce": [
+   {
+    "dz": 5542996,
+    "a": "Juvenile",
+    "t": "Back That Azz Up",
+    "y": 1998
+   },
+   {
+    "dz": 2022375747,
+    "a": "Magnolia Shorty",
+    "t": "Smoking Gun",
+    "y": 1993
+   },
+   {
+    "dz": 1563690,
+    "a": "Juvenile",
+    "t": "400 Degreez",
+    "y": 1998
+   }
+  ],
+  "Golden age hip hop": [
+   {
+    "dz": 1158616,
+    "a": "Eric B. & Rakim",
+    "t": "Paid in Full",
+    "y": 1987
+   },
+   {
+    "dz": 122324666,
+    "a": "Boogie Down Productions",
+    "t": "South Bronx",
+    "y": 1987
+   },
+   {
+    "dz": 79183283,
+    "a": "Slick Rick",
+    "t": "Children's Story",
+    "y": 1988
+   }
+  ],
+  "Hyphy": [
+   {
+    "dz": 679399,
+    "a": "E-40",
+    "t": "Tell Me When to Go",
+    "y": 2006
+   },
+   {
+    "dz": 1494162112,
+    "a": "Mac Dre",
+    "t": "Feelin' Myself",
+    "y": 2004
+   },
+   {
+    "dz": 3042464621,
+    "a": "Keak da Sneak",
+    "t": "Super Hyphy",
+    "y": 2005
+   }
+  ],
+  "Old school hip hop": [
+   {
+    "dz": 3801443842,
+    "a": "Grandmaster Flash & the Furious Five",
+    "t": "The Message",
+    "y": 1982
+   },
+   {
+    "dz": 3806126752,
+    "a": "The Sugarhill Gang",
+    "t": "Rapper's Delight",
+    "y": 1979
+   },
+   {
+    "dz": 1580525,
+    "a": "Kurtis Blow",
+    "t": "The Breaks",
+    "y": 1980
+   }
+  ],
+  "Electro hip hop": [
+   {
+    "dz": 1587016002,
+    "a": "Afrika Bambaataa & the Soulsonic Force",
+    "t": "Planet Rock",
+    "y": 1982
+   },
+   {
+    "dz": 6283574,
+    "a": "Mantronix",
+    "t": "King of the Beats",
+    "y": 1988
+   },
+   {
+    "dz": 60902168,
+    "a": "Hashim",
+    "t": "Al-Naafiysh (The Soul)",
+    "y": 1983
+   }
+  ],
+  "Phonk": [
+   {
+    "dz": 1617024092,
+    "a": "Kordhell",
+    "t": "Murder In My Mind",
+    "y": 2022
+   },
+   {
+    "dz": 1810839377,
+    "a": "Ghostemane",
+    "t": "Mercury: Retrograde",
+    "y": 2016
+   },
+   {
+    "dz": 32936181,
+    "a": "SpaceGhostPurrp",
+    "t": "Suck A Dick 2012",
+    "y": 2011
+   }
+  ],
+  "Miami bass": [
+   {
+    "dz": 143736452,
+    "a": "2 Live Crew",
+    "t": "Me So Horny",
+    "y": 1989
+   },
+   {
+    "dz": 143733876,
+    "a": "69 Boyz",
+    "t": "Tootsee Roll",
+    "y": 1994
+   },
+   {
+    "dz": 843837542,
+    "a": "Tag Team",
+    "t": "Whoomp! (There It Is)",
+    "y": 1993
+   }
+  ],
+  "Chicago drill": [
+   {
+    "dz": 62892172,
+    "a": "Chief Keef",
+    "t": "I Don't Like",
+    "y": 2012
+   },
+   {
+    "dz": 62892170,
+    "a": "Chief Keef",
+    "t": "Love Sosa",
+    "y": 2012
+   },
+   {
+    "dz": 142471347,
+    "a": "Lil Durk",
+    "t": "Dis Ain't What U Want",
+    "y": 2013
+   }
+  ],
+  "Trap": [
+   {
+    "dz": 383740491,
+    "a": "T.I.",
+    "t": "24's",
+    "y": 2003
+   },
+   {
+    "dz": 2487287,
+    "a": "Young Jeezy",
+    "t": "Soul Survivor",
+    "y": 2005
+   },
+   {
+    "dz": 1148378622,
+    "a": "Gucci Mane",
+    "t": "Lemonade",
+    "y": 2009
+   }
+  ],
+  "Cloud rap": [
+   {
+    "dz": 4286436062,
+    "a": "Lil B",
+    "t": "I'm God",
+    "y": 2009
+   },
+   {
+    "dz": 14881633,
+    "a": "A$AP Rocky",
+    "t": "Peso",
+    "y": 2011
+   },
+   {
+    "dz": 1692471257,
+    "a": "Yung Lean",
+    "t": "Ginseng Strip 2002",
+    "y": 2013
+   }
+  ],
+  "UK drill": [
+   {
+    "dz": 456702062,
+    "a": "Headie One",
+    "t": "Know Better",
+    "y": 2019
+   },
+   {
+    "dz": 3460388681,
+    "a": "Digga D",
+    "t": "No Diet",
+    "y": 2018
+   },
+   {
+    "dz": 558529092,
+    "a": "Unknown T",
+    "t": "Homerton B",
+    "y": 2018
+   }
+  ],
+  "Brooklyn drill": [
+   {
+    "dz": 3529770671,
+    "a": "Pop Smoke",
+    "t": "Welcome to the Party",
+    "y": 2019
+   },
+   {
+    "dz": 3529770711,
+    "a": "Pop Smoke",
+    "t": "Dior",
+    "y": 2019
+   },
+   {
+    "dz": 803129772,
+    "a": "Fivio Foreign",
+    "t": "Big Drip",
+    "y": 2019
+   }
+  ],
+  "Emo rap": [
+   {
+    "dz": 2478544551,
+    "a": "Lil Peep",
+    "t": "Star Shopping",
+    "y": 2015
+   },
+   {
+    "dz": 398055682,
+    "a": "XXXTentacion",
+    "t": "Jocelyn Flores",
+    "y": 2017
+   },
+   {
+    "dz": 601837422,
+    "a": "Juice WRLD",
+    "t": "Lucid Dreams",
+    "y": 2018
+   }
+  ],
+  "Plugg": [
+   {
+    "dz": 347376721,
+    "a": "Playboi Carti",
+    "t": "Magnolia",
+    "y": 2017
+   },
+   {
+    "dz": 3271701731,
+    "a": "Ka$hdami",
+    "t": "Reparations",
+    "y": 2019
+   },
+   {
+    "dz": 696953422,
+    "a": "Pi'erre Bourne",
+    "t": "Poof",
+    "y": 2019
+   }
+  ],
+  "Rage": [
+   {
+    "dz": 1189531242,
+    "a": "Playboi Carti",
+    "t": "Sky",
+    "y": 2020
+   },
+   {
+    "dz": 2494452491,
+    "a": "Trippie Redd",
+    "t": "Miss the Rage",
+    "y": 2021
+   },
+   {
+    "dz": 3526781451,
+    "a": "Ken Carson",
+    "t": "Yale",
+    "y": 2022
+   }
+  ],
+  "Mafioso rap": [
+   {
+    "dz": 13163034,
+    "a": "Raekwon",
+    "t": "Ice Cream",
+    "y": 1995
+   },
+   {
+    "dz": 658710712,
+    "a": "Kool G Rap & DJ Polo",
+    "t": "Streets of New York",
+    "y": 1990
+   },
+   {
+    "dz": 1015321,
+    "a": "Nas",
+    "t": "Street Dreams",
+    "y": 1996
+   }
+  ],
+  "Dirty South": [
+   {
+    "dz": 962781,
+    "a": "OutKast",
+    "t": "Player's Ball",
+    "y": 1993
+   },
+   {
+    "dz": 465678752,
+    "a": "UGK",
+    "t": "Int'l Players Anthem (I Choose You)",
+    "y": 2007
+   },
+   {
+    "dz": 7410332,
+    "a": "Goodie Mob",
+    "t": "Cell Therapy",
+    "y": 1995
+   }
+  ],
+  "Bling-era pop rap": [
+   {
+    "dz": 2447436,
+    "a": "Nelly",
+    "t": "Hot in Herre",
+    "y": 2002
+   },
+   {
+    "dz": 623714342,
+    "a": "Ja Rule",
+    "t": "Always on Time",
+    "y": 2001
+   },
+   {
+    "dz": 1141668,
+    "a": "50 Cent",
+    "t": "In da Club",
+    "y": 2003
+   }
+  ],
+  "Alternative hip hop": [
+   {
+    "dz": 84107655,
+    "a": "The Pharcyde",
+    "t": "Passin' Me By",
+    "y": 1992
+   },
+   {
+    "dz": 963052,
+    "a": "OutKast",
+    "t": "B.O.B.",
+    "y": 2000
+   },
+   {
+    "dz": 2048503687,
+    "a": "De La Soul",
+    "t": "Me Myself and I",
+    "y": 1989
+   }
+  ],
+  "Toronto sound": [
+   {
+    "dz": 17347969,
+    "a": "Drake",
+    "t": "Marvins Room",
+    "y": 2011
+   },
+   {
+    "dz": 4295069802,
+    "a": "PartyNextDoor",
+    "t": "Recognize",
+    "y": 2014
+   },
+   {
+    "dz": 62070468,
+    "a": "The Weeknd",
+    "t": "Wicked Games",
+    "y": 2011
+   }
+  ],
+  "Road rap": [
+   {
+    "dz": 132245710,
+    "a": "Blade Brown",
+    "t": "Bags & Boxes",
+    "y": 2011
+   },
+   {
+    "dz": 6254562,
+    "a": "Giggs",
+    "t": "Look What the Cat Dragged In",
+    "y": 2010
+   },
+   {
+    "dz": 3644653892,
+    "a": "Giggs",
+    "t": "Talkin' the Hardest",
+    "y": 2008
+   }
+  ],
+  "Afroswing": [
+   {
+    "dz": 143139520,
+    "a": "J Hus",
+    "t": "Did You See",
+    "y": 2017
+   },
+   {
+    "dz": 345224621,
+    "a": "Not3s",
+    "t": "Addison Lee",
+    "y": 2017
+   },
+   {
+    "dz": 559256462,
+    "a": "Kojo Funds",
+    "t": "Dun Talkin'",
+    "y": 2017
+   }
+  ]
+ },
+ "soul": {
+  "Quiet storm": [
+   {
+    "dz": 549326382,
+    "a": "Smokey Robinson",
+    "t": "Quiet Storm",
+    "y": 1975
+   },
+   {
+    "dz": 717534,
+    "a": "Anita Baker",
+    "t": "Sweet Love",
+    "y": 1986
+   },
+   {
+    "dz": 608507,
+    "a": "Luther Vandross",
+    "t": "Never Too Much",
+    "y": 1981
+   }
+  ],
+  "Doo-wop": [
+   {
+    "dz": 61761850,
+    "a": "The Penguins",
+    "t": "Earth Angel",
+    "y": 1954
+   },
+   {
+    "dz": 12081830,
+    "a": "The Five Satins",
+    "t": "In the Still of the Night",
+    "y": 1956
+   },
+   {
+    "dz": 3613362,
+    "a": "The Chords",
+    "t": "Sh-Boom",
+    "y": 1954
+   }
+  ],
+  "Alternative R&B": [
+   {
+    "dz": 97328562,
+    "a": "Frank Ocean",
+    "t": "Thinkin Bout You",
+    "y": 2012
+   },
+   {
+    "dz": 83941471,
+    "a": "FKA twigs",
+    "t": "Two Weeks",
+    "y": 2014
+   },
+   {
+    "dz": 370426041,
+    "a": "SZA",
+    "t": "The Weekend",
+    "y": 2017
+   }
+  ],
+  "Neo-soul": [
+   {
+    "dz": 139103999,
+    "a": "D'Angelo",
+    "t": "Brown Sugar",
+    "y": 1995
+   },
+   {
+    "dz": 1123844,
+    "a": "Erykah Badu",
+    "t": "On & On",
+    "y": 1997
+   },
+   {
+    "dz": 15235619,
+    "a": "Jill Scott",
+    "t": "A Long Walk",
+    "y": 2000
+   }
+  ],
+  "90s R&B": [
+   {
+    "dz": 1043879,
+    "a": "TLC",
+    "t": "Creep",
+    "y": 1994
+   },
+   {
+    "dz": 3006552841,
+    "a": "Aaliyah",
+    "t": "One in a Million",
+    "y": 1996
+   },
+   {
+    "dz": 2112268,
+    "a": "Mary J. Blige",
+    "t": "Real Love",
+    "y": 1992
+   }
+  ],
+  "Southern soul": [
+   {
+    "dz": 722642,
+    "a": "Otis Redding",
+    "t": "Try a Little Tenderness",
+    "y": 1966
+   },
+   {
+    "dz": 687923,
+    "a": "Sam & Dave",
+    "t": "Hold On, I'm Comin'",
+    "y": 1966
+   },
+   {
+    "dz": 39056731,
+    "a": "Wilson Pickett",
+    "t": "In the Midnight Hour",
+    "y": 1965
+   }
+  ],
+  "UK soul": [
+   {
+    "dz": 3134897,
+    "a": "Soul II Soul",
+    "t": "Back to Life (However Do You Want Me)",
+    "y": 1989
+   },
+   {
+    "dz": 3536744,
+    "a": "Loose Ends",
+    "t": "Hangin' on a String (Contemplating)",
+    "y": 1985
+   },
+   {
+    "dz": 1184389,
+    "a": "Omar",
+    "t": "There's Nothing Like This",
+    "y": 1990
+   }
+  ],
+  "Early soul": [
+   {
+    "dz": 1903233,
+    "a": "Ray Charles",
+    "t": "What'd I Say",
+    "y": 1959
+   },
+   {
+    "dz": 9938661,
+    "a": "Sam Cooke",
+    "t": "A Change Is Gonna Come",
+    "y": 1964
+   },
+   {
+    "dz": 7374641,
+    "a": "James Brown",
+    "t": "Please, Please, Please",
+    "y": 1956
+   }
+  ],
+  "Chicago soul": [
+   {
+    "dz": 903466,
+    "a": "Curtis Mayfield",
+    "t": "Move On Up",
+    "y": 1970
+   },
+   {
+    "dz": 549262082,
+    "a": "The Impressions",
+    "t": "People Get Ready",
+    "y": 1965
+   },
+   {
+    "dz": 2520912,
+    "a": "Jerry Butler",
+    "t": "Only the Strong Survive",
+    "y": 1969
+   }
+  ],
+  "P-Funk": [
+   {
+    "dz": 118993820,
+    "a": "Parliament",
+    "t": "Give Up the Funk (Tear the Roof off the Sucker)",
+    "y": 1975
+   },
+   {
+    "dz": 5153727,
+    "a": "Funkadelic",
+    "t": "One Nation Under a Groove",
+    "y": 1978
+   },
+   {
+    "dz": 2515096,
+    "a": "Parliament",
+    "t": "Flash Light",
+    "y": 1977
+   }
+  ],
+  "Go-go": [
+   {
+    "dz": 64919596,
+    "a": "Chuck Brown & the Soul Searchers",
+    "t": "Bustin' Loose",
+    "y": 1978
+   },
+   {
+    "dz": 1858876007,
+    "a": "Trouble Funk",
+    "t": "Pump Me Up",
+    "y": 1982
+   },
+   {
+    "dz": 11221882,
+    "a": "E.U.",
+    "t": "Da Butt",
+    "y": 1988
+   }
+  ],
+  "Rare groove": [
+   {
+    "dz": 115026494,
+    "a": "The J.B.'s",
+    "t": "Pass the Peas",
+    "y": 1972
+   },
+   {
+    "dz": 561869812,
+    "a": "Lyn Collins",
+    "t": "Think (About It)",
+    "y": 1972
+   },
+   {
+    "dz": 549279042,
+    "a": "Roy Ayers",
+    "t": "Everybody Loves the Sunshine",
+    "y": 1976
+   }
+  ],
+  "Funk": [
+   {
+    "dz": 548876882,
+    "a": "James Brown",
+    "t": "Get Up (I Feel Like Being a) Sex Machine",
+    "y": 1970
+   },
+   {
+    "dz": 851908,
+    "a": "Sly & the Family Stone",
+    "t": "Thank You (Falettinme Be Mice Elf Agin)",
+    "y": 1969
+   },
+   {
+    "dz": 735862,
+    "a": "The Meters",
+    "t": "Cissy Strut",
+    "y": 1969
+   }
+  ],
+  "Blaxploitation soul": [
+   {
+    "dz": 4639913,
+    "a": "Isaac Hayes",
+    "t": "Theme from Shaft",
+    "y": 1971
+   },
+   {
+    "dz": 74658385,
+    "a": "Curtis Mayfield",
+    "t": "Superfly",
+    "y": 1972
+   },
+   {
+    "dz": 3403454,
+    "a": "Bobby Womack",
+    "t": "Across 110th Street",
+    "y": 1972
+   }
+  ],
+  "Modern funk": [
+   {
+    "dz": 446038682,
+    "a": "Dâm-Funk",
+    "t": "10 West",
+    "y": 2009
+   },
+   {
+    "dz": 707539452,
+    "a": "Chromeo",
+    "t": "Needy Girl",
+    "y": 2004
+   },
+   {
+    "dz": 445933632,
+    "a": "Tuxedo",
+    "t": "Do It",
+    "y": 2015
+   }
+  ],
+  "New jack swing": [
+   {
+    "dz": 921945582,
+    "a": "Bobby Brown",
+    "t": "My Prerogative",
+    "y": 1988
+   },
+   {
+    "dz": 3613835,
+    "a": "Keith Sweat",
+    "t": "I Want Her",
+    "y": 1987
+   },
+   {
+    "dz": 1143681,
+    "a": "Guy",
+    "t": "Groove Me",
+    "y": 1988
+   }
+  ],
+  "Psychedelic soul": [
+   {
+    "dz": 538637072,
+    "a": "The Temptations",
+    "t": "Papa Was a Rollin' Stone",
+    "y": 1972
+   },
+   {
+    "dz": 534508,
+    "a": "Sly & the Family Stone",
+    "t": "Everyday People",
+    "y": 1968
+   },
+   {
+    "dz": 2277229,
+    "a": "The Undisputed Truth",
+    "t": "Smiling Faces Sometimes",
+    "y": 1971
+   }
+  ],
+  "Jazz-funk": [
+   {
+    "dz": 1015296,
+    "a": "Herbie Hancock",
+    "t": "Chameleon",
+    "y": 1973
+   },
+   {
+    "dz": 3443323,
+    "a": "Donald Byrd",
+    "t": "Lansana's Priestess",
+    "y": 1973
+   },
+   {
+    "dz": 1144106,
+    "a": "The Blackbyrds",
+    "t": "Walking in Rhythm",
+    "y": 1975
+   }
+  ],
+  "Cosmic disco": [
+   {
+    "dz": 581164962,
+    "a": "Lindstrøm",
+    "t": "I Feel Space",
+    "y": 2005
+   },
+   {
+    "dz": 3039725731,
+    "a": "Space",
+    "t": "Magic Fly",
+    "y": 1977
+   },
+   {
+    "dz": 3197976791,
+    "a": "Lindstrøm & Prins Thomas",
+    "t": "Boney M. Down",
+    "y": 2005
+   }
+  ],
+  "Acid jazz": [
+   {
+    "dz": 64608069,
+    "a": "Jamiroquai",
+    "t": "When You Gonna Learn",
+    "y": 1992
+   },
+   {
+    "dz": 436160712,
+    "a": "Brand New Heavies",
+    "t": "Never Stop",
+    "y": 1991
+   },
+   {
+    "dz": 2141802817,
+    "a": "Incognito",
+    "t": "Always There",
+    "y": 1991
+   }
+  ],
+  "Philly soul": [
+   {
+    "dz": 13183903,
+    "a": "The O'Jays",
+    "t": "Love Train",
+    "y": 1972
+   },
+   {
+    "dz": 3036703701,
+    "a": "Harold Melvin & the Blue Notes",
+    "t": "If You Don't Know Me by Now",
+    "y": 1972
+   },
+   {
+    "dz": 13232091,
+    "a": "MFSB",
+    "t": "TSOP (The Sound of Philadelphia)",
+    "y": 1974
+   }
+  ],
+  "Electro-funk": [
+   {
+    "dz": 4132683,
+    "a": "Zapp",
+    "t": "More Bounce to the Ounce",
+    "y": 1980
+   },
+   {
+    "dz": 74113866,
+    "a": "The System",
+    "t": "Don't Disturb This Groove",
+    "y": 1987
+   },
+   {
+    "dz": 3786380092,
+    "a": "Midnight Star",
+    "t": "Freak-a-Zoid",
+    "y": 1983
+   }
+  ],
+  "Boogie": [
+   {
+    "dz": 73236802,
+    "a": "D Train",
+    "t": "You're the One for Me",
+    "y": 1981
+   },
+   {
+    "dz": 88210357,
+    "a": "Kashif",
+    "t": "I Just Gotta Have You (Lover Turn Me On)",
+    "y": 1983
+   },
+   {
+    "dz": 62190972,
+    "a": "Change",
+    "t": "The Glow of Love",
+    "y": 1980
+   }
+  ],
+  "Brit-funk": [
+   {
+    "dz": 1787622827,
+    "a": "Light of the World",
+    "t": "London Town",
+    "y": 1979
+   },
+   {
+    "dz": 6819777,
+    "a": "Level 42",
+    "t": "Love Games",
+    "y": 1981
+   },
+   {
+    "dz": 936883,
+    "a": "Freeez",
+    "t": "Southern Freeez",
+    "y": 1981
+   }
+  ],
+  "Disco revival": [
+   {
+    "dz": 67238735,
+    "a": "Daft Punk",
+    "t": "Get Lucky",
+    "y": 2013
+   },
+   {
+    "dz": 1124841652,
+    "a": "Dua Lipa",
+    "t": "Don't Start Now",
+    "y": 2019
+   },
+   {
+    "dz": 998798602,
+    "a": "Jessie Ware",
+    "t": "Spotlight",
+    "y": 2020
+   }
+  ],
+  "Minneapolis sound": [
+   {
+    "dz": 4288235,
+    "a": "Prince",
+    "t": "I Wanna Be Your Lover",
+    "y": 1979
+   },
+   {
+    "dz": 6635013,
+    "a": "The Time",
+    "t": "Jungle Love",
+    "y": 1984
+   },
+   {
+    "dz": 2806039672,
+    "a": "Prince",
+    "t": "When Doves Cry",
+    "y": 1984
+   }
+  ],
+  "Northern soul": [
+   {
+    "dz": 729585842,
+    "a": "Frank Wilson",
+    "t": "Do I Love You (Indeed I Do)",
+    "y": 1965
+   },
+   {
+    "dz": 109168792,
+    "a": "Gloria Jones",
+    "t": "Tainted Love",
+    "y": 1964
+   },
+   {
+    "dz": 11787463,
+    "a": "Dobie Gray",
+    "t": "Out on the Floor",
+    "y": 1966
+   }
+  ],
+  "Disco": [
+   {
+    "dz": 1560033,
+    "a": "Donna Summer",
+    "t": "I Feel Love",
+    "y": 1977
+   },
+   {
+    "dz": 72060062,
+    "a": "Chic",
+    "t": "Le Freak",
+    "y": 1978
+   },
+   {
+    "dz": 846327,
+    "a": "Sister Sledge",
+    "t": "We Are Family",
+    "y": 1979
+   }
+  ],
+  "Nu-disco": [
+   {
+    "dz": 1855675487,
+    "a": "Todd Terje",
+    "t": "Inspector Norse",
+    "y": 2012
+   },
+   {
+    "dz": 3128917,
+    "a": "Hercules and Love Affair",
+    "t": "Blind",
+    "y": 2008
+   },
+   {
+    "dz": 57630641,
+    "a": "Breakbot",
+    "t": "Baby I'm Yours",
+    "y": 2010
+   }
+  ],
+  "Italo disco": [
+   {
+    "dz": 1709394,
+    "a": "Gazebo",
+    "t": "I Like Chopin",
+    "y": 1983
+   },
+   {
+    "dz": 914062362,
+    "a": "Ryan Paris",
+    "t": "Dolce Vita",
+    "y": 1983
+   },
+   {
+    "dz": 572388322,
+    "a": "Klein & M.B.O.",
+    "t": "Dirty Talk",
+    "y": 1982
+   }
+  ],
+  "Motown": [
+   {
+    "dz": 1182495,
+    "a": "The Supremes",
+    "t": "Where Did Our Love Go",
+    "y": 1964
+   },
+   {
+    "dz": 132196486,
+    "a": "Marvin Gaye",
+    "t": "I Heard It Through the Grapevine",
+    "y": 1968
+   },
+   {
+    "dz": 90265961,
+    "a": "The Four Tops",
+    "t": "Reach Out I'll Be There",
+    "y": 1966
+   }
+  ],
+  "Eurodisco": [
+   {
+    "dz": 364951,
+    "a": "Boney M.",
+    "t": "Daddy Cool",
+    "y": 1976
+   },
+   {
+    "dz": 884025,
+    "a": "ABBA",
+    "t": "Dancing Queen",
+    "y": 1976
+   },
+   {
+    "dz": 2446608,
+    "a": "Giorgio Moroder",
+    "t": "Chase",
+    "y": 1978
+   }
+  ]
+ },
+ "jazz": {
+  "Dark jazz": [
+   {
+    "dz": 134456524,
+    "a": "Bohren & der Club of Gore",
+    "t": "Prowler",
+    "y": 2000
+   },
+   {
+    "dz": 401894872,
+    "a": "Angelo Badalamenti",
+    "t": "Twin Peaks Theme",
+    "y": 1990
+   },
+   {
+    "dz": 1087372132,
+    "a": "The Kilimanjaro Darkjazz Ensemble",
+    "t": "Pearls",
+    "y": 2006
+   }
+  ],
+  "Free improvisation": [
+   {
+    "dz": 2473969671,
+    "a": "Derek Bailey",
+    "t": "Improvisation",
+    "y": 1975
+   },
+   {
+    "dz": 105534148,
+    "a": "Peter Brötzmann",
+    "t": "Machine Gun",
+    "y": 1968
+   }
+  ],
+  "Lo-fi jazz": [
+   {
+    "dz": 2593430632,
+    "a": "Nujabes",
+    "t": "Aruarian Dance",
+    "y": 2005
+   },
+   {
+    "dz": 442576682,
+    "a": "Kudasaibeats",
+    "t": "The Girl I Haven't Met",
+    "y": 2017
+   },
+   {
+    "dz": 4135427071,
+    "a": "Kupla",
+    "t": "Owls of the Night",
+    "y": 2017
+   }
+  ],
+  "ECM jazz": [
+   {
+    "dz": 4125689,
+    "a": "Pat Metheny",
+    "t": "Phase Dance",
+    "y": 1978
+   },
+   {
+    "dz": 2255954,
+    "a": "Ralph Towner",
+    "t": "Icarus",
+    "y": 1972
+   },
+   {
+    "dz": 65797737,
+    "a": "Jan Garbarek",
+    "t": "Parce Mihi Domine",
+    "y": 1994
+   }
+  ],
+  "Vocal jazz": [
+   {
+    "dz": 540203402,
+    "a": "Ella Fitzgerald",
+    "t": "Summertime",
+    "y": 1968
+   },
+   {
+    "dz": 542807362,
+    "a": "Billie Holiday",
+    "t": "Strange Fruit",
+    "y": 1939
+   },
+   {
+    "dz": 40816421,
+    "a": "Sarah Vaughan",
+    "t": "Lullaby of Birdland",
+    "y": 1954
+   }
+  ],
+  "Classic blues": [
+   {
+    "dz": 1294341,
+    "a": "Bessie Smith",
+    "t": "Downhearted Blues",
+    "y": 1923
+   },
+   {
+    "dz": 1920367,
+    "a": "Ma Rainey",
+    "t": "See See Rider Blues",
+    "y": 1924
+   },
+   {
+    "dz": 2049564,
+    "a": "Mamie Smith",
+    "t": "Crazy Blues",
+    "y": 1920
+   }
+  ],
+  "Avant-garde jazz": [
+   {
+    "dz": 2486872,
+    "a": "Sun Ra",
+    "t": "Space Is the Place",
+    "y": 1973
+   },
+   {
+    "dz": 3234521,
+    "a": "Eric Dolphy",
+    "t": "Hat and Beard",
+    "y": 1964
+   },
+   {
+    "dz": 3411357,
+    "a": "Cecil Taylor",
+    "t": "Unit Structure/As of a Now/Section",
+    "y": 1966
+   }
+  ],
+  "Smooth jazz": [
+   {
+    "dz": 3821988,
+    "a": "Grover Washington Jr.",
+    "t": "Winelight",
+    "y": 1980
+   },
+   {
+    "dz": 710681,
+    "a": "George Benson",
+    "t": "Breezin'",
+    "y": 1976
+   },
+   {
+    "dz": 1046709,
+    "a": "Kenny G",
+    "t": "Songbird",
+    "y": 1986
+   }
+  ],
+  "Third stream": [
+   {
+    "dz": 14543030,
+    "a": "Gunther Schuller",
+    "t": "Transformation",
+    "y": 1957
+   },
+   {
+    "dz": 727114,
+    "a": "Modern Jazz Quartet",
+    "t": "Django",
+    "y": 1956
+   },
+   {
+    "dz": 4459683,
+    "a": "John Lewis",
+    "t": "Three Little Feelings",
+    "y": 1956
+   }
+  ],
+  "Ragtime": [
+   {
+    "dz": 461905582,
+    "a": "Scott Joplin",
+    "t": "Maple Leaf Rag",
+    "y": 1899
+   },
+   {
+    "dz": 143889612,
+    "a": "Scott Joplin",
+    "t": "The Entertainer",
+    "y": 1902
+   },
+   {
+    "dz": 514722402,
+    "a": "James Scott",
+    "t": "Grace and Beauty",
+    "y": 1909
+   }
+  ],
+  "Spiritual jazz": [
+   {
+    "dz": 60725189,
+    "a": "Pharoah Sanders",
+    "t": "The Creator Has a Master Plan",
+    "y": 1969
+   },
+   {
+    "dz": 60722176,
+    "a": "Alice Coltrane",
+    "t": "Journey in Satchidananda",
+    "y": 1971
+   },
+   {
+    "dz": 2155111,
+    "a": "John Coltrane",
+    "t": "A Love Supreme, Pt. I: Acknowledgement",
+    "y": 1965
+   }
+  ],
+  "M-Base": [
+   {
+    "dz": 347268701,
+    "a": "Steve Coleman",
+    "t": "Drop Kick",
+    "y": 1992
+   },
+   {
+    "dz": 551006882,
+    "a": "Cassandra Wilson",
+    "t": "Blue Skies",
+    "y": 1988
+   },
+   {
+    "dz": 1758507277,
+    "a": "Greg Osby",
+    "t": "3-D Lifestyles",
+    "y": 1993
+   }
+  ],
+  "Crossover jazz": [
+   {
+    "dz": 549271722,
+    "a": "Wes Montgomery",
+    "t": "A Day in the Life",
+    "y": 1967
+   },
+   {
+    "dz": 549271792,
+    "a": "Wes Montgomery",
+    "t": "Windy",
+    "y": 1967
+   },
+   {
+    "dz": 95964518,
+    "a": "George Benson",
+    "t": "This Masquerade",
+    "y": 1976
+   }
+  ],
+  "Indo-jazz fusion": [
+   {
+    "dz": 750096,
+    "a": "Joe Harriott",
+    "t": "Partita",
+    "y": 1967
+   },
+   {
+    "dz": 1065151,
+    "a": "Shakti",
+    "t": "Joy",
+    "y": 1976
+   },
+   {
+    "dz": 1029918,
+    "a": "John McLaughlin",
+    "t": "Lotus Feet",
+    "y": 1976
+   }
+  ],
+  "Soul jazz": [
+   {
+    "dz": 3105342,
+    "a": "Lee Morgan",
+    "t": "The Sidewinder",
+    "y": 1964
+   },
+   {
+    "dz": 3127817,
+    "a": "Jimmy Smith",
+    "t": "Back at the Chicken Shack",
+    "y": 1960
+   },
+   {
+    "dz": 3152183,
+    "a": "Cannonball Adderley",
+    "t": "Mercy, Mercy, Mercy",
+    "y": 1966
+   }
+  ],
+  "Cosmic jazz": [
+   {
+    "dz": 2346569285,
+    "a": "Sun Ra",
+    "t": "Nuclear War",
+    "y": 1982
+   },
+   {
+    "dz": 96918062,
+    "a": "Kamasi Washington",
+    "t": "The Rhythm Changes",
+    "y": 2015
+   },
+   {
+    "dz": 62347613,
+    "a": "Pharoah Sanders",
+    "t": "Astral Traveling",
+    "y": 1971
+   }
+  ],
+  "Ethio-jazz": [
+   {
+    "dz": 80015146,
+    "a": "Mulatu Astatke",
+    "t": "Yègellé Tezeta",
+    "y": 1969
+   },
+   {
+    "dz": 224805,
+    "a": "Mulatu Astatke",
+    "t": "Tezeta",
+    "y": 1972
+   },
+   {
+    "dz": 10314582,
+    "a": "Mahmoud Ahmed",
+    "t": "Ere Mela Mela",
+    "y": 1975
+   }
+  ],
+  "UK jazz revival": [
+   {
+    "dz": 476676022,
+    "a": "Sons of Kemet",
+    "t": "My Queen Is Harriet Tubman",
+    "y": 2018
+   },
+   {
+    "dz": 484413272,
+    "a": "Ezra Collective",
+    "t": "Juan Pablo",
+    "y": 2018
+   },
+   {
+    "dz": 1052647972,
+    "a": "Nubya Garcia",
+    "t": "Source",
+    "y": 2020
+   }
+  ],
+  "Free funk": [
+   {
+    "dz": 1679440487,
+    "a": "Ornette Coleman",
+    "t": "Dancing in Your Head",
+    "y": 1977
+   },
+   {
+    "dz": 368550631,
+    "a": "James Blood Ulmer",
+    "t": "Jazz Is the Teacher",
+    "y": 1980
+   },
+   {
+    "dz": 916189382,
+    "a": "Ronald Shannon Jackson",
+    "t": "Nightwhistlers",
+    "y": 1982
+   }
+  ],
+  "Cool jazz": [
+   {
+    "dz": 2711778,
+    "a": "Miles Davis",
+    "t": "So What",
+    "y": 1959
+   },
+   {
+    "dz": 1031007,
+    "a": "Dave Brubeck Quartet",
+    "t": "Take Five",
+    "y": 1959
+   },
+   {
+    "dz": 3147914,
+    "a": "Chet Baker",
+    "t": "My Funny Valentine",
+    "y": 1954
+   }
+  ],
+  "Jazz-rock": [
+   {
+    "dz": 899956,
+    "a": "Mahavishnu Orchestra",
+    "t": "Birds of Fire",
+    "y": 1973
+   },
+   {
+    "dz": 30685421,
+    "a": "Weather Report",
+    "t": "Birdland",
+    "y": 1977
+   },
+   {
+    "dz": 13189098,
+    "a": "Return to Forever",
+    "t": "Romantic Warrior",
+    "y": 1976
+   }
+  ],
+  "Nu jazz": [
+   {
+    "dz": 35946821,
+    "a": "St Germain",
+    "t": "Rose Rouge",
+    "y": 2000
+   },
+   {
+    "dz": 10237962,
+    "a": "Cinematic Orchestra",
+    "t": "To Build a Home",
+    "y": 2007
+   },
+   {
+    "dz": 25253911,
+    "a": "Jazzanova",
+    "t": "Theme from Belle et Fou",
+    "y": 2002
+   }
+  ],
+  "Japanese jazz fusion": [
+   {
+    "dz": 472569682,
+    "a": "Casiopea",
+    "t": "Asayake",
+    "y": 1979
+   },
+   {
+    "dz": 976127732,
+    "a": "T-Square",
+    "t": "Truth",
+    "y": 1987
+   },
+   {
+    "dz": 3206708851,
+    "a": "Masayoshi Takanaka",
+    "t": "Ready to Fly",
+    "y": 1976
+   }
+  ],
+  "Broken beat": [
+   {
+    "dz": 4193905,
+    "a": "Bugz in the Attic",
+    "t": "Booty La La",
+    "y": 2006
+   },
+   {
+    "dz": 2133824107,
+    "a": "4hero",
+    "t": "Les Fleur",
+    "y": 2001
+   },
+   {
+    "dz": 4193891,
+    "a": "Bugz in the Attic",
+    "t": "Move Aside",
+    "y": 2003
+   }
+  ],
+  "Modal jazz": [
+   {
+    "dz": 2711782,
+    "a": "Miles Davis",
+    "t": "Flamenco Sketches",
+    "y": 1959
+   },
+   {
+    "dz": 518457982,
+    "a": "John Coltrane",
+    "t": "Impressions",
+    "y": 1963
+   },
+   {
+    "dz": 3105348,
+    "a": "Herbie Hancock",
+    "t": "Maiden Voyage",
+    "y": 1965
+   }
+  ],
+  "Bossa nova": [
+   {
+    "dz": 73008876,
+    "a": "João Gilberto",
+    "t": "Chega de Saudade",
+    "y": 1959
+   },
+   {
+    "dz": 602454222,
+    "a": "Stan Getz",
+    "t": "The Girl from Ipanema",
+    "y": 1964
+   },
+   {
+    "dz": 548585982,
+    "a": "Antonio Carlos Jobim",
+    "t": "Wave",
+    "y": 1967
+   }
+  ],
+  "South African exile jazz": [
+   {
+    "dz": 1875931397,
+    "a": "Abdullah Ibrahim",
+    "t": "Mannenberg",
+    "y": 1974
+   },
+   {
+    "dz": 3052196,
+    "a": "Hugh Masekela",
+    "t": "Grazing in the Grass",
+    "y": 1968
+   },
+   {
+    "dz": 1701067577,
+    "a": "Chris McGregor's Brotherhood of Breath",
+    "t": "MRA",
+    "y": 1971
+   }
+  ],
+  "Canterbury scene": [
+   {
+    "dz": 13378464,
+    "a": "Soft Machine",
+    "t": "Moon in June",
+    "y": 1970
+   },
+   {
+    "dz": 2321371,
+    "a": "Caravan",
+    "t": "Nine Feet Underground",
+    "y": 1971
+   },
+   {
+    "dz": 3125158,
+    "a": "Hatfield and the North",
+    "t": "Share It",
+    "y": 1974
+   }
+  ],
+  "Brit jazz": [
+   {
+    "dz": 1698898997,
+    "a": "Stan Tracey",
+    "t": "Starless and Bible Black",
+    "y": 1965
+   },
+   {
+    "dz": 2452683795,
+    "a": "Tubby Hayes",
+    "t": "Down in the Village",
+    "y": 1962
+   },
+   {
+    "dz": 14930664,
+    "a": "John Surman",
+    "t": "Glancing Backwards",
+    "y": 1969
+   }
+  ],
+  "Mainstream jazz": [
+   {
+    "dz": 2177544,
+    "a": "Count Basie",
+    "t": "April in Paris",
+    "y": 1955
+   },
+   {
+    "dz": 2045604,
+    "a": "Ben Webster",
+    "t": "Cottontail",
+    "y": 1940
+   },
+   {
+    "dz": 1048367,
+    "a": "Coleman Hawkins",
+    "t": "Body and Soul",
+    "y": 1939
+   }
+  ],
+  "Jazz samba": [
+   {
+    "dz": 71642996,
+    "a": "Stan Getz & Charlie Byrd",
+    "t": "Desafinado",
+    "y": 1962
+   },
+   {
+    "dz": 7430998,
+    "a": "Cal Tjader",
+    "t": "Soul Sauce",
+    "y": 1964
+   },
+   {
+    "dz": 513771692,
+    "a": "Charlie Byrd",
+    "t": "Samba de uma Nota Só",
+    "y": 1962
+   }
+  ],
+  "New Orleans jazz": [
+   {
+    "dz": 586135,
+    "a": "Louis Armstrong",
+    "t": "West End Blues",
+    "y": 1928
+   },
+   {
+    "dz": 1687060,
+    "a": "Jelly Roll Morton",
+    "t": "Black Bottom Stomp",
+    "y": 1926
+   },
+   {
+    "dz": 93146812,
+    "a": "King Oliver's Creole Jazz Band",
+    "t": "Dipper Mouth Blues",
+    "y": 1923
+   }
+  ],
+  "West Coast jazz": [
+   {
+    "dz": 3147919,
+    "a": "Chet Baker",
+    "t": "Let's Get Lost",
+    "y": 1955
+   },
+   {
+    "dz": 3386280,
+    "a": "Art Pepper",
+    "t": "Straight Life",
+    "y": 1979
+   },
+   {
+    "dz": 1993382537,
+    "a": "Shorty Rogers",
+    "t": "Short Stop",
+    "y": 1953
+   }
+  ],
+  "Harlem jungle style": [
+   {
+    "dz": 285192,
+    "a": "Duke Ellington",
+    "t": "East St. Louis Toodle-Oo",
+    "y": 1927
+   },
+   {
+    "dz": 74530224,
+    "a": "Duke Ellington",
+    "t": "The Mooche",
+    "y": 1928
+   },
+   {
+    "dz": 3444284,
+    "a": "Duke Ellington",
+    "t": "Black and Tan Fantasy",
+    "y": 1927
+   }
+  ],
+  "Loft jazz": [
+   {
+    "dz": 124192382,
+    "a": "Sam Rivers",
+    "t": "Beatrice",
+    "y": 1964
+   },
+   {
+    "dz": 482477232,
+    "a": "David Murray",
+    "t": "Flowers for Albert",
+    "y": 1976
+   },
+   {
+    "dz": 125969491,
+    "a": "Arthur Blythe",
+    "t": "Lenox Avenue Breakdown",
+    "y": 1979
+   }
+  ],
+  "Boogie-woogie": [
+   {
+    "dz": 108582462,
+    "a": "Meade Lux Lewis",
+    "t": "Honky Tonk Train Blues",
+    "y": 1927
+   },
+   {
+    "dz": 101104344,
+    "a": "Pinetop Smith",
+    "t": "Pinetop's Boogie Woogie",
+    "y": 1928
+   },
+   {
+    "dz": 93341784,
+    "a": "Albert Ammons",
+    "t": "Boogie Woogie Stomp",
+    "y": 1936
+   }
+  ],
+  "Stride": [
+   {
+    "dz": 13245230,
+    "a": "Fats Waller",
+    "t": "Handful of Keys",
+    "y": 1929
+   },
+   {
+    "dz": 16036810,
+    "a": "James P. Johnson",
+    "t": "Carolina Shout",
+    "y": 1921
+   },
+   {
+    "dz": 4561935,
+    "a": "Willie \"The Lion\" Smith",
+    "t": "Echoes of Spring",
+    "y": 1939
+   }
+  ],
+  "Hard bop": [
+   {
+    "dz": 3105360,
+    "a": "Art Blakey & the Jazz Messengers",
+    "t": "Moanin'",
+    "y": 1958
+   },
+   {
+    "dz": 3137480,
+    "a": "Horace Silver",
+    "t": "The Preacher",
+    "y": 1955
+   },
+   {
+    "dz": 3423431,
+    "a": "Clifford Brown",
+    "t": "Joy Spring",
+    "y": 1954
+   }
+  ],
+  "Progressive big band": [
+   {
+    "dz": 3263321,
+    "a": "Stan Kenton",
+    "t": "Intermission Riff",
+    "y": 1946
+   },
+   {
+    "dz": 609309042,
+    "a": "Gil Evans",
+    "t": "Las Vegas Tango",
+    "y": 1964
+   },
+   {
+    "dz": 16983242,
+    "a": "Thad Jones & Mel Lewis",
+    "t": "A Child Is Born",
+    "y": 1970
+   }
+  ],
+  "Western swing": [
+   {
+    "dz": 3402018,
+    "a": "Bob Wills",
+    "t": "San Antonio Rose",
+    "y": 1938
+   },
+   {
+    "dz": 2507188861,
+    "a": "Milton Brown",
+    "t": "Taking Off",
+    "y": 1936
+   },
+   {
+    "dz": 3874710031,
+    "a": "Spade Cooley",
+    "t": "Shame on You",
+    "y": 1944
+   }
+  ],
+  "Punk jazz": [
+   {
+    "dz": 1739106,
+    "a": "James Chance & the Contortions",
+    "t": "Contort Yourself",
+    "y": 1979
+   },
+   {
+    "dz": 2477332081,
+    "a": "Naked City",
+    "t": "Batman",
+    "y": 1990
+   }
+  ],
+  "Kansas City jazz": [
+   {
+    "dz": 3080654471,
+    "a": "Count Basie",
+    "t": "One O'Clock Jump",
+    "y": 1937
+   },
+   {
+    "dz": 72528367,
+    "a": "Bennie Moten",
+    "t": "Moten Swing",
+    "y": 1932
+   },
+   {
+    "dz": 711813,
+    "a": "Jay McShann",
+    "t": "Confessin' the Blues",
+    "y": 1941
+   }
+  ],
+  "Jump blues": [
+   {
+    "dz": 305700,
+    "a": "Louis Jordan",
+    "t": "Caldonia",
+    "y": 1945
+   },
+   {
+    "dz": 1445947842,
+    "a": "Big Joe Turner",
+    "t": "Shake, Rattle and Roll",
+    "y": 1954
+   },
+   {
+    "dz": 2365299,
+    "a": "Wynonie Harris",
+    "t": "Good Rockin' Tonight",
+    "y": 1948
+   }
+  ],
+  "British modern jazz": [
+   {
+    "dz": 840634722,
+    "a": "Tubby Hayes",
+    "t": "Mexican Green",
+    "y": 1968
+   },
+   {
+    "dz": 9850367,
+    "a": "Joe Harriott",
+    "t": "Abstract",
+    "y": 1962
+   },
+   {
+    "dz": 594252412,
+    "a": "Don Rendell & Ian Carr",
+    "t": "Dusk Fire",
+    "y": 1966
+   }
+  ],
+  "Swing": [
+   {
+    "dz": 3395105,
+    "a": "Benny Goodman",
+    "t": "Sing, Sing, Sing",
+    "y": 1937
+   },
+   {
+    "dz": 570273,
+    "a": "Glenn Miller",
+    "t": "In the Mood",
+    "y": 1939
+   },
+   {
+    "dz": 581658,
+    "a": "Duke Ellington",
+    "t": "Take the \"A\" Train",
+    "y": 1941
+   }
+  ],
+  "Chicago jazz": [
+   {
+    "dz": 1066643,
+    "a": "Bix Beiderbecke",
+    "t": "Singin' the Blues",
+    "y": 1927
+   },
+   {
+    "dz": 1181318272,
+    "a": "Eddie Condon",
+    "t": "That's a Serious Thing",
+    "y": 1929
+   },
+   {
+    "dz": 96024852,
+    "a": "Gene Krupa",
+    "t": "Drum Boogie",
+    "y": 1941
+   }
+  ],
+  "Post-bop": [
+   {
+    "dz": 3104570,
+    "a": "Wayne Shorter",
+    "t": "Speak No Evil",
+    "y": 1965
+   },
+   {
+    "dz": 3105352,
+    "a": "Herbie Hancock",
+    "t": "Dolphin Dance",
+    "y": 1965
+   },
+   {
+    "dz": 955648,
+    "a": "Miles Davis",
+    "t": "Footprints",
+    "y": 1967
+   }
+  ],
+  "Latin jazz": [
+   {
+    "dz": 765802852,
+    "a": "Tito Puente",
+    "t": "Oye Como Va",
+    "y": 1963
+   },
+   {
+    "dz": 100514910,
+    "a": "Mongo Santamaría",
+    "t": "Watermelon Man",
+    "y": 1963
+   },
+   {
+    "dz": 3723101672,
+    "a": "Cal Tjader",
+    "t": "Guarachi Guaro",
+    "y": 1954
+   }
+  ],
+  "Swing revival": [
+   {
+    "dz": 97545052,
+    "a": "Brian Setzer Orchestra",
+    "t": "Jump Jive an' Wail",
+    "y": 1998
+   },
+   {
+    "dz": 2184703,
+    "a": "Big Bad Voodoo Daddy",
+    "t": "You & Me & the Bottle Makes 3 Tonight",
+    "y": 1998
+   },
+   {
+    "dz": 69256670,
+    "a": "Cherry Poppin' Daddies",
+    "t": "Zoot Suit Riot",
+    "y": 1997
+   }
+  ],
+  "Afro-Cuban jazz": [
+   {
+    "dz": 28786841,
+    "a": "Dizzy Gillespie",
+    "t": "Manteca",
+    "y": 1947
+   },
+   {
+    "dz": 689130822,
+    "a": "Machito",
+    "t": "Tanga",
+    "y": 1943
+   },
+   {
+    "dz": 141012281,
+    "a": "Chano Pozo",
+    "t": "Cubana Be, Cubana Bop",
+    "y": 1947
+   }
+  ],
+  "Trad jazz revival": [
+   {
+    "dz": 1184236,
+    "a": "Acker Bilk",
+    "t": "Stranger on the Shore",
+    "y": 1961
+   },
+   {
+    "dz": 4775336,
+    "a": "Chris Barber",
+    "t": "Petite Fleur",
+    "y": 1959
+   },
+   {
+    "dz": 79309071,
+    "a": "Kenny Ball and His Jazzmen",
+    "t": "Midnight in Moscow",
+    "y": 1961
+   }
+  ],
+  "Gypsy jazz": [
+   {
+    "dz": 12524390,
+    "a": "Django Reinhardt",
+    "t": "Minor Swing",
+    "y": 1937
+   },
+   {
+    "dz": 1160218,
+    "a": "Django Reinhardt",
+    "t": "Nuages",
+    "y": 1940
+   },
+   {
+    "dz": 4839223,
+    "a": "Quintette du Hot Club de France",
+    "t": "Dinah",
+    "y": 1934
+   }
+  ],
+  "Free jazz": [
+   {
+    "dz": 671852,
+    "a": "Ornette Coleman",
+    "t": "Lonely Woman",
+    "y": 1959
+   },
+   {
+    "dz": 385678301,
+    "a": "Albert Ayler",
+    "t": "Ghosts",
+    "y": 1964
+   },
+   {
+    "dz": 133103556,
+    "a": "John Coltrane",
+    "t": "Ascension",
+    "y": 1965
+   }
+  ],
+  "Neo-bop": [
+   {
+    "dz": 1080264,
+    "a": "Wynton Marsalis",
+    "t": "Black Codes",
+    "y": 1985
+   },
+   {
+    "dz": 885737,
+    "a": "Roy Hargrove",
+    "t": "Strasbourg/St. Denis",
+    "y": 2008
+   },
+   {
+    "dz": 13228513,
+    "a": "Wynton Marsalis",
+    "t": "Knozz-Moe-King",
+    "y": 1985
+   }
+  ],
+  "Bebop": [
+   {
+    "dz": 2949762631,
+    "a": "Charlie Parker",
+    "t": "Ko-Ko",
+    "y": 1945
+   },
+   {
+    "dz": 1854006597,
+    "a": "Dizzy Gillespie",
+    "t": "Salt Peanuts",
+    "y": 1945
+   },
+   {
+    "dz": 3178242,
+    "a": "Thelonious Monk",
+    "t": "'Round Midnight",
+    "y": 1947
+   }
+  ]
  }
 }
