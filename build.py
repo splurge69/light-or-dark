@@ -894,10 +894,10 @@ const jp=u=>new Promise((ok,no)=>{{const cb='dz'+Math.random().toString(36).slic
   const end=()=>{{clearTimeout(t);delete window[cb];sc.remove()}},t=setTimeout(()=>{{end();no()}},7000);
   window[cb]=d=>{{end();ok(d)}};sc.onerror=()=>{{end();no()}};sc.src='https://api.deezer.com/'+u+'&output=jsonp&callback='+cb;document.head.append(sc)}});
 // the verdict: an artist's place light to dark, averaged over the styles they (or artists like them) sit in
-const word=a=>a>=7.5?'Light':a>=6?'Light side':a>=4?'Middle':a>=2.5?'Dark side':'Dark';
+const word=a=>a>=7.5?'Light':a>=5.5?'Light side':a>=4.5?'Middle':a>=2.5?'Dark side':'Dark';
 const grey=l=>'hsl(40 8% '+Math.round(8+l*8.6)+'%)';
 let vid=0;
-function verdict(vd,name,direct,sim){{const P=direct.map(o=>({{l:o.l,w:1}}));const sw=sim.reduce((n,o)=>n+o.w,0);
+function verdict(vd,name,direct,sim){{if(direct.length)sim=[];const P=direct.map(o=>({{l:o.l,w:1}}));const sw=sim.reduce((n,o)=>n+o.w,0);
   if(sw)sim.forEach(o=>P.push({{l:o.l,w:o.w/sw*(direct.length?direct.length*.5:1)}}));if(!P.length){{vd.remove();return}}
   const W=P.reduce((n,o)=>n+o.w,0),a=P.reduce((n,o)=>n+o.l*o.w,0)/W,f=Math.max(.04,Math.min(.96,a/10)),id='vc'+(++vid);
   vd.textContent='';vd.hidden=false;
