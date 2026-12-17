@@ -801,6 +801,17 @@ def menu_page(data, up='../'):
         plural = 's' if len(names) > 1 else ''
         cards += (f'<section class="grp" id="{short.lower()}"><h3>{html.escape(label)}<span>{len(names)} guide{plural}</span></h3>'
                   f'<div class="cards">{tiles}</div></section>\n')
+    # search index: guide, title, tagline, then each style with tempo, lightness, year and its artists
+    idx = []
+    for name, title, _ in PAGES:
+        _, _, rows = info[name]
+        st = []
+        for r in rows:
+            arts = list(EXTRA.get(name, {}).get(r[0], {}).get('a', [])) + [x['a'] for x in REC.get(name, {}).get(r[0], [])]
+            seen = set(); arts = [a for a in arts if not (a.lower() in seen or seen.add(a.lower()))]
+            st.append([r[0], r[1], r[2], YEARS.get(name, {}).get(r[0]), arts])
+        idx.append([name, title, TAG[name], st])
+    idx_js = json.dumps(idx, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? All the guides</title>
@@ -831,6 +842,18 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 {HOME_CSS}.cards .t-rock h2{{font-size:28px;padding:0 10px;align-self:flex-start}}.cards .t-rock p{{font-size:16px;color:#2A2724}}
 .cards .t-soul{{margin-top:18px}}.cards .t-hiphop h2{{font-size:30px;margin-bottom:10px}}.cards .t-jazz h2{{font-size:30px}}
 .foot{{color:#77756E;font-size:14px;margin-top:44px;line-height:1.5}}
+.srch{{flex:1 1 260px;max-width:380px;display:flex;align-items:center;gap:8px;border:1px solid #34343A;border-radius:99px;padding:0 14px;background:#0E0E10}}
+.srch:focus-within{{border-color:#E3FF4A}}.srch svg{{width:17px;height:17px;flex:none;fill:none;stroke:#77756E;stroke-width:2.2;stroke-linecap:round}}
+.srch input{{flex:1;min-width:0;background:none;border:0;outline:0;color:#F2F0EA;font:500 15px 'Space Grotesk',sans-serif;padding:8px 0}}.srch input::placeholder{{color:#77756E}}
+#res{{margin-top:10px}}.rh{{color:#B9B7AE;font-size:16px;margin:4px 0 18px}}.rh b{{color:#F2F0EA}}
+.row{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start;padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid #26262B}}
+.row .card{{margin:0!important}}.hits{{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}}
+.hit{{display:block;border:1px solid #26262B;border-radius:10px;padding:11px 13px;color:inherit;text-decoration:none;background:#111114}}.hit:hover{{border-color:#E3FF4A}}
+.hit b{{display:block;font-size:16px}}.hit .who{{display:block;font-size:14px;color:#E3FF4A;margin-top:2px}}.hit .at{{display:block;font-size:13px;color:#9A988F;margin-top:4px}}
+.mt{{position:relative;height:6px;border-radius:3px;margin:9px 0 3px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);box-shadow:inset 0 0 0 1px #34343A}}.mt i{{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#E3FF4A;border:2px solid #0E0E10}}
+.ml{{display:flex;justify-content:space-between;font-size:11px;color:#77756E;letter-spacing:.06em;text-transform:uppercase}}
+.more{{font-size:14px;color:#9A988F;align-self:center}}.none{{color:#B9B7AE;font-size:17px}}
+@media (max-width:760px){{.row{{grid-template-columns:1fr}}.srch{{flex-basis:100%;max-width:none}}}}
 @media (max-width:1060px){{.cards .card h2{{font-size:21px}}.cards .t-hiphop h2,.cards .t-jazz h2{{font-size:26px}}}}
 @media (max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 @media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px}}}}
@@ -839,10 +862,43 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 <div class="kick">Field guides to music</div>
 <a class="brand" href="{up}">{MARK}<h1>Every genre, light to dark</h1></a>
 <p class="lede">Every genre plotted by how light or dark it feels. Open a guide to hear each style, where it came from and what it led to.</p>
-<nav class="jump" aria-label="Guide groups">{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
-{cards}
+<nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
+<section id="res" hidden aria-live="polite"></section>
+<div id="all">{cards}</div>
 <p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all most guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
-</main></body></html>
+</main>
+<script>
+(()=>{{const IX={idx_js},up={json.dumps(up)};
+const nm=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const mood=l=>l>=8?'Very light':l>=6?'Light':l>=4?'In between':l>=2?'Dark':'Very dark';
+const q=document.getElementById('q'),res=document.getElementById('res'),all=document.getElementById('all');
+const el=(t,c,x)=>{{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}};
+function find(raw){{const w=nm(raw);if(w.length<2)return null;const ws=w.split(' ');const has=t=>{{const n=' '+nm(t)+' ';return ws.every(x=>n.includes(' '+x)||n.includes(x)&&x.length>2)}};
+  const out=[];for(const[g,title,tag,st]of IX){{let score=has(title)?100:0;const hits=[];
+    for(const s of st){{if(has(s[0])){{hits.push({{s,who:null}});score+=10;continue}}const a=s[4].filter(has);if(a.length){{hits.push({{s,who:a}});score+=6}}}}
+    if(score)out.push({{g,title,score,hits}})}}
+  return out.sort((a,b)=>b.score-a.score||b.hits.length-a.hits.length)}}
+function draw(){{const v=q.value,r=find(v);try{{history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname)}}catch(e){{}}
+  if(!r){{res.hidden=true;all.hidden=false;res.textContent='';return}}
+  all.hidden=true;res.hidden=false;res.textContent='';
+  const nh=r.reduce((n,x)=>n+x.hits.length,0),h=el('p','rh');
+  if(!r.length){{const p=el('p','none','Nothing matches “'+v.trim()+'” yet. Try an artist, a style or a country.');res.append(p);return}}
+  h.append(el('b',null,r.length+' guide'+(r.length>1?'s':'')));if(nh)h.append(', '+nh+' style'+(nh>1?'s':'')+' — the dot shows where each one sits, light to dark.');res.append(h);
+  for(const x of r){{const row=el('div','row'),card=document.querySelector('#all .card.t-'+x.g);if(card)row.append(card.cloneNode(true));
+    const hs=el('div','hits');const shown=x.hits.slice(0,8);
+    for(const{{s,who}}of shown){{const a=el('a','hit');a.href=up+x.g+'/#'+sl(s[0]);a.append(el('b',null,s[0]));
+      if(who)a.append(el('span','who',who.slice(0,3).join(', ')));
+      const m=el('div','mt'),d=el('i');d.style.left=Math.max(2,Math.min(98,(10-s[2])*10))+'%';m.append(d);a.append(m);
+      const ml=el('div','ml');ml.append(el('span',null,'Light'),el('span',null,'Dark'));a.append(ml);
+      a.append(el('span','at',[mood(s[2]),'about '+Math.round(s[1])+' BPM',s[3]?(s[3]<1600?'ancient roots':'from '+s[3]):''].filter(Boolean).join(' · ')));hs.append(a)}}
+    if(x.hits.length>shown.length)hs.append(el('span','more','+'+(x.hits.length-shown.length)+' more in the guide'));
+    if(x.hits.length)row.append(hs);res.append(row)}}}}
+let t;q.addEventListener('input',()=>{{clearTimeout(t);t=setTimeout(draw,120)}});
+q.addEventListener('keydown',e=>{{if(e.key==='Escape'){{q.value='';draw()}}}});
+document.addEventListener('keydown',e=>{{if(e.key==='/'&&document.activeElement!==q){{e.preventDefault();q.focus()}}}});
+const q0=new URLSearchParams(location.search).get('q');if(q0){{q.value=q0;draw()}}}})();
+</script></body></html>
 '''
 
 
