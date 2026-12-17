@@ -1044,6 +1044,47 @@
 "Antipodean drum and bass": 2000,
 "New Zealand pop": 2013
 },
+"indie": {
+"Garage rock": 1964,
+"Proto-punk": 1967,
+"Krautrock": 1970,
+"Power pop": 1972,
+"Post-punk": 1978,
+"No wave": 1978,
+"Gothic rock": 1979,
+"Neo-psychedelia": 1980,
+"Hardcore punk": 1980,
+"Jangle pop": 1981,
+"Paisley Underground": 1982,
+"Dream pop": 1983,
+"Noise rock": 1983,
+"College rock": 1984,
+"C86": 1986,
+"Twee pop": 1987,
+"Madchester": 1988,
+"Shoegaze": 1988,
+"Grunge": 1988,
+"Alternative rock": 1991,
+"Riot grrrl": 1991,
+"Slowcore": 1990,
+"Lo-fi": 1992,
+"Math rock": 1991,
+"Post-rock": 1994,
+"Britpop": 1994,
+"Midwest emo": 1994,
+"Indie folk": 1998,
+"Garage rock revival": 2001,
+"Post-punk revival": 2002,
+"Dance-punk": 2002,
+"Indietronica": 2002,
+"UK indie boom": 2005,
+"Blog-era indie": 2007,
+"Chillwave": 2009,
+"Emo revival": 2011,
+"Sad girl indie": 2016,
+"Bedroom pop": 2017,
+"Windmill post-punk": 2018
+},
 "_gold": {
 "rock": [
 [
@@ -1456,6 +1497,18 @@
 1985,
 1995,
 "Treaty, Poi E and Jawaiian"
+]
+],
+"indie": [
+[
+1978,
+1984,
+"Post-punk and the indie labels"
+],
+[
+1991,
+1996,
+"Nevermind, Lollapalooza and Britpop"
 ]
 ]
 }

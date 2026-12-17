@@ -833,6 +833,42 @@ h1{margin:8px 0 14px;font-size:58px;line-height:1.05;color:#F4ECD8;text-shadow:0
 #panel.tag #pb>:first-child{font-size:17px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    'indie': dict(
+        font='https://fonts.googleapis.com/css2?family=Special+Elite&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#131313', '#151518': '#191919', '#2E2E33': '#303030', '#232327': '#1E1E1E', '#9A988F': '#C9C4BA',
+              '#E3FF4A': '#FF4F9A'},
+        css="""
+html,body{background:radial-gradient(ellipse at 50% -20%,rgba(255,79,154,.10),transparent 55%),#131313 fixed}
+h1,#site .home{font-family:'Special Elite',monospace;font-weight:400;letter-spacing:.01em}
+h1{margin:8px 0 14px;font-size:58px;line-height:1.05;color:#F3EFE6;text-shadow:0 3px 0 #000000}
+.kick{display:table;color:#131313;background:#FF4F9A;padding:5px 11px;letter-spacing:.16em;font-weight:700}
+.legend{font-size:13px;font-weight:600}
+#site{background:rgba(12,12,12,.96);border-bottom:6px solid transparent;border-image:repeating-linear-gradient(90deg,#FF4F9A 0 30px,#3A6BFF 30px 60px,#F3EFE6 60px 64px) 6}
+#site .home{font-size:18px;color:#F3EFE6;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #FF4F9A}
+#panel{border:2px solid #FF4F9A;border-radius:6px;background:#F3EFE6;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:0 0 0 4px #131313,0 0 0 6px #3A6BFF}
+#panel .ph{background:#131313;padding:9px 12px 9px 16px;margin:0;border-bottom:5px solid transparent;border-image:repeating-linear-gradient(90deg,#FF4F9A 0 20px,#3A6BFF 20px 40px) 5}
+#panel #pk{color:#FF4F9A!important;font-weight:700!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#131313!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Special Elite',monospace!important;font-weight:400;font-size:28px!important;line-height:1.1!important;color:#2B4FCC!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#F3EFE6!important;background:#2B4FCC;font-weight:700;font-size:12px!important;padding:3px 9px;margin:0 0 6px!important}
+#pb>div{color:#131313!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid #DDD6C8;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#D0337A!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#131313;text-decoration-color:#FF4F9A;text-underline-offset:3px}
+#panel a.ar:hover{color:#2B4FCC}
+#panel a.sp{border-radius:3px;background:#131313;color:#F3EFE6;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#2B4FCC}
+#panel .pin{color:#7A766E!important;font-size:12px!important}
+#panel .rec .rp{background:#2B4FCC;color:#F3EFE6}
+#panel .rec .rn{color:#66625A}
+#panel .rec.box{border-top-color:#DDD6C8}
+#panel.tag{padding:0;box-shadow:0 0 0 3px #3A6BFF}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:4px solid #FF4F9A}
+#panel.tag #pb>:first-child{font-size:17px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
     'pacific': dict(
         font='https://fonts.googleapis.com/css2?family=Paytone+One&family=Space+Grotesk:wght@400;500;600;700&display=swap',
         swap={'#0E0E10': '#06303A', '#151518': '#0A3B47', '#2E2E33': '#1D5866', '#232327': '#0C4350', '#9A988F': '#B5D4D6',
@@ -956,7 +992,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Reem+Kufi:wght@700&family=Syne:wght@700&family=Silkscreen:wght@700&family=Mountains+of+Christmas:wght@700&family=Dela+Gothic+One&family=Titan+One&family=Uncial+Antiqua&family=Paytone+One'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Reem+Kufi:wght@700&family=Syne:wght@700&family=Silkscreen:wght@700&family=Mountains+of+Christmas:wght@700&family=Dela+Gothic+One&family=Titan+One&family=Uncial+Antiqua&family=Paytone+One&family=Special+Elite'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -1032,6 +1068,9 @@ HOME_CSS = """
 .t-celtic{--bg:#0F2A20;--plot:#13332A;--line:#2A4F42;--axis:#2A4F42;--acc:#E8C15A;border:2px solid #3FBF7F;border-radius:6px;box-shadow:inset 0 0 0 3px #0F2A20,inset 0 0 0 5px #E8C15A}
 .t-celtic h2{font-family:'Uncial Antiqua',serif;font-weight:400;font-size:26px;color:#F4ECD8}
 .t-celtic .go{font-family:'Uncial Antiqua',serif;font-weight:400;font-size:15px;color:#E8C15A}
+.t-indie{--bg:#131313;--plot:#191919;--line:#303030;--axis:#303030;--acc:#FF4F9A;border:2px solid #F3EFE6;border-radius:0;box-shadow:6px 6px 0 #FF4F9A}
+.t-indie h2{font-family:'Special Elite',monospace;font-weight:400;font-size:27px;color:#F3EFE6;text-shadow:2px 2px 0 #3A6BFF}
+.t-indie .go{font-family:'Special Elite',monospace;font-weight:400;font-size:15px;color:#FF4F9A}
 .t-pacific{--bg:#06303A;--plot:#0A3B47;--line:#1D5866;--axis:#1D5866;--acc:#FF8A5B;border:2px solid #3FD6C6;border-radius:10px;box-shadow:inset 0 -6px 0 #FF8A5B}
 .t-pacific h2{font-family:'Paytone One',sans-serif;font-weight:400;font-size:27px;color:#FFF1DC}
 .t-pacific .go{font-family:'Paytone One',sans-serif;font-weight:400;font-size:15px;color:#FF8A5B}

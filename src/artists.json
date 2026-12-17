@@ -9792,5 +9792,397 @@
         "Marlon Williams"
       ]
     }
+  },
+  "indie": {
+    "Garage rock": {
+      "a": [
+        "The Sonics",
+        "The Kingsmen",
+        "? and the Mysterians",
+        "The Seeds",
+        "The 13th Floor Elevators",
+        "The Standells"
+      ]
+    },
+    "Proto-punk": {
+      "a": [
+        "The Velvet Underground",
+        "The Stooges",
+        "MC5",
+        "The Modern Lovers",
+        "Television",
+        "Patti Smith"
+      ]
+    },
+    "Krautrock": {
+      "a": [
+        "Can",
+        "Neu!",
+        "Faust",
+        "Harmonia",
+        "Cluster",
+        "Kraftwerk"
+      ]
+    },
+    "Power pop": {
+      "a": [
+        "Big Star",
+        "Badfinger",
+        "The Raspberries",
+        "Cheap Trick",
+        "The Records",
+        "Teenage Fanclub"
+      ]
+    },
+    "Post-punk": {
+      "a": [
+        "Joy Division",
+        "Wire",
+        "Gang of Four",
+        "The Fall",
+        "Magazine",
+        "Public Image Ltd"
+      ]
+    },
+    "No wave": {
+      "a": [
+        "DNA",
+        "James Chance and the Contortions",
+        "Teenage Jesus and the Jerks",
+        "Mars",
+        "ESG",
+        "Lydia Lunch"
+      ]
+    },
+    "Gothic rock": {
+      "a": [
+        "Bauhaus",
+        "Siouxsie and the Banshees",
+        "The Cure",
+        "The Sisters of Mercy",
+        "Killing Joke",
+        "The Mission"
+      ]
+    },
+    "Neo-psychedelia": {
+      "a": [
+        "Echo & the Bunnymen",
+        "The Teardrop Explodes",
+        "The Church",
+        "The Psychedelic Furs",
+        "The Soft Boys",
+        "The Flaming Lips"
+      ]
+    },
+    "Hardcore punk": {
+      "a": [
+        "Black Flag",
+        "Minor Threat",
+        "Bad Brains",
+        "Dead Kennedys",
+        "Minutemen",
+        "Hüsker Dü"
+      ]
+    },
+    "Jangle pop": {
+      "a": [
+        "R.E.M.",
+        "The Smiths",
+        "Orange Juice",
+        "Aztec Camera",
+        "The Go-Betweens",
+        "The Feelies"
+      ]
+    },
+    "Paisley Underground": {
+      "a": [
+        "The Dream Syndicate",
+        "Rain Parade",
+        "The Bangles",
+        "Green on Red",
+        "Opal",
+        "The Three O’Clock"
+      ]
+    },
+    "Dream pop": {
+      "a": [
+        "Cocteau Twins",
+        "Mazzy Star",
+        "Galaxie 500",
+        "This Mortal Coil",
+        "Julee Cruise",
+        "Beach House"
+      ]
+    },
+    "Noise rock": {
+      "a": [
+        "Sonic Youth",
+        "Big Black",
+        "The Jesus Lizard",
+        "Butthole Surfers",
+        "Swans",
+        "Shellac"
+      ]
+    },
+    "College rock": {
+      "a": [
+        "Pixies",
+        "The Replacements",
+        "Hüsker Dü",
+        "Violent Femmes",
+        "Camper Van Beethoven",
+        "They Might Be Giants"
+      ]
+    },
+    "C86": {
+      "a": [
+        "The Wedding Present",
+        "The Pastels",
+        "Primal Scream",
+        "The Shop Assistants",
+        "BMX Bandits",
+        "The Soup Dragons"
+      ]
+    },
+    "Twee pop": {
+      "a": [
+        "Beat Happening",
+        "The Field Mice",
+        "Heavenly",
+        "Belle and Sebastian",
+        "Talulah Gosh",
+        "Camera Obscura"
+      ]
+    },
+    "Madchester": {
+      "a": [
+        "The Stone Roses",
+        "Happy Mondays",
+        "Inspiral Carpets",
+        "The Charlatans",
+        "James",
+        "The Farm"
+      ]
+    },
+    "Shoegaze": {
+      "a": [
+        "My Bloody Valentine",
+        "Slowdive",
+        "Ride",
+        "Lush",
+        "Swervedriver",
+        "Chapterhouse"
+      ]
+    },
+    "Grunge": {
+      "a": [
+        "Nirvana",
+        "Mudhoney",
+        "Soundgarden",
+        "Alice in Chains",
+        "Hole",
+        "Screaming Trees"
+      ]
+    },
+    "Alternative rock": {
+      "a": [
+        "Smashing Pumpkins",
+        "Radiohead",
+        "Weezer",
+        "Beck",
+        "Garbage",
+        "PJ Harvey"
+      ]
+    },
+    "Riot grrrl": {
+      "a": [
+        "Bikini Kill",
+        "Sleater-Kinney",
+        "Bratmobile",
+        "Huggy Bear",
+        "Heavens to Betsy",
+        "Le Tigre"
+      ]
+    },
+    "Slowcore": {
+      "a": [
+        "Low",
+        "Red House Painters",
+        "Codeine",
+        "Duster",
+        "Bedhead",
+        "Idaho"
+      ]
+    },
+    "Lo-fi": {
+      "a": [
+        "Pavement",
+        "Guided by Voices",
+        "Sebadoh",
+        "Daniel Johnston",
+        "The Microphones",
+        "Silver Jews"
+      ]
+    },
+    "Math rock": {
+      "a": [
+        "Slint",
+        "Don Caballero",
+        "Battles",
+        "toe",
+        "June of 44",
+        "Hella"
+      ]
+    },
+    "Post-rock": {
+      "a": [
+        "Mogwai",
+        "Tortoise",
+        "Godspeed You! Black Emperor",
+        "Explosions in the Sky",
+        "Sigur Rós",
+        "Talk Talk"
+      ]
+    },
+    "Britpop": {
+      "a": [
+        "Blur",
+        "Oasis",
+        "Pulp",
+        "Suede",
+        "Elastica",
+        "Supergrass"
+      ]
+    },
+    "Midwest emo": {
+      "a": [
+        "American Football",
+        "Sunny Day Real Estate",
+        "Cap’n Jazz",
+        "The Promise Ring",
+        "Mineral",
+        "Braid"
+      ]
+    },
+    "Indie folk": {
+      "a": [
+        "Neutral Milk Hotel",
+        "Fleet Foxes",
+        "Bon Iver",
+        "Sufjan Stevens",
+        "Iron & Wine",
+        "The Decemberists"
+      ]
+    },
+    "Garage rock revival": {
+      "a": [
+        "The Strokes",
+        "The White Stripes",
+        "Yeah Yeah Yeahs",
+        "The Hives",
+        "The Libertines",
+        "Kings of Leon"
+      ]
+    },
+    "Post-punk revival": {
+      "a": [
+        "Interpol",
+        "Franz Ferdinand",
+        "Bloc Party",
+        "Editors",
+        "The Futureheads",
+        "Maxïmo Park"
+      ]
+    },
+    "Dance-punk": {
+      "a": [
+        "LCD Soundsystem",
+        "The Rapture",
+        "!!!",
+        "Klaxons",
+        "Hot Chip",
+        "Liars"
+      ]
+    },
+    "Indietronica": {
+      "a": [
+        "The Postal Service",
+        "The Notwist",
+        "Caribou",
+        "Metronomy",
+        "Múm",
+        "Four Tet"
+      ]
+    },
+    "UK indie boom": {
+      "a": [
+        "Arctic Monkeys",
+        "Kaiser Chiefs",
+        "The Kooks",
+        "The Fratellis",
+        "Razorlight",
+        "The Courteeners"
+      ]
+    },
+    "Blog-era indie": {
+      "a": [
+        "MGMT",
+        "Vampire Weekend",
+        "Passion Pit",
+        "Phoenix",
+        "Animal Collective",
+        "Grizzly Bear"
+      ]
+    },
+    "Chillwave": {
+      "a": [
+        "Washed Out",
+        "Toro y Moi",
+        "Neon Indian",
+        "Small Black",
+        "Memory Tapes",
+        "Com Truise"
+      ]
+    },
+    "Emo revival": {
+      "a": [
+        "The Hotelier",
+        "Modern Baseball",
+        "Tigers Jaw",
+        "Joyce Manor",
+        "The World Is a Beautiful Place & I Am No Longer Afraid to Die",
+        "Snowing"
+      ]
+    },
+    "Sad girl indie": {
+      "a": [
+        "Phoebe Bridgers",
+        "Mitski",
+        "Julien Baker",
+        "Lucy Dacus",
+        "Snail Mail",
+        "Soccer Mommy"
+      ]
+    },
+    "Bedroom pop": {
+      "a": [
+        "Clairo",
+        "Rex Orange County",
+        "beabadoobee",
+        "Cavetown",
+        "Boy Pablo",
+        "Gus Dapperton"
+      ]
+    },
+    "Windmill post-punk": {
+      "a": [
+        "black midi",
+        "Black Country, New Road",
+        "Squid",
+        "Shame",
+        "Fontaines D.C.",
+        "Dry Cleaning"
+      ]
+    }
   }
 }
