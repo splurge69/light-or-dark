@@ -22,13 +22,14 @@ PAGES = [
     ('indian', 'Indian and South Asian', 'Indian and South Asian music: dhrupad, qawwali and ghazal, Bollywood from Lata Mangeshkar to Arijit Singh, A. R. Rahman, UK bhangra and Punjabi rap. Real records only.'),
     ('seasia', 'South East Asian', 'South East Asian music: gamelan, pinpeat and kulintang, kroncong, luk thung and mor lam, Cambodian rock, dangdut, Vietnamese bolero, the Manila sound, OPM and P-pop. Real records only.'),
     ('mideast', 'Middle Eastern', 'Middle Eastern music: Sufi ney, Ottoman and Persian classical, Umm Kulthum and Fairuz, Arabesk, Anatolian rock, Googoosh, Amr Diab, Mizrahi, Arabic rap and mahraganat. Real records only.'),
+    ('japan', 'Japanese music', 'Japanese music: gagaku and shakuhachi, min’yō, Tsugaru shamisen and taiko, enka and kayōkyoku, Group Sounds, city pop, Yellow Magic Orchestra, idols, visual kei, Shibuya-kei, Japanoise, anime songs, Vocaloid, BABYMETAL and YOASOBI. Real records, plotted by tempo against how light or dark they feel.'),
     ('ambient', 'Ambient and experimental', 'Ambient and experimental music: Satie and Futurist noise, musique concrète, drone and minimalism, Eno, industrial, Japanoise, chill-out, IDM, glitch, hauntology and lo-fi beats. Real records only.'),
     ('videogame', 'Video game music', 'Video game music: arcade bleeps, NES chiptune, the C64 SID and Mega Drive FM, JRPG orchestras, Out Run, Streets of Rage, WipEout, Silent Hill, Halo, Persona, Minecraft and Undertale. Real records only.'),
     ('christmas', 'Christmas music', 'Christmas music: plainchant and medieval carols, Bach and Silent Night, King’s College, Bing Crosby, the Wall of Sound, Slade, the Pogues, Wham! and Mariah Carey. Real records only.'),
     ('metal', 'Metal', 'Metal from Black Sabbath and Iron Maiden to thrash, death metal, Norwegian black metal, funeral doom, nu metal, djent and BABYMETAL. Real records only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast', 'ambient', 'videogame', 'christmas'}
+REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast', 'ambient', 'videogame', 'christmas', 'japan'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -72,7 +73,7 @@ def label(p, t):
 GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'ambient']),
           ('Rock and roots', 'Roots', ['rock', 'metal', 'country', 'blues']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
-          ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast']),
+          ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan']),
           ('Concert hall', 'Concert', ['jazz', 'classical']),
           ('Pop, games and Christmas', 'Pop', ['pop', 'videogame', 'christmas'])]
 NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
@@ -660,7 +661,8 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
        'seasia': 'Gamelan and luk thung to P-pop', 'mideast': 'Sufi ney and Umm Kulthum to mahraganat',
        'ambient': 'Satie and drone to IDM and lo-fi beats', 'metal': 'Black Sabbath to BABYMETAL',
        'videogame': 'Arcade bleeps to Undertale and Genshin',
-       'christmas': 'Plainchant and carols to Mariah Carey'}
+       'christmas': 'Plainchant and carols to Mariah Carey',
+       'japan': 'Gagaku and enka to city pop and YOASOBI'}
 
 
 def mini(fam, rows):
@@ -677,11 +679,12 @@ def mini(fam, rows):
 MAPNAME = {'dance': 'UK dance', 'rock': 'Rock', 'hiphop': 'Hip hop', 'soul': 'Soul and funk', 'jazz': 'Jazz', 'reggae': 'Reggae',
            'country': 'Country', 'classical': 'Classical', 'electronic': 'Electronic', 'latin': 'Latin', 'pop': 'Pop',
            'blues': 'Blues', 'african': 'African', 'indian': 'Indian', 'seasia': 'SE Asian', 'mideast': 'Middle Eastern',
-           'ambient': 'Ambient', 'videogame': 'Video games', 'christmas': 'Christmas', 'metal': 'Metal'}
+           'ambient': 'Ambient', 'videogame': 'Video games', 'christmas': 'Christmas', 'japan': 'Japan', 'metal': 'Metal'}
 GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8'}
 # connections the style texts don't spell out
 MAP_EXTRA = {('african', 'latin'): (2, 'Cuban son → Congolese rumba'), ('african', 'mideast'): (2, 'raï and gnawa across North Africa'),
          ('indian', 'mideast'): (2, 'Sufi qawwali and Persian classical'), ('indian', 'seasia'): (2, 'Hindi film songs → dangdut'),
+         ('japan', 'videogame'): (3, 'Japanese arcades, Famicom and JRPGs'), ('japan', 'seasia'): (2, 'city pop and J-pop across Asia'),
          ('classical', 'jazz'): (2, 'third stream'), ('blues', 'country'): (2, 'country blues'),
          ('classical', 'videogame'): (2, 'symphonic game scores'), ('electronic', 'videogame'): (2, 'chiptune and game techno')}
 

@@ -8104,5 +8104,417 @@
         "Sabrina Carpenter"
       ]
     }
+  },
+  "japan": {
+    "Gagaku": {
+      "a": [
+        "Hideki Togi",
+        "Mayumi Miyata",
+        "Reigakusha",
+        "Tokyo Gakuso",
+        "Kunaicho Gakubu",
+        "Sukeyasu Shiba"
+      ]
+    },
+    "Shakuhachi honkyoku": {
+      "a": [
+        "Goro Yamaguchi",
+        "Watazumi Doso",
+        "Riley Lee",
+        "Katsuya Yokoyama",
+        "Kohachiro Miyata",
+        "Hozan Yamamoto"
+      ]
+    },
+    "Koto music": {
+      "a": [
+        "Michio Miyagi",
+        "Kazue Sawai",
+        "Shinichi Yuize",
+        "Michiyo Yagi",
+        "Masayo Ishigure",
+        "Kimio Eto"
+      ]
+    },
+    "Min’yō": {
+      "a": [
+        "Takio Ito",
+        "Minyo Crusaders",
+        "Michiya Mihashi",
+        "Kouichi Kagami",
+        "Kiyoko Suizenji",
+        "Toshiko Hara"
+      ]
+    },
+    "Tsugaru shamisen": {
+      "a": [
+        "Takahashi Chikuzan",
+        "Yoshida Brothers",
+        "Hiromitsu Agatsuma",
+        "Michihiro Sato",
+        "Shinichi Kinoshita",
+        "Wagakki Band"
+      ]
+    },
+    "Okinawan min’yō": {
+      "a": [
+        "Shoukichi Kina",
+        "Rinsho Kadekaru",
+        "Nenes",
+        "Takashi Hirayasu",
+        "The Boom",
+        "Misako Oshiro"
+      ]
+    },
+    "Ryūkōka": {
+      "a": [
+        "Ichiro Fujiyama",
+        "Noriko Awaya",
+        "Masao Koga",
+        "Yoshie Fujiwara",
+        "Ichimaru",
+        "Shoji Taro"
+      ]
+    },
+    "Taiko": {
+      "a": [
+        "Kodo",
+        "Ondekoza",
+        "Yamato",
+        "Leonard Eto",
+        "TAO",
+        "Daihachi Oguchi"
+      ]
+    },
+    "Postwar boogie": {
+      "a": [
+        "Shizuko Kasagi",
+        "Hibari Misora",
+        "Chiemi Eri",
+        "Izumi Yukimura",
+        "Peggy Hayama",
+        "Frank Nagai"
+      ]
+    },
+    "Mood kayō": {
+      "a": [
+        "Hiroshi Uchiyamada and Cool Five",
+        "Los Indios",
+        "Frank Nagai",
+        "Yujiro Ishihara",
+        "Kazuo Funaki",
+        "Mahina Stars"
+      ]
+    },
+    "Kayōkyoku": {
+      "a": [
+        "Kyu Sakamoto",
+        "The Peanuts",
+        "Saori Minami",
+        "Momoe Yamaguchi",
+        "Mari Amachi",
+        "Ayumi Ishida"
+      ]
+    },
+    "Anime songs": {
+      "a": [
+        "Isao Sasaki",
+        "Ichiro Mizuki",
+        "Mitsuko Horie",
+        "Hironobu Kageyama",
+        "JAM Project",
+        "Yoko Takahashi"
+      ]
+    },
+    "Enka": {
+      "a": [
+        "Hibari Misora",
+        "Saburo Kitajima",
+        "Sayuri Ishikawa",
+        "Kiyoshi Hikawa",
+        "Aki Yashiro",
+        "Shinichi Mori"
+      ]
+    },
+    "Group Sounds": {
+      "a": [
+        "The Spiders",
+        "The Tigers",
+        "The Tempters",
+        "The Golden Cups",
+        "The Mops",
+        "Jackey Yoshikawa and His Blue Comets"
+      ]
+    },
+    "Japanese folk": {
+      "a": [
+        "The Folk Crusaders",
+        "Nobuyasu Okabayashi",
+        "Takuro Yoshida",
+        "Yosui Inoue",
+        "Kaguyahime",
+        "Wataru Takada"
+      ]
+    },
+    "Japanese psych": {
+      "a": [
+        "Flower Travellin’ Band",
+        "Les Rallizes Dénudés",
+        "Speed, Glue & Shinki",
+        "Taj Mahal Travellers",
+        "Far East Family Band",
+        "Carmen Maki & Oz"
+      ]
+    },
+    "Japanese-language rock": {
+      "a": [
+        "Happy End",
+        "Haruomi Hosono",
+        "Eiichi Ohtaki",
+        "Shigeru Suzuki",
+        "Hachimitsu Pie",
+        "Sugar Babe"
+      ]
+    },
+    "Idol kayō": {
+      "a": [
+        "Seiko Matsuda",
+        "Akina Nakamori",
+        "Pink Lady",
+        "Candies",
+        "Kyoko Koizumi",
+        "Hiroko Yakushimaru"
+      ]
+    },
+    "New music": {
+      "a": [
+        "Yumi Matsutoya",
+        "Miyuki Nakajima",
+        "Southern All Stars",
+        "Off Course",
+        "Masashi Sada",
+        "Akiko Yano"
+      ]
+    },
+    "Japanese jazz fusion": {
+      "a": [
+        "Masayoshi Takanaka",
+        "Casiopea",
+        "T-Square",
+        "Kazumi Watanabe",
+        "Naoya Matsuoka",
+        "Hiroshi Fujiwara"
+      ]
+    },
+    "City pop": {
+      "a": [
+        "Mariya Takeuchi",
+        "Anri",
+        "Taeko Ohnuki",
+        "Miki Matsubara",
+        "Junko Yagami",
+        "Tomoko Aran"
+      ]
+    },
+    "Techno-pop": {
+      "a": [
+        "Yellow Magic Orchestra",
+        "Ryuichi Sakamoto",
+        "P-Model",
+        "Plastics",
+        "Hikashu",
+        "Yukihiro Takahashi"
+      ]
+    },
+    "Japanese punk": {
+      "a": [
+        "The Stalin",
+        "Gauze",
+        "The Blue Hearts",
+        "Guitar Wolf",
+        "Shonen Knife",
+        "The Star Club"
+      ]
+    },
+    "Japanoise": {
+      "a": [
+        "Merzbow",
+        "Hijokaidan",
+        "Keiji Haino",
+        "Masonna",
+        "Boredoms",
+        "Incapacitants"
+      ]
+    },
+    "Kankyō ongaku": {
+      "a": [
+        "Hiroshi Yoshimura",
+        "Satoshi Ashikawa",
+        "Midori Takada",
+        "Yoshio Ojima",
+        "Haruomi Hosono",
+        "Inoyamaland"
+      ]
+    },
+    "Anime film scores": {
+      "a": [
+        "Joe Hisaishi",
+        "Yoko Kanno",
+        "Kenji Kawai",
+        "Yuki Kajiura",
+        "Hiroyuki Sawano",
+        "Shiro Sagisu"
+      ]
+    },
+    "J-rock": {
+      "a": [
+        "BOØWY",
+        "L’Arc~en~Ciel",
+        "Asian Kung-Fu Generation",
+        "ONE OK ROCK",
+        "Mr.Children",
+        "RADWIMPS"
+      ]
+    },
+    "Visual kei": {
+      "a": [
+        "X Japan",
+        "LUNA SEA",
+        "BUCK-TICK",
+        "DIR EN GREY",
+        "Malice Mizer",
+        "the GazettE"
+      ]
+    },
+    "Shibuya-kei": {
+      "a": [
+        "Pizzicato Five",
+        "Cornelius",
+        "Flipper’s Guitar",
+        "Kahimi Karie",
+        "Fantastic Plastic Machine",
+        "Towa Tei"
+      ]
+    },
+    "J-hip hop": {
+      "a": [
+        "Scha Dara Parr",
+        "Rhymester",
+        "King Giddra",
+        "Zeebra",
+        "Kick the Can Crew",
+        "Awich"
+      ]
+    },
+    "Avex dance pop": {
+      "a": [
+        "TRF",
+        "globe",
+        "Namie Amuro",
+        "Ayumi Hamasaki",
+        "Every Little Thing",
+        "hitomi"
+      ]
+    },
+    "Japanese alternative": {
+      "a": [
+        "Number Girl",
+        "Shiina Ringo",
+        "Supercar",
+        "Quruli",
+        "Thee Michelle Gun Elephant",
+        "Zazen Boys"
+      ]
+    },
+    "Idol groups": {
+      "a": [
+        "Morning Musume",
+        "AKB48",
+        "Nogizaka46",
+        "Momoiro Clover Z",
+        "SMAP",
+        "Arashi"
+      ]
+    },
+    "J-R&B": {
+      "a": [
+        "Utada Hikaru",
+        "MISIA",
+        "Crystal Kay",
+        "AI",
+        "Double",
+        "Hitomi Shimatani"
+      ]
+    },
+    "Post-rock and math rock": {
+      "a": [
+        "MONO",
+        "envy",
+        "toe",
+        "tricot",
+        "Boris",
+        "LITE"
+      ]
+    },
+    "Neo techno-pop": {
+      "a": [
+        "Perfume",
+        "capsule",
+        "Kyary Pamyu Pamyu",
+        "Yasutaka Nakata",
+        "Sakanaction",
+        "tofubeats"
+      ]
+    },
+    "Jazzy lo-fi hip hop": {
+      "a": [
+        "Nujabes",
+        "Shing02",
+        "Uyama Hiroto",
+        "DJ Okawari",
+        "Marcus D",
+        "haruka nakamura"
+      ]
+    },
+    "Vocaloid": {
+      "a": [
+        "supercell",
+        "livetune",
+        "DECO*27",
+        "wowaka",
+        "PinocchioP",
+        "Hachi"
+      ]
+    },
+    "Kawaii metal": {
+      "a": [
+        "BABYMETAL",
+        "BAND-MAID",
+        "LADYBABY",
+        "BiSH",
+        "Hanabie.",
+        "Lovebites"
+      ]
+    },
+    "Future funk": {
+      "a": [
+        "Night Tempo",
+        "Macross 82-99",
+        "Yung Bae",
+        "Ginger Root",
+        "Mitsu",
+        "tofubeats"
+      ]
+    },
+    "Streaming-era J-pop": {
+      "a": [
+        "YOASOBI",
+        "Kenshi Yonezu",
+        "Ado",
+        "King Gnu",
+        "Yorushika",
+        "ZUTOMAYO"
+      ]
+    }
   }
 }

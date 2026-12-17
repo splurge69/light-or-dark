@@ -868,6 +868,49 @@
 "Indie Christmas": 1999,
 "Modern pop Christmas": 2011
 },
+"japan": {
+"Gagaku": 701,
+"Shakuhachi honkyoku": 1650,
+"Koto music": 1660,
+"Min’yō": 1900,
+"Tsugaru shamisen": 1910,
+"Okinawan min’yō": 1920,
+"Ryūkōka": 1928,
+"Taiko": 1951,
+"Postwar boogie": 1947,
+"Mood kayō": 1958,
+"Kayōkyoku": 1960,
+"Anime songs": 1963,
+"Enka": 1965,
+"Group Sounds": 1966,
+"Japanese folk": 1968,
+"Japanese psych": 1969,
+"Japanese-language rock": 1970,
+"Idol kayō": 1971,
+"New music": 1973,
+"Japanese jazz fusion": 1976,
+"City pop": 1977,
+"Techno-pop": 1978,
+"Japanese punk": 1978,
+"Japanoise": 1979,
+"Kankyō ongaku": 1982,
+"Anime film scores": 1984,
+"J-rock": 1985,
+"Visual kei": 1988,
+"Shibuya-kei": 1993,
+"J-hip hop": 1994,
+"Avex dance pop": 1994,
+"Japanese alternative": 1995,
+"Idol groups": 1997,
+"J-R&B": 1998,
+"Post-rock and math rock": 1999,
+"Neo techno-pop": 2003,
+"Jazzy lo-fi hip hop": 2003,
+"Vocaloid": 2007,
+"Kawaii metal": 2010,
+"Future funk": 2013,
+"Streaming-era J-pop": 2019
+},
 "_gold": {
 "rock": [
 [
@@ -1232,6 +1275,18 @@
 1973,
 1994,
 "The race for Christmas number one"
+]
+],
+"japan": [
+[
+1977,
+1989,
+"The bubble era"
+],
+[
+1994,
+2000,
+"The million-seller nineties"
 ]
 ]
 }
