@@ -790,7 +790,6 @@ def menu_page(data, up='../'):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
     total = sum(len(r) for _, _, r in info.values())
     group_of = {n: short for _, short, names in GROUPS for n in names}
-    lmap = logo_map(info, group_of, up)
     jump = ''.join(f'<a href="#{short.lower()}">{html.escape(short)}</a>' for _, short, _ in GROUPS)
     cards = ''
     for label, short, names in GROUPS:
@@ -832,20 +831,18 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 {HOME_CSS}.cards .t-rock h2{{font-size:28px;padding:0 10px;align-self:flex-start}}.cards .t-rock p{{font-size:16px;color:#2A2724}}
 .cards .t-soul{{margin-top:18px}}.cards .t-hiphop h2{{font-size:30px;margin-bottom:10px}}.cards .t-jazz h2{{font-size:30px}}
 .foot{{color:#77756E;font-size:14px;margin-top:44px;line-height:1.5}}
-{LMAP_CSS}
 @media (max-width:1060px){{.cards .card h2{{font-size:21px}}.cards .t-hiphop h2,.cards .t-jazz h2{{font-size:26px}}}}
 @media (max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 @media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px}}}}
 </style></head>
 <body><main>
 <div class="kick">Field guides to music</div>
-<a class="brand" href="{up}">{MARK}<h1>Light or dark?</h1></a>
+<a class="brand" href="{up}">{MARK}<h1>Every genre, light to dark</h1></a>
 <p class="lede">Every subgenre plotted by how light or dark it feels. Open a guide to hear each style, see where it came from and what it led to.</p>
 <nav class="jump" aria-label="Guide groups">{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
-{lmap}
 {cards}
 <p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all most guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
-</main>{LMAP_JS}</body></html>
+</main></body></html>
 '''
 
 
