@@ -21,10 +21,11 @@ PAGES = [
     ('african', 'African music', 'African music: palm-wine and highlife, Congolese rumba, Fela Kuti’s Afrobeat, mbaqanga, soukous, desert blues, raï and Afrobeats. Real records only.'),
     ('indian', 'Indian and South Asian', 'Indian and South Asian music: dhrupad, qawwali and ghazal, Bollywood from Lata Mangeshkar to Arijit Singh, A. R. Rahman, UK bhangra and Punjabi rap. Real records only.'),
     ('seasia', 'South East Asian', 'South East Asian music: gamelan, pinpeat and kulintang, kroncong, luk thung and mor lam, Cambodian rock, dangdut, Vietnamese bolero, the Manila sound, OPM and P-pop. Real records only.'),
+    ('mideast', 'Middle Eastern', 'Middle Eastern music: Sufi ney, Ottoman and Persian classical, Umm Kulthum and Fairuz, Arabesk, Anatolian rock, Googoosh, Amr Diab, Mizrahi, Arabic rap and mahraganat. Real records only.'),
     ('metal', 'Metal', 'Metal from Black Sabbath and Iron Maiden to thrash, death metal, Norwegian black metal, funeral doom, nu metal, djent and BABYMETAL. Real records only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia'}
+REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -68,7 +69,7 @@ def label(p, t):
 GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic']),
           ('Rock and roots', 'Roots', ['rock', 'metal', 'country', 'blues']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
-          ('World', 'World', ['latin', 'african', 'indian', 'seasia']),
+          ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast']),
           ('Concert hall', 'Concert', ['jazz', 'classical']),
           ('Pop', 'Pop', ['pop'])]
 NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
@@ -655,7 +656,7 @@ def home(data):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Indian and South East Asian music and pop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -691,7 +692,7 @@ summary:hover{{color:#F2F0EA}}
 <div class="brand">{MARK}<h1>Light or dark?</h1></div>
 <p class="lede">Every subgenre plotted by how light or dark it feels. Open a chart to hear a short loop for each one, see where it came from and what it led to.</p>
 <div class="cards">{cards}</div>
-<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country, blues, classical, electronic, Latin, African, Indian, South East Asian, metal and pop guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country, blues, classical, electronic, Latin, African, Middle Eastern, Indian, South East Asian, metal and pop guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>
 '''
 

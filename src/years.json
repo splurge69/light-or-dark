@@ -699,6 +699,51 @@
 "P-pop": 2019,
 "T-pop": 2020
 },
+"mideast": {
+"Mevlevi Sufi music": 1273,
+"Ottoman court music": 1650,
+"Muwashshah": 1750,
+"Persian classical": 1880,
+"Takht": 1870,
+"Armenian song": 1890,
+"Iraqi maqam": 1900,
+"Azerbaijani mugham": 1900,
+"Egyptian theatre song": 1917,
+"Persian art song": 1925,
+"Sawt": 1927,
+"Golden-age tarab": 1930,
+"Turkish art song": 1930,
+"Türkü": 1930,
+"Egyptian film song": 1935,
+"Yemeni song": 1940,
+"Dabke": 1950,
+"Lebanese song": 1957,
+"Raqs sharqi": 1960,
+"Roman havası": 1960,
+"Persian pop": 1965,
+"Kurdish song": 1965,
+"Protest song": 1967,
+"Anatolian rock": 1968,
+"Arabesk": 1968,
+"Afghan song": 1970,
+"Egyptian shaabi": 1971,
+"Khaleeji pop": 1975,
+"Mizrahi": 1975,
+"Oriental jazz": 1978,
+"Turkish pop": 1980,
+"LA Persian pop": 1985,
+"Iraqi pop": 1985,
+"Al-jeel": 1987,
+"Turkish rap": 1995,
+"Lebanese pop": 1995,
+"Tehran underground": 2002,
+"Persian rap": 2002,
+"Iranian pop": 2005,
+"Arabic rap": 2005,
+"Mahraganat": 2007,
+"Arab indie": 2008,
+"Anatolian revival": 2016
+},
 "_gold": {
 "rock": [
 [
@@ -1000,6 +1045,23 @@
 2015,
 2024,
 "Streaming and idol pop"
+]
+],
+"mideast": [
+[
+1930,
+1975,
+"Cairo golden age"
+],
+[
+1968,
+1979,
+"Istanbul and Tehran pop and rock"
+],
+[
+2005,
+2024,
+"Rap and the street"
 ]
 ]
 }

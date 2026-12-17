@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Light or dark?">
 <meta property="og:title" content="Light or dark? Field guides to music">
-<meta property="og:description" content="Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Indian and South East Asian music and pop.">
+<meta property="og:description" content="Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Middle Eastern, Indian and South East Asian music and pop.">
 <meta property="og:url" content="https://lightordark.co.uk/">
 <meta property="og:image" content="https://lightordark.co.uk/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -17,11 +17,11 @@
 <meta property="og:image:alt" content="Light or dark? Field guides to music: genres plotted by tempo against how light or dark they feel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Light or dark? Field guides to music">
-<meta name="twitter:description" content="Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Indian and South East Asian music and pop.">
+<meta name="twitter:description" content="Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Middle Eastern, Indian and South East Asian music and pop.">
 <meta name="twitter:image" content="https://lightordark.co.uk/og/home.png">
-<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Reem+Kufi:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}
 body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
@@ -99,6 +99,9 @@ summary:hover{color:#F2F0EA}
 .t-seasia{--bg:#0B1620;--plot:#101E2A;--line:#22384A;--axis:#22384A;--acc:#FFB13B;border:2px solid #FFB13B;border-radius:4px}
 .t-seasia h2{font-family:'Kanit',sans-serif;font-weight:800;font-size:30px;color:#FFF4E0;text-shadow:2px 2px 0 #FF5A7A}
 .t-seasia .go{font-family:'Kanit',sans-serif;font-weight:800;font-size:15px;color:#FFB13B}
+.t-mideast{--bg:#0E1226;--plot:#141932;--line:#2A3157;--axis:#2A3157;--acc:#E8B04B;border:2px solid #E8B04B;border-radius:4px}
+.t-mideast h2{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:30px;color:#F6EEDC;text-shadow:2px 2px 0 #2EC4B6}
+.t-mideast .go{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:15px;color:#E8B04B}
 .foot{color:#77756E;font-size:14px;margin-top:40px;line-height:1.5}
 @media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
@@ -137,8 +140,10 @@ summary:hover{color:#F2F0EA}
   <a class="head" href="indian/"><div><h2>Indian and South Asian</h2><p>Indian and South Asian music: dhrupad, qawwali and ghazal, Bollywood from Lata Mangeshkar to Arijit Singh, A. R. Rahman, UK bhangra and Punjabi rap. Real records only.</p><span class="go">41 genres · open the chart →</span></div></a>
 </section><section class="card t-seasia">
   <a class="head" href="seasia/"><div><h2>South East Asian</h2><p>South East Asian music: gamelan, pinpeat and kulintang, kroncong, luk thung and mor lam, Cambodian rock, dangdut, Vietnamese bolero, the Manila sound, OPM and P-pop. Real records only.</p><span class="go">43 genres · open the chart →</span></div></a>
+</section><section class="card t-mideast">
+  <a class="head" href="mideast/"><div><h2>Middle Eastern</h2><p>Middle Eastern music: Sufi ney, Ottoman and Persian classical, Umm Kulthum and Fairuz, Arabesk, Anatolian rock, Googoosh, Amr Diab, Mizrahi, Arabic rap and mahraganat. Real records only.</p><span class="go">43 genres · open the chart →</span></div></a>
 </section><section class="card t-metal">
   <a class="head" href="metal/"><div><h2>Metal</h2><p>Metal from Black Sabbath and Iron Maiden to thrash, death metal, Norwegian black metal, funeral doom, nu metal, djent and BABYMETAL. Real records only.</p><span class="go">42 genres · open the chart →</span></div></a>
 </section></div>
-<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country, blues, classical, electronic, Latin, African, Indian, South East Asian, metal and pop guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country, blues, classical, electronic, Latin, African, Middle Eastern, Indian, South East Asian, metal and pop guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>

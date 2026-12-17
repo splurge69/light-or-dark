@@ -6486,5 +6486,437 @@
         "Billkin"
       ]
     }
+  },
+  "mideast": {
+    "Mevlevi Sufi music": {
+      "a": [
+        "Kudsi Erguner",
+        "Neyzen Tevfik",
+        "Niyazi Sayın",
+        "Mevlevi Ensemble of Turkey",
+        "Ömer Faruk Tekbilek",
+        "Süleyman Erguner"
+      ]
+    },
+    "Ottoman court music": {
+      "a": [
+        "Tanburi Cemil Bey",
+        "Münir Nurettin Selçuk",
+        "Necdet Yaşar",
+        "Bekir Sıdkı Sezgin",
+        "Kudsi Erguner",
+        "Niyazi Sayın"
+      ]
+    },
+    "Muwashshah": {
+      "a": [
+        "Sabah Fakhri",
+        "Sabri Moudallal",
+        "Omar Sarmini",
+        "Hamam Khairi",
+        "Shadi Jamil",
+        "Mayada El Hennawy"
+      ]
+    },
+    "Persian classical": {
+      "a": [
+        "Mohammad-Reza Shajarian",
+        "Hossein Alizadeh",
+        "Kayhan Kalhor",
+        "Parisa",
+        "Mohammad-Reza Lotfi",
+        "Shahram Nazeri"
+      ]
+    },
+    "Takht": {
+      "a": [
+        "Abdu al-Hamuli",
+        "Yusuf al-Manyalawi",
+        "Sayed Safti",
+        "Dawud Husni",
+        "Mohammed Abdel Wahab",
+        "Simon Shaheen"
+      ]
+    },
+    "Armenian song": {
+      "a": [
+        "Djivan Gasparyan",
+        "Komitas",
+        "Lusine Zakaryan",
+        "Gohar Gasparyan",
+        "Tigran Hamasyan",
+        "Armenian Navy Band"
+      ]
+    },
+    "Iraqi maqam": {
+      "a": [
+        "Muhammad al-Qubbanchi",
+        "Yusuf Omar",
+        "Hamid al-Saadi",
+        "Farida Mohammad Ali",
+        "Nazem al-Ghazali",
+        "Salima Murad"
+      ]
+    },
+    "Azerbaijani mugham": {
+      "a": [
+        "Alim Qasimov",
+        "Khan Shushinski",
+        "Seyid Shushinski",
+        "Bülbül",
+        "Sakina Ismayilova",
+        "Fargana Qasimova"
+      ]
+    },
+    "Egyptian theatre song": {
+      "a": [
+        "Sayed Darwish",
+        "Mounira El Mahdeya",
+        "Naguib el-Rihani",
+        "Fairuz",
+        "Abdel Wahab",
+        "Sheikh Zakariyya Ahmad"
+      ]
+    },
+    "Persian art song": {
+      "a": [
+        "Qamar-ol-Moluk Vaziri",
+        "Marzieh",
+        "Banan",
+        "Delkash",
+        "Golpa",
+        "Elahe"
+      ]
+    },
+    "Sawt": {
+      "a": [
+        "Mohammed Zuwaid",
+        "Abdullah Fadhala",
+        "Mohammed Fares",
+        "Saleh Al-Kuwaiti",
+        "Awad Doukhi",
+        "Abdul Latif Al-Kuwaiti"
+      ]
+    },
+    "Golden-age tarab": {
+      "a": [
+        "Umm Kulthum",
+        "Mohammed Abdel Wahab",
+        "Asmahan",
+        "Farid al-Atrash",
+        "Fayza Ahmed",
+        "Warda"
+      ]
+    },
+    "Turkish art song": {
+      "a": [
+        "Zeki Müren",
+        "Münir Nurettin Selçuk",
+        "Müzeyyen Senar",
+        "Safiye Ayla",
+        "Bülent Ersoy",
+        "Emel Sayın"
+      ]
+    },
+    "Türkü": {
+      "a": [
+        "Neşet Ertaş",
+        "Âşık Veysel",
+        "Ruhi Su",
+        "Belkıs Akkale",
+        "Musa Eroğlu",
+        "Arif Sağ"
+      ]
+    },
+    "Egyptian film song": {
+      "a": [
+        "Abdel Halim Hafez",
+        "Leila Mourad",
+        "Shadia",
+        "Mohammed Abdel Wahab",
+        "Farid al-Atrash",
+        "Soad Hosny"
+      ]
+    },
+    "Yemeni song": {
+      "a": [
+        "Abu Bakr Salem",
+        "Ayoub Tarish",
+        "Ahmed Fathi",
+        "Fuad Al-Kibsi",
+        "Mohammed Murshed Naji",
+        "Ofra Haza"
+      ]
+    },
+    "Dabke": {
+      "a": [
+        "Wadih El Safi",
+        "Omar Souleyman",
+        "Ali Deek",
+        "Melhem Barakat",
+        "Wafiq Habib",
+        "Sabah"
+      ]
+    },
+    "Lebanese song": {
+      "a": [
+        "Fairuz",
+        "Rahbani Brothers",
+        "Wadih El Safi",
+        "Sabah",
+        "Nasri Shamseddine",
+        "Majida El Roumi"
+      ]
+    },
+    "Raqs sharqi": {
+      "a": [
+        "Hossam Ramzy",
+        "Ahmed Fouad Hassan",
+        "Setrak Sarkissian",
+        "Mohammed Ali Street Band",
+        "Saeed el Artist",
+        "Raquy and the Cavemen"
+      ]
+    },
+    "Roman havası": {
+      "a": [
+        "Selim Sesler",
+        "Hüsnü Şenlendirici",
+        "Mustafa Kandıralı",
+        "Kibariye",
+        "Ankaralı Turgut",
+        "Brothers of Istanbul"
+      ]
+    },
+    "Persian pop": {
+      "a": [
+        "Googoosh",
+        "Vigen",
+        "Ebi",
+        "Dariush",
+        "Hayedeh",
+        "Sattar"
+      ]
+    },
+    "Kurdish song": {
+      "a": [
+        "Şivan Perwer",
+        "Aynur Doğan",
+        "Ciwan Haco",
+        "Karapetê Xaço",
+        "Mihemed Şêxo",
+        "Kamkars"
+      ]
+    },
+    "Protest song": {
+      "a": [
+        "Sheikh Imam",
+        "Marcel Khalife",
+        "Ahmed Kaabour",
+        "Julia Boutros",
+        "Mohamed Mounir",
+        "Ziad Rahbani"
+      ]
+    },
+    "Anatolian rock": {
+      "a": [
+        "Erkin Koray",
+        "Barış Manço",
+        "Cem Karaca",
+        "Selda Bağcan",
+        "Moğollar",
+        "3 Hürel"
+      ]
+    },
+    "Arabesk": {
+      "a": [
+        "Orhan Gencebay",
+        "Ferdi Tayfur",
+        "Müslüm Gürses",
+        "İbrahim Tatlıses",
+        "Bergen",
+        "Hakan Altun"
+      ]
+    },
+    "Afghan song": {
+      "a": [
+        "Ahmad Zahir",
+        "Farhad Darya",
+        "Ustad Sarahang",
+        "Naghma",
+        "Ehsan Aman",
+        "Aryana Sayeed"
+      ]
+    },
+    "Egyptian shaabi": {
+      "a": [
+        "Ahmed Adaweyah",
+        "Shaaban Abdel Rahim",
+        "Hakim",
+        "Hassan El Asmar",
+        "Abdel Basset Hamouda",
+        "Saad El Soghayar"
+      ]
+    },
+    "Khaleeji pop": {
+      "a": [
+        "Mohammed Abdu",
+        "Talal Maddah",
+        "Abdul Majeed Abdullah",
+        "Nabil Shuail",
+        "Hussain Al Jassmi",
+        "Rashed Al-Majed"
+      ]
+    },
+    "Mizrahi": {
+      "a": [
+        "Zohar Argov",
+        "Haim Moshe",
+        "Sarit Hadad",
+        "Eyal Golan",
+        "Margalit Tzan’ani",
+        "Ofra Haza"
+      ]
+    },
+    "Oriental jazz": {
+      "a": [
+        "Ziad Rahbani",
+        "Rabih Abou-Khalil",
+        "Ibrahim Maalouf",
+        "Dhafer Youssef",
+        "Marcel Khalife",
+        "Tarek Yamani"
+      ]
+    },
+    "Turkish pop": {
+      "a": [
+        "Tarkan",
+        "Sezen Aksu",
+        "Ajda Pekkan",
+        "Sertab Erener",
+        "Hadise",
+        "Kenan Doğulu"
+      ]
+    },
+    "LA Persian pop": {
+      "a": [
+        "Andy",
+        "Shahram Shabpareh",
+        "Leila Forouhar",
+        "Moein",
+        "Siavash Ghomayshi",
+        "Shohreh Solati"
+      ]
+    },
+    "Iraqi pop": {
+      "a": [
+        "Kadim Al Sahir",
+        "Ilham al-Madfai",
+        "Saadoun Jaber",
+        "Majid Al Mohandis",
+        "Hatem Al Iraqi",
+        "Yas Khudr"
+      ]
+    },
+    "Al-jeel": {
+      "a": [
+        "Amr Diab",
+        "Hamid El Shaeri",
+        "Mohamed Mounir",
+        "Ehab Tawfik",
+        "Hisham Abbas",
+        "Mostafa Amar"
+      ]
+    },
+    "Turkish rap": {
+      "a": [
+        "Ezhel",
+        "Ceza",
+        "Ben Fero",
+        "Sagopa Kajmer",
+        "Şehinşah",
+        "Uzi"
+      ]
+    },
+    "Lebanese pop": {
+      "a": [
+        "Nancy Ajram",
+        "Elissa",
+        "Haifa Wehbe",
+        "Ragheb Alama",
+        "Najwa Karam",
+        "Wael Kfoury"
+      ]
+    },
+    "Tehran underground": {
+      "a": [
+        "Mohsen Namjoo",
+        "Kiosk",
+        "O-Hum",
+        "Hypernova",
+        "127",
+        "Mahsa Vahdat"
+      ]
+    },
+    "Persian rap": {
+      "a": [
+        "Hichkas",
+        "Yas",
+        "Shayea",
+        "Reza Pishro",
+        "Sorena",
+        "Gdaal"
+      ]
+    },
+    "Iranian pop": {
+      "a": [
+        "Mohsen Yeganeh",
+        "Mohsen Chavoshi",
+        "Benyamin Bahadori",
+        "Reza Sadeghi",
+        "Ali Yasini",
+        "Homayoun Shajarian"
+      ]
+    },
+    "Arabic rap": {
+      "a": [
+        "DAM",
+        "Shadia Mansour",
+        "Marwan Pablo",
+        "Wegz",
+        "El Rass",
+        "Saint Levant"
+      ]
+    },
+    "Mahraganat": {
+      "a": [
+        "Hassan Shakosh",
+        "Islam Chipsy",
+        "Oka & Ortega",
+        "Sadat",
+        "Hamo Bika",
+        "Wezza Montaser"
+      ]
+    },
+    "Arab indie": {
+      "a": [
+        "Mashrou’ Leila",
+        "Cairokee",
+        "Autostrad",
+        "El Morabba3",
+        "Massar Egbari",
+        "Adonis"
+      ]
+    },
+    "Anatolian revival": {
+      "a": [
+        "Altın Gün",
+        "Gaye Su Akyol",
+        "Baba Zula",
+        "Derya Yıldırım",
+        "Lalalar",
+        "Kalandar"
+      ]
+    }
   }
 }
