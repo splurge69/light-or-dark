@@ -667,47 +667,105 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
        'brazil': 'Choro and samba to funk carioca and piseiro'}
 
 
-# The home page map: every style as a dot inside a big copy of the logo, light on the cream half, dark on the black half.
+# The home page map: one bubble per guide inside a big copy of the logo, light on the cream half, dark on the black half.
 GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8'}
+MAPLAB = {'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
+          'indian': 'Indian', 'seasia': 'SE Asia', 'mideast': 'Mid East', 'ambient': 'Ambient', 'videogame': 'Games', 'christmas': 'Christmas',
+          'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
 
 
 def logo_map(info, group_of):
-    import zlib, math
+    import statistics as st, math
     cx, cy, R = 640, 700, 340
-    dots = []
+    med = {}
     for name, (title, fam, rows) in info.items():
-        col = GROUP_COL[group_of[name]]
-        flat = len({r[1] for r in rows}) == 1  # classical runs by year, so give its dots a soft spread of tempo
-        for r in rows:
-            h = zlib.crc32(f'{name}/{r[0]}'.encode())
-            jx, jy = (h % 1000) / 1000 - .5, (h // 1000 % 1000) / 1000 - .5
-            bpm = r[1] + (jy * 40 if flat else jy * 4)
-            x = cx + (5 - r[2]) / 5 * R * .9 + jx * 10
-            y = cy - (bpm - 112) / 80 * R * .9
-            d = math.hypot(x - cx, y - cy)
-            if d > R - 22:
-                x, y = cx + (x - cx) * (R - 22) / d, cy + (y - cy) * (R - 22) / d
-            dots.append(f'<a href="{name}/" data-g="{group_of[name]}" data-t="{html.escape(r[0])} · {html.escape(title)}"><circle cx="{x:.0f}" cy="{y:.0f}" r="6" fill="{col}"/></a>')
-    svg = (f'<svg class="lmap" viewBox="100 180 1080 930" role="img" aria-label="Every style in every guide, plotted from light on the left to dark on the right, faster towards the top">'
-           f'<path d="M220 660a420 420 0 0 1 840 0" fill="none" stroke="#F3F1EB" stroke-width="40" stroke-linecap="round"/>'
-           f'<rect x="140" y="560" width="150" height="280" rx="75" fill="#F3F1EB"/><rect x="990" y="560" width="150" height="280" rx="75" fill="#F3F1EB"/>'
-           f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#0D0D0F"/><path d="M{cx} {cy - R}a{R} {R} 0 0 0 0 {2 * R}z" fill="#F3F1EB"/>'
-           f'<text transform="translate(227 700) rotate(-90)" text-anchor="middle" dy="12" class="ax">LIGHT</text><text transform="translate(1053 700) rotate(90)" text-anchor="middle" dy="12" class="ax">DARK</text>'
-           f'<g class="dots">{"".join(dots)}</g>'
+        bpms = [r[1] for r in rows]
+        med[name] = (st.median(r[2] for r in rows), st.median(bpms) if len(set(bpms)) > 1 else None)
+    ls = [l for l, _ in med.values()]; bs = [b for _, b in med.values() if b]
+    lo_l, hi_l, lo_b, hi_b = min(ls), max(ls), min(bs), max(bs)
+    rad = {n: 12 + len(info[n][2]) ** .5 * 2.1 for n in info}
+    lab = {n: MAPLAB.get(n, info[n][0]) for n in info}
+    bw = {n: max(2 * rad[n], len(lab[n]) * 12.5) + 14 for n in info}
+    bh = {n: 2 * rad[n] + 36 for n in info}
+    P = {}
+    # place by rank, so the lighter half of the guides sits on the cream side and the faster half up top
+    rl = {n: i for i, n in enumerate(sorted(med, key=lambda n: -med[n][0]))}
+    timed = sorted((n for n in med if med[n][1]), key=lambda n: med[n][1])
+    rb = {n: i / (len(timed) - 1) for i, n in enumerate(timed)}
+    for n in med:
+        x = cx + (rl[n] / (len(med) - 1) - .5) * 2 * R * .7
+        y = cy + 10 - (rb.get(n, .5) - .5) * 2 * R * .7
+        P[n] = [x, y]
+    left = {n: P[n][0] < cx for n in P}
+    for _ in range(1500):  # nudge bubbles and labels apart, keep each on its own half and inside the face
+        for a in P:
+            for c in P:
+                if a < c:
+                    dx, dy = P[c][0] - P[a][0], P[c][1] - P[a][1]
+                    ox, oy = (bw[a] + bw[c]) / 2 + 4 - abs(dx), (bh[a] + bh[c]) / 2 + 2 - abs(dy)
+                    if ox > 0 and oy > 0:
+                        if ox < oy:
+                            s = (ox / 2 + .3) * (1 if dx >= 0 else -1); P[a][0] -= s; P[c][0] += s
+                        else:
+                            s = (oy / 2 + .3) * (1 if dy >= 0 else -1); P[a][1] -= s; P[c][1] += s
+        for n in P:
+            x, y = P[n]
+            m = bw[n] / 2 + 8
+            x = min(x, cx - m) if left[n] else max(x, cx + m)
+            yc = y + 15  # the box centre sits a little below the bubble
+            far = max(math.hypot(x + sx * bw[n] / 2 - cx, yc + sy * bh[n] / 2 - cy) for sx in (-1, 1) for sy in (-1, 1))
+            if far > R - 24:
+                k = (far - (R - 24)) * .5
+                d = math.hypot(x - cx, yc - cy) or 1
+                x -= (x - cx) / d * k; y -= (yc - cy) / d * k
+            P[n] = [x, y]
+    bub = ''
+    for i, (n, (x, y)) in enumerate(sorted(P.items(), key=lambda kv: kv[1][0])):
+        title, _, rows = info[n]
+        col = GROUP_COL[group_of[n]]
+        side = 'lt' if x < cx else 'dk'
+        l, b = med[n]
+        tell = f'{title}: {len(rows)} styles, average {l:.1f} out of 10 for light' + (f', about {round(b)} BPM' if b else '')
+        bub += (f'<a href="{n}/" class="bb {side}" data-g="{group_of[n]}" data-t="{html.escape(tell)}" style="--d:{i * 45}ms;--f:{(i * 7) % 11 * .3:.1f}s">'
+                f'<g class="fl"><circle cx="{x:.0f}" cy="{y:.0f}" r="{rad[n]:.0f}" fill="{col}"/>'
+                f'<text x="{x:.0f}" y="{y + rad[n] + 27:.0f}" text-anchor="middle">{html.escape(lab[n])}</text></g></a>')
+    svg = (f'<svg class="lmap" viewBox="100 180 1080 930" role="img" aria-label="Each guide plotted from light on the left to dark on the right, faster towards the top">'
+           f'<path class="band" pathLength="1" d="M220 660a420 420 0 0 1 840 0" fill="none" stroke="#F3F1EB" stroke-width="40" stroke-linecap="round"/>'
+           f'<g class="cup l"><rect x="140" y="560" width="150" height="280" rx="75" fill="#F3F1EB"/><text transform="translate(227 700) rotate(-90)" text-anchor="middle" dy="12" class="ax">LIGHT</text></g>'
+           f'<g class="cup r"><rect x="990" y="560" width="150" height="280" rx="75" fill="#F3F1EB"/><text transform="translate(1053 700) rotate(90)" text-anchor="middle" dy="12" class="ax">DARK</text></g>'
+           f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#0D0D0F"/><path class="half" d="M{cx} {cy - R}a{R} {R} 0 0 0 0 {2 * R}z" fill="#F3F1EB"/>'
+           f'<g class="bubs">{bub}</g>'
            f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#F3F1EB" stroke-width="40"/></svg>')
     chips = ''.join(f'<button type="button" data-g="{g}"><i style="background:{c}"></i>{g}</button>' for g, c in GROUP_COL.items())
-    return (f'<section class="lwrap"><div class="lfig">{svg}</div><div class="ltxt"><h3>Every style, light to dark</h3>'
-            f'<p>Each dot is one style from one of the guides. Lighter music sits on the cream side, darker on the black side, and faster styles sit higher up.</p>'
-            f'<div class="chips">{chips}</div><p class="readout" aria-live="polite">Hover or tap a dot to see what it is.</p></div></section>')
+    return (f'<section class="lwrap"><div class="lfig">{svg}</div><div class="ltxt"><h3>Every guide, light to dark</h3>'
+            f'<p>Each bubble is a guide, ranked by the average of its styles: the lighter half of the guides on the cream side, the darker half on the black side, faster ones higher up. Bigger bubbles hold more styles.</p>'
+            f'<div class="chips">{chips}</div><p class="readout" aria-live="polite">Hover or tap a bubble to see what it is.</p></div></section>')
 
 
 LMAP_CSS = """
 .lwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;margin:10px 0 18px}
-.lmap{width:100%;height:auto;display:block}
+.lmap{width:100%;height:auto;display:block;overflow:visible}
 .lmap .ax{font-family:'Archivo Black',sans-serif;font-size:34px;letter-spacing:.14em;fill:#0D0D0F}
-.lmap .dots circle{stroke:rgba(13,13,15,.55);stroke-width:1.5;transition:opacity .15s}
-.lmap .dots a:hover circle,.lmap .dots a:focus circle,.lmap .dots a.on circle{stroke:#E3FF4A;stroke-width:4}
-.lmap.hl .dots a circle{opacity:.12}.lmap.hl .dots a.lit circle{opacity:1}
+.lmap .bb text{font:700 22px 'Space Grotesk',sans-serif;pointer-events:none}.lmap .bb.lt text{fill:#0D0D0F}.lmap .bb.dk text{fill:#F3F1EB}
+.lmap .bb circle{stroke:#0D0D0F;stroke-width:3;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s;transform-box:fill-box;transform-origin:center}
+.lmap .bb.dk circle{stroke:#F3F1EB}
+.lmap .bb text{transition:opacity .2s}
+.lmap .bb:hover circle,.lmap .bb:focus circle,.lmap .bb.on circle{transform:scale(1.22)}
+.lmap.hl .bb circle,.lmap.hl .bb text{opacity:.15}.lmap.hl .bb.lit circle,.lmap.hl .bb.lit text,.lmap.hl .bb:hover circle,.lmap.hl .bb:hover text{opacity:1}
+.lmap .fl{animation:bob 4.2s ease-in-out var(--f) infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.lmap .cup{transform-box:fill-box;transform-origin:center;animation:beat .6s ease-in-out infinite}
+.lmap .cup.r{animation-delay:.3s}
+@keyframes beat{50%{transform:scale(1.035)}}
+.lmap.in .band{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lmap.in .half{transform-box:fill-box;transform-origin:right center;animation:wipe .9s .3s cubic-bezier(.6,0,.2,1) backwards}
+@keyframes wipe{from{transform:scaleX(0)}}
+.lmap.in .bb{animation:pop .55s calc(var(--d) + .7s) cubic-bezier(.3,1.6,.5,1) backwards}
+.lmap .bb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@media (prefers-reduced-motion:no-preference){.lmap:not(.in) .bb,.lmap:not(.in) .half,.lmap:not(.in) .band{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lmap *{animation:none!important;transition:none!important}}
 .ltxt h3{border:0;padding:0;margin:0 0 10px}
 .ltxt p{margin:0 0 16px;color:#B9B7AE;font-size:16px;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -718,7 +776,8 @@ LMAP_CSS = """
 @media (max-width:820px){.lwrap{grid-template-columns:1fr;gap:6px}.ltxt .readout{min-height:2.6em}}
 """
 
-LMAP_JS = """<script>(()=>{const s=document.querySelector('.lmap');if(!s)return;const D=[...s.querySelectorAll('.dots a')],out=document.querySelector('.readout'),B=[...document.querySelectorAll('.chips button')];let g=null,cur=null;
+LMAP_JS = """<script>(()=>{const s=document.querySelector('.lmap');if(!s)return;const D=[...s.querySelectorAll('.bb')],out=document.querySelector('.readout'),B=[...document.querySelectorAll('.chips button')];let g=null,cur=null;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.25}).observe(s);
 const show=a=>{out.textContent=a.dataset.t};
 D.forEach(a=>{a.addEventListener('mouseenter',()=>show(a));a.addEventListener('focus',()=>show(a));
 a.addEventListener('touchstart',e=>{if(cur!==a){e.preventDefault();cur&&cur.classList.remove('on');cur=a;a.classList.add('on');show(a);out.textContent+=' (tap again to open)'}},{passive:false})});
