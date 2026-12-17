@@ -4446,5 +4446,367 @@
         "Harry Styles"
       ]
     }
+  },
+  "blues": {
+    "Sacred Harp": {
+      "a": [
+        "Sacred Harp Singers",
+        "Denson Quartet",
+        "Hugh McGraw",
+        "Alabama Sacred Harp Singers",
+        "Liberty Church singers",
+        "Wiregrass Sacred Harp Singers"
+      ]
+    },
+    "Spirituals": {
+      "a": [
+        "Fisk Jubilee Singers",
+        "Paul Robeson",
+        "Marian Anderson",
+        "Odetta",
+        "Mahalia Jackson",
+        "Harry Belafonte"
+      ]
+    },
+    "Work songs": {
+      "a": [
+        "Parchman Farm prisoners",
+        "Lead Belly",
+        "Bama Stewart",
+        "Odetta",
+        "Alan Lomax field recordings",
+        "Texas prison work gangs"
+      ]
+    },
+    "Classic blues": {
+      "a": [
+        "Bessie Smith",
+        "Ma Rainey",
+        "Mamie Smith",
+        "Ida Cox",
+        "Alberta Hunter",
+        "Victoria Spivey"
+      ]
+    },
+    "Jubilee quartet": {
+      "a": [
+        "Golden Gate Quartet",
+        "Norfolk Jubilee Quartet",
+        "Birmingham Jubilee Singers",
+        "Heavenly Gospel Singers",
+        "Dixie Hummingbirds",
+        "Swan Silvertones"
+      ]
+    },
+    "Barrelhouse piano": {
+      "a": [
+        "Pinetop Smith",
+        "Speckled Red",
+        "Roosevelt Sykes",
+        "Little Brother Montgomery",
+        "Cripple Clarence Lofton",
+        "Sunnyland Slim"
+      ]
+    },
+    "Texas blues": {
+      "a": [
+        "Blind Lemon Jefferson",
+        "Lightnin’ Hopkins",
+        "Mance Lipscomb",
+        "Texas Alexander",
+        "Henry Thomas",
+        "Lead Belly"
+      ]
+    },
+    "Piedmont blues": {
+      "a": [
+        "Blind Blake",
+        "Blind Boy Fuller",
+        "Blind Willie McTell",
+        "Sonny Terry & Brownie McGhee",
+        "Reverend Gary Davis",
+        "Elizabeth Cotten"
+      ]
+    },
+    "Jug band": {
+      "a": [
+        "Memphis Jug Band",
+        "Cannon’s Jug Stompers",
+        "Whistler’s Jug Band",
+        "Jim Jackson",
+        "Earl McDonald",
+        "Will Shade"
+      ]
+    },
+    "Holy blues": {
+      "a": [
+        "Blind Willie Johnson",
+        "Reverend Gary Davis",
+        "Washington Phillips",
+        "Arizona Dranes",
+        "Blind Joe Taggart",
+        "Reverend Robert Wilkins"
+      ]
+    },
+    "Delta blues": {
+      "a": [
+        "Robert Johnson",
+        "Charley Patton",
+        "Son House",
+        "Skip James",
+        "Bukka White",
+        "Tommy Johnson"
+      ]
+    },
+    "Hokum": {
+      "a": [
+        "Tampa Red",
+        "Georgia Tom",
+        "Big Bill Broonzy",
+        "Hokum Boys",
+        "Memphis Minnie",
+        "Frankie Jaxon"
+      ]
+    },
+    "Traditional gospel": {
+      "a": [
+        "Mahalia Jackson",
+        "Thomas A. Dorsey",
+        "Clara Ward",
+        "Roberta Martin",
+        "Sallie Martin",
+        "Albertina Walker"
+      ]
+    },
+    "Gospel swing": {
+      "a": [
+        "Sister Rosetta Tharpe",
+        "Marie Knight",
+        "Arizona Dranes",
+        "Ernestine Washington",
+        "Brother Joe May",
+        "Clara Ward"
+      ]
+    },
+    "Hard gospel quartet": {
+      "a": [
+        "The Soul Stirrers",
+        "Swan Silvertones",
+        "The Blind Boys of Alabama",
+        "Five Blind Boys of Mississippi",
+        "The Sensational Nightingales",
+        "The Mighty Clouds of Joy"
+      ]
+    },
+    "West Coast blues": {
+      "a": [
+        "T-Bone Walker",
+        "Charles Brown",
+        "Lowell Fulson",
+        "Pee Wee Crayton",
+        "Percy Mayfield",
+        "Johnny Moore’s Three Blazers"
+      ]
+    },
+    "Jump blues": {
+      "a": [
+        "Louis Jordan",
+        "Wynonie Harris",
+        "Big Joe Turner",
+        "Roy Brown",
+        "Amos Milburn",
+        "Big Jay McNeely"
+      ]
+    },
+    "Chicago blues": {
+      "a": [
+        "Muddy Waters",
+        "Howlin’ Wolf",
+        "Little Walter",
+        "Willie Dixon",
+        "Elmore James",
+        "Jimmy Reed"
+      ]
+    },
+    "Detroit blues": {
+      "a": [
+        "John Lee Hooker",
+        "Eddie Burns",
+        "Baby Boy Warren",
+        "Bobo Jenkins",
+        "Eddie Kirkland",
+        "Washboard Willie"
+      ]
+    },
+    "Modern blues": {
+      "a": [
+        "B.B. King",
+        "Bobby “Blue” Bland",
+        "Junior Parker",
+        "Albert King",
+        "Little Milton",
+        "Johnny Ace"
+      ]
+    },
+    "Zydeco": {
+      "a": [
+        "Clifton Chenier",
+        "Boozoo Chavis",
+        "Buckwheat Zydeco",
+        "Rockin’ Dopsie",
+        "Beau Jocque",
+        "Queen Ida"
+      ]
+    },
+    "Swamp blues": {
+      "a": [
+        "Slim Harpo",
+        "Lightnin’ Slim",
+        "Lazy Lester",
+        "Lonesome Sundown",
+        "Silas Hogan",
+        "Katie Webster"
+      ]
+    },
+    "West Side Chicago blues": {
+      "a": [
+        "Otis Rush",
+        "Magic Sam",
+        "Buddy Guy",
+        "Freddie King",
+        "Jimmy Dawkins",
+        "Luther Allison"
+      ]
+    },
+    "Hill country blues": {
+      "a": [
+        "Mississippi Fred McDowell",
+        "R. L. Burnside",
+        "Junior Kimbrough",
+        "Jessie Mae Hemphill",
+        "Othar Turner",
+        "T-Model Ford"
+      ]
+    },
+    "Folk blues revival": {
+      "a": [
+        "Mississippi John Hurt",
+        "Skip James",
+        "Son House",
+        "Lead Belly",
+        "Big Bill Broonzy",
+        "Sonny Terry & Brownie McGhee"
+      ]
+    },
+    "Freedom songs": {
+      "a": [
+        "The Freedom Singers",
+        "Fannie Lou Hamer",
+        "Mahalia Jackson",
+        "The Staple Singers",
+        "Odetta",
+        "Nina Simone"
+      ]
+    },
+    "Mass choir gospel": {
+      "a": [
+        "Rev. James Cleveland",
+        "The Mighty Clouds of Joy",
+        "Shirley Caesar",
+        "Aretha Franklin",
+        "Mississippi Mass Choir",
+        "Walter Hawkins"
+      ]
+    },
+    "British blues": {
+      "a": [
+        "John Mayall & the Bluesbreakers",
+        "Alexis Korner",
+        "Fleetwood Mac",
+        "Cyril Davies",
+        "Chicken Shack",
+        "Savoy Brown"
+      ]
+    },
+    "Soul blues": {
+      "a": [
+        "Bobby “Blue” Bland",
+        "Little Milton",
+        "Albert King",
+        "Johnnie Taylor",
+        "Etta James",
+        "O. V. Wright"
+      ]
+    },
+    "Contemporary gospel": {
+      "a": [
+        "Edwin Hawkins Singers",
+        "Andraé Crouch",
+        "The Winans",
+        "Walter Hawkins",
+        "Tramaine Hawkins",
+        "Commissioned"
+      ]
+    },
+    "Punk blues": {
+      "a": [
+        "The Gun Club",
+        "Jon Spencer Blues Explosion",
+        "The White Stripes",
+        "Bob Log III",
+        "The Black Keys",
+        "The Kills"
+      ]
+    },
+    "Southern soul blues": {
+      "a": [
+        "Z. Z. Hill",
+        "Denise LaSalle",
+        "Johnnie Taylor",
+        "Bobby Rush",
+        "Latimore",
+        "Marvin Sease"
+      ]
+    },
+    "Texas blues revival": {
+      "a": [
+        "Stevie Ray Vaughan",
+        "The Fabulous Thunderbirds",
+        "Jimmie Vaughan",
+        "Albert Collins",
+        "Johnny Copeland",
+        "Anson Funderburgh"
+      ]
+    },
+    "Urban gospel": {
+      "a": [
+        "Kirk Franklin",
+        "Yolanda Adams",
+        "Mary Mary",
+        "Fred Hammond",
+        "Tye Tribbett",
+        "Israel Houghton"
+      ]
+    },
+    "Sacred steel": {
+      "a": [
+        "Robert Randolph",
+        "The Campbell Brothers",
+        "Aubrey Ghent",
+        "Darick Campbell",
+        "Calvin Cooke",
+        "Glenn Lee"
+      ]
+    },
+    "Contemporary blues": {
+      "a": [
+        "Gary Clark Jr.",
+        "Christone “Kingfish” Ingram",
+        "Fantastic Negrito",
+        "Shemekia Copeland",
+        "Buddy Guy",
+        "Joe Bonamassa"
+      ]
+    }
   }
 }

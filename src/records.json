@@ -9249,5 +9249,727 @@
     "y": 2019
    }
   ]
+ },
+ "blues": {
+  "Sacred Harp": [
+   {
+    "dz": 611746,
+    "a": "Sacred Harp Singers at Liberty Church",
+    "t": "Idumea",
+    "y": 2003
+   },
+   {
+    "dz": 6081145,
+    "a": "Sacred Harp Singers",
+    "t": "Soar Away",
+    "y": 1960
+   },
+   {
+    "dz": 4329221,
+    "a": "Sacred Harp Singers at Stewart’s Chapel",
+    "t": "Harmony",
+    "y": 1970
+   }
+  ],
+  "Spirituals": [
+   {
+    "dz": 11505782,
+    "a": "Fisk Jubilee Singers",
+    "t": "Swing Low, Sweet Chariot",
+    "y": 1909
+   },
+   {
+    "dz": 561780762,
+    "a": "Paul Robeson",
+    "t": "Go Down, Moses",
+    "y": 1958
+   },
+   {
+    "dz": 960176,
+    "a": "Marian Anderson",
+    "t": "Deep River",
+    "y": 1937
+   }
+  ],
+  "Work songs": [
+   {
+    "dz": 4409058,
+    "a": "Lead Belly",
+    "t": "Take This Hammer",
+    "y": 1940
+   },
+   {
+    "dz": 12015043,
+    "a": "Alan Lomax",
+    "t": "Rosie",
+    "y": 1947
+   },
+   {
+    "dz": 349480411,
+    "a": "Odetta",
+    "t": "Water Boy",
+    "y": 1957
+   }
+  ],
+  "Classic blues": [
+   {
+    "dz": 55519861,
+    "a": "Bessie Smith",
+    "t": "St. Louis Blues",
+    "y": 1925
+   },
+   {
+    "dz": 1920367,
+    "a": "Ma Rainey",
+    "t": "See See Rider Blues",
+    "y": 1924
+   },
+   {
+    "dz": 2049564,
+    "a": "Mamie Smith",
+    "t": "Crazy Blues",
+    "y": 1920
+   }
+  ],
+  "Jubilee quartet": [
+   {
+    "dz": 3250962,
+    "a": "Golden Gate Quartet",
+    "t": "Rock My Soul",
+    "y": 1937
+   },
+   {
+    "dz": 15019471,
+    "a": "Golden Gate Quartet",
+    "t": "Swing Down, Chariot",
+    "y": 1941
+   },
+   {
+    "dz": 73060254,
+    "a": "Birmingham Jubilee Singers",
+    "t": "He Took My Sins Away",
+    "y": 1926
+   }
+  ],
+  "Barrelhouse piano": [
+   {
+    "dz": 101104344,
+    "a": "Pinetop Smith",
+    "t": "Pinetop's Boogie Woogie",
+    "y": 1928
+   },
+   {
+    "dz": 1095853842,
+    "a": "Speckled Red",
+    "t": "The Dirty Dozen",
+    "y": 1929
+   },
+   {
+    "dz": 4408798,
+    "a": "Roosevelt Sykes",
+    "t": "44 Blues",
+    "y": 1929
+   }
+  ],
+  "Texas blues": [
+   {
+    "dz": 86037477,
+    "a": "Blind Lemon Jefferson",
+    "t": "Matchbox Blues",
+    "y": 1927
+   },
+   {
+    "dz": 528811951,
+    "a": "Lightnin' Hopkins",
+    "t": "Mojo Hand",
+    "y": 1960
+   },
+   {
+    "dz": 1749523947,
+    "a": "Mance Lipscomb",
+    "t": "Sugar Babe",
+    "y": 1960
+   }
+  ],
+  "Piedmont blues": [
+   {
+    "dz": 79023112,
+    "a": "Blind Blake",
+    "t": "Diddie Wa Diddie",
+    "y": 1929
+   },
+   {
+    "dz": 1711902437,
+    "a": "Blind Boy Fuller",
+    "t": "Step It Up and Go",
+    "y": 1940
+   },
+   {
+    "dz": 629690,
+    "a": "Blind Willie McTell",
+    "t": "Statesboro Blues",
+    "y": 1928
+   }
+  ],
+  "Jug band": [
+   {
+    "dz": 3382360311,
+    "a": "Memphis Jug Band",
+    "t": "Stealin' Stealin'",
+    "y": 1928
+   },
+   {
+    "dz": 2122141027,
+    "a": "Cannon's Jug Stompers",
+    "t": "Walk Right In",
+    "y": 1929
+   },
+   {
+    "dz": 353600611,
+    "a": "Whistler's Jug Band",
+    "t": "Foldin' Bed",
+    "y": 1930
+   }
+  ],
+  "Holy blues": [
+   {
+    "dz": 70579210,
+    "a": "Blind Willie Johnson",
+    "t": "Dark Was the Night, Cold Was the Ground",
+    "y": 1927
+   },
+   {
+    "dz": 4181384,
+    "a": "Reverend Gary Davis",
+    "t": "Samson and Delilah",
+    "y": 1960
+   },
+   {
+    "dz": 831134,
+    "a": "Washington Phillips",
+    "t": "What Are They Doing in Heaven Today",
+    "y": 1929
+   }
+  ],
+  "Delta blues": [
+   {
+    "dz": 851722,
+    "a": "Robert Johnson",
+    "t": "Cross Road Blues",
+    "y": 1936
+   },
+   {
+    "dz": 609876,
+    "a": "Son House",
+    "t": "Death Letter",
+    "y": 1965
+   },
+   {
+    "dz": 131936100,
+    "a": "Charley Patton",
+    "t": "Pony Blues",
+    "y": 1929
+   }
+  ],
+  "Hokum": [
+   {
+    "dz": 144413392,
+    "a": "Tampa Red",
+    "t": "It's Tight Like That",
+    "y": 1928
+   },
+   {
+    "dz": 219464,
+    "a": "Big Bill Broonzy",
+    "t": "Keep Your Hands Off Her",
+    "y": 1935
+   },
+   {
+    "dz": 570415882,
+    "a": "Memphis Minnie",
+    "t": "Bumble Bee",
+    "y": 1930
+   }
+  ],
+  "Traditional gospel": [
+   {
+    "dz": 404700542,
+    "a": "Mahalia Jackson",
+    "t": "Move On Up a Little Higher",
+    "y": 1948
+   },
+   {
+    "dz": 611790,
+    "a": "Mahalia Jackson",
+    "t": "Take My Hand, Precious Lord",
+    "y": 1956
+   },
+   {
+    "dz": 2021324537,
+    "a": "Clara Ward",
+    "t": "Surely God Is Able",
+    "y": 1950
+   }
+  ],
+  "Gospel swing": [
+   {
+    "dz": 4707723,
+    "a": "Sister Rosetta Tharpe",
+    "t": "Strange Things Happening Every Day",
+    "y": 1944
+   },
+   {
+    "dz": 406485812,
+    "a": "Sister Rosetta Tharpe",
+    "t": "This Train",
+    "y": 1939
+   },
+   {
+    "dz": 1696921337,
+    "a": "Sister Rosetta Tharpe",
+    "t": "Up Above My Head",
+    "y": 1947
+   }
+  ],
+  "Hard gospel quartet": [
+   {
+    "dz": 4228868,
+    "a": "The Soul Stirrers",
+    "t": "Touch the Hem of His Garment",
+    "y": 1956
+   },
+   {
+    "dz": 1742531057,
+    "a": "The Swan Silvertones",
+    "t": "Mary Don't You Weep",
+    "y": 1959
+   },
+   {
+    "dz": 2559624712,
+    "a": "The Blind Boys of Alabama",
+    "t": "Amazing Grace",
+    "y": 2001
+   }
+  ],
+  "West Coast blues": [
+   {
+    "dz": 671823,
+    "a": "T-Bone Walker",
+    "t": "Call It Stormy Monday",
+    "y": 1947
+   },
+   {
+    "dz": 11619766,
+    "a": "Charles Brown",
+    "t": "Driftin' Blues",
+    "y": 1945
+   },
+   {
+    "dz": 13225881,
+    "a": "Lowell Fulson",
+    "t": "Reconsider Baby",
+    "y": 1954
+   }
+  ],
+  "Jump blues": [
+   {
+    "dz": 305700,
+    "a": "Louis Jordan",
+    "t": "Caldonia",
+    "y": 1945
+   },
+   {
+    "dz": 2365299,
+    "a": "Wynonie Harris",
+    "t": "Good Rockin' Tonight",
+    "y": 1948
+   },
+   {
+    "dz": 1445947842,
+    "a": "Big Joe Turner",
+    "t": "Shake, Rattle and Roll",
+    "y": 1954
+   }
+  ],
+  "Chicago blues": [
+   {
+    "dz": 6178785,
+    "a": "Muddy Waters",
+    "t": "Hoochie Coochie Man",
+    "y": 1954
+   },
+   {
+    "dz": 2231626,
+    "a": "Howlin' Wolf",
+    "t": "Smokestack Lightnin'",
+    "y": 1956
+   },
+   {
+    "dz": 7886127,
+    "a": "Little Walter",
+    "t": "Juke",
+    "y": 1952
+   }
+  ],
+  "Detroit blues": [
+   {
+    "dz": 15221672,
+    "a": "John Lee Hooker",
+    "t": "Boogie Chillen'",
+    "y": 1948
+   },
+   {
+    "dz": 12291998,
+    "a": "John Lee Hooker",
+    "t": "Boom Boom",
+    "y": 1962
+   },
+   {
+    "dz": 2162126347,
+    "a": "Baby Boy Warren",
+    "t": "Sanafee",
+    "y": 1954
+   }
+  ],
+  "Modern blues": [
+   {
+    "dz": 538698692,
+    "a": "B.B. King",
+    "t": "The Thrill Is Gone",
+    "y": 1969
+   },
+   {
+    "dz": 538699872,
+    "a": "B.B. King",
+    "t": "Three O'Clock Blues",
+    "y": 1951
+   },
+   {
+    "dz": 1790938897,
+    "a": "Bobby \"Blue\" Bland",
+    "t": "Farther Up the Road",
+    "y": 1957
+   }
+  ],
+  "Zydeco": [
+   {
+    "dz": 935824412,
+    "a": "Clifton Chenier",
+    "t": "Bon Ton Roulet",
+    "y": 1967
+   },
+   {
+    "dz": 75631515,
+    "a": "Boozoo Chavis",
+    "t": "Paper in My Shoe",
+    "y": 1954
+   },
+   {
+    "dz": 481114942,
+    "a": "Buckwheat Zydeco",
+    "t": "Hot Tamale Baby",
+    "y": 1987
+   }
+  ],
+  "Swamp blues": [
+   {
+    "dz": 1176970,
+    "a": "Slim Harpo",
+    "t": "I'm a King Bee",
+    "y": 1957
+   },
+   {
+    "dz": 598057512,
+    "a": "Slim Harpo",
+    "t": "Baby Scratch My Back",
+    "y": 1966
+   },
+   {
+    "dz": 69347707,
+    "a": "Lightnin' Slim",
+    "t": "Rooster Blues",
+    "y": 1959
+   }
+  ],
+  "West Side Chicago blues": [
+   {
+    "dz": 3705932,
+    "a": "Otis Rush",
+    "t": "I Can't Quit You Baby",
+    "y": 1956
+   },
+   {
+    "dz": 5635345,
+    "a": "Magic Sam",
+    "t": "All Your Love",
+    "y": 1957
+   },
+   {
+    "dz": 1097681,
+    "a": "Buddy Guy",
+    "t": "First Time I Met the Blues",
+    "y": 1960
+   }
+  ],
+  "Hill country blues": [
+   {
+    "dz": 935832902,
+    "a": "Mississippi Fred McDowell",
+    "t": "You Gotta Move",
+    "y": 1965
+   },
+   {
+    "dz": 6858370,
+    "a": "R. L. Burnside",
+    "t": "Poor Black Mattie",
+    "y": 1991
+   },
+   {
+    "dz": 139941437,
+    "a": "Junior Kimbrough",
+    "t": "All Night Long",
+    "y": 1992
+   }
+  ],
+  "Folk blues revival": [
+   {
+    "dz": 1896664,
+    "a": "Mississippi John Hurt",
+    "t": "Candy Man",
+    "y": 1963
+   },
+   {
+    "dz": 3331939,
+    "a": "Mississippi John Hurt",
+    "t": "Spike Driver Blues",
+    "y": 1963
+   },
+   {
+    "dz": 394727642,
+    "a": "Skip James",
+    "t": "Hard Time Killing Floor Blues",
+    "y": 1964
+   }
+  ],
+  "Freedom songs": [
+   {
+    "dz": 89616239,
+    "a": "The Freedom Singers",
+    "t": "We Shall Not Be Moved",
+    "y": 1963
+   },
+   {
+    "dz": 106080360,
+    "a": "Mahalia Jackson",
+    "t": "We Shall Overcome",
+    "y": 1965
+   },
+   {
+    "dz": 1068630,
+    "a": "The Staple Singers",
+    "t": "Freedom Highway",
+    "y": 1965
+   }
+  ],
+  "Mass choir gospel": [
+   {
+    "dz": 1499318482,
+    "a": "Rev. James Cleveland",
+    "t": "Peace Be Still",
+    "y": 1963
+   },
+   {
+    "dz": 432771192,
+    "a": "Shirley Caesar",
+    "t": "Hold My Mule",
+    "y": 1988
+   },
+   {
+    "dz": 405675362,
+    "a": "Mississippi Mass Choir",
+    "t": "Near the Cross",
+    "y": 1989
+   }
+  ],
+  "British blues": [
+   {
+    "dz": 540810532,
+    "a": "John Mayall & the Bluesbreakers",
+    "t": "Hideaway",
+    "y": 1966
+   },
+   {
+    "dz": 13145929,
+    "a": "Fleetwood Mac",
+    "t": "Need Your Love So Bad",
+    "y": 1968
+   },
+   {
+    "dz": 102866612,
+    "a": "Alexis Korner",
+    "t": "I Got My Mojo Working",
+    "y": 1962
+   }
+  ],
+  "Soul blues": [
+   {
+    "dz": 3984685,
+    "a": "Etta James",
+    "t": "I'd Rather Go Blind",
+    "y": 1967
+   },
+   {
+    "dz": 1272806562,
+    "a": "Little Milton",
+    "t": "We're Gonna Make It",
+    "y": 1965
+   },
+   {
+    "dz": 1095160,
+    "a": "Johnnie Taylor",
+    "t": "Who's Making Love",
+    "y": 1968
+   }
+  ],
+  "Contemporary gospel": [
+   {
+    "dz": 13176492,
+    "a": "Edwin Hawkins Singers",
+    "t": "Oh Happy Day",
+    "y": 1969
+   },
+   {
+    "dz": 64358682,
+    "a": "Andraé Crouch",
+    "t": "Soon and Very Soon",
+    "y": 1976
+   },
+   {
+    "dz": 11535712,
+    "a": "The Winans",
+    "t": "Tomorrow",
+    "y": 1984
+   }
+  ],
+  "Punk blues": [
+   {
+    "dz": 1152365892,
+    "a": "The Gun Club",
+    "t": "Sex Beat",
+    "y": 1981
+   },
+   {
+    "dz": 385191371,
+    "a": "Jon Spencer Blues Explosion",
+    "t": "Bellbottoms",
+    "y": 1994
+   },
+   {
+    "dz": 1153182282,
+    "a": "The White Stripes",
+    "t": "Seven Nation Army",
+    "y": 2003
+   }
+  ],
+  "Southern soul blues": [
+   {
+    "dz": 406516732,
+    "a": "Z. Z. Hill",
+    "t": "Down Home Blues",
+    "y": 1982
+   },
+   {
+    "dz": 2574861,
+    "a": "Bobby Rush",
+    "t": "Chicken Heads",
+    "y": 1971
+   },
+   {
+    "dz": 404963532,
+    "a": "Johnnie Taylor",
+    "t": "Last Two Dollars",
+    "y": 1996
+   }
+  ],
+  "Texas blues revival": [
+   {
+    "dz": 63391409,
+    "a": "Stevie Ray Vaughan",
+    "t": "Pride and Joy",
+    "y": 1983
+   },
+   {
+    "dz": 849569,
+    "a": "The Fabulous Thunderbirds",
+    "t": "Tuff Enuff",
+    "y": 1986
+   },
+   {
+    "dz": 548619382,
+    "a": "Albert Collins",
+    "t": "Frosty",
+    "y": 1962
+   }
+  ],
+  "Urban gospel": [
+   {
+    "dz": 79846334,
+    "a": "Kirk Franklin",
+    "t": "Stomp (Remix)",
+    "y": 1997
+   },
+   {
+    "dz": 626167,
+    "a": "Mary Mary",
+    "t": "Shackles (Praise You)",
+    "y": 2000
+   },
+   {
+    "dz": 719380,
+    "a": "Yolanda Adams",
+    "t": "Open My Heart",
+    "y": 1999
+   }
+  ],
+  "Sacred steel": [
+   {
+    "dz": 3664402,
+    "a": "Robert Randolph & the Family Band",
+    "t": "Ain't Nothing Wrong with That",
+    "y": 2006
+   },
+   {
+    "dz": 935790142,
+    "a": "The Campbell Brothers",
+    "t": "I've Got a Feeling",
+    "y": 2005
+   },
+   {
+    "dz": 935837352,
+    "a": "Aubrey Ghent",
+    "t": "Walk with Me",
+    "y": 1997
+   }
+  ],
+  "Contemporary blues": [
+   {
+    "dz": 61309065,
+    "a": "Gary Clark Jr.",
+    "t": "Bright Lights",
+    "y": 2011
+   },
+   {
+    "dz": 3874197061,
+    "a": "Christone \"Kingfish\" Ingram",
+    "t": "Fresh Out",
+    "y": 2019
+   },
+   {
+    "dz": 3652626562,
+    "a": "Fantastic Negrito",
+    "t": "In the Pines",
+    "y": 2016
+   }
+  ]
  }
 }

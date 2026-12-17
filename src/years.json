@@ -486,6 +486,44 @@
 "Dark pop": 2019,
 "Disco-pop revival": 2020
 },
+"blues": {
+"Sacred Harp": 1844,
+"Spirituals": 1867,
+"Work songs": 1903,
+"Classic blues": 1920,
+"Jubilee quartet": 1925,
+"Barrelhouse piano": 1925,
+"Texas blues": 1926,
+"Piedmont blues": 1927,
+"Jug band": 1927,
+"Holy blues": 1927,
+"Delta blues": 1928,
+"Hokum": 1928,
+"Traditional gospel": 1932,
+"Gospel swing": 1938,
+"Hard gospel quartet": 1945,
+"West Coast blues": 1946,
+"Jump blues": 1945,
+"Chicago blues": 1948,
+"Detroit blues": 1948,
+"Modern blues": 1951,
+"Zydeco": 1955,
+"Swamp blues": 1957,
+"West Side Chicago blues": 1958,
+"Hill country blues": 1959,
+"Folk blues revival": 1963,
+"Freedom songs": 1961,
+"Mass choir gospel": 1963,
+"British blues": 1962,
+"Soul blues": 1965,
+"Contemporary gospel": 1969,
+"Punk blues": 1981,
+"Southern soul blues": 1982,
+"Texas blues revival": 1983,
+"Urban gospel": 1993,
+"Sacred steel": 1996,
+"Contemporary blues": 2010
+},
 "_gold": {
 "rock": [
 [
@@ -702,6 +740,23 @@
 1997,
 2001,
 "Teen pop boom"
+]
+],
+"blues": [
+[
+1926,
+1937,
+"Race records"
+],
+[
+1948,
+1960,
+"Chess Records"
+],
+[
+1945,
+1960,
+"Gospel’s golden age"
 ]
 ]
 }
