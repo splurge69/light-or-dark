@@ -892,28 +892,30 @@ const jp=u=>new Promise((ok,no)=>{{const cb='dz'+Math.random().toString(36).slic
   const end=()=>{{clearTimeout(t);delete window[cb];sc.remove()}},t=setTimeout(()=>{{end();no()}},7000);
   window[cb]=d=>{{end();ok(d)}};sc.onerror=()=>{{end();no()}};sc.src='https://api.deezer.com/'+u+'&output=jsonp&callback='+cb;document.head.append(sc)}});
 let tok=0;
-async function like(v,box){{const my=++tok;
+async function like(v,box,shown,known){{const my=++tok;
   try{{const f=await jp('search/artist?limit=1&q='+encodeURIComponent(v));if(my!==tok)return;const ar=f&&f.data&&f.data[0];if(!ar){{box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove();return}}
     const rel=await jp('artist/'+ar.id+'/related?limit=30');if(my!==tok)return;
-    const sc=new Map();(rel.data||[]).forEach((x,k)=>{{(AM.get(nm(x.name))||[]).forEach(([gi,si])=>{{const key=gi+'|'+si,o=sc.get(key)||{{gi,si,w:0,via:[]}};o.w+=30-k;if(!o.via.includes(x.name))o.via.push(x.name);sc.set(key,o)}})}});
+    const sc=new Map();(rel.data||[]).forEach((x,k)=>{{(AM.get(nm(x.name))||[]).filter(([gi,si])=>!shown.has(gi+'|'+si)).forEach(([gi,si])=>{{const key=gi+'|'+si,o=sc.get(key)||{{gi,si,w:0,via:[]}};o.w+=30-k;if(!o.via.includes(x.name))o.via.push(x.name);sc.set(key,o)}})}});
     const all=[...sc.values()].sort((a,b)=>b.w-a.w),top=all.filter(o=>o.w>=all[0].w*.4).slice(0,6);box.textContent='';
-    if(!top.length){{box.append(el('p','rh',ar.name+' isn’t in a guide yet, and none of the artists Deezer links them with are either.'));return}}
-    const h=el('p','rh');h.append(el('b',null,ar.name),' isn’t in a guide yet. Going by artists Deezer says are similar, they’d sit nearest these styles:');box.append(h);
+    if(!top.length){{if(known)box.remove();else box.append(el('p','rh',ar.name+' isn’t in a guide yet, and none of the artists Deezer links them with are either.'));return}}
+    const h=el('p','rh');if(known)h.append('Artists Deezer says are like ',el('b',null,ar.name),' also turn up in:');else h.append(el('b',null,ar.name),' isn’t in a guide yet. Going by artists Deezer says are similar, they’d sit nearest these styles:');box.append(h);
     const hs=el('div','hits');top.forEach(o=>{{const[g,title,,st]=IX[o.gi];hs.append(tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title))}});box.append(hs)}}
   catch(e){{if(my===tok){{box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}}}}
 function draw(){{tok++;const v=q.value,r=find(v);try{{history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname)}}catch(e){{}}
   if(!r){{res.hidden=true;all.hidden=false;res.textContent='';return}}
   all.hidden=true;res.hidden=false;res.textContent='';
   const nh=r.reduce((n,x)=>n+x.hits.length,0),h=el('p','rh');
-  const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v))));
-  if(!exact&&nm(v).length>=3){{const box=el('div','row sim');box.append(el('p','rh','Looking for artists like “'+v.trim()+'”…'));res.append(box);like(v.trim(),box)}}
+  const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v)))),shown=new Set();
+  r.forEach(x=>{{const gi=IX.findIndex(e=>e[0]===x.g);x.hits.forEach(h=>shown.add(gi+'|'+IX[gi][3].indexOf(h.s)))}});
+  let box=null;if(nm(v).length>=3){{box=el('div','row sim');box.append(el('p','rh','Looking for artists like “'+v.trim()+'”…'));like(v.trim(),box,shown,exact)}}
+  if(box&&!exact)res.append(box);
   if(!r.length){{if(nm(v).length<3)res.append(el('p','none','Nothing matches “'+v.trim()+'”. Try an artist, a band, a style or a country.'));return}}
   h.append(el('b',null,r.length+' guide'+(r.length>1?'s':'')));if(nh)h.append(', '+nh+' style'+(nh>1?'s':'')+' — the dot shows where each one sits, light to dark.');res.append(h);
   for(const x of r){{const row=el('div','row'),card=document.querySelector('#all .card.t-'+x.g);if(card)row.append(card.cloneNode(true));
     const hs=el('div','hits');const shown=x.hits.slice(0,8);
     for(const{{s,who}}of shown)hs.append(tile(x.g,s,who&&who.slice(0,3).join(', ')));
     if(x.hits.length>shown.length)hs.append(el('span','more','+'+(x.hits.length-shown.length)+' more in the guide'));
-    if(x.hits.length)row.append(hs);res.append(row)}}}}
+    if(x.hits.length)row.append(hs);res.append(row)}}if(box&&exact)res.append(box)}}
 let t;q.addEventListener('input',()=>{{clearTimeout(t);t=setTimeout(draw,120)}});
 q.addEventListener('keydown',e=>{{if(e.key==='Escape'){{q.value='';draw()}}}});
 document.addEventListener('keydown',e=>{{if(e.key==='/'&&document.activeElement!==q){{e.preventDefault();q.focus()}}}});
