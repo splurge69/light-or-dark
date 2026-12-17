@@ -6918,5 +6918,407 @@
         "Kalandar"
       ]
     }
+  },
+  "ambient": {
+    "Futurist noise": {
+      "a": [
+        "Luigi Russolo",
+        "Antonio Russolo",
+        "Francesco Balilla Pratella",
+        "Luciano Chessa",
+        "Ugo Piatti",
+        "Joe Colley"
+      ]
+    },
+    "Furniture music": {
+      "a": [
+        "Erik Satie",
+        "Reinbert de Leeuw",
+        "Pascal Rogé",
+        "Aldo Ciccolini",
+        "Jean-Yves Thibaudet",
+        "Alessio Nanni"
+      ]
+    },
+    "Musique concrète": {
+      "a": [
+        "Pierre Schaeffer",
+        "Pierre Henry",
+        "Luc Ferrari",
+        "Bernard Parmegiani",
+        "François Bayle",
+        "Michel Chion"
+      ]
+    },
+    "Elektronische Musik": {
+      "a": [
+        "Karlheinz Stockhausen",
+        "Herbert Eimert",
+        "Gottfried Michael Koenig",
+        "Henri Pousseur",
+        "Bruno Maderna",
+        "Luciano Berio"
+      ]
+    },
+    "Radiophonic": {
+      "a": [
+        "Delia Derbyshire",
+        "Daphne Oram",
+        "BBC Radiophonic Workshop",
+        "White Noise",
+        "Paddy Kingsland",
+        "Desmond Briscoe"
+      ]
+    },
+    "Drone": {
+      "a": [
+        "La Monte Young",
+        "Tony Conrad",
+        "Éliane Radigue",
+        "Phill Niblock",
+        "Charlemagne Palestine",
+        "Catherine Christer Hennix"
+      ]
+    },
+    "Minimalism": {
+      "a": [
+        "Terry Riley",
+        "Steve Reich",
+        "Philip Glass",
+        "Moondog",
+        "Julius Eastman",
+        "John Adams"
+      ]
+    },
+    "Free improvisation": {
+      "a": [
+        "AMM",
+        "Derek Bailey",
+        "Evan Parker",
+        "Keith Rowe",
+        "Spontaneous Music Ensemble",
+        "Eddie Prévost"
+      ]
+    },
+    "Field recording": {
+      "a": [
+        "Chris Watson",
+        "Bernie Krause",
+        "Irv Teibel",
+        "Hildegard Westerkamp",
+        "Francisco López",
+        "Jana Winderen"
+      ]
+    },
+    "Space music": {
+      "a": [
+        "Vangelis",
+        "Steve Roach",
+        "Jean-Michel Jarre",
+        "Kitaro",
+        "Constance Demby",
+        "Iasos"
+      ]
+    },
+    "Spectral music": {
+      "a": [
+        "Gérard Grisey",
+        "Tristan Murail",
+        "Kaija Saariaho",
+        "Horațiu Rădulescu",
+        "Georg Friedrich Haas",
+        "Hugues Dufourt"
+      ]
+    },
+    "Holy minimalism": {
+      "a": [
+        "Arvo Pärt",
+        "Henryk Górecki",
+        "John Tavener",
+        "Giya Kancheli",
+        "Valentin Silvestrov",
+        "Pēteris Vasks"
+      ]
+    },
+    "Industrial": {
+      "a": [
+        "Throbbing Gristle",
+        "Cabaret Voltaire",
+        "SPK",
+        "Einstürzende Neubauten",
+        "Clock DVA",
+        "Test Dept"
+      ]
+    },
+    "Classic ambient": {
+      "a": [
+        "Brian Eno",
+        "Harold Budd",
+        "Laraaji",
+        "Roger Eno",
+        "Daniel Lanois",
+        "Jon Hassell"
+      ]
+    },
+    "Japanoise": {
+      "a": [
+        "Merzbow",
+        "Hijokaidan",
+        "Masonna",
+        "Incapacitants",
+        "Keiji Haino",
+        "Boredoms"
+      ]
+    },
+    "Fourth world": {
+      "a": [
+        "Jon Hassell",
+        "Brian Eno",
+        "David Sylvian",
+        "Holger Czukay",
+        "Jah Wobble",
+        "Michael Brook"
+      ]
+    },
+    "New age": {
+      "a": [
+        "George Winston",
+        "Enya",
+        "Kitaro",
+        "Yanni",
+        "Andreas Vollenweider",
+        "Suzanne Ciani"
+      ]
+    },
+    "Kankyō ongaku": {
+      "a": [
+        "Hiroshi Yoshimura",
+        "Midori Takada",
+        "Satoshi Ashikawa",
+        "Yasuaki Shimizu",
+        "Haruomi Hosono",
+        "Inoyamaland"
+      ]
+    },
+    "Post-industrial": {
+      "a": [
+        "Coil",
+        "Nurse With Wound",
+        "Zoviet France",
+        "Psychic TV",
+        "Chris & Cosey",
+        "Lustmord"
+      ]
+    },
+    "Plunderphonics": {
+      "a": [
+        "John Oswald",
+        "Negativland",
+        "The Avalanches",
+        "People Like Us",
+        "Christian Marclay",
+        "Kid Koala"
+      ]
+    },
+    "Deep listening": {
+      "a": [
+        "Pauline Oliveros",
+        "Stuart Dempster",
+        "Ellen Fullman",
+        "Kali Malone",
+        "Ione",
+        "Panaiotis"
+      ]
+    },
+    "Chill-out": {
+      "a": [
+        "The Orb",
+        "The KLF",
+        "Global Communication",
+        "José Padilla",
+        "Moby",
+        "Air"
+      ]
+    },
+    "Dark ambient": {
+      "a": [
+        "Lustmord",
+        "Raison d’être",
+        "Atrium Carceri",
+        "Inade",
+        "Yen Pox",
+        "Northaunt"
+      ]
+    },
+    "Ambient techno": {
+      "a": [
+        "Aphex Twin",
+        "Biosphere",
+        "Global Communication",
+        "Pete Namlook",
+        "The Black Dog",
+        "Gas"
+      ]
+    },
+    "IDM": {
+      "a": [
+        "Autechre",
+        "Aphex Twin",
+        "Boards of Canada",
+        "Plaid",
+        "µ-Ziq",
+        "B12"
+      ]
+    },
+    "Ambient dub": {
+      "a": [
+        "Bill Laswell",
+        "Higher Intelligence Agency",
+        "Rhythm & Sound",
+        "Pole",
+        "Deepchord",
+        "Scorn"
+      ]
+    },
+    "Glitch": {
+      "a": [
+        "Oval",
+        "Alva Noto",
+        "Ryoji Ikeda",
+        "Fennesz",
+        "Pita",
+        "Markus Popp"
+      ]
+    },
+    "Drone ambient": {
+      "a": [
+        "Stars of the Lid",
+        "Tim Hecker",
+        "Lawrence English",
+        "Celer",
+        "Sarah Davachi",
+        "Kali Malone"
+      ]
+    },
+    "Generative music": {
+      "a": [
+        "Brian Eno",
+        "Laurie Spiegel",
+        "Peter Chilvers",
+        "Jon Hopkins",
+        "Endel",
+        "Bluebrain"
+      ]
+    },
+    "Drill and bass": {
+      "a": [
+        "Squarepusher",
+        "Aphex Twin",
+        "Luke Vibert",
+        "µ-Ziq",
+        "Bogdan Raczynski",
+        "Mike Paradinas"
+      ]
+    },
+    "American noise": {
+      "a": [
+        "Wolf Eyes",
+        "Prurient",
+        "Hair Police",
+        "Black Dice",
+        "Daniel Menche",
+        "Lightning Bolt"
+      ]
+    },
+    "Breakcore": {
+      "a": [
+        "Venetian Snares",
+        "Shitmat",
+        "Bong-Ra",
+        "Kid606",
+        "Igorrr",
+        "Aaron Spectre"
+      ]
+    },
+    "Microsound": {
+      "a": [
+        "Pole",
+        "Vladislav Delay",
+        "Frank Bretschneider",
+        "Kit Clayton",
+        "Thomas Brinkmann",
+        "SND"
+      ]
+    },
+    "Folktronica": {
+      "a": [
+        "Four Tet",
+        "Caribou",
+        "Múm",
+        "Tunng",
+        "The Books",
+        "Bibio"
+      ]
+    },
+    "Tape-loop ambient": {
+      "a": [
+        "William Basinski",
+        "The Caretaker",
+        "Grouper",
+        "Gas",
+        "Philip Jeck",
+        "Leyland Kirby"
+      ]
+    },
+    "Modern classical": {
+      "a": [
+        "Max Richter",
+        "Nils Frahm",
+        "Ólafur Arnalds",
+        "Jóhann Jóhannsson",
+        "Hania Rani",
+        "Dustin O’Halloran"
+      ]
+    },
+    "Hauntology": {
+      "a": [
+        "Boards of Canada",
+        "The Caretaker",
+        "Belbury Poly",
+        "The Focus Group",
+        "Burial",
+        "Pye Corner Audio"
+      ]
+    },
+    "Experimental hip hop": {
+      "a": [
+        "Death Grips",
+        "clipping.",
+        "Dälek",
+        "Shabazz Palaces",
+        "JPEGMAFIA",
+        "Moor Mother"
+      ]
+    },
+    "Lo-fi beats": {
+      "a": [
+        "Nujabes",
+        "J Dilla",
+        "Jinsang",
+        "Idealism",
+        "Tomppabeats",
+        "Kupla"
+      ]
+    },
+    "Ambient revival": {
+      "a": [
+        "Gigi Masin",
+        "Visible Cloaks",
+        "Green-House",
+        "Emily A. Sprague",
+        "Suzanne Kraft",
+        "Ana Roxanne"
+      ]
+    }
   }
 }

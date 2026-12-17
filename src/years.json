@@ -744,6 +744,48 @@
 "Arab indie": 2008,
 "Anatolian revival": 2016
 },
+"ambient": {
+"Futurist noise": 1913,
+"Furniture music": 1917,
+"Musique concrète": 1948,
+"Elektronische Musik": 1953,
+"Radiophonic": 1958,
+"Drone": 1963,
+"Minimalism": 1964,
+"Free improvisation": 1965,
+"Field recording": 1969,
+"Space music": 1975,
+"Spectral music": 1975,
+"Holy minimalism": 1976,
+"Industrial": 1976,
+"Classic ambient": 1978,
+"Japanoise": 1979,
+"Fourth world": 1980,
+"New age": 1981,
+"Kankyō ongaku": 1982,
+"Post-industrial": 1983,
+"Plunderphonics": 1985,
+"Deep listening": 1988,
+"Chill-out": 1990,
+"Dark ambient": 1990,
+"Ambient techno": 1992,
+"IDM": 1992,
+"Ambient dub": 1993,
+"Glitch": 1994,
+"Drone ambient": 1995,
+"Generative music": 1996,
+"Drill and bass": 1996,
+"American noise": 1997,
+"Breakcore": 1998,
+"Microsound": 2000,
+"Folktronica": 2001,
+"Tape-loop ambient": 2002,
+"Modern classical": 2004,
+"Hauntology": 2005,
+"Experimental hip hop": 2011,
+"Lo-fi beats": 2013,
+"Ambient revival": 2013
+},
 "_gold": {
 "rock": [
 [
@@ -1062,6 +1104,23 @@
 2005,
 2024,
 "Rap and the street"
+]
+],
+"ambient": [
+[
+1948,
+1965,
+"The studio becomes an instrument"
+],
+[
+1976,
+1983,
+"Industrial and ambient both begin"
+],
+[
+1990,
+2001,
+"Chill-out rooms and Warp"
 ]
 ]
 }

@@ -22,10 +22,11 @@ PAGES = [
     ('indian', 'Indian and South Asian', 'Indian and South Asian music: dhrupad, qawwali and ghazal, Bollywood from Lata Mangeshkar to Arijit Singh, A. R. Rahman, UK bhangra and Punjabi rap. Real records only.'),
     ('seasia', 'South East Asian', 'South East Asian music: gamelan, pinpeat and kulintang, kroncong, luk thung and mor lam, Cambodian rock, dangdut, Vietnamese bolero, the Manila sound, OPM and P-pop. Real records only.'),
     ('mideast', 'Middle Eastern', 'Middle Eastern music: Sufi ney, Ottoman and Persian classical, Umm Kulthum and Fairuz, Arabesk, Anatolian rock, Googoosh, Amr Diab, Mizrahi, Arabic rap and mahraganat. Real records only.'),
+    ('ambient', 'Ambient and experimental', 'Ambient and experimental music: Satie and Futurist noise, musique concrète, drone and minimalism, Eno, industrial, Japanoise, chill-out, IDM, glitch, hauntology and lo-fi beats. Real records only.'),
     ('metal', 'Metal', 'Metal from Black Sabbath and Iron Maiden to thrash, death metal, Norwegian black metal, funeral doom, nu metal, djent and BABYMETAL. Real records only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast'}
+REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast', 'ambient'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -66,7 +67,7 @@ def label(p, t):
 
 
 # the top bar groups the guides into short menus; the current guide shows beside its group
-GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic']),
+GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'ambient']),
           ('Rock and roots', 'Roots', ['rock', 'metal', 'country', 'blues']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast']),
@@ -647,52 +648,83 @@ def build_page(name, title):
     return read_data(src)
 
 
+TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and all its children',
+       'hiphop': 'Old school to drill', 'soul': 'Doo-wop, Motown, P-Funk and Studio 54',
+       'jazz': 'Ragtime to the London scene', 'reggae': 'Mento and ska to dancehall',
+       'country': 'Old-time string bands to indie folk', 'classical': 'Gregorian chant to minimalism, by year',
+       'electronic': 'Kraftwerk to amapiano and hyperpop', 'latin': 'Son and salsa to corridos tumbados',
+       'pop': 'Tin Pan Alley to K-pop and Billie Eilish', 'blues': 'Spirituals and the Delta to Kirk Franklin',
+       'african': 'Highlife and Afrobeat to Afrobeats', 'indian': 'Dhrupad and qawwali to Punjabi rap',
+       'seasia': 'Gamelan and luk thung to P-pop', 'mideast': 'Sufi ney and Umm Kulthum to mahraganat',
+       'ambient': 'Satie and drone to IDM and lo-fi beats', 'metal': 'Black Sabbath to BABYMETAL'}
+
+
+def mini(fam, rows):
+    """A tiny copy of the guide's chart: every style as a dot, tempo across, light at the top."""
+    xs = [r[1] for r in rows]
+    if len(set(xs)) == 1:  # the classical guide runs by year, not tempo
+        xs = [int(re.search(r'\d{3,4}', str(r[5])).group()) for r in rows]
+    lo, hi = min(xs), max(xs)
+    dots = ''.join('<circle cx="%.1f" cy="%.1f" r="2.6" fill="%s"/>' % (6 + (x - lo) / ((hi - lo) or 1) * 228, 6 + (10 - r[2]) / 10 * 52, fam.get(r[3], '#888')) for x, r in zip(xs, rows))
+    return '<svg class="mini" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><rect class="bg" width="240" height="64" rx="6"/>' + dots + '</svg>'
+
+
 def home(data):
+    info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
+    total = sum(len(r) for _, _, r in info.values())
+    jump = ''.join(f'<a href="#{short.lower()}">{html.escape(short)}</a>' for _, short, _ in GROUPS)
     cards = ''
-    for (name, title, blurb), (fam, rows, x0, span) in zip(PAGES, data):
-        cards += f'''<section class="card t-{name}">
-  <a class="head" href="{name}/"><div><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p><span class="go">{len(rows)} genres · open the chart →</span></div></a>
-</section>'''
+    for label, short, names in GROUPS:
+        tiles = ''
+        for name in names:
+            title, fam, rows = info[name]
+            tiles += (f'<a class="card t-{name}" href="{name}/">{mini(fam, rows)}<h2>{html.escape(title)}</h2>'
+                      f'<p>{html.escape(TAG[name])}</p><span class="go">{len(rows)} styles →</span></a>')
+        plural = 's' if len(names) > 1 else ''
+        cards += (f'<section class="grp" id="{short.lower()}"><h3>{html.escape(label)}<span>{len(names)} guide{plural}</span></h3>'
+                  f'<div class="cards">{tiles}</div></section>\n')
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with a loop to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from, what it led to and a short generated loop.">
+{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with real records to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from and what it led to.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
-:root{{color-scheme:dark}}*{{box-sizing:border-box}}
+:root{{color-scheme:dark}}*{{box-sizing:border-box}}html{{scroll-behavior:smooth}}
 body{{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}}
-main{{max-width:1180px;margin:0 auto;padding:64px 28px 80px}}
+main{{max-width:1180px;margin:0 auto;padding:56px 28px 80px}}
 .kick{{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}}
-
 .brand{{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:12px 0}}.brand .lg{{width:clamp(56px,9vw,96px);height:auto;flex:none}}
-h1{{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(48px,8vw,84px);line-height:.95;text-transform:uppercase}}
-.lede{{margin:0 0 48px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:760px}}
-.cards{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}}
-.card{{border:1px solid #26262B;border-radius:14px;padding:24px;background:#111114}}
-.head{{display:flex;flex-direction:column;gap:20px;color:inherit;text-decoration:none}}
-.head svg{{width:100%;height:auto;display:block}}
-.head:hover h2{{color:#E3FF4A}}
-h2{{margin:0 0 6px;font-family:'Archivo Black',sans-serif;font-size:34px;text-transform:uppercase}}
-.head h2{{height:46px;line-height:46px;white-space:nowrap;margin-bottom:10px}}
-.head p{{margin:0 0 14px;font-size:17px;color:#B9B7AE;line-height:1.45;min-height:2.9em}}
-.go{{font-weight:600;font-size:17px;color:#E3FF4A}}
-details{{margin-top:14px;border-top:1px solid var(--line,#26262B);padding-top:12px}}
-summary{{cursor:pointer;font-size:14px;font-weight:600;color:#B9B7AE;list-style-position:inside}}
-summary:hover{{color:#F2F0EA}}
-.chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}}
-.chip{{font-size:13px;color:#D8D6CE;text-decoration:none;border:1px solid #2E2E33;border-left:4px solid var(--c);border-radius:6px;padding:5px 10px}}
-.chip:hover{{color:#0E0E10;background:var(--c);border-color:var(--c)}}
-{HOME_CSS}.foot{{color:#77756E;font-size:14px;margin-top:40px;line-height:1.5}}
-@media (max-width:980px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-@media (max-width:640px){{.cards{{grid-template-columns:1fr}}}}
+h1{{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(40px,8vw,84px);line-height:.95;text-transform:uppercase}}
+.lede{{margin:0 0 18px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:720px}}
+.jump{{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 16px;background:linear-gradient(#0E0E10 80%,rgba(14,14,16,0))}}
+.jump a{{color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #34343A;border-radius:99px;padding:7px 14px;background:#0E0E10}}
+.jump a:hover{{background:#E3FF4A;border-color:#E3FF4A;color:#0E0E10}}
+.jump .n{{margin-left:auto;color:#77756E;font-size:14px}}
+.grp{{margin-top:26px;scroll-margin-top:70px}}
+h3{{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-family:'Archivo Black',sans-serif;font-size:21px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid #26262B;padding-bottom:10px}}
+h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;color:#77756E;text-transform:none;letter-spacing:0}}
+.cards{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.card{{display:flex;flex-direction:column;border:1px solid #26262B;border-radius:12px;padding:16px 18px 18px;background:#111114;color:inherit;text-decoration:none;transition:transform .15s}}
+.card:hover{{transform:translateY(-3px)}}
+.card .mini{{width:100%;height:64px;display:block;margin-bottom:14px}}
+.cards .card h2{{margin:0 0 6px;font-family:'Archivo Black',sans-serif;font-size:24px;line-height:1.25;text-transform:uppercase;text-wrap:balance}}
+.card p{{margin:0 0 12px;font-size:15px;color:#B9B7AE;line-height:1.4;flex:1}}
+.go{{font-weight:600;font-size:15px;color:#E3FF4A}}
+{HOME_CSS}.cards .t-rock h2{{font-size:28px;padding:0 10px;align-self:flex-start}}.cards .t-rock p{{font-size:16px;color:#2A2724}}
+.cards .t-soul{{margin-top:18px}}.cards .t-hiphop h2{{font-size:30px;margin-bottom:10px}}.cards .t-jazz h2{{font-size:30px}}
+.foot{{color:#77756E;font-size:14px;margin-top:44px;line-height:1.5}}
+@media (max-width:1060px){{.cards .card h2{{font-size:21px}}.cards .t-hiphop h2,.cards .t-jazz h2{{font-size:26px}}}}
+@media (max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+@media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px}}}}
 </style></head>
 <body><main>
 <div class="kick">Field guides to music</div>
 <div class="brand">{MARK}<h1>Light or dark?</h1></div>
-<p class="lede">Every subgenre plotted by how light or dark it feels. Open a chart to hear a short loop for each one, see where it came from and what it led to.</p>
-<div class="cards">{cards}</div>
-<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all the reggae, country, blues, classical, electronic, Latin, African, Middle Eastern, Indian, South East Asian, metal and pop guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="lede">Every subgenre plotted by how light or dark it feels. Open a guide to hear each style, see where it came from and what it led to.</p>
+<nav class="jump" aria-label="Guide groups">{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
+{cards}
+<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all most guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main></body></html>
 '''
 
