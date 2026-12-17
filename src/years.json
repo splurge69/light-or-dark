@@ -1003,6 +1003,47 @@
 "Dark trad": 2014,
 "TikTok shanties": 2021
 },
+"pacific": {
+"Yidaki and song cycles": 1500,
+"Hula kahiko": 1500,
+"Kapa haka": 1500,
+"Taonga pūoro": 1985,
+"Polynesian drum dance": 1881,
+"Island hymns": 1830,
+"Solomon panpipes": 1930,
+"PNG string bands": 1960,
+"Fijian sigidrigi": 1960,
+"Slack key guitar": 1830,
+"Ukulele": 1879,
+"Steel guitar": 1889,
+"Hapa haole": 1912,
+"Hawaiian falsetto": 1930,
+"Exotica": 1957,
+"Hawaiian renaissance": 1971,
+"Jawaiian": 1985,
+"Bush ballads": 1895,
+"Oz beat": 1958,
+"Bush bands": 1971,
+"Pub rock": 1973,
+"Aussie punk": 1976,
+"Post-punk and gothic": 1978,
+"Indigenous rock": 1980,
+"First Nations song": 1990,
+"Oz pop": 1981,
+"Aussie hip hop": 2000,
+"Aussie electronic": 2008,
+"Aussie psych": 2010,
+"Slacker indie": 2013,
+"Aussie drill": 2018,
+"Māori showbands": 1955,
+"Kiwi rock": 1977,
+"Pacific reggae": 1979,
+"Dunedin sound": 1981,
+"Polynesian hip hop": 1988,
+"Roots and dub": 2000,
+"Antipodean drum and bass": 2000,
+"New Zealand pop": 2013
+},
 "_gold": {
 "rock": [
 [
@@ -1403,6 +1444,18 @@
 1994,
 2000,
 "Riverdance and the Celtic Tiger"
+]
+],
+"pacific": [
+[
+1971,
+1981,
+"The Hawaiian renaissance and Countdown"
+],
+[
+1985,
+1995,
+"Treaty, Poi E and Jawaiian"
 ]
 ]
 }

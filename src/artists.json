@@ -9400,5 +9400,397 @@
         "The Wellermen"
       ]
     }
+  },
+  "pacific": {
+    "Yidaki and song cycles": {
+      "a": [
+        "Gurrumul",
+        "Djalu Gurruwiwi",
+        "David Hudson",
+        "William Barton",
+        "Mark Atkins",
+        "Yothu Yindi"
+      ]
+    },
+    "Hula kahiko": {
+      "a": [
+        "Edith Kanakaʻole",
+        "Kaumakaiwa Kanakaʻole",
+        "Keali’i Reichel",
+        "Pualani Kanahele",
+        "Kekuhi Kanahele",
+        "Mark Keali’i Ho’omalu"
+      ]
+    },
+    "Kapa haka": {
+      "a": [
+        "Te Waka Huia",
+        "Ngāti Rangiwewehi",
+        "Whāngārā-mai-Tawhiti",
+        "Hinewehi Mohi",
+        "Te Matarae i Ōrehu",
+        "Mātangi Rangatira"
+      ]
+    },
+    "Taonga pūoro": {
+      "a": [
+        "Hirini Melbourne",
+        "Richard Nunns",
+        "Horomona Horo",
+        "Rob Thorne",
+        "Alistair Fraser",
+        "Ariana Tikao"
+      ]
+    },
+    "Polynesian drum dance": {
+      "a": [
+        "Coco Hotahota",
+        "Te Ava Piti",
+        "Tahiti Nui",
+        "Les Grands Ballets de Tahiti",
+        "Cook Islands National Arts Theatre",
+        "Te Vārua Nui"
+      ]
+    },
+    "Island hymns": {
+      "a": [
+        "Tahiti Choirs",
+        "Rarotongan Choir",
+        "Tongan Methodist choirs",
+        "Samoan church choirs",
+        "Himene Tarava of Rapa",
+        "Te Pou Here Choir"
+      ]
+    },
+    "Solomon panpipes": {
+      "a": [
+        "Narasirato",
+        "ʻAreʻare panpipers",
+        "Bamboo bands of Bougainville",
+        "Solomon Islands bamboo band",
+        "Sanguma",
+        "Kwaio panpipers"
+      ]
+    },
+    "PNG string bands": {
+      "a": [
+        "George Telek",
+        "Paramana Strangers",
+        "Pius Wasi",
+        "Barike",
+        "Sanguma",
+        "Kales Band"
+      ]
+    },
+    "Fijian sigidrigi": {
+      "a": [
+        "Laisa Vulakoro",
+        "Seru Serevi",
+        "Black Rose",
+        "Danny Costello",
+        "Knox",
+        "Sakiusa Bulicokocoko"
+      ]
+    },
+    "Slack key guitar": {
+      "a": [
+        "Gabby Pahinui",
+        "Ledward Kaapana",
+        "Keola Beamer",
+        "Raymond Kane",
+        "Sonny Chillingworth",
+        "Cyril Pahinui"
+      ]
+    },
+    "Ukulele": {
+      "a": [
+        "Israel Kamakawiwoʻole",
+        "Jake Shimabukuro",
+        "Ohta-San",
+        "Taimane",
+        "Eddie Kamae",
+        "Kalei Gamiao"
+      ]
+    },
+    "Steel guitar": {
+      "a": [
+        "Sol Hoʻopiʻi",
+        "Jerry Byrd",
+        "Santo & Johnny",
+        "Alan Akaka",
+        "Barney Isaacs",
+        "Henry Kaleialoha Allen"
+      ]
+    },
+    "Hapa haole": {
+      "a": [
+        "Bing Crosby",
+        "Alfred Apaka",
+        "Harry Owens",
+        "Don Ho",
+        "Hilo Hattie",
+        "Ray Kinney"
+      ]
+    },
+    "Hawaiian falsetto": {
+      "a": [
+        "Genoa Keawe",
+        "Bill Lincoln",
+        "Kahauanu Lake",
+        "Dennis Pavao",
+        "Raiatea Helm",
+        "Darren Benitez"
+      ]
+    },
+    "Exotica": {
+      "a": [
+        "Martin Denny",
+        "Arthur Lyman",
+        "Les Baxter",
+        "Robert Drasnin",
+        "Augie Colón",
+        "Tikiyaki Orchestra"
+      ]
+    },
+    "Hawaiian renaissance": {
+      "a": [
+        "Sunday Manoa",
+        "The Brothers Cazimero",
+        "Olomana",
+        "Cecilio & Kapono",
+        "Makaha Sons",
+        "Hui Ohana"
+      ]
+    },
+    "Jawaiian": {
+      "a": [
+        "Bruddah Waltah",
+        "Kapena",
+        "Hoʻaikane",
+        "Kolohe Kai",
+        "J Boog",
+        "Common Kings"
+      ]
+    },
+    "Bush ballads": {
+      "a": [
+        "Slim Dusty",
+        "Tex Morton",
+        "Chad Morgan",
+        "John Williamson",
+        "Buddy Williams",
+        "Smoky Dawson"
+      ]
+    },
+    "Oz beat": {
+      "a": [
+        "The Easybeats",
+        "Johnny O’Keefe",
+        "The Masters Apprentices",
+        "Normie Rowe",
+        "The Loved Ones",
+        "Billy Thorpe"
+      ]
+    },
+    "Bush bands": {
+      "a": [
+        "The Bushwackers",
+        "Redgum",
+        "Eric Bogle",
+        "Paul Kelly",
+        "John Schumann",
+        "Weddings Parties Anything"
+      ]
+    },
+    "Pub rock": {
+      "a": [
+        "AC/DC",
+        "Cold Chisel",
+        "Rose Tattoo",
+        "Midnight Oil",
+        "The Angels",
+        "Hunters & Collectors"
+      ]
+    },
+    "Aussie punk": {
+      "a": [
+        "The Saints",
+        "Radio Birdman",
+        "Cosmic Psychos",
+        "Hard-Ons",
+        "The Scientists",
+        "Amyl and the Sniffers"
+      ]
+    },
+    "Post-punk and gothic": {
+      "a": [
+        "The Birthday Party",
+        "Nick Cave & the Bad Seeds",
+        "Dead Can Dance",
+        "The Triffids",
+        "Severed Heads",
+        "The Moodists"
+      ]
+    },
+    "Indigenous rock": {
+      "a": [
+        "Yothu Yindi",
+        "Warumpi Band",
+        "Coloured Stone",
+        "No Fixed Address",
+        "Christine Anu",
+        "Baker Boy"
+      ]
+    },
+    "First Nations song": {
+      "a": [
+        "Archie Roach",
+        "Kev Carmody",
+        "Ruby Hunter",
+        "Thelma Plum",
+        "Emma Donovan",
+        "Gurrumul"
+      ]
+    },
+    "Oz pop": {
+      "a": [
+        "Men at Work",
+        "INXS",
+        "Kylie Minogue",
+        "Savage Garden",
+        "Crowded House",
+        "Icehouse"
+      ]
+    },
+    "Aussie hip hop": {
+      "a": [
+        "Hilltop Hoods",
+        "Bliss n Eso",
+        "Thundamentals",
+        "Briggs",
+        "Hermitude",
+        "Seth Sentry"
+      ]
+    },
+    "Aussie electronic": {
+      "a": [
+        "Flume",
+        "Cut Copy",
+        "Rüfüs Du Sol",
+        "The Presets",
+        "Hayden James",
+        "What So Not"
+      ]
+    },
+    "Aussie psych": {
+      "a": [
+        "Tame Impala",
+        "King Gizzard & the Lizard Wizard",
+        "Pond",
+        "The Murlocs",
+        "Psychedelic Porn Crumpets",
+        "Babe Rainbow"
+      ]
+    },
+    "Slacker indie": {
+      "a": [
+        "Courtney Barnett",
+        "Rolling Blackouts Coastal Fever",
+        "Spacey Jane",
+        "The Goon Sax",
+        "Dick Diver",
+        "Jen Cloher"
+      ]
+    },
+    "Aussie drill": {
+      "a": [
+        "OneFour",
+        "Hooligan Hefs",
+        "ChillinIT",
+        "Lil Ezy",
+        "Day1",
+        "Kid Laroi"
+      ]
+    },
+    "Māori showbands": {
+      "a": [
+        "Howard Morrison Quartet",
+        "Prince Tui Teka",
+        "Patea Maori Club",
+        "Maori Volcanics",
+        "The Quin Tikis",
+        "Dalvanius Prime"
+      ]
+    },
+    "Kiwi rock": {
+      "a": [
+        "Split Enz",
+        "Th’ Dudes",
+        "DD Smash",
+        "Mi-Sex",
+        "Dragon",
+        "Hello Sailor"
+      ]
+    },
+    "Pacific reggae": {
+      "a": [
+        "Herbs",
+        "Katchafire",
+        "House of Shem",
+        "Sons of Zion",
+        "Kora",
+        "Tomorrow People"
+      ]
+    },
+    "Dunedin sound": {
+      "a": [
+        "The Chills",
+        "The Clean",
+        "The Verlaines",
+        "The Bats",
+        "Straitjacket Fits",
+        "Sneaky Feelings"
+      ]
+    },
+    "Polynesian hip hop": {
+      "a": [
+        "Scribe",
+        "Che Fu",
+        "Nesian Mystik",
+        "Upper Hutt Posse",
+        "Savage",
+        "Ladi6"
+      ]
+    },
+    "Roots and dub": {
+      "a": [
+        "Fat Freddy’s Drop",
+        "Trinity Roots",
+        "The Black Seeds",
+        "Salmonella Dub",
+        "Kora",
+        "Shapeshifter"
+      ]
+    },
+    "Antipodean drum and bass": {
+      "a": [
+        "Pendulum",
+        "Concord Dawn",
+        "Shapeshifter",
+        "State of Mind",
+        "The Upbeats",
+        "Bulletproof"
+      ]
+    },
+    "New Zealand pop": {
+      "a": [
+        "Lorde",
+        "Kimbra",
+        "Benee",
+        "Six60",
+        "Broods",
+        "Marlon Williams"
+      ]
+    }
   }
 }

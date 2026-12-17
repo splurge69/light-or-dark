@@ -19133,5 +19133,787 @@
     "y": 2021
    }
   ]
+ },
+ "pacific": {
+  "Yidaki and song cycles": [
+   {
+    "dz": 1125789752,
+    "a": "Gurrumul",
+    "t": "Wiyathul",
+    "y": 2008
+   },
+   {
+    "dz": 1125789772,
+    "a": "Gurrumul",
+    "t": "Bapa",
+    "y": 2008
+   },
+   {
+    "dz": 63755265,
+    "a": "David Hudson",
+    "t": "Rainforest Wonder",
+    "y": 2006
+   }
+  ],
+  "Hula kahiko": [
+   {
+    "dz": 9217446,
+    "a": "Keali'i Reichel",
+    "t": "Kawaipunahele",
+    "y": 1994
+   },
+   {
+    "dz": 2579478,
+    "a": "Aunty Edith Kanaka'ole",
+    "t": "Ka Uluwehi O Ke Kai",
+    "y": 2008
+   },
+   {
+    "dz": 2582282,
+    "a": "Maiki Aiu Lake, The Kahauanu Lake Trio and Singers",
+    "t": "Ho'opuka I Kai Ka La I Unulau",
+    "y": 2008
+   }
+  ],
+  "Kapa haka": [
+   {
+    "dz": 3050203811,
+    "a": "Te Matatini",
+    "t": "Te Waka Huia ō Te Waihīrere",
+    "y": 2022
+   },
+   {
+    "dz": 3052588961,
+    "a": "Te Matatini",
+    "t": "Wahine Pūrotu",
+    "y": 2022
+   },
+   {
+    "dz": 3050186571,
+    "a": "Te Matatini",
+    "t": "Kia Kotahi ai Te Ao",
+    "y": 2022
+   }
+  ],
+  "Taonga pūoro": [
+   {
+    "dz": 3523741861,
+    "a": "Rob Thorne",
+    "t": "Whāia te Māramatanga",
+    "y": 2013
+   },
+   {
+    "dz": 3056551801,
+    "a": "Hirini Melbourne",
+    "t": "Toiapiapi",
+    "y": 1994
+   },
+   {
+    "dz": 3052416311,
+    "a": "Richard Nunns",
+    "t": "Koauau",
+    "y": 2002
+   }
+  ],
+  "Polynesian drum dance": [
+   {
+    "dz": 3051124351,
+    "a": "Tahiti Nui",
+    "t": "Ote'a",
+    "y": 2000
+   },
+   {
+    "dz": 12484180,
+    "a": "Cook Islands National Arts Theatre",
+    "t": "Ura Pa'u",
+    "y": 2000
+   },
+   {
+    "dz": 3418014321,
+    "a": "Chanteurs de Tahiti",
+    "t": "Toere",
+    "y": 1985
+   }
+  ],
+  "Island hymns": [
+   {
+    "dz": 4957524,
+    "a": "Himene Tarava",
+    "t": "E Arii Tuiroo O Nimeroka",
+    "y": 2009
+   },
+   {
+    "dz": 802165212,
+    "a": "The Tongan Jubilee Choir",
+    "t": "Himi 535 Ko E Ofa Hulu",
+    "y": 2019
+   },
+   {
+    "dz": 3052381011,
+    "a": "Te'ekiu Village Choir",
+    "t": "Mate 'Ofa 'Ia Pilimilose",
+    "y": 1963
+   }
+  ],
+  "Solomon panpipes": [
+   {
+    "dz": 679974232,
+    "a": "Narasirato",
+    "t": "Warato'o",
+    "y": 2009
+   },
+   {
+    "dz": 812299002,
+    "a": "Narasirato",
+    "t": "Anate'e (Mullet Fish Dance)",
+    "y": 2011
+   },
+   {
+    "dz": 92487528,
+    "a": "‘Au ‘ero panpipe ensemble, Fulunu, Malaita",
+    "t": "Susulae",
+    "y": 1973
+   }
+  ],
+  "PNG string bands": [
+   {
+    "dz": 3359351341,
+    "a": "George Telek",
+    "t": "Abebe",
+    "y": 1997
+   },
+   {
+    "dz": 515968012,
+    "a": "Paramana Strangers",
+    "t": "Amonagi Wai",
+    "y": 2018
+   },
+   {
+    "dz": 12009137,
+    "a": "Papua New Guinea Stringbands With Bob Brozman",
+    "t": "Alir Pukai",
+    "y": 2005
+   }
+  ],
+  "Fijian sigidrigi": [
+   {
+    "dz": 3056932861,
+    "a": "Laisa Vulakoro",
+    "t": "Isa Lei",
+    "y": 1990
+   },
+   {
+    "dz": 3052503621,
+    "a": "Seru Serevi",
+    "t": "Sherry",
+    "y": 2014
+   },
+   {
+    "dz": 3056932771,
+    "a": "Laisa Vulakoro",
+    "t": "E Dua Na Siga",
+    "y": 2014
+   }
+  ],
+  "Slack key guitar": [
+   {
+    "dz": 14489381,
+    "a": "Gabby Pahinui",
+    "t": "Hi'ilawe",
+    "y": 1972
+   },
+   {
+    "dz": 2582104692,
+    "a": "Ledward Kaapana",
+    "t": "Radio Hula",
+    "y": 1994
+   },
+   {
+    "dz": 2581069232,
+    "a": "Keola Beamer",
+    "t": "Honolulu City Lights",
+    "y": 1978
+   }
+  ],
+  "Ukulele": [
+   {
+    "dz": 1424186252,
+    "a": "Jake Shimabukuro",
+    "t": "While My Guitar Gently Weeps",
+    "y": 2006
+   },
+   {
+    "dz": 15819196,
+    "a": "Jake Shimabukuro",
+    "t": "Dragon",
+    "y": 2005
+   },
+   {
+    "dz": 418130622,
+    "a": "Israel Kamakawiwo'ole",
+    "t": "Over the Rainbow",
+    "y": 2017
+   }
+  ],
+  "Steel guitar": [
+   {
+    "dz": 514107742,
+    "a": "Santo & Johnny",
+    "t": "Sleep Walk",
+    "y": 1959
+   },
+   {
+    "dz": 114168336,
+    "a": "Sol Hoʻopiʻi",
+    "t": "Hula Blues",
+    "y": 1933
+   },
+   {
+    "dz": 514107692,
+    "a": "Santo & Johnny",
+    "t": "Caravan",
+    "y": 1959
+   }
+  ],
+  "Hapa haole": [
+   {
+    "dz": 1761199687,
+    "a": "Bing Crosby",
+    "t": "Sweet Leilani",
+    "y": 1937
+   },
+   {
+    "dz": 84260279,
+    "a": "Alfred Apaka",
+    "t": "Beyond the Reef",
+    "y": 1950
+   },
+   {
+    "dz": 676770,
+    "a": "Don Ho",
+    "t": "Tiny Bubbles",
+    "y": 1966
+   }
+  ],
+  "Hawaiian falsetto": [
+   {
+    "dz": 2580613,
+    "a": "Genoa Keawe",
+    "t": "Alika",
+    "y": 1966
+   },
+   {
+    "dz": 2588920,
+    "a": "Genoa Keawe",
+    "t": "Hula 'O Makee",
+    "y": 1966
+   },
+   {
+    "dz": 850828042,
+    "a": "Dennis Pavao",
+    "t": "Hanalei Moon",
+    "y": 2004
+   }
+  ],
+  "Exotica": [
+   {
+    "dz": 757398662,
+    "a": "Martin Denny",
+    "t": "Quiet Village",
+    "y": 1959
+   },
+   {
+    "dz": 4485523762,
+    "a": "Arthur Lyman",
+    "t": "Taboo",
+    "y": 1958
+   },
+   {
+    "dz": 6229075,
+    "a": "Les Baxter",
+    "t": "Quiet Village",
+    "y": 1951
+   }
+  ],
+  "Hawaiian renaissance": [
+   {
+    "dz": 1070307,
+    "a": "Cecilio & Kapono",
+    "t": "Night Music",
+    "y": 1977
+   },
+   {
+    "dz": 4375042361,
+    "a": "Olomana",
+    "t": "Ku'u Home O Kahalu'u",
+    "y": 1976
+   },
+   {
+    "dz": 2582149,
+    "a": "Sunday Manoa",
+    "t": "Kawika",
+    "y": 1969
+   }
+  ],
+  "Jawaiian": [
+   {
+    "dz": 139815139,
+    "a": "Common Kings",
+    "t": "Wade in Your Water",
+    "y": 2017
+   },
+   {
+    "dz": 12534759,
+    "a": "J Boog",
+    "t": "Let's Do It Again",
+    "y": 2011
+   },
+   {
+    "dz": 9169359,
+    "a": "Kolohe Kai",
+    "t": "Ehu Girl",
+    "y": 2011
+   }
+  ],
+  "Bush ballads": [
+   {
+    "dz": 5785500,
+    "a": "Slim Dusty",
+    "t": "A Pub with No Beer",
+    "y": 1957
+   },
+   {
+    "dz": 3268646,
+    "a": "Slim Dusty",
+    "t": "Duncan",
+    "y": 1980
+   },
+   {
+    "dz": 14246789,
+    "a": "Chad Morgan",
+    "t": "The Sheik of Scrubby Creek",
+    "y": 1952
+   }
+  ],
+  "Oz beat": [
+   {
+    "dz": 3761241412,
+    "a": "The Easybeats",
+    "t": "Friday on My Mind",
+    "y": 1966
+   },
+   {
+    "dz": 740899,
+    "a": "Johnny O'Keefe",
+    "t": "Wild One",
+    "y": 1958
+   },
+   {
+    "dz": 5194255,
+    "a": "The Masters Apprentices",
+    "t": "Turn Up Your Radio",
+    "y": 1970
+   }
+  ],
+  "Bush bands": [
+   {
+    "dz": 12000833,
+    "a": "Redgum",
+    "t": "I Was Only 19",
+    "y": 1983
+   },
+   {
+    "dz": 774795502,
+    "a": "Eric Bogle",
+    "t": "And the Band Played Waltzing Matilda",
+    "y": 1976
+   },
+   {
+    "dz": 3655972542,
+    "a": "Paul Kelly",
+    "t": "From Little Things Big Things Grow",
+    "y": 1991
+   }
+  ],
+  "Pub rock": [
+   {
+    "dz": 92719998,
+    "a": "AC/DC",
+    "t": "It's a Long Way to the Top",
+    "y": 1975
+   },
+   {
+    "dz": 71688634,
+    "a": "Cold Chisel",
+    "t": "Khe Sanh",
+    "y": 1978
+   },
+   {
+    "dz": 3783355112,
+    "a": "Rose Tattoo",
+    "t": "Bad Boy for Love",
+    "y": 1977
+   }
+  ],
+  "Aussie punk": [
+   {
+    "dz": 3218122841,
+    "a": "The Saints",
+    "t": "(I'm) Stranded",
+    "y": 1976
+   },
+   {
+    "dz": 1137198932,
+    "a": "Radio Birdman",
+    "t": "New Race",
+    "y": 1978
+   },
+   {
+    "dz": 1469260022,
+    "a": "Amyl and the Sniffers",
+    "t": "Hertz",
+    "y": 2021
+   }
+  ],
+  "Post-punk and gothic": [
+   {
+    "dz": 620500132,
+    "a": "The Birthday Party",
+    "t": "Release the Bats",
+    "y": 1981
+   },
+   {
+    "dz": 3782900242,
+    "a": "Nick Cave & the Bad Seeds",
+    "t": "Red Right Hand",
+    "y": 1994
+   },
+   {
+    "dz": 940430,
+    "a": "Dead Can Dance",
+    "t": "The Host of Seraphim",
+    "y": 1988
+   }
+  ],
+  "Indigenous rock": [
+   {
+    "dz": 1880036977,
+    "a": "Yothu Yindi",
+    "t": "Treaty",
+    "y": 1991
+   },
+   {
+    "dz": 14672069,
+    "a": "Warumpi Band",
+    "t": "My Island Home",
+    "y": 1987
+   },
+   {
+    "dz": 412898072,
+    "a": "Baker Boy",
+    "t": "Marryuna",
+    "y": 2017
+   }
+  ],
+  "First Nations song": [
+   {
+    "dz": 3927089,
+    "a": "Archie Roach",
+    "t": "Took the Children Away",
+    "y": 1990
+   },
+   {
+    "dz": 1865563167,
+    "a": "Kev Carmody",
+    "t": "Thou Shalt Not Steal",
+    "y": 1990
+   },
+   {
+    "dz": 669528512,
+    "a": "Thelma Plum",
+    "t": "Better in Blak",
+    "y": 2019
+   }
+  ],
+  "Oz pop": [
+   {
+    "dz": 1030221,
+    "a": "Men at Work",
+    "t": "Down Under",
+    "y": 1981
+   },
+   {
+    "dz": 11282931,
+    "a": "INXS",
+    "t": "Need You Tonight",
+    "y": 1987
+   },
+   {
+    "dz": 3098100,
+    "a": "Kylie Minogue",
+    "t": "Can't Get You Out of My Head",
+    "y": 2001
+   }
+  ],
+  "Aussie hip hop": [
+   {
+    "dz": 117729330,
+    "a": "Hilltop Hoods",
+    "t": "The Nosebleed Section",
+    "y": 2003
+   },
+   {
+    "dz": 1766549187,
+    "a": "Bliss n Eso",
+    "t": "Down by the River",
+    "y": 2013
+   },
+   {
+    "dz": 141824525,
+    "a": "Thundamentals",
+    "t": "Sally",
+    "y": 2014
+   }
+  ],
+  "Aussie electronic": [
+   {
+    "dz": 117176358,
+    "a": "Flume",
+    "t": "Never Be Like You",
+    "y": 2016
+   },
+   {
+    "dz": 113475002,
+    "a": "Rüfüs Du Sol",
+    "t": "Innerbloom",
+    "y": 2015
+   },
+   {
+    "dz": 8238361,
+    "a": "Cut Copy",
+    "t": "Lights & Music",
+    "y": 2008
+   }
+  ],
+  "Aussie psych": [
+   {
+    "dz": 103052662,
+    "a": "Tame Impala",
+    "t": "The Less I Know the Better",
+    "y": 2015
+   },
+   {
+    "dz": 142699184,
+    "a": "King Gizzard & the Lizard Wizard",
+    "t": "Rattlesnake",
+    "y": 2017
+   },
+   {
+    "dz": 4220074212,
+    "a": "Pond",
+    "t": "Sitting Up on Our Crane",
+    "y": 2012
+   }
+  ],
+  "Slacker indie": [
+   {
+    "dz": 2061571307,
+    "a": "Courtney Barnett",
+    "t": "Avant Gardener",
+    "y": 2013
+   },
+   {
+    "dz": 1137083322,
+    "a": "Rolling Blackouts Coastal Fever",
+    "t": "Talking Straight",
+    "y": 2018
+   },
+   {
+    "dz": 1913726717,
+    "a": "Spacey Jane",
+    "t": "Booster Seat",
+    "y": 2020
+   }
+  ],
+  "Aussie drill": [
+   {
+    "dz": 2565740722,
+    "a": "OneFour",
+    "t": "Spot the Difference",
+    "y": 2019
+   },
+   {
+    "dz": 1143791472,
+    "a": "Hooligan Hefs",
+    "t": "Send It",
+    "y": 2020
+   },
+   {
+    "dz": 2565740772,
+    "a": "OneFour",
+    "t": "The Message",
+    "y": 2019
+   }
+  ],
+  "Māori showbands": [
+   {
+    "dz": 3053045291,
+    "a": "Howard Morrison Quartet",
+    "t": "My Old Man's an All Black",
+    "y": 1960
+   },
+   {
+    "dz": 62269858,
+    "a": "Prince Tui Teka",
+    "t": "E Ipo",
+    "y": 1982
+   },
+   {
+    "dz": 3052954471,
+    "a": "Patea Maori Club",
+    "t": "Poi E",
+    "y": 1984
+   }
+  ],
+  "Kiwi rock": [
+   {
+    "dz": 850740592,
+    "a": "Split Enz",
+    "t": "I Got You",
+    "y": 1980
+   },
+   {
+    "dz": 3049516851,
+    "a": "Th' Dudes",
+    "t": "Bliss",
+    "y": 1979
+   },
+   {
+    "dz": 71149615,
+    "a": "Mi-Sex",
+    "t": "Computer Games",
+    "y": 1979
+   }
+  ],
+  "Pacific reggae": [
+   {
+    "dz": 59526221,
+    "a": "Herbs",
+    "t": "French Letter",
+    "y": 1982
+   },
+   {
+    "dz": 2466369545,
+    "a": "Katchafire",
+    "t": "Collie Herb Man",
+    "y": 2002
+   },
+   {
+    "dz": 3326487981,
+    "a": "Kora",
+    "t": "Politician",
+    "y": 2007
+   }
+  ],
+  "Dunedin sound": [
+   {
+    "dz": 2294522465,
+    "a": "The Chills",
+    "t": "Pink Frost",
+    "y": 1984
+   },
+   {
+    "dz": 3550555291,
+    "a": "The Clean",
+    "t": "Tally Ho!",
+    "y": 1981
+   },
+   {
+    "dz": 72704436,
+    "a": "The Verlaines",
+    "t": "Death and the Maiden",
+    "y": 1983
+   }
+  ],
+  "Polynesian hip hop": [
+   {
+    "dz": 98999300,
+    "a": "Scribe",
+    "t": "Not Many",
+    "y": 2003
+   },
+   {
+    "dz": 13211038,
+    "a": "Che Fu",
+    "t": "Misty Frequencies",
+    "y": 2001
+   },
+   {
+    "dz": 4240571,
+    "a": "Nesian Mystik",
+    "t": "For the People",
+    "y": 2002
+   }
+  ],
+  "Roots and dub": [
+   {
+    "dz": 68240271,
+    "a": "Fat Freddy's Drop",
+    "t": "Wandering Eye",
+    "y": 2005
+   },
+   {
+    "dz": 3062625471,
+    "a": "Trinity Roots",
+    "t": "Home, Land and Sea",
+    "y": 2001
+   },
+   {
+    "dz": 3133656391,
+    "a": "The Black Seeds",
+    "t": "So True",
+    "y": 2004
+   }
+  ],
+  "Antipodean drum and bass": [
+   {
+    "dz": 81251344,
+    "a": "Pendulum",
+    "t": "Tarantula",
+    "y": 2005
+   },
+   {
+    "dz": 6113105,
+    "a": "Pendulum",
+    "t": "Watercolour",
+    "y": 2010
+   },
+   {
+    "dz": 3050475961,
+    "a": "Concord Dawn",
+    "t": "Morning Light",
+    "y": 2003
+   }
+  ],
+  "New Zealand pop": [
+   {
+    "dz": 70403437,
+    "a": "Lorde",
+    "t": "Royals",
+    "y": 2013
+   },
+   {
+    "dz": 28123521,
+    "a": "Kimbra",
+    "t": "Settle Down",
+    "y": 2010
+   },
+   {
+    "dz": 802283032,
+    "a": "Benee",
+    "t": "Supalonely",
+    "y": 2019
+   }
+  ]
  }
 }
