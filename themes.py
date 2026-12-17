@@ -509,6 +509,42 @@ h1{margin:8px 0 14px;font-size:74px;line-height:.98;color:#F3E6C8;text-shadow:3p
 #panel.tag #pb>:first-child{font-size:18px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    'african': dict(
+        font='https://fonts.googleapis.com/css2?family=Righteous&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#1A0F08', '#151518': '#22150C', '#2E2E33': '#3E2C1D', '#232327': '#2E1F13', '#9A988F': '#B9A890',
+              '#E3FF4A': '#F5B83D'},
+        css="""
+html,body{background:radial-gradient(ellipse at 50% -20%,rgba(245,184,61,.15),transparent 55%),#1A0F08 fixed}
+h1,#site .home{font-family:'Righteous',sans-serif;font-weight:400;letter-spacing:.01em}
+h1{margin:8px 0 14px;font-size:74px;line-height:.98;color:#F7ECD8;text-shadow:3px 3px 0 #C8372D}
+.kick{display:table;color:#1A0F08;background:#F5B83D;padding:5px 11px;letter-spacing:.16em;font-weight:700}
+.legend{font-size:13px;font-weight:600}
+#site{background:rgba(26,15,8,.96);border-bottom:6px solid transparent;border-image:repeating-linear-gradient(90deg,#F5B83D 0 18px,#C8372D 18px 36px,#1F7A6B 36px 54px,#F7ECD8 54px 60px) 6}
+#site .home{font-size:18px;color:#F7ECD8;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #F5B83D}
+#panel{border:2px solid #F5B83D;border-radius:4px;background:#F7ECD8;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:6px 6px 0 #C8372D}
+#panel .ph{background:#1A0F08;padding:9px 12px 9px 16px;margin:0;border-bottom:5px solid transparent;border-image:repeating-linear-gradient(90deg,#F5B83D 0 12px,#C8372D 12px 24px,#1F7A6B 24px 36px) 5}
+#panel #pk{color:#F5B83D!important;font-weight:700!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#2B2118!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Righteous',sans-serif!important;font-weight:400;font-size:30px!important;line-height:1.05!important;color:#C8372D!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#F7ECD8!important;background:#1F7A6B;font-weight:700;font-size:12px!important;padding:3px 9px;margin:0 0 6px!important}
+#pb>div{color:#2B2118!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid #DCC8A6;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#C8372D!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#1A0F08;text-decoration-color:#F5B83D;text-underline-offset:3px}
+#panel a.ar:hover{color:#C8372D}
+#panel a.sp{border-radius:2px;background:#1A0F08;color:#F7ECD8;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#C8372D}
+#panel .pin{color:#7D6E58!important;font-size:12px!important}
+#panel .rec .rp{background:#F5B83D;color:#1A0F08}
+#panel .rec .rn{color:#6A5C48}
+#panel .rec.box{border-top-color:#DCC8A6}
+#panel.tag{padding:0;box-shadow:4px 4px 0 #C8372D}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:4px solid #1F7A6B}
+#panel.tag #pb>:first-child{font-size:18px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -524,7 +560,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -567,4 +603,7 @@ HOME_CSS = """
 .t-blues{--bg:#0D1424;--plot:#121A2D;--line:#2A3550;--axis:#2A3550;--acc:#E9B44C;border:2px solid #E9B44C;border-radius:4px}
 .t-blues h2{font-family:'Rye',serif;font-weight:400;font-size:32px;color:#F3E6C8;text-shadow:2px 2px 0 #8C2F1E}
 .t-blues .go{font-family:'Rye',serif;font-size:15px;color:#E9B44C}
+.t-african{--bg:#1A0F08;--plot:#22150C;--line:#3E2C1D;--axis:#3E2C1D;--acc:#F5B83D;border:2px solid #F5B83D;border-radius:4px}
+.t-african h2{font-family:'Righteous',sans-serif;font-weight:400;font-size:32px;color:#F7ECD8;text-shadow:2px 2px 0 #C8372D}
+.t-african .go{font-family:'Righteous',sans-serif;font-size:15px;color:#F5B83D}
 """

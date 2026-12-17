@@ -524,6 +524,49 @@
 "Sacred steel": 1996,
 "Contemporary blues": 2010
 },
+"african": {
+"Palm-wine music": 1925,
+"Taarab": 1928,
+"Tarab": 1926,
+"Morna": 1930,
+"Jùjú": 1932,
+"Isicathamiya": 1939,
+"Congolese rumba": 1948,
+"Apala": 1948,
+"Semba": 1950,
+"Highlife": 1952,
+"Kwela": 1954,
+"Marrabenta": 1955,
+"Griot song": 1960,
+"Benga": 1965,
+"Mbaqanga": 1964,
+"Mande dance bands": 1966,
+"Gnawa": 1968,
+"Ethiopian golden age": 1969,
+"Fuji": 1968,
+"Afrobeat": 1970,
+"Bikutsi": 1970,
+"Afro-funk": 1972,
+"Makossa": 1972,
+"Songhai blues": 1976,
+"Mbalax": 1977,
+"Chimurenga": 1977,
+"Raï": 1979,
+"Soukous": 1980,
+"Township bubblegum": 1983,
+"Kizomba": 1984,
+"Desert blues": 1985,
+"Wassoulou": 1989,
+"Kwaito": 1994,
+"Hiplife": 1994,
+"Bongo Flava": 1995,
+"Kuduro": 1996,
+"Ndombolo": 1997,
+"Coupé-décalé": 2002,
+"Mahraganat": 2007,
+"Afrobeats": 2009,
+"Alté": 2016
+},
 "_gold": {
 "rock": [
 [
@@ -757,6 +800,23 @@
 1945,
 1960,
 "Gospel’s golden age"
+]
+],
+"african": [
+[
+1957,
+1975,
+"Independence decades"
+],
+[
+1970,
+1977,
+"Fela’s Afrika Shrine"
+],
+[
+2009,
+2024,
+"Afrobeats goes global"
 ]
 ]
 }
