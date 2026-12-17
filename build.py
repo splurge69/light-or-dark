@@ -24,13 +24,14 @@ PAGES = [
     ('mideast', 'Middle Eastern', 'Middle Eastern music: Sufi ney, Ottoman and Persian classical, Umm Kulthum and Fairuz, Arabesk, Anatolian rock, Googoosh, Amr Diab, Mizrahi, Arabic rap and mahraganat. Real records only.'),
     ('japan', 'Japanese music', 'Japanese music: gagaku and shakuhachi, min’yō, Tsugaru shamisen and taiko, enka and kayōkyoku, Group Sounds, city pop, Yellow Magic Orchestra, idols, visual kei, Shibuya-kei, Japanoise, anime songs, Vocaloid, BABYMETAL and YOASOBI. Real records, plotted by tempo against how light or dark they feel.'),
     ('brazil', 'Brazilian music', 'Brazilian music: capoeira, maracatu and choro, early samba and baião, bossa nova, Jovem Guarda, tropicália, Clube da Esquina, Tim Maia, pagode, axé, BRock, Sepultura, manguebeat, funk carioca, sertanejo, tecnobrega, Anitta and piseiro. Real records, plotted by tempo against how light or dark they feel.'),
+    ('celtic', 'Celtic and British folk', 'Celtic and British folk: sean-nós singing, pibroch and the Celtic harp, Child ballads, bothy ballads and sea shanties, céilí bands and Jimmy Shand, the folk clubs, the Dubliners, the Chieftains and Planxty, Fairport Convention, Alan Stivell, Runrig, Enya, Riverdance, acid croft, Bellowhead and Lankum, plotted by tempo and light or dark.'),
     ('ambient', 'Ambient and experimental', 'Ambient and experimental music: Satie and Futurist noise, musique concrète, drone and minimalism, Eno, industrial, Japanoise, chill-out, IDM, glitch, hauntology and lo-fi beats. Real records only.'),
     ('videogame', 'Video game music', 'Video game music: arcade bleeps, NES chiptune, the C64 SID and Mega Drive FM, JRPG orchestras, Out Run, Streets of Rage, WipEout, Silent Hill, Halo, Persona, Minecraft and Undertale. Real records only.'),
     ('christmas', 'Christmas music', 'Christmas music: plainchant and medieval carols, Bach and Silent Night, King’s College, Bing Crosby, the Wall of Sound, Slade, the Pogues, Wham! and Mariah Carey. Real records only.'),
     ('metal', 'Metal', 'Metal from Black Sabbath and Iron Maiden to thrash, death metal, Norwegian black metal, funeral doom, nu metal, djent and BABYMETAL. Real records only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast', 'ambient', 'videogame', 'christmas', 'japan', 'brazil'}
+REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast', 'ambient', 'videogame', 'christmas', 'japan', 'brazil', 'celtic'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -72,7 +73,7 @@ def label(p, t):
 
 # the top bar groups the guides into short menus; the current guide shows beside its group
 GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'ambient']),
-          ('Rock and roots', 'Roots', ['rock', 'metal', 'country', 'blues']),
+          ('Rock and roots', 'Roots', ['rock', 'metal', 'country', 'celtic', 'blues']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil']),
           ('Concert hall', 'Concert', ['jazz', 'classical']),
@@ -664,7 +665,8 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
        'videogame': 'Arcade bleeps to Undertale and Genshin',
        'christmas': 'Plainchant and carols to Mariah Carey',
        'japan': 'Gagaku and enka to city pop and YOASOBI',
-       'brazil': 'Choro and samba to funk carioca and piseiro'}
+       'brazil': 'Choro and samba to funk carioca and piseiro',
+       'celtic': 'Sean-nós and pibroch to Riverdance and Lankum'}
 
 
 # The home page map: one bubble per guide inside a big copy of the logo, light on the cream half, dark on the black half.

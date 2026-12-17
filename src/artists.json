@@ -8968,5 +8968,437 @@
         "Ariis"
       ]
     }
+  },
+  "celtic": {
+    "Sean-nós singing": {
+      "a": [
+        "Joe Heaney",
+        "Iarla Ó Lionáird",
+        "Nell Ní Chróinín",
+        "Treasa Ní Cheannabháin",
+        "Róisín Elsafty",
+        "Lillis Ó Laoire"
+      ]
+    },
+    "Celtic harp": {
+      "a": [
+        "Derek Bell",
+        "Máire Ní Chathasaigh",
+        "Laoise Kelly",
+        "Catrin Finch",
+        "Gráinne Hambly",
+        "Alan Stivell"
+      ]
+    },
+    "Pibroch": {
+      "a": [
+        "Allan MacDonald",
+        "Donald MacLeod",
+        "John Burgess",
+        "Iain MacFadyen",
+        "Barnaby Brown",
+        "Robert Reid"
+      ]
+    },
+    "Waulking songs": {
+      "a": [
+        "Flora MacNeil",
+        "Julie Fowlis",
+        "Karen Matheson",
+        "Kathleen MacInnes",
+        "Mary Ann Kennedy",
+        "Talitha MacKenzie"
+      ]
+    },
+    "Mouth music": {
+      "a": [
+        "Talitha MacKenzie",
+        "Mouth Music",
+        "Julie Fowlis",
+        "Mànran",
+        "Kathleen MacInnes",
+        "Margaret Stewart"
+      ]
+    },
+    "Scottish fiddle": {
+      "a": [
+        "Aly Bain",
+        "Alasdair Fraser",
+        "Duncan Chisholm",
+        "Catriona Macdonald",
+        "J. Scott Skinner",
+        "Hector MacAndrew"
+      ]
+    },
+    "Uilleann piping": {
+      "a": [
+        "Willie Clancy",
+        "Séamus Ennis",
+        "Liam O’Flynn",
+        "Paddy Keenan",
+        "Davy Spillane",
+        "Leo Rowsome"
+      ]
+    },
+    "Bothy ballads": {
+      "a": [
+        "Jimmy MacBeath",
+        "John Strachan",
+        "Jock Duncan",
+        "Old Blind Dogs",
+        "The Corries",
+        "Joe Aitken"
+      ]
+    },
+    "Irish fiddle": {
+      "a": [
+        "Michael Coleman",
+        "James Morrison",
+        "Martin Hayes",
+        "Kevin Burke",
+        "Tommy Peoples",
+        "Frankie Gavin"
+      ]
+    },
+    "Cape Breton fiddle": {
+      "a": [
+        "Natalie MacMaster",
+        "Ashley MacIsaac",
+        "Buddy MacMaster",
+        "Jerry Holland",
+        "Wendy MacIsaac",
+        "Winston Fitzgerald"
+      ]
+    },
+    "Céilí bands": {
+      "a": [
+        "Kilfenora Céilí Band",
+        "Tulla Céilí Band",
+        "Gallowglass Céilí Band",
+        "Shaskeen",
+        "Liverpool Céilí Band",
+        "Brendan Shine"
+      ]
+    },
+    "Scottish dance bands": {
+      "a": [
+        "Jimmy Shand",
+        "Bobby MacLeod",
+        "Ian Powrie",
+        "Jim Johnstone",
+        "Phil Cunningham",
+        "Iain MacPhail"
+      ]
+    },
+    "Pipe bands": {
+      "a": [
+        "The Royal Scots Dragoon Guards",
+        "Field Marshal Montgomery Pipe Band",
+        "Shotts and Dykehead",
+        "Simon Fraser University Pipe Band",
+        "Red Hot Chilli Pipers",
+        "Inveraray and District"
+      ]
+    },
+    "Welsh male voice choirs": {
+      "a": [
+        "Treorchy Male Choir",
+        "Morriston Orpheus Choir",
+        "Only Men Aloud",
+        "Côr Meibion Pontarddulais",
+        "Bryn Terfel",
+        "Fron Male Voice Choir"
+      ]
+    },
+    "Child ballads": {
+      "a": [
+        "Shirley Collins",
+        "Martin Carthy",
+        "June Tabor",
+        "Nic Jones",
+        "Anne Briggs",
+        "Ewan MacColl"
+      ]
+    },
+    "Shanties and sea songs": {
+      "a": [
+        "Stan Hugill",
+        "Fisherman’s Friends",
+        "The Young’uns",
+        "Kimber’s Men",
+        "Bellowhead",
+        "Louis Killen"
+      ]
+    },
+    "English source singers": {
+      "a": [
+        "The Copper Family",
+        "Harry Cox",
+        "Sam Larner",
+        "Walter Pardon",
+        "Fred Jordan",
+        "Bob Copper"
+      ]
+    },
+    "Morris tunes": {
+      "a": [
+        "Morris On",
+        "John Kirkpatrick",
+        "Ashley Hutchings",
+        "The Albion Band",
+        "Blowzabella",
+        "Bellowhead"
+      ]
+    },
+    "Northumbrian smallpipes": {
+      "a": [
+        "Kathryn Tickell",
+        "Billy Pigg",
+        "Alistair Anderson",
+        "Chris Ormston",
+        "Andy May",
+        "Becky Taylor"
+      ]
+    },
+    "Folk club revival": {
+      "a": [
+        "Ewan MacColl",
+        "A. L. Lloyd",
+        "Peggy Seeger",
+        "Martin Carthy",
+        "Anne Briggs",
+        "Bob Davenport"
+      ]
+    },
+    "Scottish folk revival": {
+      "a": [
+        "Jeannie Robertson",
+        "Hamish Henderson",
+        "The Corries",
+        "Jean Redpath",
+        "Dick Gaughan",
+        "The McCalmans"
+      ]
+    },
+    "Ballad groups": {
+      "a": [
+        "The Clancy Brothers",
+        "The Dubliners",
+        "The Wolfe Tones",
+        "The Irish Rovers",
+        "The Fureys",
+        "Luke Kelly"
+      ]
+    },
+    "Harmony singing": {
+      "a": [
+        "The Watersons",
+        "The Young Tradition",
+        "Waterson:Carthy",
+        "The Unthanks",
+        "Coope Boyes and Simpson",
+        "Norma Waterson"
+      ]
+    },
+    "Ensemble trad": {
+      "a": [
+        "Seán Ó Riada",
+        "The Chieftains",
+        "Paddy Moloney",
+        "Ceoltóirí Chualann",
+        "Seán Potts",
+        "Martin Fay"
+      ]
+    },
+    "Trad revival bands": {
+      "a": [
+        "Planxty",
+        "The Bothy Band",
+        "De Dannan",
+        "Altan",
+        "Lúnasa",
+        "Dervish"
+      ]
+    },
+    "Scottish trad bands": {
+      "a": [
+        "Silly Wizard",
+        "Battlefield Band",
+        "The Tannahill Weavers",
+        "Boys of the Lough",
+        "Ossian",
+        "Deaf Shepherd"
+      ]
+    },
+    "Fest-noz": {
+      "a": [
+        "Les Frères Morvan",
+        "Erik Marchand",
+        "Denez Prigent",
+        "Startijenn",
+        "Plantec",
+        "Kreiz Breizh Akademi"
+      ]
+    },
+    "Breton revival": {
+      "a": [
+        "Alan Stivell",
+        "Tri Yann",
+        "Gilles Servat",
+        "Dan Ar Braz",
+        "Glenmor",
+        "Soldat Louis"
+      ]
+    },
+    "Galician and Asturian": {
+      "a": [
+        "Milladoiro",
+        "Carlos Núñez",
+        "Hevia",
+        "Luar na Lubre",
+        "Susana Seivane",
+        "Berrogüetto"
+      ]
+    },
+    "Welsh-language folk": {
+      "a": [
+        "Dafydd Iwan",
+        "Meic Stevens",
+        "Siân James",
+        "9Bach",
+        "Gwenno",
+        "Plu"
+      ]
+    },
+    "Electric folk": {
+      "a": [
+        "Fairport Convention",
+        "Steeleye Span",
+        "Sandy Denny",
+        "Richard Thompson",
+        "The Albion Band",
+        "Pentangle"
+      ]
+    },
+    "Wyrd folk": {
+      "a": [
+        "The Incredible String Band",
+        "Comus",
+        "Trees",
+        "Mellow Candle",
+        "Magnet",
+        "Forest"
+      ]
+    },
+    "Celtic rock": {
+      "a": [
+        "Horslips",
+        "Thin Lizzy",
+        "The Pogues",
+        "The Waterboys",
+        "Big Country",
+        "Hothouse Flowers"
+      ]
+    },
+    "Highland rock": {
+      "a": [
+        "Runrig",
+        "Wolfstone",
+        "Skerryvore",
+        "Mànran",
+        "Rura",
+        "Tide Lines"
+      ]
+    },
+    "Celtic metal": {
+      "a": [
+        "Cruachan",
+        "Primordial",
+        "Eluveitie",
+        "Waylander",
+        "Skyclad",
+        "Mael Mórdha"
+      ]
+    },
+    "Celtic new age": {
+      "a": [
+        "Enya",
+        "Clannad",
+        "Loreena McKennitt",
+        "Moya Brennan",
+        "Secret Garden",
+        "Celtic Woman"
+      ]
+    },
+    "Irish singer-songwriters": {
+      "a": [
+        "Christy Moore",
+        "Paul Brady",
+        "Sinéad O’Connor",
+        "Damien Rice",
+        "Glen Hansard",
+        "Hozier"
+      ]
+    },
+    "Gaelic song revival": {
+      "a": [
+        "Capercaillie",
+        "Karen Matheson",
+        "Julie Fowlis",
+        "Kathleen MacInnes",
+        "Mary Ann Kennedy",
+        "Joy Dunlop"
+      ]
+    },
+    "Acid croft": {
+      "a": [
+        "Shooglenifty",
+        "Martyn Bennett",
+        "Peatbog Faeries",
+        "Afro Celt Sound System",
+        "Treacherous Orchestra",
+        "Niteworks"
+      ]
+    },
+    "Riverdance": {
+      "a": [
+        "Bill Whelan",
+        "Ronan Hardiman",
+        "Anúna",
+        "Eileen Ivers",
+        "Michael Flatley",
+        "Jean Butler"
+      ]
+    },
+    "Folk big bands": {
+      "a": [
+        "Bellowhead",
+        "Treacherous Orchestra",
+        "Kíla",
+        "Mabon",
+        "Spiers and Boden",
+        "Jon Boden"
+      ]
+    },
+    "Dark trad": {
+      "a": [
+        "Lankum",
+        "Lisa O’Neill",
+        "Sam Lee",
+        "Ye Vagabonds",
+        "Stick in the Wheel",
+        "Brìghde Chaimbeul"
+      ]
+    },
+    "TikTok shanties": {
+      "a": [
+        "Nathan Evans",
+        "The Longest Johns",
+        "Santiano",
+        "Home Free",
+        "Jonny Stewart",
+        "The Wellermen"
+      ]
+    }
   }
 }

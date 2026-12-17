@@ -18271,5 +18271,867 @@
     "y": 2024
    }
   ]
+ },
+ "celtic": {
+  "Sean-nós singing": [
+   {
+    "dz": 99269312,
+    "a": "Iarla Ó Lionáird",
+    "t": "Aisling Gheal",
+    "y": 1997
+   },
+   {
+    "dz": 1699197887,
+    "a": "Joe Heaney",
+    "t": "Caoineadh Na Tri Mhuire (The Lament of the Three Marys)",
+    "y": 2016
+   },
+   {
+    "dz": 99269296,
+    "a": "Iarla Ó Lionáird",
+    "t": "Aililiu Na Gamhna",
+    "y": 2015
+   }
+  ],
+  "Celtic harp": [
+   {
+    "dz": 2191470747,
+    "a": "Alan Stivell",
+    "t": "Ys",
+    "y": 1971
+   },
+   {
+    "dz": 1698781047,
+    "a": "Catrin Finch",
+    "t": "Lisa Lân",
+    "y": 2009
+   },
+   {
+    "dz": 1992585,
+    "a": "Laoise Kelly",
+    "t": "Moran's Return",
+    "y": 2001
+   }
+  ],
+  "Pibroch": [
+   {
+    "dz": 1241080872,
+    "a": "Donald MacLeod",
+    "t": "Lament for Donald Duaghal MacKay",
+    "y": 1972
+   },
+   {
+    "dz": 1240738492,
+    "a": "Fred Morrison",
+    "t": "Piobaireachd: MacCrimmon's Sweetheart",
+    "y": 1993
+   },
+   {
+    "dz": 1642659732,
+    "a": "Royal Scots Dragoon Guards",
+    "t": "Piobaireachd",
+    "y": 2022
+   }
+  ],
+  "Waulking songs": [
+   {
+    "dz": 679976592,
+    "a": "Flora MacNeil",
+    "t": "Craobh nan Ubhal",
+    "y": 1951
+   },
+   {
+    "dz": 1698795387,
+    "a": "Julie Fowlis",
+    "t": "Hùg Air A' Bhonaid Mhòir",
+    "y": 2007
+   },
+   {
+    "dz": 125062026,
+    "a": "Capercaillie",
+    "t": "Coisich a Rùin",
+    "y": 1992
+   }
+  ],
+  "Mouth music": [
+   {
+    "dz": 1699293687,
+    "a": "Julie Fowlis",
+    "t": "Puirt",
+    "y": 2005
+   },
+   {
+    "dz": 2206060487,
+    "a": "Mànran",
+    "t": "Puirt",
+    "y": 2011
+   },
+   {
+    "dz": 34135891,
+    "a": "Talitha MacKenzie",
+    "t": "Funky Bird Medley: Bann De Ribinnean/Dannsa Nan Tunnagan (Band Of Ribbons/Dance Of The Ducks - Mouth Music)",
+    "y": 1993
+   }
+  ],
+  "Scottish fiddle": [
+   {
+    "dz": 1243235972,
+    "a": "Duncan Chisholm",
+    "t": "Farley Bridge",
+    "y": 2008
+   },
+   {
+    "dz": 92553186,
+    "a": "Aly Bain",
+    "t": "The Gamekeeper's Waltz / Heather on the Hillside",
+    "y": 2012
+   },
+   {
+    "dz": 11801429,
+    "a": "Alasdair Fraser",
+    "t": "Highlander's Farewell to Ireland / Farewell to Ireland / O'er the Water to Charlie / Highlander's Farewell",
+    "y": 2011
+   }
+  ],
+  "Uilleann piping": [
+   {
+    "dz": 1740348097,
+    "a": "Davy Spillane",
+    "t": "Atlantic Bridge",
+    "y": 1987
+   },
+   {
+    "dz": 13571140,
+    "a": "Willie Clancy",
+    "t": "Reels: Jenny Picking Cockles, My Love is in America",
+    "y": 2010
+   },
+   {
+    "dz": 840636562,
+    "a": "Liam O'Flynn",
+    "t": "Sliabh Na MBan",
+    "y": 2019
+   }
+  ],
+  "Bothy ballads": [
+   {
+    "dz": 1701072847,
+    "a": "Jimmy MacBeath",
+    "t": "The Barnyards o' Delgaty",
+    "y": 1951
+   },
+   {
+    "dz": 1241978512,
+    "a": "Old Blind Dogs",
+    "t": "The Bonnie Lass o' Fyvie",
+    "y": 1995
+   },
+   {
+    "dz": 1225230702,
+    "a": "Jock Duncan",
+    "t": "The Muckin' o' Geordie's Byre",
+    "y": 2001
+   }
+  ],
+  "Irish fiddle": [
+   {
+    "dz": 1649358182,
+    "a": "Michael Coleman",
+    "t": "The Boys of the Lough",
+    "y": 1922
+   },
+   {
+    "dz": 1649355982,
+    "a": "Frankie Gavin",
+    "t": "Cooley's / The Wise Maid",
+    "y": 2010
+   },
+   {
+    "dz": 131064752,
+    "a": "Frankie Gavin",
+    "t": "The Maid of Tullyknockbrine / Dinkeys Reel (2 Reels) [Live]",
+    "y": 2016
+   }
+  ],
+  "Cape Breton fiddle": [
+   {
+    "dz": 3257134521,
+    "a": "Natalie MacMaster",
+    "t": "Volcanic Jig",
+    "y": 1999
+   },
+   {
+    "dz": 3255661931,
+    "a": "Ashley MacIsaac",
+    "t": "Sleepy Maggie",
+    "y": 1995
+   },
+   {
+    "dz": 651742922,
+    "a": "Buddy MacMaster",
+    "t": "Hughie And Janet's March / Warlocks / Tarbolton Lodge / Alistair Hunter",
+    "y": 2019
+   }
+  ],
+  "Céilí bands": [
+   {
+    "dz": 89365541,
+    "a": "Brendan Shine",
+    "t": "Do You Want Your Old Lobby Washed Down",
+    "y": 1975
+   },
+   {
+    "dz": 4430155,
+    "a": "Tulla Ceili Band",
+    "t": "Concertina Reel/Coffey's Reel (Reels)",
+    "y": 2006
+   },
+   {
+    "dz": 17915443,
+    "a": "Kilfenora Céilí Band",
+    "t": "Galway Bay",
+    "y": 2015
+   }
+  ],
+  "Scottish dance bands": [
+   {
+    "dz": 13087138,
+    "a": "Jimmy Shand",
+    "t": "The Bluebell Polka",
+    "y": 1955
+   },
+   {
+    "dz": 1233243162,
+    "a": "Bobby MacLeod",
+    "t": "Scottish Waltz",
+    "y": 1960
+   },
+   {
+    "dz": 1240773742,
+    "a": "Jim Johnstone",
+    "t": "Strip the Willow",
+    "y": 1975
+   }
+  ],
+  "Pipe bands": [
+   {
+    "dz": 134579717,
+    "a": "The Royal Scots Dragoon Guards",
+    "t": "Amazing Grace",
+    "y": 1972
+   },
+   {
+    "dz": 1233734722,
+    "a": "Field Marshal Montgomery Pipe Band",
+    "t": "Medley",
+    "y": 2010
+   },
+   {
+    "dz": 7161132,
+    "a": "Red Hot Chilli Pipers",
+    "t": "Chasing Cars",
+    "y": 2007
+   }
+  ],
+  "Welsh male voice choirs": [
+   {
+    "dz": 3115744,
+    "a": "Treorchy Male Choir",
+    "t": "Calon Lân",
+    "y": 1968
+   },
+   {
+    "dz": 3246805,
+    "a": "Morriston Orpheus Choir",
+    "t": "Myfanwy",
+    "y": 1965
+   },
+   {
+    "dz": 2530768371,
+    "a": "Bryn Terfel",
+    "t": "Ar Lan y Môr",
+    "y": 2000
+   }
+  ],
+  "Child ballads": [
+   {
+    "dz": 819551342,
+    "a": "Shirley Collins",
+    "t": "Barbara Allen",
+    "y": 1959
+   },
+   {
+    "dz": 1699026947,
+    "a": "Martin Carthy",
+    "t": "Scarborough Fair",
+    "y": 1965
+   },
+   {
+    "dz": 1698617917,
+    "a": "Nic Jones",
+    "t": "Canadee-i-o",
+    "y": 1980
+   }
+  ],
+  "Shanties and sea songs": [
+   {
+    "dz": 1863877927,
+    "a": "Fisherman's Friends",
+    "t": "Haul Away Joe",
+    "y": 2010
+   },
+   {
+    "dz": 1698717297,
+    "a": "The Young'uns",
+    "t": "John Ball",
+    "y": 2015
+   },
+   {
+    "dz": 79383885,
+    "a": "Bellowhead",
+    "t": "Roll Alabama",
+    "y": 2012
+   }
+  ],
+  "English source singers": [
+   {
+    "dz": 79759918,
+    "a": "The Copper Family",
+    "t": "Thousands or More",
+    "y": 1971
+   },
+   {
+    "dz": 4417049,
+    "a": "Sam Larner",
+    "t": "The Dogger Bank",
+    "y": 1958
+   },
+   {
+    "dz": 1699520237,
+    "a": "Walter Pardon",
+    "t": "A Country Life",
+    "y": 1975
+   }
+  ],
+  "Morris tunes": [
+   {
+    "dz": 1794122597,
+    "a": "Morris On",
+    "t": "Morris Off",
+    "y": 1972
+   },
+   {
+    "dz": 1701073427,
+    "a": "Blowzabella",
+    "t": "Jan Mijne Man",
+    "y": 1986
+   },
+   {
+    "dz": 5230349,
+    "a": "The Albion Band",
+    "t": "The Girl I Left Behind Me",
+    "y": 2009
+   }
+  ],
+  "Northumbrian smallpipes": [
+   {
+    "dz": 4393753,
+    "a": "Kathryn Tickell",
+    "t": "Our Kate",
+    "y": 1987
+   },
+   {
+    "dz": 1699163377,
+    "a": "Billy Pigg",
+    "t": "The Wild Hills o' Wannie",
+    "y": 1971
+   },
+   {
+    "dz": 4393606,
+    "a": "Kathryn Tickell",
+    "t": "The Gathering",
+    "y": 1997
+   }
+  ],
+  "Folk club revival": [
+   {
+    "dz": 3655448162,
+    "a": "Ewan MacColl",
+    "t": "Dirty Old Town",
+    "y": 1951
+   },
+   {
+    "dz": 615927462,
+    "a": "Ewan MacColl",
+    "t": "The First Time Ever I Saw Your Face",
+    "y": 1958
+   },
+   {
+    "dz": 1699407547,
+    "a": "A. L. Lloyd",
+    "t": "Reynardine",
+    "y": 1966
+   }
+  ],
+  "Scottish folk revival": [
+   {
+    "dz": 1240433452,
+    "a": "The Corries",
+    "t": "Flower of Scotland",
+    "y": 1967
+   },
+   {
+    "dz": 348411311,
+    "a": "Jeannie Robertson",
+    "t": "My Son David",
+    "y": 1960
+   },
+   {
+    "dz": 1699344047,
+    "a": "Dick Gaughan",
+    "t": "Both Sides the Tweed",
+    "y": 1981
+   }
+  ],
+  "Ballad groups": [
+   {
+    "dz": 583801,
+    "a": "The Dubliners",
+    "t": "Whiskey in the Jar",
+    "y": 1967
+   },
+   {
+    "dz": 90970697,
+    "a": "The Clancy Brothers",
+    "t": "The Leaving of Liverpool",
+    "y": 1964
+   },
+   {
+    "dz": 10058391,
+    "a": "The Dubliners",
+    "t": "Seven Drunken Nights",
+    "y": 1967
+   }
+  ],
+  "Harmony singing": [
+   {
+    "dz": 1699104547,
+    "a": "The Watersons",
+    "t": "Country Life",
+    "y": 1977
+   },
+   {
+    "dz": 1647718432,
+    "a": "The Unthanks",
+    "t": "Here's the Tender Coming",
+    "y": 2009
+   },
+   {
+    "dz": 1699468657,
+    "a": "Waterson:Carthy",
+    "t": "May Morning",
+    "y": 2016
+   }
+  ],
+  "Ensemble trad": [
+   {
+    "dz": 548787,
+    "a": "The Chieftains",
+    "t": "Women of Ireland",
+    "y": 1973
+   },
+   {
+    "dz": 1648831892,
+    "a": "Seán Ó Riada",
+    "t": "Mise Éire",
+    "y": 1959
+   },
+   {
+    "dz": 548787,
+    "a": "The Chieftains",
+    "t": "The Morning Dew",
+    "y": 1963
+   }
+  ],
+  "Trad revival bands": [
+   {
+    "dz": 628949792,
+    "a": "The Bothy Band",
+    "t": "The Salamanca",
+    "y": 1975
+   },
+   {
+    "dz": 938589932,
+    "a": "Altan",
+    "t": "Dúlamán",
+    "y": 1989
+   },
+   {
+    "dz": 1357034602,
+    "a": "Planxty",
+    "t": "Raggle Taggle Gypsy - Tabhair Dom Do Lamh",
+    "y": 2005
+   }
+  ],
+  "Scottish trad bands": [
+   {
+    "dz": 1352868562,
+    "a": "Silly Wizard",
+    "t": "The Queen of Argyll",
+    "y": 1983
+   },
+   {
+    "dz": 633169602,
+    "a": "Battlefield Band",
+    "t": "Bad Moon Rising",
+    "y": 1984
+   },
+   {
+    "dz": 2374216,
+    "a": "The Tannahill Weavers",
+    "t": "The Geese in the Bog",
+    "y": 1979
+   }
+  ],
+  "Fest-noz": [
+   {
+    "dz": 124708166,
+    "a": "Les Frères Morvan",
+    "t": "Plinn ton simpl (Metig)",
+    "y": 1993
+   },
+   {
+    "dz": 135586664,
+    "a": "Startijenn",
+    "t": "Skeud",
+    "y": 2016
+   },
+   {
+    "dz": 2457000,
+    "a": "Denez Prigent",
+    "t": "An Hini A Garan",
+    "y": 2003
+   }
+  ],
+  "Breton revival": [
+   {
+    "dz": 16161004,
+    "a": "Alan Stivell",
+    "t": "Tri Martolod",
+    "y": 1972
+   },
+   {
+    "dz": 2282331,
+    "a": "Tri Yann",
+    "t": "Les Prisons de Nantes",
+    "y": 1972
+   },
+   {
+    "dz": 2293940,
+    "a": "Gilles Servat",
+    "t": "La Blanche Hermine",
+    "y": 1970
+   }
+  ],
+  "Galician and Asturian": [
+   {
+    "dz": 3487818,
+    "a": "Hevia",
+    "t": "Busindre Reel",
+    "y": 1998
+   },
+   {
+    "dz": 3891608,
+    "a": "Luar na Lubre",
+    "t": "O Son do Ar",
+    "y": 1996
+   },
+   {
+    "dz": 70793780,
+    "a": "Milladoiro",
+    "t": "Muiñeira de Chantada",
+    "y": 2014
+   }
+  ],
+  "Welsh-language folk": [
+   {
+    "dz": 9839389,
+    "a": "Dafydd Iwan",
+    "t": "Yma o Hyd",
+    "y": 1983
+   },
+   {
+    "dz": 9895450,
+    "a": "Meic Stevens",
+    "t": "Môr o Gariad",
+    "y": 1972
+   },
+   {
+    "dz": 709381752,
+    "a": "9Bach",
+    "t": "Llongau",
+    "y": 2009
+   }
+  ],
+  "Electric folk": [
+   {
+    "dz": 1152458,
+    "a": "Fairport Convention",
+    "t": "Matty Groves",
+    "y": 1969
+   },
+   {
+    "dz": 1787588987,
+    "a": "Steeleye Span",
+    "t": "All Around My Hat",
+    "y": 1975
+   },
+   {
+    "dz": 1582415,
+    "a": "Fairport Convention",
+    "t": "Who Knows Where the Time Goes",
+    "y": 1969
+   }
+  ],
+  "Wyrd folk": [
+   {
+    "dz": 7446715,
+    "a": "The Incredible String Band",
+    "t": "A Very Cellular Song",
+    "y": 1968
+   },
+   {
+    "dz": 3785932302,
+    "a": "Comus",
+    "t": "Diana",
+    "y": 1971
+   },
+   {
+    "dz": 2125680547,
+    "a": "Trees",
+    "t": "The Garden of Jane Delawney",
+    "y": 1970
+   }
+  ],
+  "Celtic rock": [
+   {
+    "dz": 2125354,
+    "a": "Thin Lizzy",
+    "t": "Whiskey in the Jar",
+    "y": 1972
+   },
+   {
+    "dz": 1622095672,
+    "a": "Horslips",
+    "t": "Dearg Doom",
+    "y": 1973
+   },
+   {
+    "dz": 4094366,
+    "a": "The Pogues",
+    "t": "The Irish Rover",
+    "y": 1987
+   }
+  ],
+  "Highland rock": [
+   {
+    "dz": 116812096,
+    "a": "Runrig",
+    "t": "Loch Lomond",
+    "y": 1979
+   },
+   {
+    "dz": 1787622317,
+    "a": "Runrig",
+    "t": "An Ubhal As Àirde",
+    "y": 1995
+   },
+   {
+    "dz": 65193235,
+    "a": "Skerryvore",
+    "t": "Path to Home",
+    "y": 2014
+   }
+  ],
+  "Celtic metal": [
+   {
+    "dz": 668783122,
+    "a": "Eluveitie",
+    "t": "Inis Mona",
+    "y": 2008
+   },
+   {
+    "dz": 1400180082,
+    "a": "Cruachan",
+    "t": "The Middle Kingdom",
+    "y": 2000
+   },
+   {
+    "dz": 70887408,
+    "a": "Primordial",
+    "t": "Empire Falls",
+    "y": 2007
+   }
+  ],
+  "Celtic new age": [
+   {
+    "dz": 917594892,
+    "a": "Enya",
+    "t": "Orinoco Flow",
+    "y": 1988
+   },
+   {
+    "dz": 3750971402,
+    "a": "Clannad",
+    "t": "Theme from Harry's Game",
+    "y": 1982
+   },
+   {
+    "dz": 3293086961,
+    "a": "Loreena McKennitt",
+    "t": "The Mummers' Dance",
+    "y": 1997
+   }
+  ],
+  "Irish singer-songwriters": [
+   {
+    "dz": 697617,
+    "a": "Christy Moore",
+    "t": "Ride On",
+    "y": 1984
+   },
+   {
+    "dz": 1787569267,
+    "a": "Sinéad O'Connor",
+    "t": "Nothing Compares 2 U",
+    "y": 1990
+   },
+   {
+    "dz": 2681006,
+    "a": "Damien Rice",
+    "t": "The Blower's Daughter",
+    "y": 2002
+   }
+  ],
+  "Gaelic song revival": [
+   {
+    "dz": 125062032,
+    "a": "Capercaillie",
+    "t": "Breisleach",
+    "y": 1995
+   },
+   {
+    "dz": 475372932,
+    "a": "Karen Matheson",
+    "t": "O Mhairi's Tu Mo Mhairi",
+    "y": 2006
+   },
+   {
+    "dz": 35087811,
+    "a": "Julie Fowlis",
+    "t": "Touch The Sky",
+    "y": 2012
+   }
+  ],
+  "Acid croft": [
+   {
+    "dz": 99279234,
+    "a": "Martyn Bennett",
+    "t": "Mackay's Memoirs",
+    "y": 2003
+   },
+   {
+    "dz": 1698775177,
+    "a": "Peatbog Faeries",
+    "t": "Folk Police",
+    "y": 2003
+   },
+   {
+    "dz": 99269588,
+    "a": "Afro Celt Sound System",
+    "t": "Release",
+    "y": 1999
+   }
+  ],
+  "Riverdance": [
+   {
+    "dz": 822651902,
+    "a": "Bill Whelan",
+    "t": "Riverdance",
+    "y": 1994
+   },
+   {
+    "dz": 2446097,
+    "a": "Ronan Hardiman",
+    "t": "Lord of the Dance",
+    "y": 1996
+   },
+   {
+    "dz": 92772596,
+    "a": "Eileen Ivers",
+    "t": "Gravel Walks",
+    "y": 1996
+   }
+  ],
+  "Folk big bands": [
+   {
+    "dz": 1698713067,
+    "a": "Bellowhead",
+    "t": "New York Girls",
+    "y": 2010
+   },
+   {
+    "dz": 2562734,
+    "a": "Bellowhead",
+    "t": "London Town",
+    "y": 2012
+   },
+   {
+    "dz": 1698702437,
+    "a": "Treacherous Orchestra",
+    "t": "Superfly",
+    "y": 2016
+   }
+  ],
+  "Dark trad": [
+   {
+    "dz": 769544652,
+    "a": "Lankum",
+    "t": "The Wild Rover",
+    "y": 2019
+   },
+   {
+    "dz": 2172931377,
+    "a": "Lankum",
+    "t": "Go Dig My Grave",
+    "y": 2023
+   },
+   {
+    "dz": 1700932297,
+    "a": "Lisa O'Neill",
+    "t": "All the Tired Horses",
+    "y": 2022
+   }
+  ],
+  "TikTok shanties": [
+   {
+    "dz": 1217037082,
+    "a": "Nathan Evans",
+    "t": "Wellerman",
+    "y": 2021
+   },
+   {
+    "dz": 1218153982,
+    "a": "The Longest Johns",
+    "t": "Wellerman",
+    "y": 2018
+   },
+   {
+    "dz": 1245326992,
+    "a": "Santiano",
+    "t": "Wellerman",
+    "y": 2021
+   }
+  ]
  }
 }

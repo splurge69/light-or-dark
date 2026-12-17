@@ -958,6 +958,51 @@
 "Piseiro": 2019,
 "Brazilian phonk": 2022
 },
+"celtic": {
+"Sean-nós singing": 1700,
+"Celtic harp": 1700,
+"Pibroch": 1600,
+"Waulking songs": 1750,
+"Mouth music": 1750,
+"Scottish fiddle": 1760,
+"Uilleann piping": 1750,
+"Bothy ballads": 1880,
+"Irish fiddle": 1921,
+"Cape Breton fiddle": 1800,
+"Céilí bands": 1926,
+"Scottish dance bands": 1933,
+"Pipe bands": 1900,
+"Welsh male voice choirs": 1860,
+"Child ballads": 1600,
+"Shanties and sea songs": 1840,
+"English source singers": 1898,
+"Morris tunes": 1899,
+"Northumbrian smallpipes": 1700,
+"Folk club revival": 1958,
+"Scottish folk revival": 1951,
+"Ballad groups": 1959,
+"Harmony singing": 1965,
+"Ensemble trad": 1960,
+"Trad revival bands": 1972,
+"Scottish trad bands": 1972,
+"Fest-noz": 1955,
+"Breton revival": 1971,
+"Galician and Asturian": 1975,
+"Welsh-language folk": 1966,
+"Electric folk": 1969,
+"Wyrd folk": 1966,
+"Celtic rock": 1970,
+"Highland rock": 1978,
+"Celtic metal": 1992,
+"Celtic new age": 1982,
+"Irish singer-songwriters": 1975,
+"Gaelic song revival": 1984,
+"Acid croft": 1993,
+"Riverdance": 1994,
+"Folk big bands": 2004,
+"Dark trad": 2014,
+"TikTok shanties": 2021
+},
 "_gold": {
 "rock": [
 [
@@ -1346,6 +1391,18 @@
 1985,
 1995,
 "The axé and BRock boom"
+]
+],
+"celtic": [
+[
+1959,
+1975,
+"The folk boom: clubs, ballad groups and Planxty"
+],
+[
+1994,
+2000,
+"Riverdance and the Celtic Tiger"
 ]
 ]
 }
