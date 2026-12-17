@@ -673,9 +673,160 @@ def mini(fam, rows):
     return '<svg class="mini" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><rect class="bg" width="240" height="64" rx="6"/>' + dots + '</svg>'
 
 
+# The guide map on the home page: one bubble per guide, lines where a guide's styles grew from or into another's.
+MAPNAME = {'dance': 'UK dance', 'rock': 'Rock', 'hiphop': 'Hip hop', 'soul': 'Soul and funk', 'jazz': 'Jazz', 'reggae': 'Reggae',
+           'country': 'Country', 'classical': 'Classical', 'electronic': 'Electronic', 'latin': 'Latin', 'pop': 'Pop',
+           'blues': 'Blues', 'african': 'African', 'indian': 'Indian', 'seasia': 'SE Asian', 'mideast': 'Middle Eastern',
+           'ambient': 'Ambient', 'videogame': 'Video games', 'christmas': 'Christmas', 'metal': 'Metal'}
+GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8'}
+# connections the style texts don't spell out
+MAP_EXTRA = {('african', 'latin'): (2, 'Cuban son → Congolese rumba'), ('african', 'mideast'): (2, 'raï and gnawa across North Africa'),
+         ('indian', 'mideast'): (2, 'Sufi qawwali and Persian classical'), ('indian', 'seasia'): (2, 'Hindi film songs → dangdut'),
+         ('classical', 'jazz'): (2, 'third stream'), ('blues', 'country'): (2, 'country blues'),
+         ('classical', 'videogame'): (2, 'symphonic game scores'), ('electronic', 'videogame'): (2, 'chiptune and game techno')}
+
+
+def guide_links(info):
+    """Count how often a style in one guide names a style from another as where it came from or what it led to."""
+    low = {n: {r[0].lower() for r in rows} for n, (_, _, rows) in info.items()}
+    w, ex = {}, {}
+    for a, (_, _, rows) in info.items():
+        for r in rows:
+            text = (str(r[6]) + ' ' + str(r[7])).lower()
+            for b in info:
+                if a == b:
+                    continue
+                for x in sorted(low[b]):
+                    if len(x) > 5 and x not in low[a] and re.search(r'\b' + re.escape(x) + r'\b', text):
+                        k = tuple(sorted((a, b)))
+                        w[k] = w.get(k, 0) + 1
+                        ex.setdefault(k, []).append(f'{r[0]} → {x}')
+    for a in info:
+        for b in info:
+            if a < b and low[a] & low[b]:
+                k = (a, b)
+                w[k] = w.get(k, 0) + len(low[a] & low[b])
+                ex.setdefault(k, []).extend(sorted(x.capitalize() for x in low[a] & low[b])[:2])
+    links = {k: (v, ex.get(k, [])) for k, v in w.items() if v >= 2}
+    for k, (v, note) in MAP_EXTRA.items():
+        k = tuple(sorted(k))
+        if k not in links:
+            links[k] = (v, [note])
+    return links
+
+
+def layout(nodes, links, W, H, seed, rad=None, lw=110, lh=46):
+    """A small, repeatable force layout: linked guides pull together, every guide pushes the others away."""
+    import random, math
+    rnd = random.Random(seed)
+    P = {n: [rnd.uniform(.2, .8) * W, rnd.uniform(.2, .8) * H] for n in nodes}
+    k = math.sqrt(W * H / len(nodes)) * .8
+    for it in range(900):
+        t = 40 * (1 - it / 900) + 1
+        D = {n: [0.0, 0.0] for n in nodes}
+        for a in nodes:
+            for b in nodes:
+                if a < b:
+                    dx, dy = P[a][0] - P[b][0], P[a][1] - P[b][1]
+                    d = math.hypot(dx, dy) or .01
+                    f = k * k / d
+                    D[a][0] += dx / d * f; D[a][1] += dy / d * f
+                    D[b][0] -= dx / d * f; D[b][1] -= dy / d * f
+        for (a, b), (v, _) in links.items():
+            dx, dy = P[a][0] - P[b][0], P[a][1] - P[b][1]
+            d = math.hypot(dx, dy) or .01
+            f = d * d / k * min(v, 12) ** .5 * .35
+            D[a][0] -= dx / d * f; D[a][1] -= dy / d * f
+            D[b][0] += dx / d * f; D[b][1] += dy / d * f
+        for n in nodes:
+            D[n][0] += (W / 2 - P[n][0]) * .08 * (H / W)
+            D[n][1] += (H / 2 - P[n][1]) * .08
+            dx, dy = D[n]
+            d = math.hypot(dx, dy) or .01
+            P[n][0] += dx / d * min(d, t)
+            P[n][1] += dy / d * min(d, t)
+    xs = [p[0] for p in P.values()]; ys = [p[1] for p in P.values()]
+    m = 70
+    for n in nodes:
+        P[n][0] = m + (P[n][0] - min(xs)) / ((max(xs) - min(xs)) or 1) * (W - 2 * m)
+        P[n][1] = m - 20 + (P[n][1] - min(ys)) / ((max(ys) - min(ys)) or 1) * (H - 2 * m)
+    # keep each bubble and its label clear of the others
+    rad = rad or {n: 20 for n in nodes}
+    for _ in range(400):
+        moved = False
+        for a in nodes:
+            for c in nodes:
+                if a < c:
+                    dx, dy = P[c][0] - P[a][0], P[c][1] - P[a][1]
+                    ox = max(lw, rad[a] + rad[c] + 14) - abs(dx)
+                    oy = rad[a] + rad[c] + lh - abs(dy)
+                    if ox > 0 and oy > 0:
+                        moved = True
+                        if ox * (H / W) < oy:
+                            s = (ox / 2 + 1) * (1 if dx >= 0 else -1)
+                            P[a][0] -= s; P[c][0] += s
+                        else:
+                            s = (oy / 2 + 1) * (1 if dy >= 0 else -1)
+                            P[a][1] -= s; P[c][1] += s
+        for n in nodes:
+            P[n][0] = min(max(P[n][0], m), W - m)
+            P[n][1] = min(max(P[n][1], rad[n] + 8), H - rad[n] - 30)
+        if not moved:
+            break
+    return P
+
+
+def guide_map(info, group_of):
+    links = guide_links(info)
+    nodes = sorted(info)
+    rad = {n: 10 + len(info[n][2]) ** .5 * 3.2 for n in nodes}
+
+    def svg(W, H, seed, cls, fs, lw, scale=1):
+        rad_ = {n: r * scale for n, r in rad.items()}
+        P = layout(nodes, links, W, H, seed, rad_, lw, fs * 2 + 14)
+        lines = ''.join(
+            f'<line x1="{P[a][0]:.0f}" y1="{P[a][1]:.0f}" x2="{P[b][0]:.0f}" y2="{P[b][1]:.0f}" stroke-width="{min(1.2 + v * .32, 8):.1f}" data-a="{a}" data-b="{b}"><title>{html.escape(MAPNAME[a])} and {html.escape(MAPNAME[b])}: {html.escape("; ".join(e[:3]))}</title></line>'
+            for (a, b), (v, e) in sorted(links.items(), key=lambda x: x[1][0]))
+        dots = ''
+        for n in nodes:
+            x, y = P[n]
+            c = GROUP_COL[group_of[n]]
+            dots += (f'<a href="{n}/" class="nd" data-n="{n}"><circle cx="{x:.0f}" cy="{y:.0f}" r="{rad_[n]:.0f}" fill="{c}" fill-opacity=".22" stroke="{c}" stroke-width="2.5"/>'
+                     f'<text x="{x:.0f}" y="{y + 5:.0f}" text-anchor="middle" class="ct" style="font-size:{fs - 1}px">{len(info[n][2])}</text>'
+                     f'<text x="{x:.0f}" y="{y + rad_[n] + fs + 3:.0f}" text-anchor="middle" style="font-size:{fs}px">{html.escape(MAPNAME[n])}</text></a>')
+        return f'<svg class="gmap {cls}" viewBox="0 0 {W} {H}" role="img" aria-label="Map of the guides and how they connect">{"<g class=ln>" + lines + "</g>"}{dots}</svg>'
+
+    legend = ''.join(f'<span><i style="background:{c}"></i>{g}</span>' for g, c in GROUP_COL.items())
+    return (f'<section class="mapwrap"><div class="maphead"><h3>How the guides connect<span>Lines join guides whose styles grew from or into each other; thicker means more links. Bubbles grow with the number of styles.</span></h3>'
+            f'<div class="lgd">{legend}</div></div>{svg(1120, 520, 3, "wide", 15, 118)}{svg(380, 1000, 5, "tall", 13, 92, .8)}</section>')
+
+
+MAP_CSS = """
+.mapwrap{margin:8px 0 10px;border:1px solid #26262B;border-radius:14px;background:radial-gradient(ellipse 70% 80% at 50% 0%,rgba(227,255,74,.05),transparent 70%),#111114;padding:18px 18px 6px}
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-start}
+.maphead h3{border:0;margin:0;padding:0;flex-direction:column;gap:6px}
+.maphead h3 span{white-space:normal;max-width:620px;line-height:1.4}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#B9B7AE}.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.gmap{width:100%;height:auto;display:block}.gmap.tall{display:none}
+.gmap line{stroke:#3A3A44;stroke-linecap:round;transition:stroke .15s,opacity .15s}
+.gmap text{fill:#E9E7E0;font-family:'Space Grotesk',sans-serif;font-weight:600;pointer-events:none}.gmap .ct{fill:#F2F0EA;font-weight:700}
+.gmap .nd{cursor:pointer}.gmap .nd circle{transition:fill-opacity .15s,opacity .15s}.gmap .nd:hover circle,.gmap .nd:focus circle{fill-opacity:.55}
+.gmap.hl line{opacity:.15}.gmap.hl line.on{opacity:1;stroke:#E3FF4A}.gmap.hl .nd{opacity:.3}.gmap.hl .nd.on{opacity:1}
+@media (max-width:640px){.gmap.wide{display:none}.gmap.tall{display:block}.mapwrap{padding:14px 10px 4px}}
+"""
+
+MAP_JS = """<script>document.querySelectorAll('.gmap').forEach(s=>{const L=[...s.querySelectorAll('line')],N=[...s.querySelectorAll('.nd')];
+const on=n=>{s.classList.add('hl');const nb=new Set([n]);L.forEach(l=>{const h=l.dataset.a===n||l.dataset.b===n;l.classList.toggle('on',h);if(h){nb.add(l.dataset.a);nb.add(l.dataset.b)}});N.forEach(d=>d.classList.toggle('on',nb.has(d.dataset.n)))};
+const off=()=>{s.classList.remove('hl');L.forEach(l=>l.classList.remove('on'));N.forEach(d=>d.classList.remove('on'))};
+N.forEach(d=>{d.addEventListener('mouseenter',()=>on(d.dataset.n));d.addEventListener('mouseleave',off);d.addEventListener('focus',()=>on(d.dataset.n));d.addEventListener('blur',off);
+d.addEventListener('touchstart',e=>{if(!d.classList.contains('on')||!s.classList.contains('hl')){e.preventDefault();on(d.dataset.n)}},{passive:false})})})</script>"""
+
+
 def home(data):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
     total = sum(len(r) for _, _, r in info.values())
+    group_of = {n: short for _, short, names in GROUPS for n in names}
+    gmap = guide_map(info, group_of)
     jump = ''.join(f'<a href="#{short.lower()}">{html.escape(short)}</a>' for _, short, _ in GROUPS)
     cards = ''
     for label, short, names in GROUPS:
@@ -718,6 +869,7 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 {HOME_CSS}.cards .t-rock h2{{font-size:28px;padding:0 10px;align-self:flex-start}}.cards .t-rock p{{font-size:16px;color:#2A2724}}
 .cards .t-soul{{margin-top:18px}}.cards .t-hiphop h2{{font-size:30px;margin-bottom:10px}}.cards .t-jazz h2{{font-size:30px}}
 .foot{{color:#77756E;font-size:14px;margin-top:44px;line-height:1.5}}
+{MAP_CSS}
 @media (max-width:1060px){{.cards .card h2{{font-size:21px}}.cards .t-hiphop h2,.cards .t-jazz h2{{font-size:26px}}}}
 @media (max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 @media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px}}}}
@@ -727,9 +879,10 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 <div class="brand">{MARK}<h1>Light or dark?</h1></div>
 <p class="lede">Every subgenre plotted by how light or dark it feels. Open a guide to hear each style, see where it came from and what it led to.</p>
 <nav class="jump" aria-label="Guide groups">{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
+{gmap}
 {cards}
 <p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all most guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
-</main></body></html>
+</main>{MAP_JS}</body></html>
 '''
 
 
