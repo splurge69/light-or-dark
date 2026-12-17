@@ -5220,5 +5220,417 @@
         "Prettyboy D-O"
       ]
     }
+  },
+  "indian": {
+    "Qawwali": {
+      "a": [
+        "Nusrat Fateh Ali Khan",
+        "Sabri Brothers",
+        "Aziz Mian",
+        "Rahat Fateh Ali Khan",
+        "Fareed Ayaz & Abu Muhammad",
+        "Wadali Brothers"
+      ]
+    },
+    "Dhrupad": {
+      "a": [
+        "Dagar Brothers",
+        "Zia Mohiuddin Dagar",
+        "Gundecha Brothers",
+        "Uday Bhawalkar",
+        "Wasifuddin Dagar",
+        "Rahim Fahimuddin Dagar"
+      ]
+    },
+    "Bhajan": {
+      "a": [
+        "Anup Jalota",
+        "M. S. Subbulakshmi",
+        "Hari Om Sharan",
+        "Lata Mangeshkar",
+        "Anuradha Paudwal",
+        "Jagjit Singh"
+      ]
+    },
+    "Sufi kafi": {
+      "a": [
+        "Abida Parveen",
+        "Pathanay Khan",
+        "Reshma",
+        "Sain Zahoor",
+        "Allan Fakir",
+        "Wadali Brothers"
+      ]
+    },
+    "Garba": {
+      "a": [
+        "Falguni Pathak",
+        "Kirtidan Gadhvi",
+        "Aishwarya Majmudar",
+        "Praful Dave",
+        "Osman Mir",
+        "Geeta Rabari"
+      ]
+    },
+    "Khayal": {
+      "a": [
+        "Bhimsen Joshi",
+        "Kishori Amonkar",
+        "Kumar Gandharva",
+        "Pandit Jasraj",
+        "Bade Ghulam Ali Khan",
+        "Kaushiki Chakraborty"
+      ]
+    },
+    "Lavani": {
+      "a": [
+        "Sulochana Chavan",
+        "Asha Bhosle",
+        "Ajay–Atul",
+        "Usha Mangeshkar",
+        "Bela Shende",
+        "Vithabai Narayangaonkar"
+      ]
+    },
+    "Carnatic kriti": {
+      "a": [
+        "M. S. Subbulakshmi",
+        "M. Balamuralikrishna",
+        "Semmangudi Srinivasa Iyer",
+        "T. M. Krishna",
+        "Bombay Jayashri",
+        "Sudha Ragunathan"
+      ]
+    },
+    "Baul": {
+      "a": [
+        "Purna Das Baul",
+        "Parvathy Baul",
+        "Farida Parveen",
+        "Paban Das Baul",
+        "Kartik Das Baul",
+        "Anusheh Anadil"
+      ]
+    },
+    "Thumri": {
+      "a": [
+        "Girija Devi",
+        "Begum Akhtar",
+        "Siddheshwari Devi",
+        "Shobha Gurtu",
+        "Rasoolan Bai",
+        "Bade Ghulam Ali Khan"
+      ]
+    },
+    "Rabindra Sangeet": {
+      "a": [
+        "Debabrata Biswas",
+        "Suchitra Mitra",
+        "Kanika Bandyopadhyay",
+        "Hemanta Mukherjee",
+        "Srikanta Acharya",
+        "Rezwana Choudhury Bannya"
+      ]
+    },
+    "Ghazal": {
+      "a": [
+        "Mehdi Hassan",
+        "Ghulam Ali",
+        "Begum Akhtar",
+        "Jagjit Singh",
+        "Farida Khanum",
+        "Pankaj Udhas"
+      ]
+    },
+    "Early film song": {
+      "a": [
+        "K. L. Saigal",
+        "Noor Jehan",
+        "Kanan Devi",
+        "Pankaj Mullick",
+        "Shamshad Begum",
+        "Zohrabai Ambalewali"
+      ]
+    },
+    "Golden age film song": {
+      "a": [
+        "Lata Mangeshkar",
+        "Mohammed Rafi",
+        "Mukesh",
+        "Geeta Dutt",
+        "S. D. Burman",
+        "Shankar–Jaikishan"
+      ]
+    },
+    "Sitar and sarod": {
+      "a": [
+        "Ravi Shankar",
+        "Ali Akbar Khan",
+        "Nikhil Banerjee",
+        "Vilayat Khan",
+        "Hariprasad Chaurasia",
+        "Shivkumar Sharma"
+      ]
+    },
+    "Punjabi folk": {
+      "a": [
+        "Kuldeep Manak",
+        "Lal Chand Yamla Jatt",
+        "Surinder Kaur",
+        "Gurdas Maan",
+        "Alam Lohar",
+        "Amar Singh Chamkila"
+      ]
+    },
+    "Tamil film song": {
+      "a": [
+        "T. M. Soundararajan",
+        "P. Susheela",
+        "M. S. Viswanathan",
+        "Seerkazhi Govindarajan",
+        "L. R. Eswari",
+        "K. V. Mahadevan"
+      ]
+    },
+    "Lollywood": {
+      "a": [
+        "Noor Jehan",
+        "Ahmed Rushdi",
+        "Mehdi Hassan",
+        "Runa Laila",
+        "Masood Rana",
+        "Nahid Akhtar"
+      ]
+    },
+    "Baila": {
+      "a": [
+        "Wally Bastiansz",
+        "M. S. Fernando",
+        "Sunil Perera & The Gypsies",
+        "Clarence Wijewardena",
+        "Desmond de Silva",
+        "Anton Jones"
+      ]
+    },
+    "Rajasthani folk": {
+      "a": [
+        "Mame Khan",
+        "Lakha Khan",
+        "Anwar Khan Manganiyar",
+        "Barmer Boys",
+        "Bhungar Khan",
+        "Swaroop Khan"
+      ]
+    },
+    "Chutney": {
+      "a": [
+        "Sundar Popo",
+        "Drupatee Ramgoonai",
+        "Rikki Jai",
+        "Ravi B",
+        "Rakesh Yankaran",
+        "Terry Gajraj"
+      ]
+    },
+    "Seventies filmi": {
+      "a": [
+        "R. D. Burman",
+        "Kishore Kumar",
+        "Asha Bhosle",
+        "Laxmikant–Pyarelal",
+        "Kalyanji–Anandji",
+        "Mohammed Rafi"
+      ]
+    },
+    "Ilaiyaraaja era": {
+      "a": [
+        "Ilaiyaraaja",
+        "S. P. Balasubrahmanyam",
+        "S. Janaki",
+        "K. J. Yesudas",
+        "K. S. Chithra",
+        "Malaysia Vasudevan"
+      ]
+    },
+    "UK bhangra": {
+      "a": [
+        "Alaap",
+        "Heera",
+        "Malkit Singh",
+        "Apna Sangeet",
+        "DCS",
+        "Bally Sagoo"
+      ]
+    },
+    "Disco Bollywood": {
+      "a": [
+        "Bappi Lahiri",
+        "Nazia Hassan",
+        "Usha Uthup",
+        "Biddu",
+        "Vijay Benedict",
+        "Alisha Chinai"
+      ]
+    },
+    "90s Bollywood romance": {
+      "a": [
+        "Kumar Sanu",
+        "Alka Yagnik",
+        "Udit Narayan",
+        "Nadeem–Shravan",
+        "Jatin–Lalit",
+        "Anu Malik"
+      ]
+    },
+    "Rahman sound": {
+      "a": [
+        "A. R. Rahman",
+        "Hariharan",
+        "Shankar Mahadevan",
+        "Sukhwinder Singh",
+        "Chitra",
+        "Unni Menon"
+      ]
+    },
+    "Desi beats": {
+      "a": [
+        "Punjabi MC",
+        "Apache Indian",
+        "Panjabi Hit Squad",
+        "Rishi Rich",
+        "Jay Sean",
+        "Juggy D"
+      ]
+    },
+    "Asian Underground": {
+      "a": [
+        "Talvin Singh",
+        "Nitin Sawhney",
+        "State of Bengal",
+        "Asian Dub Foundation",
+        "Karsh Kale",
+        "Cornershop"
+      ]
+    },
+    "Indian rock": {
+      "a": [
+        "Indian Ocean",
+        "Euphoria",
+        "Parikrama",
+        "Thaikkudam Bridge",
+        "Agnee",
+        "The Raghu Dixit Project"
+      ]
+    },
+    "Indipop": {
+      "a": [
+        "Daler Mehndi",
+        "Alisha Chinai",
+        "Lucky Ali",
+        "Colonial Cousins",
+        "Silk Route",
+        "Shaan"
+      ]
+    },
+    "Sufi rock": {
+      "a": [
+        "Junoon",
+        "Noori",
+        "Kailash Kher",
+        "Rabbi Shergill",
+        "Ali Azmat",
+        "Strings"
+      ]
+    },
+    "Gaana": {
+      "a": [
+        "Gaana Bala",
+        "Anthony Daasan",
+        "The Casteless Collective",
+        "Gana Ulagam Dharani",
+        "Isaivani",
+        "Arivu"
+      ]
+    },
+    "Tollywood mass song": {
+      "a": [
+        "Devi Sri Prasad",
+        "M. M. Keeravani",
+        "Thaman S",
+        "Anirudh Ravichander",
+        "Rahul Sipligunj",
+        "Mangli"
+      ]
+    },
+    "Coke Studio": {
+      "a": [
+        "Ali Sethi",
+        "Arif Lohar",
+        "Meesha Shafi",
+        "Atif Aslam",
+        "Abida Parveen",
+        "Momina Mustehsan"
+      ]
+    },
+    "Bollywood party song": {
+      "a": [
+        "Vishal–Shekhar",
+        "Sunidhi Chauhan",
+        "Yo Yo Honey Singh",
+        "Badshah",
+        "Neha Kakkar",
+        "Benny Dayal"
+      ]
+    },
+    "Punjabi pop": {
+      "a": [
+        "Diljit Dosanjh",
+        "Guru Randhawa",
+        "Yo Yo Honey Singh",
+        "Jassie Gill",
+        "Harrdy Sandhu",
+        "B Praak"
+      ]
+    },
+    "Bollywood ballad": {
+      "a": [
+        "Arijit Singh",
+        "Atif Aslam",
+        "Jubin Nautiyal",
+        "Shreya Ghoshal",
+        "Mithoon",
+        "Pritam"
+      ]
+    },
+    "Gully rap": {
+      "a": [
+        "Divine",
+        "Naezy",
+        "Emiway Bantai",
+        "Raftaar",
+        "KR$NA",
+        "Seedhe Maut"
+      ]
+    },
+    "Hindi indie": {
+      "a": [
+        "Prateek Kuhad",
+        "Anuv Jain",
+        "The Local Train",
+        "When Chai Met Toast",
+        "Ritviz",
+        "Lifafa"
+      ]
+    },
+    "Punjabi rap": {
+      "a": [
+        "Sidhu Moose Wala",
+        "Karan Aujla",
+        "AP Dhillon",
+        "Shubh",
+        "Imran Khan",
+        "Bohemia"
+      ]
+    }
   }
 }

@@ -10793,5 +10793,827 @@
     "y": 2019
    }
   ]
+ },
+ "indian": {
+  "Qawwali": [
+   {
+    "dz": 76517112,
+    "a": "Nusrat Fateh Ali Khan",
+    "t": "Dam Mast Qalandar",
+    "y": 1990
+   },
+   {
+    "dz": 4293651182,
+    "a": "Nusrat Fateh Ali Khan",
+    "t": "Allah Hoo",
+    "y": 1990
+   },
+   {
+    "dz": 4293651202,
+    "a": "Sabri Brothers",
+    "t": "Bhar Do Jholi Meri",
+    "y": 1975
+   }
+  ],
+  "Dhrupad": [
+   {
+    "dz": 2992232351,
+    "a": "Gundecha Brothers",
+    "t": "Raga Yaman",
+    "y": 1995
+   },
+   {
+    "dz": 119398292,
+    "a": "Zia Mohiuddin Dagar",
+    "t": "Raga Yaman",
+    "y": 1988
+   },
+   {
+    "dz": 1918631,
+    "a": "Uday Bhawalkar",
+    "t": "Bihag",
+    "y": 2000
+   }
+  ],
+  "Bhajan": [
+   {
+    "dz": 3439474271,
+    "a": "Anup Jalota",
+    "t": "Aisi Lagi Lagan",
+    "y": 1980
+   },
+   {
+    "dz": 502445242,
+    "a": "M. S. Subbulakshmi",
+    "t": "Bhaja Govindam",
+    "y": 1970
+   },
+   {
+    "dz": 2624290982,
+    "a": "Hari Om Sharan",
+    "t": "Daata Ek Ram",
+    "y": 1975
+   }
+  ],
+  "Sufi kafi": [
+   {
+    "dz": 2639675622,
+    "a": "Reshma",
+    "t": "Lambi Judai",
+    "y": 1983
+   },
+   {
+    "dz": 2884660642,
+    "a": "Sain Zahoor",
+    "t": "Allah Hoo",
+    "y": 2006
+   },
+   {
+    "dz": 2022959,
+    "a": "Abida Parveen",
+    "t": "Yaar Ko Hamne Ja Baja Dekha",
+    "y": 1990
+   }
+  ],
+  "Garba": [
+   {
+    "dz": 1594343541,
+    "a": "Falguni Pathak",
+    "t": "Maine Payal Hai Chhankai",
+    "y": 1998
+   },
+   {
+    "dz": 1594343631,
+    "a": "Falguni Pathak",
+    "t": "Chudi",
+    "y": 1998
+   },
+   {
+    "dz": 133215022,
+    "a": "Kirtidan Gadhvi",
+    "t": "Madi Mari Mojma Bole Re",
+    "y": 2016
+   }
+  ],
+  "Khayal": [
+   {
+    "dz": 3174072251,
+    "a": "Bhimsen Joshi",
+    "t": "Raga Miyan Ki Todi",
+    "y": 1970
+   },
+   {
+    "dz": 1396537,
+    "a": "Kumar Gandharva",
+    "t": "Raga Malkauns",
+    "y": 1970
+   },
+   {
+    "dz": 105134936,
+    "a": "Pandit Jasraj",
+    "t": "Raga Darbari",
+    "y": 1985
+   }
+  ],
+  "Lavani": [
+   {
+    "dz": 3850375101,
+    "a": "Bela Shende",
+    "t": "Apsara Aali",
+    "y": 2010
+   },
+   {
+    "dz": 429723472,
+    "a": "Asha Bhosle",
+    "t": "Reshmachya Reghani",
+    "y": 1965
+   },
+   {
+    "dz": 3850375051,
+    "a": "Bela Shende",
+    "t": "Wajle Ki Bara",
+    "y": 2009
+   }
+  ],
+  "Carnatic kriti": [
+   {
+    "dz": 2432474425,
+    "a": "M. Balamuralikrishna",
+    "t": "Nagumomu",
+    "y": 1970
+   },
+   {
+    "dz": 1682331,
+    "a": "T. M. Krishna",
+    "t": "Thillana",
+    "y": 2008
+   },
+   {
+    "dz": 522252412,
+    "a": "Bombay Jayashri",
+    "t": "Sitapati",
+    "y": 2005
+   }
+  ],
+  "Baul": [
+   {
+    "dz": 2843208872,
+    "a": "Farida Parveen",
+    "t": "Khachar Bhitor Ochin Pakhi",
+    "y": 1990
+   },
+   {
+    "dz": 1877456347,
+    "a": "Purna Das Baul",
+    "t": "Nodi Bhora Dheu",
+    "y": 1970
+   },
+   {
+    "dz": 99280540,
+    "a": "Paban Das Baul",
+    "t": "Mon Fakira",
+    "y": 2004
+   }
+  ],
+  "Thumri": [
+   {
+    "dz": 3338946551,
+    "a": "Begum Akhtar",
+    "t": "Hamri Atariya Pe",
+    "y": 1960
+   },
+   {
+    "dz": 3330872341,
+    "a": "Bade Ghulam Ali Khan",
+    "t": "Yaad Piya Ki Aaye",
+    "y": 1955
+   },
+   {
+    "dz": 1860033,
+    "a": "Girija Devi",
+    "t": "Nayan Ki Mat Maro Talwariya",
+    "y": 1980
+   }
+  ],
+  "Rabindra Sangeet": [
+   {
+    "dz": 1118592862,
+    "a": "Debabrata Biswas",
+    "t": "Akash Bhora Surjo Tara",
+    "y": 1960
+   },
+   {
+    "dz": 3188043861,
+    "a": "Kanika Bandyopadhyay",
+    "t": "Tobu Mone Rakho",
+    "y": 1960
+   },
+   {
+    "dz": 512920052,
+    "a": "Suchitra Mitra",
+    "t": "Samay Karo Je Nai",
+    "y": 1960
+   }
+  ],
+  "Ghazal": [
+   {
+    "dz": 1893864,
+    "a": "Mehdi Hassan",
+    "t": "Ranjish Hi Sahi",
+    "y": 1975
+   },
+   {
+    "dz": 451416862,
+    "a": "Ghulam Ali",
+    "t": "Chupke Chupke",
+    "y": 1982
+   },
+   {
+    "dz": 36702331,
+    "a": "Jagjit Singh",
+    "t": "Hothon Se Chhoo Lo Tum",
+    "y": 1981
+   }
+  ],
+  "Early film song": [
+   {
+    "dz": 68755643,
+    "a": "K. L. Saigal",
+    "t": "Jab Dil Hi Toot Gaya",
+    "y": 1946
+   },
+   {
+    "dz": 428215362,
+    "a": "Noor Jehan",
+    "t": "Awaz De Kahan Hai",
+    "y": 1946
+   },
+   {
+    "dz": 3301040421,
+    "a": "Pankaj Mullick",
+    "t": "Piya Milan Ko Jana",
+    "y": 1939
+   }
+  ],
+  "Golden age film song": [
+   {
+    "dz": 452269472,
+    "a": "Lata Mangeshkar",
+    "t": "Lag Ja Gale",
+    "y": 1964
+   },
+   {
+    "dz": 1910277257,
+    "a": "Mohammed Rafi",
+    "t": "Chaudhvin Ka Chand",
+    "y": 1960
+   },
+   {
+    "dz": 456892342,
+    "a": "Geeta Dutt",
+    "t": "Waqt Ne Kiya",
+    "y": 1959
+   }
+  ],
+  "Sitar and sarod": [
+   {
+    "dz": 833382032,
+    "a": "Ravi Shankar",
+    "t": "Raga Jog",
+    "y": 1965
+   },
+   {
+    "dz": 2155105,
+    "a": "Ali Akbar Khan",
+    "t": "Raga Chandranandan",
+    "y": 1961
+   },
+   {
+    "dz": 2034551737,
+    "a": "Hariprasad Chaurasia",
+    "t": "Raga Ahir Bhairav",
+    "y": 1980
+   }
+  ],
+  "Punjabi folk": [
+   {
+    "dz": 2372884825,
+    "a": "Gurdas Maan",
+    "t": "Challa",
+    "y": 1986
+   },
+   {
+    "dz": 522443152,
+    "a": "Surinder Kaur",
+    "t": "Lathe Di Chadar",
+    "y": 1960
+   },
+   {
+    "dz": 510183242,
+    "a": "Amar Singh Chamkila",
+    "t": "Pehle Lalkare Naal",
+    "y": 1985
+   }
+  ],
+  "Tamil film song": [
+   {
+    "dz": 548744382,
+    "a": "T. M. Soundararajan",
+    "t": "Achcham Enbathu",
+    "y": 1959
+   },
+   {
+    "dz": 3131050761,
+    "a": "P. Susheela",
+    "t": "Paal Polave",
+    "y": 1964
+   },
+   {
+    "dz": 510499442,
+    "a": "L. R. Eswari",
+    "t": "Naan Manthoppil",
+    "y": 1965
+   }
+  ],
+  "Lollywood": [
+   {
+    "dz": 66448440,
+    "a": "Noor Jehan",
+    "t": "Mujh Se Pehli Si Mohabbat",
+    "y": 1962
+   },
+   {
+    "dz": 1655142112,
+    "a": "Mehdi Hassan",
+    "t": "Zindagi Mein To Sabhi",
+    "y": 1970
+   },
+   {
+    "dz": 2421711785,
+    "a": "Runa Laila",
+    "t": "Damadam Mast Qalandar",
+    "y": 1970
+   }
+  ],
+  "Baila": [
+   {
+    "dz": 3185974241,
+    "a": "M. S. Fernando",
+    "t": "Bola Bola",
+    "y": 1970
+   },
+   {
+    "dz": 3912254231,
+    "a": "Wally Bastiansz",
+    "t": "Komali Pane",
+    "y": 1965
+   },
+   {
+    "dz": 75595845,
+    "a": "Desmond de Silva",
+    "t": "Kollupitiya Junction",
+    "y": 1980
+   }
+  ],
+  "Rajasthani folk": [
+   {
+    "dz": 1395056212,
+    "a": "Mame Khan",
+    "t": "Kesariya Balam",
+    "y": 2016
+   },
+   {
+    "dz": 483922612,
+    "a": "Manganiyar",
+    "t": "Holi Aaye Re",
+    "y": 2012
+   },
+   {
+    "dz": 1653913592,
+    "a": "Barmer Boys",
+    "t": "Kaachi Kariyo",
+    "y": 2021
+   }
+  ],
+  "Chutney": [
+   {
+    "dz": 3272059931,
+    "a": "Sundar Popo",
+    "t": "Scorpion Gyal",
+    "y": 1979
+   },
+   {
+    "dz": 3257379091,
+    "a": "Drupatee Ramgoonai",
+    "t": "Roll Up the Tassa",
+    "y": 1988
+   },
+   {
+    "dz": 1484157142,
+    "a": "Ravi B",
+    "t": "Rum Is Meh Lover",
+    "y": 2015
+   }
+  ],
+  "Seventies filmi": [
+   {
+    "dz": 2222407487,
+    "a": "Kishore Kumar",
+    "t": "Mere Sapnon Ki Rani",
+    "y": 1969
+   },
+   {
+    "dz": 468603902,
+    "a": "Asha Bhosle",
+    "t": "Piya Tu Ab To Aaja",
+    "y": 1971
+   },
+   {
+    "dz": 460474932,
+    "a": "Kishore Kumar",
+    "t": "Yeh Sham Mastani",
+    "y": 1971
+   }
+  ],
+  "Ilaiyaraaja era": [
+   {
+    "dz": 1620670632,
+    "a": "Ilaiyaraaja",
+    "t": "Ilaya Nila",
+    "y": 1982
+   },
+   {
+    "dz": 3719888072,
+    "a": "S. P. Balasubrahmanyam",
+    "t": "Sundari Kannal",
+    "y": 1991
+   },
+   {
+    "dz": 1620707232,
+    "a": "Ilaiyaraaja",
+    "t": "Raja Raja Chozhan",
+    "y": 1987
+   }
+  ],
+  "UK bhangra": [
+   {
+    "dz": 3061905391,
+    "a": "Alaap",
+    "t": "Nach Mundeya",
+    "y": 1985
+   },
+   {
+    "dz": 922481792,
+    "a": "Malkit Singh",
+    "t": "Tutak Tutak Tutian",
+    "y": 1990
+   },
+   {
+    "dz": 16857360,
+    "a": "Apna Sangeet",
+    "t": "Soho Road Utey",
+    "y": 1990
+   }
+  ],
+  "Disco Bollywood": [
+   {
+    "dz": 2560241,
+    "a": "Nazia Hassan",
+    "t": "Aap Jaisa Koi",
+    "y": 1980
+   },
+   {
+    "dz": 459776442,
+    "a": "Usha Uthup",
+    "t": "Hari Om Hari",
+    "y": 1980
+   },
+   {
+    "dz": 62045089,
+    "a": "Nazia Hassan",
+    "t": "Disco Deewane",
+    "y": 1981
+   }
+  ],
+  "90s Bollywood romance": [
+   {
+    "dz": 464492152,
+    "a": "Lata Mangeshkar & Kumar Sanu",
+    "t": "Tujhe Dekha To",
+    "y": 1995
+   },
+   {
+    "dz": 3154215761,
+    "a": "Alka Yagnik",
+    "t": "Ek Do Teen",
+    "y": 1988
+   },
+   {
+    "dz": 453858372,
+    "a": "Udit Narayan",
+    "t": "Pehla Nasha",
+    "y": 1992
+   }
+  ],
+  "Rahman sound": [
+   {
+    "dz": 2947119,
+    "a": "A. R. Rahman",
+    "t": "Jai Ho",
+    "y": 2008
+   },
+   {
+    "dz": 3183626641,
+    "a": "A. R. Rahman",
+    "t": "Kun Faya Kun",
+    "y": 2011
+   },
+   {
+    "dz": 4280711272,
+    "a": "A. R. Rahman",
+    "t": "Urvasi Urvasi",
+    "y": 1994
+   }
+  ],
+  "Desi beats": [
+   {
+    "dz": 2430597,
+    "a": "Apache Indian",
+    "t": "Boom Shack-A-Lak",
+    "y": 1993
+   },
+   {
+    "dz": 1997418967,
+    "a": "Punjabi MC",
+    "t": "Mundian To Bach Ke",
+    "y": 1998
+   },
+   {
+    "dz": 17885130,
+    "a": "Panjabi Hit Squad",
+    "t": "Hai Hai",
+    "y": 2003
+   }
+  ],
+  "Asian Underground": [
+   {
+    "dz": 1158977,
+    "a": "Talvin Singh",
+    "t": "Traveller",
+    "y": 1998
+   },
+   {
+    "dz": 398323472,
+    "a": "Nitin Sawhney",
+    "t": "Nadia",
+    "y": 1999
+   },
+   {
+    "dz": 429148362,
+    "a": "Asian Dub Foundation",
+    "t": "Naxalite",
+    "y": 1998
+   }
+  ],
+  "Indian rock": [
+   {
+    "dz": 112835642,
+    "a": "Indian Ocean",
+    "t": "Kandisa",
+    "y": 2000
+   },
+   {
+    "dz": 2860450972,
+    "a": "Thaikkudam Bridge",
+    "t": "Navarasam",
+    "y": 2015
+   },
+   {
+    "dz": 1044307442,
+    "a": "Parikrama",
+    "t": "But It Rained",
+    "y": 2000
+   }
+  ],
+  "Indipop": [
+   {
+    "dz": 64927369,
+    "a": "Daler Mehndi",
+    "t": "Bolo Ta Ra Ra",
+    "y": 1995
+   },
+   {
+    "dz": 65292575,
+    "a": "Alisha Chinai",
+    "t": "Made in India",
+    "y": 1995
+   },
+   {
+    "dz": 124185366,
+    "a": "Lucky Ali",
+    "t": "O Sanam",
+    "y": 1996
+   }
+  ],
+  "Sufi rock": [
+   {
+    "dz": 439475882,
+    "a": "Junoon",
+    "t": "Sayonee",
+    "y": 1997
+   },
+   {
+    "dz": 584604,
+    "a": "Kailash Kher",
+    "t": "Teri Deewani",
+    "y": 2006
+   },
+   {
+    "dz": 1550992582,
+    "a": "Rabbi Shergill",
+    "t": "Bulla Ki Jaana",
+    "y": 2004
+   }
+  ],
+  "Gaana": [
+   {
+    "dz": 101051762,
+    "a": "Gaana Bala",
+    "t": "Kasu Panam",
+    "y": 2013
+   },
+   {
+    "dz": 2821633842,
+    "a": "Dhee & Arivu",
+    "t": "Enjoy Enjaami",
+    "y": 2021
+   },
+   {
+    "dz": 2043462867,
+    "a": "Isaivani",
+    "t": "Jai Bhim",
+    "y": 2021
+   }
+  ],
+  "Tollywood mass song": [
+   {
+    "dz": 3514044081,
+    "a": "Rahul Sipligunj",
+    "t": "Naatu Naatu",
+    "y": 2022
+   },
+   {
+    "dz": 4762061,
+    "a": "Devi Sri Prasad",
+    "t": "Ringa Ringa",
+    "y": 2009
+   },
+   {
+    "dz": 14837222,
+    "a": "Anirudh Ravichander",
+    "t": "Why This Kolaveri Di",
+    "y": 2011
+   }
+  ],
+  "Coke Studio": [
+   {
+    "dz": 1643801402,
+    "a": "Ali Sethi",
+    "t": "Pasoori",
+    "y": 2022
+   },
+   {
+    "dz": 10540020,
+    "a": "Arif Lohar",
+    "t": "Alif Allah Chambe Di Booti",
+    "y": 2010
+   },
+   {
+    "dz": 131485304,
+    "a": "Rahat Fateh Ali Khan & Momina Mustehsan",
+    "t": "Afreen Afreen",
+    "y": 2016
+   }
+  ],
+  "Bollywood party song": [
+   {
+    "dz": 3173763541,
+    "a": "Sunidhi Chauhan",
+    "t": "Sheila Ki Jawani",
+    "y": 2010
+   },
+   {
+    "dz": 3183563711,
+    "a": "Yo Yo Honey Singh",
+    "t": "Lungi Dance",
+    "y": 2013
+   },
+   {
+    "dz": 102345486,
+    "a": "Badshah",
+    "t": "DJ Waley Babu",
+    "y": 2015
+   }
+  ],
+  "Punjabi pop": [
+   {
+    "dz": 132183096,
+    "a": "Diljit Dosanjh",
+    "t": "Do You Know",
+    "y": 2016
+   },
+   {
+    "dz": 3183260941,
+    "a": "Guru Randhawa",
+    "t": "Lahore",
+    "y": 2017
+   },
+   {
+    "dz": 3817321472,
+    "a": "Yo Yo Honey Singh",
+    "t": "Brown Rang",
+    "y": 2011
+   }
+  ],
+  "Bollywood ballad": [
+   {
+    "dz": 3191972361,
+    "a": "Arijit Singh",
+    "t": "Tum Hi Ho",
+    "y": 2013
+   },
+   {
+    "dz": 135945582,
+    "a": "Arijit Singh",
+    "t": "Channa Mereya",
+    "y": 2016
+   },
+   {
+    "dz": 2882202542,
+    "a": "Jubin Nautiyal",
+    "t": "Raataan Lambiyan",
+    "y": 2021
+   }
+  ],
+  "Gully rap": [
+   {
+    "dz": 1891535857,
+    "a": "Divine",
+    "t": "Mere Gully Mein",
+    "y": 2015
+   },
+   {
+    "dz": 2484120501,
+    "a": "Naezy",
+    "t": "Aafat Waapas",
+    "y": 2019
+   },
+   {
+    "dz": 2153333557,
+    "a": "Emiway Bantai",
+    "t": "Machayenge",
+    "y": 2019
+   }
+  ],
+  "Hindi indie": [
+   {
+    "dz": 997494282,
+    "a": "Prateek Kuhad",
+    "t": "Kasoor",
+    "y": 2018
+   },
+   {
+    "dz": 2358247185,
+    "a": "Anuv Jain",
+    "t": "Baarishein",
+    "y": 2019
+   },
+   {
+    "dz": 2484339821,
+    "a": "The Local Train",
+    "t": "Choo Lo",
+    "y": 2015
+   }
+  ],
+  "Punjabi rap": [
+   {
+    "dz": 1862983267,
+    "a": "Sidhu Moose Wala",
+    "t": "So High",
+    "y": 2017
+   },
+   {
+    "dz": 3651533812,
+    "a": "Karan Aujla",
+    "t": "Don't Look",
+    "y": 2018
+   },
+   {
+    "dz": 1080642602,
+    "a": "AP Dhillon",
+    "t": "Brown Munde",
+    "y": 2020
+   }
+  ]
  }
 }

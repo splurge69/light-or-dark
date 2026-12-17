@@ -567,6 +567,49 @@
 "Afrobeats": 2009,
 "Alté": 2016
 },
+"indian": {
+"Qawwali": 1300,
+"Dhrupad": 1550,
+"Bhajan": 1550,
+"Sufi kafi": 1700,
+"Garba": 1700,
+"Khayal": 1750,
+"Lavani": 1750,
+"Carnatic kriti": 1800,
+"Baul": 1820,
+"Thumri": 1850,
+"Rabindra Sangeet": 1890,
+"Ghazal": 1930,
+"Early film song": 1931,
+"Golden age film song": 1949,
+"Sitar and sarod": 1950,
+"Punjabi folk": 1952,
+"Tamil film song": 1952,
+"Lollywood": 1959,
+"Baila": 1960,
+"Rajasthani folk": 1965,
+"Chutney": 1968,
+"Seventies filmi": 1970,
+"Ilaiyaraaja era": 1976,
+"UK bhangra": 1979,
+"Disco Bollywood": 1980,
+"90s Bollywood romance": 1989,
+"Rahman sound": 1992,
+"Desi beats": 1993,
+"Asian Underground": 1994,
+"Indian rock": 1994,
+"Indipop": 1995,
+"Sufi rock": 1996,
+"Gaana": 2005,
+"Tollywood mass song": 2005,
+"Coke Studio": 2008,
+"Bollywood party song": 2009,
+"Punjabi pop": 2011,
+"Bollywood ballad": 2013,
+"Gully rap": 2014,
+"Hindi indie": 2015,
+"Punjabi rap": 2017
+},
 "_gold": {
 "rock": [
 [
@@ -817,6 +860,23 @@
 2009,
 2024,
 "Afrobeats goes global"
+]
+],
+"indian": [
+[
+1949,
+1969,
+"Golden age of film song"
+],
+[
+1979,
+1999,
+"UK bhangra boom"
+],
+[
+2014,
+2024,
+"Streaming and the Punjabi wave"
 ]
 ]
 }
