@@ -33,7 +33,8 @@ PAGES = [
     ('metal', 'Metal', 'Metal from Black Sabbath and Iron Maiden to thrash, death metal, Norwegian black metal, funeral doom, nu metal, djent and BABYMETAL. Real records only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast', 'ambient', 'videogame', 'christmas', 'japan', 'brazil', 'celtic', 'pacific', 'indie'}
+# every guide plays only real records now; the generated loops (LOOP_JS, audio/) are kept but hidden
+REC_ONLY = {n for n, _, _ in PAGES}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -644,6 +645,12 @@ def build_page(name, title):
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
     if name in REC_ONLY:
         src = src.replace('Tap a genre to hear its loop', 'Tap a genre to hear real records')
+        # older guides were written for the generated loops: point their copy at the records instead
+        src = re.sub(r'Hover a genre to hear an? (?:loop|band loop|beat|groove|combo) and see', 'Hover a genre to hear real records and see', src)
+        src = re.sub(r'Turn sound on, then hover any genre to hear a short [a-z ]+ made in your browser at that tempo and mood\.',
+                     'Click any genre to hear 30-second previews of real records from Deezer. After that first click, hovering plays them too.', src)
+        src = re.sub(r'hear a short generated (?:band loop|loop|beat|groove)', 'hear 30-second previews of real records', src)
+        src = src.replace('Loops are generated, not real records.', 'Real records: 30-second previews from Deezer.')
     if name == 'classical':
         src = src.replace('Tap a genre to hear real records', 'Tap a style to hear real recordings')
     src = theme(name, src)
@@ -869,7 +876,7 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
 <div id="all">{cards}</div>
-<p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all most guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="foot">Every chart plays 30-second previews of real records from Deezer. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
 </main>
 <script>
 (()=>{{const IX={idx_js},up={json.dumps(up)};
@@ -913,8 +920,13 @@ let tok=0;
 async function like(v,box,shown,known,vd,direct){{const my=++tok;
   try{{const f=await jp('search/artist?limit=1&q='+encodeURIComponent(v));if(my!==tok)return;const ar=f&&f.data&&f.data[0];if(!ar){{if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove();return}}
     const rel=await jp('artist/'+ar.id+'/related?limit=30');if(my!==tok)return;
-    const sc=new Map();(rel.data||[]).forEach((x,k)=>{{(AM.get(nm(x.name))||[]).filter(([gi,si])=>!shown.has(gi+'|'+si)).forEach(([gi,si])=>{{const key=gi+'|'+si,o=sc.get(key)||{{gi,si,w:0,via:[]}};o.w+=30-k;if(!o.via.includes(x.name))o.via.push(x.name);sc.set(key,o)}})}});
-    const va=new Map();(rel.data||[]).forEach((x,k)=>{{(AM.get(nm(x.name))||[]).forEach(([gi,si])=>{{const key=gi+'|'+si,o=va.get(key)||{{l:IX[gi][3][si][2],w:0,via:[]}};o.w+=30-k;if(!o.via.includes(x.name))o.via.push(x.name);va.set(key,o)}})}});
+    let rl=(rel.data||[]).map(x=>({{name:x.name}}));
+    // brand-new artists often have no related list yet: fall back to the artist's Deezer radio, ranked by how often each artist plays
+    if(rl.filter(x=>AM.has(nm(x.name))).length<3){{const rd=await jp('artist/'+ar.id+'/radio?limit=60');if(my!==tok)return;const c=new Map();
+      (rd.data||[]).forEach(t=>{{const n=t.artist&&t.artist.name;if(n&&nm(n)!==nm(ar.name))c.set(n,(c.get(n)||0)+1)}});
+      rl=rl.concat([...c.entries()].sort((a,b)=>b[1]-a[1]).map(e=>({{name:e[0]}})))}}
+    const sc=new Map();rl.forEach((x,k)=>{{(AM.get(nm(x.name))||[]).filter(([gi,si])=>!shown.has(gi+'|'+si)).forEach(([gi,si])=>{{const key=gi+'|'+si,o=sc.get(key)||{{gi,si,w:0,via:[]}};o.w+=Math.max(2,40-k);if(!o.via.includes(x.name))o.via.push(x.name);sc.set(key,o)}})}});
+    const va=new Map();rl.forEach((x,k)=>{{(AM.get(nm(x.name))||[]).forEach(([gi,si])=>{{const key=gi+'|'+si,o=va.get(key)||{{l:IX[gi][3][si][2],w:0,via:[]}};o.w+=Math.max(2,40-k);if(!o.via.includes(x.name))o.via.push(x.name);va.set(key,o)}})}});
     const vs=[...va.values()].sort((a,b)=>b.w-a.w),vtop=vs.filter(o=>o.w>=vs[0].w*.3).slice(0,8);
     verdict(vd,known?known:ar.name,direct,vtop);
     const all=[...sc.values()].sort((a,b)=>b.w-a.w),top=all.filter(o=>o.w>=all[0].w*.4).slice(0,6);box.textContent='';

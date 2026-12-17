@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Light or dark?">
 <meta property="og:title" content="Light or dark? Hip hop">
-<meta property="og:description" content="An interactive infographic of hip hop genres plotted by tempo in BPM against how light or dark they feel, from Memphis rap and UK drill to G-funk and bounce. Hover or tap a genre to hear a short generated beat, see where the scene came from and light up the styles it grew from and into. Covers old school, boom bap, West Coast, the South, trap and drill.">
+<meta property="og:description" content="An interactive infographic of hip hop genres plotted by tempo in BPM against how light or dark they feel, from Memphis rap and UK drill to G-funk and bounce. Hover or tap a genre to hear 30-second previews of real records, see where the scene came from and light up the styles it grew from and into. Covers old school, boom bap, West Coast, the South, trap and drill.">
 <meta property="og:url" content="https://lightordark.co.uk/hiphop/">
 <meta property="og:image" content="https://lightordark.co.uk/og/hiphop.png">
 <meta property="og:image:width" content="1200">
@@ -19,10 +19,10 @@
 <meta property="og:image:alt" content="Light or dark? Hip hop: genres plotted by tempo against how light or dark they feel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Light or dark? Hip hop">
-<meta name="twitter:description" content="An interactive infographic of hip hop genres plotted by tempo in BPM against how light or dark they feel, from Memphis rap and UK drill to G-funk and bounce. Hover or tap a genre to hear a short generated beat, see where the scene came from and light up the styles it grew from and into. Covers old school, boom bap, West Coast, the South, trap and drill.">
+<meta name="twitter:description" content="An interactive infographic of hip hop genres plotted by tempo in BPM against how light or dark they feel, from Memphis rap and UK drill to G-funk and bounce. Hover or tap a genre to hear 30-second previews of real records, see where the scene came from and light up the styles it grew from and into. Covers old school, boom bap, West Coast, the South, trap and drill.">
 <meta name="twitter:image" content="https://lightordark.co.uk/og/hiphop.png">
 <title>Light or dark? Hip hop</title>
-<meta name="description" content="An interactive infographic of hip hop genres plotted by tempo in BPM against how light or dark they feel, from Memphis rap and UK drill to G-funk and bounce. Hover or tap a genre to hear a short generated beat, see where the scene came from and light up the styles it grew from and into. Covers old school, boom bap, West Coast, the South, trap and drill.">
+<meta name="description" content="An interactive infographic of hip hop genres plotted by tempo in BPM against how light or dark they feel, from Memphis rap and UK drill to G-funk and bounce. Hover or tap a genre to hear 30-second previews of real records, see where the scene came from and light up the styles it grew from and into. Covers old school, boom bap, West Coast, the South, trap and drill.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -193,7 +193,7 @@ body.era #pts .rg{display:none}
 #panel #pk.rpk .rk{display:block;font-size:9px!important;letter-spacing:.18em!important;text-transform:uppercase!important;opacity:.7}
 #panel #pk.rpk .rt{display:block;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;font-size:13px!important;line-height:1.25;letter-spacing:0!important;text-transform:none!important}
 @media(max-width:440px){.ctl .opts{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}.ctl .fam{padding:0 7px;font-size:12px;gap:4px}}
-
+#snd,.foot{display:none!important}
 html,body{background:radial-gradient(ellipse 50% 40% at 90% 0%,rgba(255,197,49,.08),transparent 70%),radial-gradient(ellipse 45% 35% at 0% 100%,rgba(255,143,77,.06),transparent 70%),#151311 fixed}
 h1,#site .home{font-family:'Sedgwick Ave Display',cursive;font-weight:400;text-transform:none}
 h1{display:inline-block;margin:6px 0 20px;font-size:104px;line-height:.95;color:#F4F1EA;letter-spacing:.01em;transform:rotate(-3deg);
@@ -243,7 +243,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});}
     <div>
       <div class="kick">A field guide to hip hop</div>
       <h1>Light or dark?</h1>
-      <p class="lede">Tempo across the bottom, light to dark up the side. Hover a genre to hear a beat and see where it came from.</p>
+      <p class="lede">Tempo across the bottom, light to dark up the side. Hover a genre to hear real records and see where it came from.</p>
     </div>
     <div class="legend">
       <div><span class="sw" style="background:#FF8F4D"></span>Old school and boom bap</div>
@@ -259,7 +259,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});}
       <div id="links"></div>
       <div id="panel">
         <div class="ph"><div id="pk" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#A8A096;font-weight:600">Listen</div><button type="button" id="snd">Sound on</button></div>
-        <div id="pb" style="font-size:15px;line-height:1.45;color:#B9B7AE">Turn sound on, then hover any genre to hear a short beat made in your browser at that tempo and mood. On a touch screen, tap a genre.</div>
+        <div id="pb" style="font-size:15px;line-height:1.45;color:#B9B7AE">Click any genre to hear 30-second previews of real records from Deezer. After that first click, hovering plays them too. On a touch screen, tap a genre.</div>
       </div>
       <div id="pts"></div>
     </div>
@@ -267,7 +267,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});}
   </div>
   <div class="foot">
     <div>Dots sit at a typical tempo; small print shows the usual range. Lines show which genre grew out of which; hover one to light up its family. Trap and drill are counted at the hi-hat tempo, so they feel half as fast as the number says.</div>
-    <div style="white-space:nowrap">Loops are generated, not real records.</div>
+    <div style="white-space:nowrap">Real records: 30-second previews from Deezer.</div>
   </div>
 </div>
 </div>
@@ -747,9 +747,10 @@ start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
     const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(b.duration,32*60/row[row.length-1]);
     s.connect(bus);const t=ctx.currentTime+.02;s.start(t);bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(.9,t+.04);L.src=s})
   .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
+window.REC_ONLY=1;
 
 const REC={"Chopped and screwed": [{"dz": 3869540, "a": "Paul Wall", "t": "Sittin' Sidewayz", "y": 2005}, {"dz": 790424, "a": "Mike Jones", "t": "Still Tippin'", "y": 2004}, {"dz": 102288384, "a": "Slim Thug", "t": "Still Tippin'", "y": 2004}], "Memphis rap": [{"dz": 472047332, "a": "Three 6 Mafia", "t": "Tear da Club Up '97", "y": 1997}, {"dz": 9586667, "a": "Gangsta Pat", "t": "Gangsta Boogie", "y": 1991}, {"dz": 1915431057, "a": "Project Pat", "t": "Chickenhead", "y": 2001}], "Lo-fi hip hop": [{"dz": 2791873032, "a": "Nujabes", "t": "Feather", "y": 2005}, {"dz": 445960982, "a": "J Dilla", "t": "Don't Cry", "y": 2006}, {"dz": 3711015562, "a": "Jinsang", "t": "Affection", "y": 2016}], "Crunk": [{"dz": 2591105, "a": "Lil Jon & the East Side Boyz", "t": "Get Low", "y": 2002}, {"dz": 4562939, "a": "Ying Yang Twins", "t": "Salt Shaker", "y": 2003}, {"dz": 2591129, "a": "Lil Jon & the East Side Boyz", "t": "Put Yo Hood Up", "y": 2001}], "Horrorcore": [{"dz": 3356970351, "a": "Geto Boys", "t": "Mind of a Lunatic", "y": 1989}, {"dz": 11061223, "a": "Brotha Lynch Hung", "t": "Return of Da Baby Killa", "y": 1993}, {"dz": 141468367, "a": "Insane Clown Posse", "t": "Chicken Huntin'", "y": 1997}], "Abstract hip hop": [{"dz": 446028242, "a": "Madvillain", "t": "Accordion", "y": 2004}, {"dz": 1748786737, "a": "Aesop Rock", "t": "Daylight", "y": 2001}, {"dz": 2075952607, "a": "Cannibal Ox", "t": "Iron Galaxy", "y": 2001}], "Boom bap": [{"dz": 3130920, "a": "Gang Starr", "t": "Mass Appeal", "y": 1994}, {"dz": 77096688, "a": "Nas", "t": "N.Y. State of Mind", "y": 1994}, {"dz": 719754, "a": "Pete Rock & C.L. Smooth", "t": "They Reminisce Over You (T.R.O.Y.)", "y": 1992}], "Hardcore hip hop": [{"dz": 1123744, "a": "Onyx", "t": "Slam", "y": 1993}, {"dz": 582212, "a": "M.O.P.", "t": "Ante Up", "y": 2000}, {"dz": 541327, "a": "Wu-Tang Clan", "t": "Protect Ya Neck", "y": 1993}], "Jazz rap": [{"dz": 13159670, "a": "A Tribe Called Quest", "t": "Electric Relaxation", "y": 1993}, {"dz": 3440374, "a": "Digable Planets", "t": "Rebirth of Slick (Cool Like Dat)", "y": 1993}, {"dz": 3121911, "a": "Guru", "t": "Loungin'", "y": 1993}], "Gangsta rap": [{"dz": 105364500, "a": "N.W.A", "t": "Straight Outta Compton", "y": 1988}, {"dz": 6681276, "a": "Ice-T", "t": "6 in the Mornin'", "y": 1986}, {"dz": 827451072, "a": "Eazy-E", "t": "Boyz-n-the-Hood", "y": 1987}], "Conscious hip hop": [{"dz": 2120901, "a": "Public Enemy", "t": "Fight the Power", "y": 1989}, {"dz": 2112363, "a": "Mos Def", "t": "Mathematics", "y": 1999}, {"dz": 13186889, "a": "Common", "t": "I Used to Love H.E.R.", "y": 1994}], "G-funk": [{"dz": 2182776347, "a": "Dr. Dre", "t": "Nuthin' but a 'G' Thang", "y": 1992}, {"dz": 2463406, "a": "Warren G", "t": "Regulate", "y": 1994}, {"dz": 2182691847, "a": "Snoop Doggy Dogg", "t": "Gin and Juice", "y": 1993}], "UK hip hop": [{"dz": 10237000, "a": "Roots Manuva", "t": "Witness (1 Hope)", "y": 2001}, {"dz": 3687432052, "a": "London Posse", "t": "How's Life in London", "y": 1990}, {"dz": 2140395, "a": "The Streets", "t": "Has It Come to This?", "y": 2001}], "Bounce": [{"dz": 5542996, "a": "Juvenile", "t": "Back That Azz Up", "y": 1998}, {"dz": 2022375747, "a": "Magnolia Shorty", "t": "Smoking Gun", "y": 1993}, {"dz": 1563690, "a": "Juvenile", "t": "400 Degreez", "y": 1998}], "Golden age hip hop": [{"dz": 1158616, "a": "Eric B. & Rakim", "t": "Paid in Full", "y": 1987}, {"dz": 122324666, "a": "Boogie Down Productions", "t": "South Bronx", "y": 1987}, {"dz": 79183283, "a": "Slick Rick", "t": "Children's Story", "y": 1988}], "Hyphy": [{"dz": 679399, "a": "E-40", "t": "Tell Me When to Go", "y": 2006}, {"dz": 1494162112, "a": "Mac Dre", "t": "Feelin' Myself", "y": 2004}, {"dz": 3042464621, "a": "Keak da Sneak", "t": "Super Hyphy", "y": 2005}], "Old school hip hop": [{"dz": 3801443842, "a": "Grandmaster Flash & the Furious Five", "t": "The Message", "y": 1982}, {"dz": 3806126752, "a": "The Sugarhill Gang", "t": "Rapper's Delight", "y": 1979}, {"dz": 1580525, "a": "Kurtis Blow", "t": "The Breaks", "y": 1980}], "Electro hip hop": [{"dz": 1587016002, "a": "Afrika Bambaataa & the Soulsonic Force", "t": "Planet Rock", "y": 1982}, {"dz": 6283574, "a": "Mantronix", "t": "King of the Beats", "y": 1988}, {"dz": 60902168, "a": "Hashim", "t": "Al-Naafiysh (The Soul)", "y": 1983}], "Phonk": [{"dz": 1617024092, "a": "Kordhell", "t": "Murder In My Mind", "y": 2022}, {"dz": 1810839377, "a": "Ghostemane", "t": "Mercury: Retrograde", "y": 2016}, {"dz": 32936181, "a": "SpaceGhostPurrp", "t": "Suck A Dick 2012", "y": 2011}], "Miami bass": [{"dz": 143736452, "a": "2 Live Crew", "t": "Me So Horny", "y": 1989}, {"dz": 143733876, "a": "69 Boyz", "t": "Tootsee Roll", "y": 1994}, {"dz": 843837542, "a": "Tag Team", "t": "Whoomp! (There It Is)", "y": 1993}], "Chicago drill": [{"dz": 62892172, "a": "Chief Keef", "t": "I Don't Like", "y": 2012}, {"dz": 62892170, "a": "Chief Keef", "t": "Love Sosa", "y": 2012}, {"dz": 142471347, "a": "Lil Durk", "t": "Dis Ain't What U Want", "y": 2013}], "Trap": [{"dz": 383740491, "a": "T.I.", "t": "24's", "y": 2003}, {"dz": 2487287, "a": "Young Jeezy", "t": "Soul Survivor", "y": 2005}, {"dz": 1148378622, "a": "Gucci Mane", "t": "Lemonade", "y": 2009}], "Cloud rap": [{"dz": 4286436062, "a": "Lil B", "t": "I'm God", "y": 2009}, {"dz": 14881633, "a": "A$AP Rocky", "t": "Peso", "y": 2011}, {"dz": 1692471257, "a": "Yung Lean", "t": "Ginseng Strip 2002", "y": 2013}], "UK drill": [{"dz": 456702062, "a": "Headie One", "t": "Know Better", "y": 2019}, {"dz": 3460388681, "a": "Digga D", "t": "No Diet", "y": 2018}, {"dz": 558529092, "a": "Unknown T", "t": "Homerton B", "y": 2018}], "Brooklyn drill": [{"dz": 3529770671, "a": "Pop Smoke", "t": "Welcome to the Party", "y": 2019}, {"dz": 3529770711, "a": "Pop Smoke", "t": "Dior", "y": 2019}, {"dz": 803129772, "a": "Fivio Foreign", "t": "Big Drip", "y": 2019}], "Emo rap": [{"dz": 2478544551, "a": "Lil Peep", "t": "Star Shopping", "y": 2015}, {"dz": 398055682, "a": "XXXTentacion", "t": "Jocelyn Flores", "y": 2017}, {"dz": 601837422, "a": "Juice WRLD", "t": "Lucid Dreams", "y": 2018}], "Plugg": [{"dz": 347376721, "a": "Playboi Carti", "t": "Magnolia", "y": 2017}, {"dz": 3271701731, "a": "Ka$hdami", "t": "Reparations", "y": 2019}, {"dz": 696953422, "a": "Pi'erre Bourne", "t": "Poof", "y": 2019}], "Rage": [{"dz": 1189531242, "a": "Playboi Carti", "t": "Sky", "y": 2020}, {"dz": 2494452491, "a": "Trippie Redd", "t": "Miss the Rage", "y": 2021}, {"dz": 3526781451, "a": "Ken Carson", "t": "Yale", "y": 2022}], "Mafioso rap": [{"dz": 13163034, "a": "Raekwon", "t": "Ice Cream", "y": 1995}, {"dz": 658710712, "a": "Kool G Rap & DJ Polo", "t": "Streets of New York", "y": 1990}, {"dz": 1015321, "a": "Nas", "t": "Street Dreams", "y": 1996}], "Dirty South": [{"dz": 962781, "a": "OutKast", "t": "Player's Ball", "y": 1993}, {"dz": 465678752, "a": "UGK", "t": "Int'l Players Anthem (I Choose You)", "y": 2007}, {"dz": 7410332, "a": "Goodie Mob", "t": "Cell Therapy", "y": 1995}], "Bling-era pop rap": [{"dz": 2447436, "a": "Nelly", "t": "Hot in Herre", "y": 2002}, {"dz": 623714342, "a": "Ja Rule", "t": "Always on Time", "y": 2001}, {"dz": 1141668, "a": "50 Cent", "t": "In da Club", "y": 2003}], "Alternative hip hop": [{"dz": 84107655, "a": "The Pharcyde", "t": "Passin' Me By", "y": 1992}, {"dz": 963052, "a": "OutKast", "t": "B.O.B.", "y": 2000}, {"dz": 2048503687, "a": "De La Soul", "t": "Me Myself and I", "y": 1989}], "Toronto sound": [{"dz": 17347969, "a": "Drake", "t": "Marvins Room", "y": 2011}, {"dz": 4295069802, "a": "PartyNextDoor", "t": "Recognize", "y": 2014}, {"dz": 62070468, "a": "The Weeknd", "t": "Wicked Games", "y": 2011}], "Road rap": [{"dz": 132245710, "a": "Blade Brown", "t": "Bags & Boxes", "y": 2011}, {"dz": 6254562, "a": "Giggs", "t": "Look What the Cat Dragged In", "y": 2010}, {"dz": 3644653892, "a": "Giggs", "t": "Talkin' the Hardest", "y": 2008}], "Afroswing": [{"dz": 143139520, "a": "J Hus", "t": "Did You See", "y": 2017}, {"dz": 345224621, "a": "Not3s", "t": "Addison Lee", "y": 2017}, {"dz": 559256462, "a": "Kojo Funds", "t": "Dun Talkin'", "y": 2017}]};let REAL=false;try{const q=/[?&]rec=([01])/.exec(location.search);if(q)localStorage.setItem('rec',q[1]);REAL=localStorage.getItem('rec')==='1'}catch(e){}
-const footEl=[...document.querySelectorAll('div,p')].find(e=>!e.children.length&&e.textContent.trim()==='Loops are generated, not real records.'),footT=footEl&&footEl.textContent;
+const footEl=[...document.querySelectorAll('div,p')].find(e=>!e.children.length&&e.textContent.trim()==='Real records: 30-second previews from Deezer.'),footT=footEl&&footEl.textContent;
 function recFoot(){if(footEl)footEl.textContent=REAL?'Real records: 30-second previews from Deezer.':footT}recFoot();
 if(window.REC_ONLY)REAL=true;
 window.isReal=()=>REAL;window.setReal=v=>{if(window.REC_ONLY)return;REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
@@ -851,7 +852,7 @@ const mxc=()=>{const k=document.getElementById('pk');if(k)mx.style.color=getComp
  PNL.addEventListener('touchcancel',()=>{sy=null;T(0)})}
 function build(){built=true;
   const top=document.querySelector('#poster .top').cloneNode(true);
-  const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
+  const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear real records and see where it came from.';
   MP.append(top);
   const band=document.createElement('div');band.className='mband';const a=document.createElement('span'),z=document.createElement('span');
   a.textContent='Dark';z.textContent='Light';band.append(a,document.createElement('i'),z);MP.append(band);
@@ -881,7 +882,7 @@ function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y
   if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{if(c<lo||a>hi)return;const t=document.createElement('div');t.className='mgold';t.style.top=EY(a)+'px';t.style.height=(EY(c+1)-EY(a))+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
   if(era){const st=window.ERA_STEP||10,d0=Math.floor(lo/st)*st;for(let b=d0;b<=hi;b+=st){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b}${window.ERA_STEP?'':'s'}</span>`;MPL.prepend(t)}}
   else{const d0=Math.floor(lo/10)*10;for(let b=d0;b<=hi;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b===d0?b+' BPM':b}</span>`;MPL.prepend(t)}}
-  const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
+  const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear real records and see where it came from.';
   const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,EY(val(i)+.5)]);
   pos.forEach((p,i)=>{while(pos.slice(0,i).some(q=>Math.abs(q[0]-p[0])<18&&Math.abs(q[1]-p[1])<18))p[1]+=18});// dots that would sit on top of each other step down
   mg.forEach((c,i)=>{c.style.left=pos[i][0]+'px';c.style.top=pos[i][1]+'px'});
@@ -997,9 +998,6 @@ vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.datas
 home();BQ.addEventListener('change',home);
 let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';
 const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts&&v0==='era')document.fonts.ready.then(go);else go();})();
-
-{const o=document.querySelector('.opts');if(o&&window.setReal){const l=document.createElement('label');l.className='fam rc';l.innerHTML='<input type="checkbox"> Real records';
-const c=l.querySelector('input');c.checked=window.isReal();c.addEventListener('change',()=>window.setReal(c.checked));o.append(l)}}
 }
 </script>
 </body>
