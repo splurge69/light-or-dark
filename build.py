@@ -98,7 +98,7 @@ def nav(current):
             continue
         out += (f'<div class="grp"><a class="gb{" on" if on else ""}" href="../{ps[0]}/" aria-haspopup="true" aria-expanded="false">'
                 f'<span class="lf">{html.escape(full)}</span><span class="ls">{html.escape(short)}</span>{cur}</a><div class="gm">{items}</div></div>')
-    return f'''<nav id="site"><a class="home" href="../" aria-label="Light or dark? Home">{MARK}<span>Light or dark?</span></a><div class="tabs">{out}</div></nav>''' + NAV_JS
+    return f'''<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides">{MARK}<span>Light or dark?</span></a><div class="tabs">{out}</div></nav>''' + NAV_JS
 
 
 NAV_CSS = '''
@@ -676,7 +676,7 @@ MAPLAB = {'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': '
           'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
 
 
-def logo_map(info, group_of):
+def logo_map(info, group_of, up='../'):
     import statistics as st, math
     cx, cy, R = 640, 700, 340
     med = {}
@@ -728,7 +728,7 @@ def logo_map(info, group_of):
         side = 'lt' if x < cx else 'dk'
         l, b = med[n]
         tell = f'{title}: {len(rows)} styles, average {l:.1f} out of 10 for light' + (f', about {round(b)} BPM' if b else '')
-        bub += (f'<a href="{n}/" class="bb {side}" data-g="{group_of[n]}" data-t="{html.escape(tell)}" style="--d:{i * 45}ms;--f:{(i * 7) % 11 * .3:.1f}s">'
+        bub += (f'<a href="{up}{n}/" class="bb {side}" data-g="{group_of[n]}" data-t="{html.escape(tell)}" style="--d:{i * 45}ms;--f:{(i * 7) % 11 * .3:.1f}s">'
                 f'<g class="fl"><circle cx="{x:.0f}" cy="{y:.0f}" r="{rad[n]:.0f}" fill="{col}"/>'
                 f'<text x="{x:.0f}" y="{y + rad[n] + 27:.0f}" text-anchor="middle">{html.escape(lab[n])}</text></g></a>')
     svg = (f'<svg class="lmap" viewBox="100 180 1080 930" role="img" aria-label="Each guide plotted from light on the left to dark on the right, faster towards the top">'
@@ -786,26 +786,26 @@ a.addEventListener('touchstart',e=>{if(cur!==a){e.preventDefault();cur&&cur.clas
 B.forEach(b=>b.addEventListener('click',()=>{g=g===b.dataset.g?null:b.dataset.g;B.forEach(x=>x.classList.toggle('on',x.dataset.g===g));s.classList.toggle('hl',!!g);D.forEach(a=>a.classList.toggle('lit',a.dataset.g===g))}))})()</script>"""
 
 
-def home(data):
+def menu_page(data, up='../'):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
     total = sum(len(r) for _, _, r in info.values())
     group_of = {n: short for _, short, names in GROUPS for n in names}
-    lmap = logo_map(info, group_of)
+    lmap = logo_map(info, group_of, up)
     jump = ''.join(f'<a href="#{short.lower()}">{html.escape(short)}</a>' for _, short, _ in GROUPS)
     cards = ''
     for label, short, names in GROUPS:
         tiles = ''
         for name in names:
             title, fam, rows = info[name]
-            tiles += (f'<a class="card t-{name}" href="{name}/"><h2>{html.escape(title)}</h2>'
+            tiles += (f'<a class="card t-{name}" href="{up}{name}/"><h2>{html.escape(title)}</h2>'
                       f'<p>{html.escape(TAG[name])}</p><span class="go">{len(rows)} styles →</span></a>')
         plural = 's' if len(names) > 1 else ''
         cards += (f'<section class="grp" id="{short.lower()}"><h3>{html.escape(label)}<span>{len(names)} guide{plural}</span></h3>'
                   f'<div class="cards">{tiles}</div></section>\n')
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with real records to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from and what it led to.">
+<title>Light or dark? All the guides</title>
+{head_meta('Light or dark? All the guides', 'Every subgenre plotted by how light or dark it feels, with real records to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/menu/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from and what it led to.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -813,7 +813,7 @@ def home(data):
 body{{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}}
 main{{max-width:1180px;margin:0 auto;padding:56px 28px 80px}}
 .kick{{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}}
-.brand{{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:12px 0}}.brand .lg{{width:clamp(56px,9vw,96px);height:auto;flex:none}}
+.brand{{color:inherit;text-decoration:none;display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:12px 0}}.brand .lg{{width:clamp(56px,9vw,96px);height:auto;flex:none}}
 h1{{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(40px,8vw,84px);line-height:.95;text-transform:uppercase}}
 .lede{{margin:0 0 18px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:720px}}
 .jump{{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 16px;background:linear-gradient(#0E0E10 80%,rgba(14,14,16,0))}}
@@ -839,7 +839,7 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 </style></head>
 <body><main>
 <div class="kick">Field guides to music</div>
-<div class="brand">{MARK}<h1>Light or dark?</h1></div>
+<a class="brand" href="{up}">{MARK}<h1>Light or dark?</h1></a>
 <p class="lede">Every subgenre plotted by how light or dark it feels. Open a guide to hear each style, see where it came from and what it led to.</p>
 <nav class="jump" aria-label="Guide groups">{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 {lmap}
@@ -849,8 +849,79 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 '''
 
 
+def home_page():
+    desc = ('Field guides to music. Every subgenre plotted by how light or dark it feels, with real records to hear '
+            'and where each style came from.')
+    return f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Light or dark? Field guides to music</title>
+{head_meta('Light or dark? Field guides to music', desc, '/', 'home')}<meta name="description" content="{html.escape(desc, quote=True)}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{{box-sizing:border-box}}html,body{{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}}
+body{{--x:50%;background:linear-gradient(90deg,#EFEBE2 var(--x),#101012 var(--x));cursor:crosshair;touch-action:none;-webkit-tap-highlight-color:transparent}}
+.ink{{position:fixed;inset:0;mix-blend-mode:difference;color:#fff;pointer-events:none}}
+.k{{position:absolute;top:max(26px,env(safe-area-inset-top));left:28px;font:500 12px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;opacity:0;animation:up .9s 1.5s cubic-bezier(.2,.7,.2,1) forwards}}
+h1{{position:absolute;left:24px;right:24px;bottom:max(18px,env(safe-area-inset-bottom));margin:0;font:italic 400 clamp(54px,11vw,170px)/.9 'Instrument Serif',serif;letter-spacing:-.02em}}
+h1 a{{color:inherit;text-decoration:none;pointer-events:auto;cursor:pointer;display:inline-block}}
+h1 .w{{display:inline-block;opacity:0;transform:translateY(.4em);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}}
+h1 a:hover .w,h1 a:focus-visible .w{{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}}
+@keyframes up{{to{{opacity:1;transform:none}}}}
+.lg{{position:absolute;left:50%;top:46%;width:min(78vmin,640px);height:auto;transform:translate(-50%,-50%) perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));overflow:visible;pointer-events:auto;cursor:pointer}}
+.lg .band{{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s .15s cubic-bezier(.65,0,.25,1) forwards}}
+@keyframes draw{{to{{stroke-dashoffset:0}}}}
+.lg .cup{{transform-box:fill-box;transform-origin:center;opacity:0;animation:cup .8s .9s cubic-bezier(.3,1.5,.5,1) forwards}}
+.lg .cup.l{{--from:-60px}}.lg .cup.r{{--from:60px}}
+@keyframes cup{{from{{opacity:0;translate:var(--from) 0}}to{{opacity:1;translate:0 0}}}}
+.lg .disc{{transform-box:fill-box;transform-origin:center;animation:disc 1s .45s cubic-bezier(.3,1.4,.5,1) backwards}}
+@keyframes disc{{from{{transform:scale(0)}}}}
+.lg .ring{{fill:none;stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2.4s cubic-bezier(.1,.6,.3,1) forwards}}
+@keyframes ring{{from{{transform:scale(1);opacity:.9}}to{{transform:scale(3.2);opacity:0}}}}
+.grain{{position:fixed;inset:-50%;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}}
+@keyframes grain{{0%{{transform:translate(0,0)}}20%{{transform:translate(-4%,3%)}}40%{{transform:translate(3%,-5%)}}60%{{transform:translate(-6%,1%)}}80%{{transform:translate(5%,4%)}}100%{{transform:translate(0,0)}}}}
+.go{{position:fixed;inset:0;background:#101012;opacity:0;pointer-events:none;transition:opacity .5s}}
+body.leave .go{{opacity:1}}
+@media (max-width:600px){{.lg{{top:44%;width:92vw}}h1{{left:18px}}.k{{left:20px}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation-duration:.01s!important;animation-delay:0s!important}}.grain{{animation:none}}}}
+</style></head>
+<body>
+<div class="ink">
+<div class="k">Field guides to music</div>
+<svg class="lg" viewBox="0 0 640 600" role="link" tabindex="0" aria-label="Open the guides">
+<path class="band" pathLength="1" d="M115 330a205 205 0 0 1 410 0" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+<rect class="cup l" x="58" y="270" width="82" height="150" rx="41" fill="#fff"/>
+<rect class="cup r" x="500" y="270" width="82" height="150" rx="41" fill="#fff"/>
+<circle class="disc" cx="320" cy="345" r="168" fill="#fff"/>
+<g class="waves"></g>
+</svg>
+<h1><a href="menu/"><span class="w" style="animation-delay:1.1s">Light</span> <span class="w" style="animation-delay:1.22s">or</span> <span class="w" style="animation-delay:1.34s">dark?</span></a></h1>
+</div>
+<div class="grain"></div><div class="go"></div>
+<script>(()=>{{const B=document.body,S=document.querySelector('.lg'),W=S.querySelector('.waves'),L=S.querySelector('.cup.l'),R=S.querySelector('.cup.r'),D=S.querySelector('.disc');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let tx=.5,x=.5,ty=.5,y=.5,last=-1,touched=0,t0=performance.now();
+const set=e=>{{const p=e.touches?e.touches[0]:e;tx=p.clientX/innerWidth;ty=p.clientY/innerHeight;touched=performance.now()}};
+addEventListener('pointermove',set);addEventListener('touchmove',set,{{passive:true}});addEventListener('touchstart',set,{{passive:true}});
+const ring=(cx,cy,r)=>{{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','ring');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);W.appendChild(c);setTimeout(()=>c.remove(),2500)}};
+const go=()=>{{B.classList.add('leave');ring(320,345,168);setTimeout(()=>location.href='menu/',still?0:450)}};
+S.addEventListener('click',go);S.addEventListener('keydown',e=>{{if(e.key==='Enter'||e.key===' '){{e.preventDefault();go()}}}});
+document.querySelector('h1 a').addEventListener('click',e=>{{e.preventDefault();go()}});
+addEventListener('pageshow',()=>B.classList.remove('leave'));
+const tick=now=>{{const s=(now-t0)/1000,idle=now-touched>2500;
+if(idle){{tx=.5+Math.sin(s*.45)*.16+Math.sin(s*.17)*.06;ty=.5+Math.cos(s*.3)*.12}}
+x+=(tx-x)*(still?1:.08);y+=(ty-y)*.06;B.style.setProperty('--x',(x*100).toFixed(2)+'%');
+B.style.setProperty('--rx',((x-.5)*14).toFixed(2)+'deg');B.style.setProperty('--ry',((.5-y)*10).toFixed(2)+'deg');
+const bpm=70+x*70,beat=s*bpm/60,ph=beat%1,k=Math.floor(beat);
+if(!still&&s>1.7){{const p=Math.exp(-ph*6);L.style.scale=R.style.scale=(1+p*.06).toFixed(3);D.style.scale=(1+p*.015).toFixed(3);
+if(k!==last){{last=k;ring(99,345,60);ring(541,345,60);if(k%4===0)ring(320,345,168)}}}}
+requestAnimationFrame(tick)}};requestAnimationFrame(tick)}})()</script>
+</body></html>
+'''
+
 if __name__ == '__main__':
     data = [build_page(n, t) for n, t, _ in PAGES]
-    (ROOT / 'index.html').write_text(home(data))
+    (ROOT / 'index.html').write_text(menu_page(data, ''))  # until a concept from /concepts/ is picked
+    (ROOT / 'menu').mkdir(exist_ok=True)
+    (ROOT / 'menu' / 'index.html').write_text(menu_page(data))
     (ROOT / '.nojekyll').write_text('')
     print('built', ', '.join(f'{n} ({len(d[1])})' for (n, _, _), d in zip(PAGES, data)))

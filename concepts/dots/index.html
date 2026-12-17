@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Light or dark? Field guides to music</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{touch-action:none;-webkit-tap-highlight-color:transparent;background:#101012}
+.ink{position:fixed;inset:0;mix-blend-mode:difference;color:#fff;pointer-events:none;z-index:2}
+.k{position:absolute;top:max(26px,env(safe-area-inset-top));left:28px;font:500 12px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;opacity:0;animation:up .9s 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+h1{position:absolute;margin:0;font:italic 400 clamp(54px,11vw,170px)/.9 'Instrument Serif',serif;letter-spacing:-.02em}
+h1 a{color:inherit;text-decoration:none;pointer-events:auto}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+h1 .w:nth-child(1){animation-delay:.9s}h1 .w:nth-child(2){animation-delay:1.02s}h1 .w:nth-child(3){animation-delay:1.14s}
+h1 a:hover .w{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+@keyframes up{to{opacity:1;transform:none}}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
+@keyframes grain{20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,1%)}80%{transform:translate(5%,4%)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:pointer}
+.ink{color:#fff}
+h1{left:24px;bottom:max(18px,env(safe-area-inset-bottom))}
+@media (max-width:600px){.k{left:20px}h1{left:18px}}
+</style></head><body>
+<canvas></canvas>
+<div class="ink">
+<div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1></div><div class="grain"></div>
+<script>(()=>{const C=document.querySelector('canvas'),X=C.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
+let W,H,P=[],mx=-1e4,my=-1e4,boom=0,t0=performance.now();
+const logo=(x,s)=>{// draws the logo into an offscreen ctx at scale s
+x.lineCap='round';x.fillStyle=x.strokeStyle='#000';x.lineWidth=35*s;x.beginPath();x.arc(320*s,330*s,210*s,Math.PI,0);x.stroke();
+const rr=(a,b,w,h,r)=>{x.beginPath();x.roundRect(a*s,b*s,w*s,h*s,r*s);x.fill()};rr(70,280,75,140,37.5);rr(495,280,75,140,37.5);
+x.beginPath();x.arc(320*s,350*s,170*s,0,7);x.stroke();x.beginPath();x.arc(320*s,350*s,152*s,Math.PI/2,Math.PI*1.5);x.fill()};
+const build=()=>{W=innerWidth;H=innerHeight;C.width=W*dpr;C.height=H*dpr;X.setTransform(dpr,0,0,dpr,0,0);
+const size=Math.min(W*.9,H*.64,600),s=size/560,ox=(W-size)/2-40*s,oy=H*.40-235*s;
+const o=document.createElement('canvas');o.width=W;o.height=H;const ox2=o.getContext('2d');ox2.translate(ox,oy);logo(ox2,s);
+const d=ox2.getImageData(0,0,W,H).data,step=Math.max(5,Math.round(size/95));P=[];
+for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128){P.push({hx:x,hy:y,x:W/2+(Math.random()-.5)*W*1.4,y:H/2+(Math.random()-.5)*H*1.4,vx:0,vy:0,r:step*.36})}};
+build();addEventListener('resize',build);
+const set=e=>{const q=e.touches?e.touches[0]:e;mx=q.clientX;my=q.clientY};
+addEventListener('pointermove',set);addEventListener('touchmove',set,{passive:true});addEventListener('touchstart',set,{passive:true});addEventListener('touchend',()=>{mx=my=-1e4});
+const go=()=>{boom=1;setTimeout(()=>location.href='/menu/',650)};C.addEventListener('click',go);
+const tick=now=>{const s=(now-t0)/1000,beat=(s*92/60)%1,pulse=Math.exp(-beat*7),split=W*(.5+Math.sin(s*.4)*.08);
+X.fillStyle='#EFEBE2';X.fillRect(0,0,split,H);X.fillStyle='#101012';X.fillRect(split,0,W-split,H);
+for(const q of P){let ax=(q.hx-q.x)*.06,ay=(q.hy-q.y)*.06;const dx=q.x-mx,dy=q.y-my,d2=dx*dx+dy*dy;
+if(d2<16000){const f=(16000-d2)/16000*6;const d=Math.sqrt(d2)||1;ax+=dx/d*f;ay+=dy/d*f}
+if(boom){const dx2=q.x-W/2,dy2=q.y-H/2,d=Math.hypot(dx2,dy2)||1;ax+=dx2/d*4;ay+=dy2/d*4}
+q.vx=(q.vx+ax)*.78;q.vy=(q.vy+ay)*.78;q.x+=q.vx;q.y+=q.vy;
+X.fillStyle=q.x<split?'#101012':'#EFEBE2';X.beginPath();X.arc(q.x,q.y,q.r*(1+pulse*.35),0,7);X.fill()}
+requestAnimationFrame(tick)};requestAnimationFrame(tick)})()</script>
+</body></html>

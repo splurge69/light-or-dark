@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Light or dark? Field guides to music</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{touch-action:none;-webkit-tap-highlight-color:transparent;background:#101012}
+.ink{position:fixed;inset:0;mix-blend-mode:difference;color:#fff;pointer-events:none;z-index:2}
+.k{position:absolute;top:max(26px,env(safe-area-inset-top));left:28px;font:500 12px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;opacity:0;animation:up .9s 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+h1{position:absolute;margin:0;font:italic 400 clamp(54px,11vw,170px)/.9 'Instrument Serif',serif;letter-spacing:-.02em}
+h1 a{color:inherit;text-decoration:none;pointer-events:auto}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+h1 .w:nth-child(1){animation-delay:.9s}h1 .w:nth-child(2){animation-delay:1.02s}h1 .w:nth-child(3){animation-delay:1.14s}
+h1 a:hover .w{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+@keyframes up{to{opacity:1;transform:none}}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
+@keyframes grain{20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,1%)}80%{transform:translate(5%,4%)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+.bg{position:fixed;inset:0;background:#0C0C0E}
+h1{left:50%;translate:-50% 0;bottom:max(22px,env(safe-area-inset-bottom));white-space:nowrap;font-size:clamp(46px,9vw,140px)}
+.k{left:50%;translate:-50% 0;text-align:center;white-space:nowrap}
+.lg{position:absolute;left:50%;top:44%;width:min(70vmin,580px);transform:translate(-50%,-50%);overflow:visible;pointer-events:auto;cursor:pointer}
+.band{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s .2s cubic-bezier(.65,0,.25,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.cup{opacity:0;animation:fade 1.2s 1.2s forwards}@keyframes fade{to{opacity:1}}
+.orbit{fill:none;stroke:#fff;stroke-opacity:.18;stroke-width:1;stroke-dasharray:2 7}
+@media (max-width:600px){.lg{width:92vw;top:42%}}
+</style></head><body>
+<div class="bg"></div>
+<div class="ink">
+<svg class="lg" viewBox="40 100 560 470" role="link" tabindex="0" aria-label="Open the guides">
+<circle class="orbit" cx="320" cy="350" r="232"/>
+<path class="band" pathLength="1" d="M110 330a210 210 0 0 1 420 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<rect class="cup" x="70" y="280" width="75" height="140" rx="37.5" fill="none" stroke="#fff" stroke-width="6"/><rect class="cup" x="495" y="280" width="75" height="140" rx="37.5" fill="none" stroke="#fff" stroke-width="6"/>
+<circle cx="320" cy="350" r="170" fill="none" stroke="#fff" stroke-width="6"/>
+<g class="moon"><path class="lit" d="M320 186a164 164 0 0 1 0 328z" fill="#fff"/><ellipse class="term" cx="320" cy="350" rx="164" ry="164" fill="#000"/></g>
+<circle class="dot" r="9" fill="#fff"/>
+</svg>
+<div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1></div><div class="grain"></div>
+<script>(()=>{const S=document.querySelector('.lg'),T=S.querySelector('.term'),BG=document.querySelector('.bg'),M=S.querySelector('.moon'),DOT=S.querySelector('.dot');
+let tp=.5,p=0,touched=-1e9,t0=performance.now();
+const set=e=>{const q=e.touches?e.touches[0]:e;tp=1-q.clientX/innerWidth;touched=performance.now()};
+addEventListener('pointermove',set);addEventListener('touchmove',set,{passive:true});addEventListener('touchstart',set,{passive:true});
+S.addEventListener('click',()=>location.href='/menu/');S.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='/menu/'});
+const tick=now=>{const s=(now-t0)/1000;if(now-touched>3000)tp=.5-.5*Math.cos(s*.35);
+p+=(tp-p)*.05;const k=Math.cos(p*Math.PI);// 1 new .. -1 full
+T.setAttribute('rx',(164*Math.abs(k)).toFixed(1));T.setAttribute('fill',k>0?'#000':'#fff');
+const f=Math.max(0,(p-.88)/.12),e=f*f*(3-2*f);BG.style.background=`rgb(${Math.round(12+e*227)},${Math.round(12+e*223)},${Math.round(14+e*212)})`;
+const a=s*.6;DOT.setAttribute('cx',(320+232*Math.cos(a)).toFixed(1));DOT.setAttribute('cy',(350+232*Math.sin(a)).toFixed(1));
+M.style.transform=`rotate(${(-20+p*40).toFixed(1)}deg)`;M.style.transformOrigin='320px 350px';requestAnimationFrame(tick)};requestAnimationFrame(tick)})()</script>
+</body></html>
