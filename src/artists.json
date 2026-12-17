@@ -6054,5 +6054,437 @@
         "Bones"
       ]
     }
+  },
+  "seasia": {
+    "Pinpeat": {
+      "a": [
+        "Sam-Ang Sam Ensemble",
+        "Royal Ballet of Cambodia",
+        "Khmer Arts Ensemble",
+        "Mak Chhoeun",
+        "National Dance Company of Cambodia",
+        "Ros Sokunthea"
+      ]
+    },
+    "Ca trù": {
+      "a": [
+        "Quách Thị Hồ",
+        "Phó Thị Kim Đức",
+        "Nguyễn Thị Chúc",
+        "Bạch Vân",
+        "Ca trù Thăng Long",
+        "Phạm Thị Huệ"
+      ]
+    },
+    "Kulintang": {
+      "a": [
+        "Danongan Kalanduyan",
+        "Usopay Cadar",
+        "Aga Mayo Butocan",
+        "Samuel Cadar",
+        "Maguindanao Kulintang Ensemble",
+        "Palabuniyan Kulintang Ensemble"
+      ]
+    },
+    "Javanese gamelan": {
+      "a": [
+        "Ki Nartosabdho",
+        "Gamelan of the Kraton Yogyakarta",
+        "Pura Paku Alaman ensemble",
+        "Rahayu Supanggah",
+        "Nyi Condrolukito",
+        "Ki Manteb Sudharsono"
+      ]
+    },
+    "Thai classical": {
+      "a": [
+        "Fong Naam",
+        "Boonyong Ketkong",
+        "Prasit Thawon Ensemble",
+        "Luang Pradit Phairoh",
+        "Bruce Gaston",
+        "Sri Ayudhya Ensemble"
+      ]
+    },
+    "Mor lam": {
+      "a": [
+        "Angkanang Kunchai",
+        "Banyen Rakgan",
+        "Chaweewan Dumnoen",
+        "Somainoi Duangcharoen",
+        "Jintara Poonlarp",
+        "Sombat Simlah"
+      ]
+    },
+    "Gong kebyar": {
+      "a": [
+        "Gong Kebyar of Peliatan",
+        "Sekaa Gong Gunung Sari",
+        "Gamelan Semar Pegulingan Saih Pitu",
+        "I Wayan Beratha",
+        "Gamelan Sekar Jaya",
+        "Gong Kebyar Sebatu"
+      ]
+    },
+    "Cải lương": {
+      "a": [
+        "Út Trà Ôn",
+        "Thanh Nga",
+        "Minh Vương",
+        "Lệ Thủy",
+        "Út Bạch Lan",
+        "Hữu Phước"
+      ]
+    },
+    "Kroncong": {
+      "a": [
+        "Gesang",
+        "Waldjinah",
+        "Toto Salmon",
+        "Hetty Koes Endang",
+        "Sundari Soekotjo",
+        "Mus Mulyadi"
+      ]
+    },
+    "Kundiman": {
+      "a": [
+        "Sylvia La Torre",
+        "Ruben Tagalog",
+        "Pilita Corrales",
+        "Conching Rosal",
+        "Jovita Fuentes",
+        "Ric Manrique Jr."
+      ]
+    },
+    "Luk krung": {
+      "a": [
+        "Suntaraporn",
+        "Suthep Wongkamhaeng",
+        "Charin Nanthanakhon",
+        "Ruangthong Thonglanthom",
+        "Sawalee Pakaphan",
+        "Winai Phanthurak"
+      ]
+    },
+    "Malay film song": {
+      "a": [
+        "P. Ramlee",
+        "Saloma",
+        "R. Azmi",
+        "Normadiah",
+        "Ahmad Jais",
+        "Momo Latif"
+      ]
+    },
+    "Nhạc vàng bolero": {
+      "a": [
+        "Thanh Thúy",
+        "Chế Linh",
+        "Hoàng Oanh",
+        "Duy Khánh",
+        "Phương Dung",
+        "Thanh Tuyền"
+      ]
+    },
+    "Cambodian rock": {
+      "a": [
+        "Sinn Sisamouth",
+        "Ros Serey Sothea",
+        "Pan Ron",
+        "Yol Aularong",
+        "Drakkar",
+        "Baksey Cham Krong"
+      ]
+    },
+    "Luk thung": {
+      "a": [
+        "Suraphol Sombatcharoen",
+        "Pumpuang Duangjan",
+        "Sayan Sanya",
+        "Got Chakrapan",
+        "Siriporn Ampaipong",
+        "Monkhaen Kaenkoon"
+      ]
+    },
+    "Nhạc Trịnh": {
+      "a": [
+        "Trịnh Công Sơn",
+        "Khánh Ly",
+        "Hồng Nhung",
+        "Lệ Quyên",
+        "Hà Lê",
+        "Quang Dũng"
+      ]
+    },
+    "Pop yeh-yeh": {
+      "a": [
+        "A. Ramlie",
+        "Jeffrydin",
+        "M. Osman",
+        "L. Ramlee",
+        "Siti Zaiton",
+        "A. Halim"
+      ]
+    },
+    "Saigon rock": {
+      "a": [
+        "CBC Band",
+        "Phượng Hoàng",
+        "Elvis Phương",
+        "Carol Kim",
+        "Thanh Lan",
+        "Uyên Phương"
+      ]
+    },
+    "Indonesian rock": {
+      "a": [
+        "God Bless",
+        "Koes Plus",
+        "AKA",
+        "Giant Step",
+        "Panbers",
+        "The Rollies"
+      ]
+    },
+    "Pinoy rock": {
+      "a": [
+        "Juan de la Cruz Band",
+        "Asin",
+        "Sampaguita",
+        "Mike Hanopol",
+        "Joey Ayala",
+        "Maria Cafra"
+      ]
+    },
+    "Dangdut": {
+      "a": [
+        "Rhoma Irama",
+        "Elvy Sukaesih",
+        "A. Rafiq",
+        "Mansyur S.",
+        "Meggy Z.",
+        "Iis Dahlia"
+      ]
+    },
+    "Songs for life": {
+      "a": [
+        "Carabao",
+        "Caravan",
+        "Pongsit Kamphee",
+        "Aed Carabao",
+        "Hammer",
+        "Pongthep Kradonchamnan"
+      ]
+    },
+    "Manila sound": {
+      "a": [
+        "Hotdog",
+        "VST & Company",
+        "Apo Hiking Society",
+        "Cinderella",
+        "Rico J. Puno",
+        "Boyfriends"
+      ]
+    },
+    "Pop kreatif": {
+      "a": [
+        "Chrisye",
+        "Fariz RM",
+        "Vina Panduwinata",
+        "Candra Darusman",
+        "Dian Pramana Poetra",
+        "Utha Likumahuwa"
+      ]
+    },
+    "OPM ballad": {
+      "a": [
+        "Basil Valdez",
+        "Regine Velasquez",
+        "Gary Valenciano",
+        "Martin Nievera",
+        "Ogie Alcasid",
+        "Lea Salonga"
+      ]
+    },
+    "Jaipongan": {
+      "a": [
+        "Jugala",
+        "Gugum Gumbira",
+        "Idjah Hadidjah",
+        "Detty Kurnia",
+        "Euis Komariah",
+        "Yayah Ratnasari"
+      ]
+    },
+    "Rock kapak": {
+      "a": [
+        "Search",
+        "Wings",
+        "May",
+        "Lefthanded",
+        "XPDC",
+        "Bloodshed"
+      ]
+    },
+    "Mor lam sing": {
+      "a": [
+        "Siriporn Ampaipong",
+        "Jintara Poonlarp",
+        "Sunaree Ratchasima",
+        "Khwanjai Sriprajan",
+        "Takkatan Chollada",
+        "Mike Piromporn"
+      ]
+    },
+    "Malay pop": {
+      "a": [
+        "Sheila Majid",
+        "Siti Nurhaliza",
+        "Ziana Zain",
+        "M. Nasir",
+        "Ella",
+        "Yuna"
+      ]
+    },
+    "Thai string pop": {
+      "a": [
+        "Thongchai McIntyre",
+        "Asanee–Wasan",
+        "Christina Aguilar",
+        "Tata Young",
+        "Loso",
+        "Bodyslam"
+      ]
+    },
+    "Pinoy hip hop": {
+      "a": [
+        "Francis Magalona",
+        "Gloc-9",
+        "Andrew E.",
+        "Abra",
+        "Ex Battalion",
+        "Shanti Dope"
+      ]
+    },
+    "Pinoy alt rock": {
+      "a": [
+        "Eraserheads",
+        "Rivermaya",
+        "Parokya ni Edgar",
+        "Sugarfree",
+        "Kamikazee",
+        "Siakol"
+      ]
+    },
+    "Campursari": {
+      "a": [
+        "Didi Kempot",
+        "Manthous",
+        "Waldjinah",
+        "Cak Diqin",
+        "Sonny Josz",
+        "Anik Sunyahni"
+      ]
+    },
+    "Thai hip hop": {
+      "a": [
+        "Joey Boy",
+        "Thaitanium",
+        "Youngohm",
+        "Milli",
+        "F.Hero",
+        "Twopee Southside"
+      ]
+    },
+    "V-pop": {
+      "a": [
+        "Sơn Tùng M-TP",
+        "Mỹ Tâm",
+        "Đàm Vĩnh Hưng",
+        "Hoàng Thùy Linh",
+        "Bích Phương",
+        "Hồ Ngọc Hà"
+      ]
+    },
+    "Dangdut koplo": {
+      "a": [
+        "Via Vallen",
+        "Nella Kharisma",
+        "Inul Daratista",
+        "Happy Asmara",
+        "Denny Caknan",
+        "Ndarboy Genk"
+      ]
+    },
+    "Vietnamese rap": {
+      "a": [
+        "Đen",
+        "Suboi",
+        "Binz",
+        "Rhymastic",
+        "Karik",
+        "MCK"
+      ]
+    },
+    "Pinoy indie": {
+      "a": [
+        "Ben&Ben",
+        "IV of Spades",
+        "Up Dharma Down",
+        "Clara Benin",
+        "Munimuni",
+        "December Avenue"
+      ]
+    },
+    "Indonesian indie": {
+      "a": [
+        "Hindia",
+        "Nadin Amizah",
+        "Pamungkas",
+        "Tulus",
+        "Barasuara",
+        "Feast"
+      ]
+    },
+    "Thai indie": {
+      "a": [
+        "Phum Viphurit",
+        "Polycat",
+        "Gym and Swim",
+        "Television Off",
+        "Desktop Error",
+        "Hugo"
+      ]
+    },
+    "Vietnamese indie": {
+      "a": [
+        "Vũ.",
+        "Ngọt",
+        "Cá Hồi Hoang",
+        "Chillies",
+        "Thịnh Suy",
+        "Da LAB"
+      ]
+    },
+    "P-pop": {
+      "a": [
+        "SB19",
+        "BINI",
+        "Alamat",
+        "BGYO",
+        "KAIA",
+        "MNL48"
+      ]
+    },
+    "T-pop": {
+      "a": [
+        "Jeff Satur",
+        "PROXIE",
+        "4EVE",
+        "BNK48",
+        "Bright Vachirawit",
+        "Billkin"
+      ]
+    }
   }
 }

@@ -654,6 +654,51 @@
 "Kawaii metal": 2013,
 "Trap metal": 2016
 },
+"seasia": {
+"Pinpeat": 1100,
+"Ca trù": 1450,
+"Kulintang": 1500,
+"Javanese gamelan": 1755,
+"Thai classical": 1782,
+"Mor lam": 1890,
+"Gong kebyar": 1915,
+"Cải lương": 1918,
+"Kroncong": 1920,
+"Kundiman": 1920,
+"Luk krung": 1939,
+"Malay film song": 1950,
+"Nhạc vàng bolero": 1957,
+"Cambodian rock": 1963,
+"Luk thung": 1964,
+"Nhạc Trịnh": 1964,
+"Pop yeh-yeh": 1965,
+"Saigon rock": 1968,
+"Indonesian rock": 1973,
+"Pinoy rock": 1973,
+"Dangdut": 1973,
+"Songs for life": 1974,
+"Manila sound": 1975,
+"Pop kreatif": 1977,
+"OPM ballad": 1978,
+"Jaipongan": 1979,
+"Rock kapak": 1984,
+"Mor lam sing": 1985,
+"Malay pop": 1985,
+"Thai string pop": 1986,
+"Pinoy hip hop": 1990,
+"Pinoy alt rock": 1993,
+"Campursari": 1993,
+"Thai hip hop": 1997,
+"V-pop": 2000,
+"Dangdut koplo": 2005,
+"Vietnamese rap": 2015,
+"Pinoy indie": 2015,
+"Indonesian indie": 2016,
+"Thai indie": 2016,
+"Vietnamese indie": 2017,
+"P-pop": 2019,
+"T-pop": 2020
+},
 "_gold": {
 "rock": [
 [
@@ -938,6 +983,23 @@
 1998,
 2004,
 "Nu metal on the radio"
+]
+],
+"seasia": [
+[
+1960,
+1975,
+"Saigon and Phnom Penh rock"
+],
+[
+1973,
+1990,
+"Dangdut takes off"
+],
+[
+2015,
+2024,
+"Streaming and idol pop"
 ]
 ]
 }

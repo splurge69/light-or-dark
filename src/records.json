@@ -12457,5 +12457,867 @@
     "y": 2019
    }
   ]
+ },
+ "seasia": {
+  "Pinpeat": [
+   {
+    "dz": 84472389,
+    "a": "Sam-Ang Sam Ensemble",
+    "t": "Robaim Neary Chea Chuor",
+    "y": 1998
+   },
+   {
+    "dz": 258017,
+    "a": "Orchestre Pinpeat",
+    "t": "Classical ballet music: Apsara",
+    "y": 1990
+   },
+   {
+    "dz": 258020,
+    "a": "Orchestre Pinpeat",
+    "t": "Shadow theatre sbèk thom",
+    "y": 1990
+   }
+  ],
+  "Ca trù": [
+   {
+    "dz": 821763842,
+    "a": "Quách Thị Hồ",
+    "t": "Thông minh nhất nam tử",
+    "y": 1978
+   },
+   {
+    "dz": 821763852,
+    "a": "Quách Thị Hồ",
+    "t": "Thu hứng và Tì Bà Hành",
+    "y": 1978
+   },
+   {
+    "dz": 821763892,
+    "a": "Quách Thị Hồ",
+    "t": "Thú Hương Sơn",
+    "y": 1978
+   }
+  ],
+  "Kulintang": [
+   {
+    "dz": 1440166352,
+    "a": "Danongan Kalanduyan",
+    "t": "Kapagonor",
+    "y": 1996
+   },
+   {
+    "dz": 1440166302,
+    "a": "Danongan Kalanduyan",
+    "t": "Binalig",
+    "y": 1996
+   },
+   {
+    "dz": 65814678,
+    "a": "Kulintang ensemble of Tudu Aog",
+    "t": "Toki Hajat",
+    "y": 1994
+   }
+  ],
+  "Javanese gamelan": [
+   {
+    "dz": 63725556,
+    "a": "Gamelan of the Yogyakarta Kraton",
+    "t": "Ladrang Semingin",
+    "y": 1971
+   },
+   {
+    "dz": 105189504,
+    "a": "Royal Court Gamelan",
+    "t": "Ladrang Liwung",
+    "y": 1990
+   },
+   {
+    "dz": 81179238,
+    "a": "Yogyakarta palace gamelan",
+    "t": "Ladrang Rajamanggala",
+    "y": 1998
+   }
+  ],
+  "Thai classical": [
+   {
+    "dz": 2804506412,
+    "a": "Fong Naam",
+    "t": "Sathukarn",
+    "y": 1989
+   },
+   {
+    "dz": 2804506402,
+    "a": "Fong Naam",
+    "t": "Chatri Overture",
+    "y": 1991
+   },
+   {
+    "dz": 2805704552,
+    "a": "Somchai Tapporn",
+    "t": "Farewell Song: The Sun Behind the Clouds",
+    "y": 1992
+   }
+  ],
+  "Mor lam": [
+   {
+    "dz": 1666769762,
+    "a": "Angkanang Kunchai",
+    "t": "Lam Plearn Mee Mia Laew Pai",
+    "y": 1975
+   },
+   {
+    "dz": 1668335502,
+    "a": "Chaweewan Dumnoen",
+    "t": "Sao Lam Plearn",
+    "y": 1970
+   },
+   {
+    "dz": 3024691791,
+    "a": "Paradise Bangkok Molam International Band",
+    "t": "Mor Rhythm Mor Khaen",
+    "y": 2014
+   }
+  ],
+  "Gong kebyar": [
+   {
+    "dz": 230945,
+    "a": "Gong Kebyar of Sebatu",
+    "t": "Tabuh manuk anguci",
+    "y": 1990
+   },
+   {
+    "dz": 2658062,
+    "a": "Gamelan Gong Kebyar",
+    "t": "Hujan Mas (Golden Rain)",
+    "y": 1967
+   },
+   {
+    "dz": 73826519,
+    "a": "Gamelan Gong Kebyar of Belaluan",
+    "t": "Kebyar Ding: Batel",
+    "y": 1928
+   }
+  ],
+  "Cải lương": [
+   {
+    "dz": 2597014962,
+    "a": "Út Trà Ôn",
+    "t": "Tình anh bán chiếu",
+    "y": 1960
+   },
+   {
+    "dz": 10131856,
+    "a": "Hương Thanh",
+    "t": "Vọng cổ",
+    "y": 1997
+   },
+   {
+    "dz": 1568978002,
+    "a": "Lệ Thủy",
+    "t": "Tiếng vọng đồi thông",
+    "y": 1970
+   }
+  ],
+  "Kroncong": [
+   {
+    "dz": 138574849,
+    "a": "Gesang",
+    "t": "Bengawan Solo",
+    "y": 1940
+   },
+   {
+    "dz": 138574453,
+    "a": "Waldjinah",
+    "t": "Walang Kekek",
+    "y": 1968
+   },
+   {
+    "dz": 91008677,
+    "a": "Sundari Soekotjo",
+    "t": "Keroncong Kemayoran",
+    "y": 1990
+   }
+  ],
+  "Kundiman": [
+   {
+    "dz": 133935776,
+    "a": "Sylvia La Torre",
+    "t": "Dahil Sa Iyo",
+    "y": 1960
+   },
+   {
+    "dz": 412917772,
+    "a": "Pilita Corrales",
+    "t": "Kapantay ay Langit",
+    "y": 1964
+   },
+   {
+    "dz": 6294242,
+    "a": "Ruben Tagalog",
+    "t": "O Ilaw",
+    "y": 1960
+   }
+  ],
+  "Luk krung": [
+   {
+    "dz": 2903805911,
+    "a": "Suntaraporn",
+    "t": "Sia Raeng Kit Teung",
+    "y": 1955
+   },
+   {
+    "dz": 112621990,
+    "a": "Suthep Wongkamhaeng",
+    "t": "He Loves His Girlfriend a Lot",
+    "y": 1960
+   },
+   {
+    "dz": 2203478297,
+    "a": "Charin Nanthanakhon",
+    "t": "Bang Luang",
+    "y": 1960
+   }
+  ],
+  "Malay film song": [
+   {
+    "dz": 3315987,
+    "a": "P. Ramlee",
+    "t": "Getaran Jiwa",
+    "y": 1960
+   },
+   {
+    "dz": 1833003977,
+    "a": "Saloma",
+    "t": "Bila Larut Malam",
+    "y": 1959
+   },
+   {
+    "dz": 67753772,
+    "a": "P. Ramlee",
+    "t": "Azizah",
+    "y": 1955
+   }
+  ],
+  "Nhạc vàng bolero": [
+   {
+    "dz": 2231093017,
+    "a": "Chế Linh",
+    "t": "Đồi thông hai mộ",
+    "y": 1970
+   },
+   {
+    "dz": 3056865311,
+    "a": "Thanh Thúy",
+    "t": "Trăng mờ bên suối",
+    "y": 1968
+   },
+   {
+    "dz": 3055405991,
+    "a": "Hoàng Oanh",
+    "t": "Mùa gặt mới",
+    "y": 1970
+   }
+  ],
+  "Cambodian rock": [
+   {
+    "dz": 78397965,
+    "a": "Ros Serey Sothea",
+    "t": "Chnam Oun Dop Pram Muy",
+    "y": 1970
+   },
+   {
+    "dz": 78397964,
+    "a": "Yol Aularong",
+    "t": "Jeas Cyclo",
+    "y": 1970
+   },
+   {
+    "dz": 78215719,
+    "a": "Pan Ron",
+    "t": "Pnhaeu samnieng",
+    "y": 1970
+   }
+  ],
+  "Luk thung": [
+   {
+    "dz": 2966306001,
+    "a": "Pumpuang Duangjan",
+    "t": "Luem Riam Thoet Phi",
+    "y": 1985
+   },
+   {
+    "dz": 88057605,
+    "a": "Suraphol Sombatcharoen",
+    "t": "Suai Ching Nong",
+    "y": 1965
+   },
+   {
+    "dz": 464020722,
+    "a": "Sayan Sanya",
+    "t": "Tawan Ron Ti Nong Han",
+    "y": 1975
+   }
+  ],
+  "Nhạc Trịnh": [
+   {
+    "dz": 2778669731,
+    "a": "Khánh Ly",
+    "t": "Diễm xưa",
+    "y": 1970
+   },
+   {
+    "dz": 1683102487,
+    "a": "Khánh Ly",
+    "t": "Ca dao mẹ",
+    "y": 1970
+   },
+   {
+    "dz": 9445076,
+    "a": "Hồng Nhung",
+    "t": "Biển nhớ",
+    "y": 1995
+   }
+  ],
+  "Pop yeh-yeh": [
+   {
+    "dz": 70204528,
+    "a": "A. Ramlie",
+    "t": "Oh Fatimah",
+    "y": 1966
+   },
+   {
+    "dz": 106090966,
+    "a": "Jeffrydin",
+    "t": "Siti Haida",
+    "y": 1967
+   },
+   {
+    "dz": 1490779002,
+    "a": "L. Ramlee",
+    "t": "Antara Kau Dan Aku",
+    "y": 1967
+   }
+  ],
+  "Saigon rock": [
+   {
+    "dz": 2132600067,
+    "a": "Elvis Phương",
+    "t": "Lâu đài tình ái",
+    "y": 1974
+   },
+   {
+    "dz": 3056865261,
+    "a": "Carol Kim",
+    "t": "Sài Gòn",
+    "y": 1970
+   },
+   {
+    "dz": 1490919142,
+    "a": "Thanh Lan",
+    "t": "Khi xưa ta bé (Bang Bang)",
+    "y": 1970
+   }
+  ],
+  "Indonesian rock": [
+   {
+    "dz": 1096685772,
+    "a": "God Bless",
+    "t": "Rumah Kita",
+    "y": 1988
+   },
+   {
+    "dz": 2997350791,
+    "a": "Koes Plus",
+    "t": "Kolam Susu",
+    "y": 1973
+   },
+   {
+    "dz": 4120189521,
+    "a": "AKA",
+    "t": "Badai Bulan Desember",
+    "y": 1973
+   }
+  ],
+  "Pinoy rock": [
+   {
+    "dz": 659617882,
+    "a": "Juan de la Cruz Band",
+    "t": "Himig Natin",
+    "y": 1973
+   },
+   {
+    "dz": 658049502,
+    "a": "Asin",
+    "t": "Masdan Mo ang Kapaligiran",
+    "y": 1978
+   },
+   {
+    "dz": 659558042,
+    "a": "Mike Hanopol",
+    "t": "Laki sa Layaw",
+    "y": 1976
+   }
+  ],
+  "Dangdut": [
+   {
+    "dz": 1268247272,
+    "a": "Rhoma Irama",
+    "t": "Begadang",
+    "y": 1975
+   },
+   {
+    "dz": 79558140,
+    "a": "Elvy Sukaesih",
+    "t": "Mandi Madu",
+    "y": 1980
+   },
+   {
+    "dz": 1167255452,
+    "a": "A. Rafiq",
+    "t": "Pandangan Pertama",
+    "y": 1978
+   }
+  ],
+  "Songs for life": [
+   {
+    "dz": 3865286,
+    "a": "Carabao",
+    "t": "Made in Thailand",
+    "y": 1984
+   },
+   {
+    "dz": 2900928111,
+    "a": "Caravan",
+    "t": "Poepkhao",
+    "y": 1975
+   },
+   {
+    "dz": 9925158,
+    "a": "Pongsit Kamphee",
+    "t": "Ta Lod Way La",
+    "y": 1995
+   }
+  ],
+  "Manila sound": [
+   {
+    "dz": 658078812,
+    "a": "Hotdog",
+    "t": "Manila",
+    "y": 1976
+   },
+   {
+    "dz": 2059121347,
+    "a": "Apo Hiking Society",
+    "t": "Panalangin",
+    "y": 1979
+   },
+   {
+    "dz": 658069902,
+    "a": "Cinderella",
+    "t": "Bato sa Buhangin",
+    "y": 1976
+   }
+  ],
+  "Pop kreatif": [
+   {
+    "dz": 633483652,
+    "a": "Fariz RM",
+    "t": "Sakura",
+    "y": 1980
+   },
+   {
+    "dz": 84139695,
+    "a": "Vina Panduwinata",
+    "t": "Surat Cinta",
+    "y": 1987
+   },
+   {
+    "dz": 135239428,
+    "a": "Chrisye",
+    "t": "Lilin Lilin Kecil",
+    "y": 1977
+   }
+  ],
+  "OPM ballad": [
+   {
+    "dz": 659203342,
+    "a": "Basil Valdez",
+    "t": "Ngayon at Kailanman",
+    "y": 1977
+   },
+   {
+    "dz": 659614542,
+    "a": "Regine Velasquez",
+    "t": "Kailangan Ko'y Ikaw",
+    "y": 2000
+   },
+   {
+    "dz": 660026322,
+    "a": "Martin Nievera",
+    "t": "Be My Lady",
+    "y": 1982
+   }
+  ],
+  "Jaipongan": [
+   {
+    "dz": 1222704762,
+    "a": "Titi Yuati",
+    "t": "Jajaka Priangan",
+    "y": 1985
+   },
+   {
+    "dz": 1222650662,
+    "a": "Aan Darwati",
+    "t": "Senggot",
+    "y": 1985
+   },
+   {
+    "dz": 118161854,
+    "a": "Dedah Ratikah",
+    "t": "Jaipongan",
+    "y": 1990
+   }
+  ],
+  "Rock kapak": [
+   {
+    "dz": 984793912,
+    "a": "Search",
+    "t": "Isabella",
+    "y": 1989
+   },
+   {
+    "dz": 2325047985,
+    "a": "Wings",
+    "t": "Hukum Karma",
+    "y": 1988
+   },
+   {
+    "dz": 77456680,
+    "a": "XPDC",
+    "t": "Pelesit Mata Sebelah",
+    "y": 1993
+   }
+  ],
+  "Mor lam sing": [
+   {
+    "dz": 3253028931,
+    "a": "Jintara Poonlarp",
+    "t": "Bor Kad Wung Tae Youg Ror",
+    "y": 1998
+   },
+   {
+    "dz": 2689768162,
+    "a": "Sunaree Ratchasima",
+    "t": "Sanya Lom Nao",
+    "y": 2000
+   },
+   {
+    "dz": 3993855201,
+    "a": "Siriporn Ampaipong",
+    "t": "Rak Sommut",
+    "y": 2002
+   }
+  ],
+  "Malay pop": [
+   {
+    "dz": 130011336,
+    "a": "Sheila Majid",
+    "t": "Sinaran",
+    "y": 1986
+   },
+   {
+    "dz": 68853319,
+    "a": "Siti Nurhaliza",
+    "t": "Cindai",
+    "y": 1997
+   },
+   {
+    "dz": 117728438,
+    "a": "Ziana Zain",
+    "t": "Puncak Kasih",
+    "y": 1995
+   }
+  ],
+  "Thai string pop": [
+   {
+    "dz": 3489030981,
+    "a": "Thongchai McIntyre",
+    "t": "Phit Trong Nai",
+    "y": 1990
+   },
+   {
+    "dz": 3488801321,
+    "a": "Bodyslam",
+    "t": "Ok Hak",
+    "y": 2005
+   },
+   {
+    "dz": 477826952,
+    "a": "Tata Young",
+    "t": "Yak Kep Thoe Wai Thang Song Khon",
+    "y": 1996
+   }
+  ],
+  "Pinoy hip hop": [
+   {
+    "dz": 3958415,
+    "a": "Gloc-9",
+    "t": "Upuan",
+    "y": 2009
+   },
+   {
+    "dz": 125395850,
+    "a": "Andrew E.",
+    "t": "Humanap Ka ng Panget",
+    "y": 1990
+   },
+   {
+    "dz": 451482462,
+    "a": "Ex Battalion",
+    "t": "Hayaan Mo Sila",
+    "y": 2017
+   }
+  ],
+  "Pinoy alt rock": [
+   {
+    "dz": 13237641,
+    "a": "Eraserheads",
+    "t": "Ang Huling El Bimbo",
+    "y": 1995
+   },
+   {
+    "dz": 13287441,
+    "a": "Rivermaya",
+    "t": "Kisapmata",
+    "y": 1996
+   },
+   {
+    "dz": 2084351157,
+    "a": "Parokya ni Edgar",
+    "t": "Harana",
+    "y": 2002
+   }
+  ],
+  "Campursari": [
+   {
+    "dz": 101892929,
+    "a": "Didi Kempot",
+    "t": "Stasiun Balapan",
+    "y": 1999
+   },
+   {
+    "dz": 2787221052,
+    "a": "Manthous",
+    "t": "Nyidam Sari",
+    "y": 1995
+   },
+   {
+    "dz": 783279252,
+    "a": "Didi Kempot",
+    "t": "Pamer Bojo",
+    "y": 2016
+   }
+  ],
+  "Thai hip hop": [
+   {
+    "dz": 1168322422,
+    "a": "Joey Boy",
+    "t": "Fun Fun Fun",
+    "y": 2000
+   },
+   {
+    "dz": 1763728677,
+    "a": "Thaitanium",
+    "t": "Ta Lueng",
+    "y": 2004
+   },
+   {
+    "dz": 3591854812,
+    "a": "Youngohm",
+    "t": "Krung Thep Maha Nakhon",
+    "y": 2020
+   }
+  ],
+  "V-pop": [
+   {
+    "dz": 2468405605,
+    "a": "Sơn Tùng M-TP",
+    "t": "Lạc trôi",
+    "y": 2017
+   },
+   {
+    "dz": 778241692,
+    "a": "Hoàng Thùy Linh",
+    "t": "Để Mị nói cho mà nghe",
+    "y": 2019
+   },
+   {
+    "dz": 368547531,
+    "a": "Mỹ Tâm",
+    "t": "Họa mi tóc nâu",
+    "y": 2002
+   }
+  ],
+  "Dangdut koplo": [
+   {
+    "dz": 3711887712,
+    "a": "Via Vallen",
+    "t": "Sayang",
+    "y": 2017
+   },
+   {
+    "dz": 403603882,
+    "a": "Nella Kharisma",
+    "t": "Jaran Goyang",
+    "y": 2017
+   },
+   {
+    "dz": 3182467211,
+    "a": "Denny Caknan",
+    "t": "Kartonyono Medot Janji",
+    "y": 2019
+   }
+  ],
+  "Vietnamese rap": [
+   {
+    "dz": 1181348542,
+    "a": "Đen",
+    "t": "Đi về nhà",
+    "y": 2020
+   },
+   {
+    "dz": 3894257211,
+    "a": "Suboi",
+    "t": "N-Sao?",
+    "y": 2017
+   },
+   {
+    "dz": 1604315122,
+    "a": "Đen",
+    "t": "Mang tiền về cho mẹ",
+    "y": 2021
+   }
+  ],
+  "Pinoy indie": [
+   {
+    "dz": 374990361,
+    "a": "Ben&Ben",
+    "t": "Kathang Isip",
+    "y": 2017
+   },
+   {
+    "dz": 2646515142,
+    "a": "IV of Spades",
+    "t": "Mundo",
+    "y": 2018
+   },
+   {
+    "dz": 1749763587,
+    "a": "Up Dharma Down",
+    "t": "Tadhana",
+    "y": 2012
+   }
+  ],
+  "Indonesian indie": [
+   {
+    "dz": 672458742,
+    "a": "Hindia",
+    "t": "Secukupnya",
+    "y": 2019
+   },
+   {
+    "dz": 957421562,
+    "a": "Nadin Amizah",
+    "t": "Bertaut",
+    "y": 2020
+   },
+   {
+    "dz": 3154740221,
+    "a": "Pamungkas",
+    "t": "To the Bone",
+    "y": 2019
+   }
+  ],
+  "Thai indie": [
+   {
+    "dz": 473451062,
+    "a": "Phum Viphurit",
+    "t": "Lover Boy",
+    "y": 2017
+   },
+   {
+    "dz": 145038366,
+    "a": "Polycat",
+    "t": "Alright",
+    "y": 2014
+   },
+   {
+    "dz": 1420904082,
+    "a": "Television Off",
+    "t": "Fan Thi Mai Plot Phai",
+    "y": 2020
+   }
+  ],
+  "Vietnamese indie": [
+   {
+    "dz": 835591032,
+    "a": "Vũ.",
+    "t": "Lạ lùng",
+    "y": 2017
+   },
+   {
+    "dz": 1637906372,
+    "a": "Ngọt",
+    "t": "Em dạo này",
+    "y": 2018
+   },
+   {
+    "dz": 823669092,
+    "a": "Chillies",
+    "t": "Mascara",
+    "y": 2020
+   }
+  ],
+  "P-pop": [
+   {
+    "dz": 2276002397,
+    "a": "SB19",
+    "t": "Gento",
+    "y": 2023
+   },
+   {
+    "dz": 2540155831,
+    "a": "BINI",
+    "t": "Pantropiko",
+    "y": 2023
+   },
+   {
+    "dz": 858173592,
+    "a": "SB19",
+    "t": "Go Up",
+    "y": 2019
+   }
+  ],
+  "T-pop": [
+   {
+    "dz": 2612063182,
+    "a": "Jeff Satur",
+    "t": "Ghost",
+    "y": 2022
+   },
+   {
+    "dz": 3377890531,
+    "a": "PROXIE",
+    "t": "Break the Club",
+    "y": 2023
+   },
+   {
+    "dz": 1444230022,
+    "a": "Billkin",
+    "t": "Skyline",
+    "y": 2022
+   }
+  ]
  }
 }
