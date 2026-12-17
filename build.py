@@ -804,7 +804,7 @@ def menu_page(data, up='../'):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? All the guides</title>
-{head_meta('Light or dark? All the guides', 'Every subgenre plotted by how light or dark it feels, with real records to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/menu/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from and what it led to.">
+{head_meta('Light or dark? All the guides', 'Every genre plotted by how light or dark it feels, with real records to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/menu/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from and what it led to.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -838,7 +838,7 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 <body><main>
 <div class="kick">Field guides to music</div>
 <a class="brand" href="{up}">{MARK}<h1>Every genre, light to dark</h1></a>
-<p class="lede">Every subgenre plotted by how light or dark it feels. Open a guide to hear each style, see where it came from and what it led to.</p>
+<p class="lede">Every genre plotted by how light or dark it feels. Open a guide to hear each style, where it came from and what it led to.</p>
 <nav class="jump" aria-label="Guide groups">{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 {cards}
 <p class="foot">Loops are generated, not real records; tick Real records on a chart for 30-second previews from Deezer, which is all most guides play. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
