@@ -64,10 +64,11 @@ def label(p, t):
     return f'<span class="lf">{html.escape(t)}</span><span class="ls">{html.escape(SHORT[p])}</span>' if p in SHORT else html.escape(t)
 
 
-# the top bar groups the guides into four short menus; the current guide shows beside its group
+# the top bar groups the guides into short menus; the current guide shows beside its group
 GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic']),
           ('Rock and roots', 'Roots', ['rock', 'metal', 'country', 'blues']),
-          ('Groove', 'Groove', ['soul', 'hiphop', 'reggae', 'latin', 'african', 'indian', 'seasia']),
+          ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
+          ('World', 'World', ['latin', 'african', 'indian', 'seasia']),
           ('Concert hall', 'Concert', ['jazz', 'classical']),
           ('Pop', 'Pop', ['pop'])]
 NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
@@ -121,6 +122,7 @@ NAV_CSS = '''
 @media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
 @media(max-width:1180px){#site .gb .cur{display:none}}
 @media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
+@media(max-width:340px){#site{gap:7px!important;padding:0 8px!important}#site .tabs{gap:8px!important}#site .lg{width:24px!important}#site a{font-size:13px!important}}
 @media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
 #site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
 #panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
