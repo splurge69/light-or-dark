@@ -8516,5 +8516,457 @@
         "ZUTOMAYO"
       ]
     }
+  },
+  "brazil": {
+    "Capoeira": {
+      "a": [
+        "Mestre Bimba",
+        "Mestre Pastinha",
+        "Mestre Moraes",
+        "Mestre Suassuna",
+        "Grupo Muzenza",
+        "Mestre Acordeon"
+      ]
+    },
+    "Maracatu": {
+      "a": [
+        "Maracatu Nação Estrela Brilhante",
+        "Maracatu Leão Coroado",
+        "Mestre Salustiano",
+        "Nação Pernambuco",
+        "Siba",
+        "Maracatu Porto Rico"
+      ]
+    },
+    "Choro": {
+      "a": [
+        "Pixinguinha",
+        "Jacob do Bandolim",
+        "Waldir Azevedo",
+        "Chiquinha Gonzaga",
+        "Ernesto Nazareth",
+        "Hamilton de Holanda"
+      ]
+    },
+    "Frevo": {
+      "a": [
+        "Capiba",
+        "Nelson Ferreira",
+        "Claudionor Germano",
+        "Spok Frevo Orquestra",
+        "Antonio Nóbrega",
+        "Alceu Valença"
+      ]
+    },
+    "Early samba": {
+      "a": [
+        "Cartola",
+        "Noel Rosa",
+        "Ismael Silva",
+        "Nelson Cavaquinho",
+        "Ataulfo Alves",
+        "Donga"
+      ]
+    },
+    "Música caipira": {
+      "a": [
+        "Tonico & Tinoco",
+        "Tião Carreiro & Pardinho",
+        "Inezita Barroso",
+        "Pena Branca & Xavantinho",
+        "Almir Sater",
+        "Renato Teixeira"
+      ]
+    },
+    "Samba-exaltação": {
+      "a": [
+        "Ary Barroso",
+        "Francisco Alves",
+        "Carmen Miranda",
+        "Orlando Silva",
+        "Dalva de Oliveira",
+        "Linda Batista"
+      ]
+    },
+    "Baião": {
+      "a": [
+        "Luiz Gonzaga",
+        "Humberto Teixeira",
+        "Dominguinhos",
+        "Marinês",
+        "Sivuca",
+        "Carmélia Alves"
+      ]
+    },
+    "Samba-canção": {
+      "a": [
+        "Dolores Duran",
+        "Maysa",
+        "Nelson Gonçalves",
+        "Lupicínio Rodrigues",
+        "Ângela Maria",
+        "Cauby Peixoto"
+      ]
+    },
+    "Samba-enredo": {
+      "a": [
+        "Jamelão",
+        "Martinho da Vila",
+        "Neguinho da Beija-Flor",
+        "Mestre Marçal",
+        "Dominguinhos do Estácio",
+        "Bateria da Mangueira"
+      ]
+    },
+    "Forró pé-de-serra": {
+      "a": [
+        "Jackson do Pandeiro",
+        "Trio Nordestino",
+        "Dominguinhos",
+        "Genival Lacerda",
+        "Elba Ramalho",
+        "Falamansa"
+      ]
+    },
+    "Bossa nova": {
+      "a": [
+        "João Gilberto",
+        "Tom Jobim",
+        "Astrud Gilberto",
+        "Nara Leão",
+        "Carlos Lyra",
+        "Tamba Trio"
+      ]
+    },
+    "Carimbó": {
+      "a": [
+        "Pinduca",
+        "Mestre Verequete",
+        "Dona Onete",
+        "Mestre Cupijó",
+        "Lia Sophia",
+        "Mestre Lucindo"
+      ]
+    },
+    "Samba-rock": {
+      "a": [
+        "Jorge Ben",
+        "Bebeto",
+        "Trio Mocotó",
+        "Wilson Simonal",
+        "Branca di Neve",
+        "Clube do Balanço"
+      ]
+    },
+    "Jovem Guarda": {
+      "a": [
+        "Roberto Carlos",
+        "Erasmo Carlos",
+        "Wanderléa",
+        "Os Incríveis",
+        "Renato e Seus Blue Caps",
+        "Ronnie Von"
+      ]
+    },
+    "MPB": {
+      "a": [
+        "Elis Regina",
+        "Chico Buarque",
+        "Edu Lobo",
+        "Geraldo Vandré",
+        "Maria Bethânia",
+        "Ivan Lins"
+      ]
+    },
+    "Tropicália": {
+      "a": [
+        "Caetano Veloso",
+        "Gilberto Gil",
+        "Os Mutantes",
+        "Gal Costa",
+        "Tom Zé",
+        "Rogério Duprat"
+      ]
+    },
+    "Brega": {
+      "a": [
+        "Reginaldo Rossi",
+        "Odair José",
+        "Waldick Soriano",
+        "Amado Batista",
+        "Agnaldo Timóteo",
+        "Fernando Mendes"
+      ]
+    },
+    "Brazilian soul": {
+      "a": [
+        "Tim Maia",
+        "Cassiano",
+        "Banda Black Rio",
+        "Hyldon",
+        "Gerson King Combo",
+        "Sandra de Sá"
+      ]
+    },
+    "Clube da Esquina": {
+      "a": [
+        "Milton Nascimento",
+        "Lô Borges",
+        "Beto Guedes",
+        "Toninho Horta",
+        "Flávio Venturini",
+        "Wagner Tiso"
+      ]
+    },
+    "Northeastern MPB": {
+      "a": [
+        "Alceu Valença",
+        "Belchior",
+        "Fagner",
+        "Zé Ramalho",
+        "Geraldo Azevedo",
+        "Elba Ramalho"
+      ]
+    },
+    "Samba de raiz revival": {
+      "a": [
+        "Clara Nunes",
+        "Beth Carvalho",
+        "Paulinho da Viola",
+        "Clementina de Jesus",
+        "Candeia",
+        "Alcione"
+      ]
+    },
+    "Brazilian jazz fusion": {
+      "a": [
+        "Azymuth",
+        "Hermeto Pascoal",
+        "Airto Moreira",
+        "Flora Purim",
+        "Egberto Gismonti",
+        "Marcos Valle"
+      ]
+    },
+    "Pagode": {
+      "a": [
+        "Fundo de Quintal",
+        "Zeca Pagodinho",
+        "Jorge Aragão",
+        "Almir Guineto",
+        "Arlindo Cruz",
+        "Grupo Revelação"
+      ]
+    },
+    "BRock": {
+      "a": [
+        "Legião Urbana",
+        "Os Paralamas do Sucesso",
+        "Titãs",
+        "Barão Vermelho",
+        "Cazuza",
+        "Blitz"
+      ]
+    },
+    "Sertanejo romântico": {
+      "a": [
+        "Chitãozinho & Xororó",
+        "Zezé Di Camargo & Luciano",
+        "Leandro & Leonardo",
+        "João Paulo & Daniel",
+        "Milionário & José Rico",
+        "Bruno & Marrone"
+      ]
+    },
+    "Brazilian metal": {
+      "a": [
+        "Sepultura",
+        "Angra",
+        "Krisiun",
+        "Soulfly",
+        "Ratos de Porão",
+        "Crypta"
+      ]
+    },
+    "Lambada": {
+      "a": [
+        "Kaoma",
+        "Beto Barbosa",
+        "Márcia Ferreira",
+        "Fafá de Belém",
+        "Banda Kaoma",
+        "Mestre Vieira"
+      ]
+    },
+    "Samba-reggae": {
+      "a": [
+        "Olodum",
+        "Ilê Aiyê",
+        "Timbalada",
+        "Muzenza",
+        "Araketu",
+        "Margareth Menezes"
+      ]
+    },
+    "Axé": {
+      "a": [
+        "Daniela Mercury",
+        "Ivete Sangalo",
+        "Chiclete com Banana",
+        "Banda Eva",
+        "Asa de Águia",
+        "Luiz Caldas"
+      ]
+    },
+    "Brazilian hip hop": {
+      "a": [
+        "Racionais MC’s",
+        "Sabotage",
+        "Thaíde & DJ Hum",
+        "MV Bill",
+        "Criolo",
+        "Emicida"
+      ]
+    },
+    "Funk carioca": {
+      "a": [
+        "DJ Marlboro",
+        "Claudinho & Buchecha",
+        "MC Marcinho",
+        "Bonde do Tigrão",
+        "Tati Quebra Barraco",
+        "MC Kevin o Chris"
+      ]
+    },
+    "Pagode romântico": {
+      "a": [
+        "Raça Negra",
+        "Só Pra Contrariar",
+        "Exaltasamba",
+        "Thiaguinho",
+        "Péricles",
+        "Ferrugem"
+      ]
+    },
+    "Manguebeat": {
+      "a": [
+        "Chico Science & Nação Zumbi",
+        "Mundo Livre S/A",
+        "Otto",
+        "Mestre Ambrósio",
+        "Cordel do Fogo Encantado",
+        "Nação Zumbi"
+      ]
+    },
+    "Forró eletrônico": {
+      "a": [
+        "Mastruz com Leite",
+        "Calcinha Preta",
+        "Aviões do Forró",
+        "Wesley Safadão",
+        "Limão com Mel",
+        "Solange Almeida"
+      ]
+    },
+    "Nova MPB": {
+      "a": [
+        "Marisa Monte",
+        "Seu Jorge",
+        "Los Hermanos",
+        "Céu",
+        "Liniker",
+        "Tim Bernardes"
+      ]
+    },
+    "Tecnobrega": {
+      "a": [
+        "Gaby Amarantos",
+        "Banda Calypso",
+        "Gang do Eletro",
+        "Joelma",
+        "Banda Uó",
+        "Viviane Batidão"
+      ]
+    },
+    "Sertanejo universitário": {
+      "a": [
+        "Jorge & Mateus",
+        "Michel Teló",
+        "Gusttavo Lima",
+        "Marília Mendonça",
+        "Henrique & Juliano",
+        "Luan Santana"
+      ]
+    },
+    "Funk ostentação": {
+      "a": [
+        "MC Guimê",
+        "MC Kevinho",
+        "MC Livinho",
+        "MC Don Juan",
+        "MC Hariel",
+        "MC Lan"
+      ]
+    },
+    "Brazilian pop": {
+      "a": [
+        "Anitta",
+        "Pabllo Vittar",
+        "Ludmilla",
+        "Luísa Sonza",
+        "IZA",
+        "Gloria Groove"
+      ]
+    },
+    "Brazilian bass": {
+      "a": [
+        "Alok",
+        "Vintage Culture",
+        "Dubdogz",
+        "Bruno Martini",
+        "Sevenn",
+        "Cat Dealers"
+      ]
+    },
+    "Trap BR": {
+      "a": [
+        "Matuê",
+        "Filipe Ret",
+        "Teto",
+        "L7nnon",
+        "Orochi",
+        "Veigh"
+      ]
+    },
+    "Brega funk": {
+      "a": [
+        "MC Loma e as Gêmeas Lacração",
+        "Shevchenko e Elloco",
+        "MC Troia",
+        "Dadá Boladão",
+        "JS o Mão de Ouro",
+        "Priscila Senna"
+      ]
+    },
+    "Piseiro": {
+      "a": [
+        "Barões da Pisadinha",
+        "João Gomes",
+        "Zé Vaqueiro",
+        "Vitor Fernandes",
+        "Tarcísio do Acordeon",
+        "Mari Fernandez"
+      ]
+    },
+    "Brazilian phonk": {
+      "a": [
+        "DJ Holanda",
+        "Slowboy",
+        "MC Orsen",
+        "DJ FNK",
+        "KSLV Noh",
+        "Ariis"
+      ]
+    }
   }
 }

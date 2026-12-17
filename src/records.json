@@ -17369,5 +17369,907 @@
     "y": 2019
    }
   ]
+ },
+ "brazil": {
+  "Capoeira": [
+   {
+    "dz": 85787363,
+    "a": "Mestre Bimba",
+    "t": "Iuna",
+    "y": 1962
+   },
+   {
+    "dz": 2075381537,
+    "a": "Mestre Pastinha",
+    "t": "Capoeira Angola",
+    "y": 1969
+   },
+   {
+    "dz": 366930051,
+    "a": "Mestre Suassuna",
+    "t": "Sou Capoeira",
+    "y": 2004
+   }
+  ],
+  "Maracatu": [
+   {
+    "dz": 120274658,
+    "a": "Siba",
+    "t": "Toda Vez Que Eu Dou Um Passo O Mundo Sai Do Lugar",
+    "y": 2007
+   },
+   {
+    "dz": 942668712,
+    "a": "Maracatu Leão Coroado",
+    "t": "Leão Coroado Quando Sai",
+    "y": 2019
+   },
+   {
+    "dz": 66913583,
+    "a": "Maracatu Nação Encanto da Alegria",
+    "t": "Roda a Baiana",
+    "y": 2010
+   }
+  ],
+  "Choro": [
+   {
+    "dz": 45848021,
+    "a": "Pixinguinha",
+    "t": "Carinhoso",
+    "y": 1928
+   },
+   {
+    "dz": 1501108782,
+    "a": "Waldir Azevedo",
+    "t": "Brasileirinho",
+    "y": 1949
+   },
+   {
+    "dz": 6487962,
+    "a": "Jacob do Bandolim",
+    "t": "Doce de Coco",
+    "y": 1951
+   }
+  ],
+  "Frevo": [
+   {
+    "dz": 11007107,
+    "a": "Spok Frevo Orquestra",
+    "t": "Vassourinhas",
+    "y": 2004
+   },
+   {
+    "dz": 1567908782,
+    "a": "Claudionor Germano",
+    "t": "Evocação nº 1",
+    "y": 1957
+   },
+   {
+    "dz": 95946152,
+    "a": "Alceu Valença",
+    "t": "Voltei Recife",
+    "y": 1985
+   }
+  ],
+  "Early samba": [
+   {
+    "dz": 76377922,
+    "a": "Cartola",
+    "t": "O Mundo É um Moinho",
+    "y": 1976
+   },
+   {
+    "dz": 679418982,
+    "a": "Noel Rosa",
+    "t": "Com Que Roupa?",
+    "y": 1930
+   },
+   {
+    "dz": 572316792,
+    "a": "Nelson Cavaquinho",
+    "t": "Juízo Final",
+    "y": 1973
+   }
+  ],
+  "Música caipira": [
+   {
+    "dz": 14656001,
+    "a": "Tonico & Tinoco",
+    "t": "Chico Mineiro",
+    "y": 1946
+   },
+   {
+    "dz": 4104371,
+    "a": "Tião Carreiro & Pardinho",
+    "t": "Rio de Lágrimas",
+    "y": 1973
+   },
+   {
+    "dz": 112907368,
+    "a": "Inezita Barroso",
+    "t": "Moda da Pinga",
+    "y": 1953
+   }
+  ],
+  "Samba-exaltação": [
+   {
+    "dz": 3386490,
+    "a": "Francisco Alves",
+    "t": "Aquarela do Brasil",
+    "y": 1939
+   },
+   {
+    "dz": 1693340007,
+    "a": "Carmen Miranda",
+    "t": "O Que É Que a Baiana Tem?",
+    "y": 1939
+   },
+   {
+    "dz": 1543922832,
+    "a": "Ary Barroso",
+    "t": "Aquarela do Brasil",
+    "y": 1950
+   }
+  ],
+  "Baião": [
+   {
+    "dz": 13290609,
+    "a": "Luiz Gonzaga",
+    "t": "Asa Branca",
+    "y": 1947
+   },
+   {
+    "dz": 78671065,
+    "a": "Luiz Gonzaga",
+    "t": "Baião",
+    "y": 1949
+   },
+   {
+    "dz": 1844734,
+    "a": "Dominguinhos",
+    "t": "Eu Só Quero um Xodó",
+    "y": 1973
+   }
+  ],
+  "Samba-canção": [
+   {
+    "dz": 609620942,
+    "a": "Maysa",
+    "t": "Ouça",
+    "y": 1957
+   },
+   {
+    "dz": 2617438502,
+    "a": "Dolores Duran",
+    "t": "A Noite do Meu Bem",
+    "y": 1959
+   },
+   {
+    "dz": 53073941,
+    "a": "Nelson Gonçalves",
+    "t": "A Volta do Boêmio",
+    "y": 1956
+   }
+  ],
+  "Samba-enredo": [
+   {
+    "dz": 16093635,
+    "a": "Jamelão",
+    "t": "Exaltação à Mangueira",
+    "y": 1955
+   },
+   {
+    "dz": 5815106,
+    "a": "Martinho da Vila",
+    "t": "Kizomba, Festa da Raça",
+    "y": 1988
+   },
+   {
+    "dz": 814727592,
+    "a": "Maria Bethânia",
+    "t": "A Menina dos Olhos de Oyá (Mangueira 2016)",
+    "y": 2016
+   }
+  ],
+  "Forró pé-de-serra": [
+   {
+    "dz": 126849845,
+    "a": "Jackson do Pandeiro",
+    "t": "Chiclete com Banana",
+    "y": 1959
+   },
+   {
+    "dz": 3294467451,
+    "a": "Falamansa",
+    "t": "Xote dos Milagres",
+    "y": 2000
+   },
+   {
+    "dz": 112662594,
+    "a": "Elba Ramalho",
+    "t": "De Volta pro Aconchego",
+    "y": 1985
+   }
+  ],
+  "Bossa nova": [
+   {
+    "dz": 73008876,
+    "a": "João Gilberto",
+    "t": "Chega de Saudade",
+    "y": 1959
+   },
+   {
+    "dz": 69932018,
+    "a": "Tom Jobim",
+    "t": "Garota de Ipanema",
+    "y": 1963
+   },
+   {
+    "dz": 548627112,
+    "a": "Astrud Gilberto",
+    "t": "The Girl from Ipanema",
+    "y": 1964
+   }
+  ],
+  "Carimbó": [
+   {
+    "dz": 132426932,
+    "a": "Pinduca",
+    "t": "Sinhá Pureza",
+    "y": 1974
+   },
+   {
+    "dz": 2198590207,
+    "a": "Dona Onete",
+    "t": "No Meio do Pitiú",
+    "y": 2013
+   },
+   {
+    "dz": 1778992057,
+    "a": "Mestre Verequete",
+    "t": "Chama Verequete",
+    "y": 1980
+   }
+  ],
+  "Samba-rock": [
+   {
+    "dz": 71075254,
+    "a": "Jorge Ben",
+    "t": "Mas Que Nada",
+    "y": 1963
+   },
+   {
+    "dz": 529383861,
+    "a": "Jorge Ben",
+    "t": "País Tropical",
+    "y": 1969
+   },
+   {
+    "dz": 66657509,
+    "a": "Trio Mocotó",
+    "t": "Kriola",
+    "y": 1977
+   }
+  ],
+  "Jovem Guarda": [
+   {
+    "dz": 103414524,
+    "a": "Roberto Carlos",
+    "t": "Quero Que Vá Tudo pro Inferno",
+    "y": 1965
+   },
+   {
+    "dz": 117873596,
+    "a": "Erasmo Carlos",
+    "t": "Festa de Arromba",
+    "y": 1965
+   },
+   {
+    "dz": 449611422,
+    "a": "Wanderléa",
+    "t": "Ternura",
+    "y": 1966
+   }
+  ],
+  "MPB": [
+   {
+    "dz": 136806884,
+    "a": "Elis Regina",
+    "t": "Arrastão",
+    "y": 1965
+   },
+   {
+    "dz": 11059194,
+    "a": "Chico Buarque",
+    "t": "A Banda",
+    "y": 1966
+   },
+   {
+    "dz": 565340102,
+    "a": "Elis Regina",
+    "t": "Águas de Março",
+    "y": 1974
+   }
+  ],
+  "Tropicália": [
+   {
+    "dz": 883997,
+    "a": "Caetano Veloso",
+    "t": "Alegria, Alegria",
+    "y": 1967
+   },
+   {
+    "dz": 1560122,
+    "a": "Os Mutantes",
+    "t": "A Minha Menina",
+    "y": 1968
+   },
+   {
+    "dz": 80871438,
+    "a": "Gilberto Gil",
+    "t": "Domingo no Parque",
+    "y": 1968
+   }
+  ],
+  "Brega": [
+   {
+    "dz": 548411132,
+    "a": "Odair José",
+    "t": "Eu Vou Tirar Você Desse Lugar",
+    "y": 1972
+   },
+   {
+    "dz": 15099344,
+    "a": "Amado Batista",
+    "t": "O Fruto do Nosso Amor",
+    "y": 1979
+   },
+   {
+    "dz": 571251122,
+    "a": "Waldick Soriano",
+    "t": "Eu Não Sou Cachorro Não",
+    "y": 1972
+   }
+  ],
+  "Brazilian soul": [
+   {
+    "dz": 3254073711,
+    "a": "Tim Maia",
+    "t": "Do Leme ao Pontal",
+    "y": 1986
+   },
+   {
+    "dz": 143178608,
+    "a": "Cassiano",
+    "t": "A Lua e Eu",
+    "y": 1976
+   },
+   {
+    "dz": 4104382,
+    "a": "Banda Black Rio",
+    "t": "Maria Fumaça",
+    "y": 1977
+   }
+  ],
+  "Clube da Esquina": [
+   {
+    "dz": 716531372,
+    "a": "Milton Nascimento",
+    "t": "Cais",
+    "y": 1972
+   },
+   {
+    "dz": 716531382,
+    "a": "Lô Borges",
+    "t": "O Trem Azul",
+    "y": 1972
+   },
+   {
+    "dz": 11131481,
+    "a": "Milton Nascimento",
+    "t": "Travessia",
+    "y": 1967
+   }
+  ],
+  "Northeastern MPB": [
+   {
+    "dz": 4685337,
+    "a": "Belchior",
+    "t": "Como Nossos Pais",
+    "y": 1976
+   },
+   {
+    "dz": 1581835,
+    "a": "Alceu Valença",
+    "t": "Anunciação",
+    "y": 1983
+   },
+   {
+    "dz": 13304673,
+    "a": "Zé Ramalho",
+    "t": "Avôhai",
+    "y": 1978
+   }
+  ],
+  "Samba de raiz revival": [
+   {
+    "dz": 3137439,
+    "a": "Clara Nunes",
+    "t": "O Mar Serenou",
+    "y": 1975
+   },
+   {
+    "dz": 71292163,
+    "a": "Beth Carvalho",
+    "t": "Vou Festejar",
+    "y": 1978
+   },
+   {
+    "dz": 18112055,
+    "a": "Paulinho da Viola",
+    "t": "Foi um Rio que Passou em Minha Vida",
+    "y": 1970
+   }
+  ],
+  "Brazilian jazz fusion": [
+   {
+    "dz": 10957894,
+    "a": "Azymuth",
+    "t": "Jazz Carnival",
+    "y": 1979
+   },
+   {
+    "dz": 11085336,
+    "a": "Marcos Valle",
+    "t": "Estrelar",
+    "y": 1983
+   },
+   {
+    "dz": 1496505892,
+    "a": "Hermeto Pascoal",
+    "t": "Bebê",
+    "y": 1973
+   }
+  ],
+  "Pagode": [
+   {
+    "dz": 4440517911,
+    "a": "Fundo de Quintal",
+    "t": "O Show Tem Que Continuar",
+    "y": 1988
+   },
+   {
+    "dz": 112660002,
+    "a": "Zeca Pagodinho",
+    "t": "Deixa a Vida Me Levar",
+    "y": 2002
+   },
+   {
+    "dz": 1197526672,
+    "a": "Jorge Aragão",
+    "t": "Coisinha do Pai",
+    "y": 1981
+   }
+  ],
+  "BRock": [
+   {
+    "dz": 3530211,
+    "a": "Legião Urbana",
+    "t": "Tempo Perdido",
+    "y": 1986
+   },
+   {
+    "dz": 112659718,
+    "a": "Os Paralamas do Sucesso",
+    "t": "Alagados",
+    "y": 1986
+   },
+   {
+    "dz": 36364121,
+    "a": "Titãs",
+    "t": "Sonífera Ilha",
+    "y": 1984
+   }
+  ],
+  "Sertanejo romântico": [
+   {
+    "dz": 4685835,
+    "a": "Chitãozinho & Xororó",
+    "t": "Evidências",
+    "y": 1990
+   },
+   {
+    "dz": 13265460,
+    "a": "Zezé Di Camargo & Luciano",
+    "t": "É o Amor",
+    "y": 1991
+   },
+   {
+    "dz": 3902616,
+    "a": "Leandro & Leonardo",
+    "t": "Pense em Mim",
+    "y": 1990
+   }
+  ],
+  "Brazilian metal": [
+   {
+    "dz": 717542,
+    "a": "Sepultura",
+    "t": "Roots Bloody Roots",
+    "y": 1996
+   },
+   {
+    "dz": 2851463,
+    "a": "Sepultura",
+    "t": "Refuse/Resist",
+    "y": 1993
+   },
+   {
+    "dz": 127368483,
+    "a": "Angra",
+    "t": "Carry On",
+    "y": 1993
+   }
+  ],
+  "Lambada": [
+   {
+    "dz": 309174,
+    "a": "Kaoma",
+    "t": "Lambada",
+    "y": 1989
+   },
+   {
+    "dz": 13152379,
+    "a": "Beto Barbosa",
+    "t": "Adocica",
+    "y": 1988
+   },
+   {
+    "dz": 3652258542,
+    "a": "Márcia Ferreira",
+    "t": "Chorando Se Foi",
+    "y": 1986
+   }
+  ],
+  "Samba-reggae": [
+   {
+    "dz": 4091045,
+    "a": "Olodum",
+    "t": "Faraó Divindade do Egito",
+    "y": 1987
+   },
+   {
+    "dz": 3619475532,
+    "a": "Timbalada",
+    "t": "Beija-Flor",
+    "y": 1993
+   },
+   {
+    "dz": 1431750382,
+    "a": "Ilê Aiyê",
+    "t": "Que Bloco É Esse",
+    "y": 1975
+   }
+  ],
+  "Axé": [
+   {
+    "dz": 11034061,
+    "a": "Daniela Mercury",
+    "t": "O Canto da Cidade",
+    "y": 1992
+   },
+   {
+    "dz": 4678641,
+    "a": "Ivete Sangalo",
+    "t": "Sorte Grande",
+    "y": 2003
+   },
+   {
+    "dz": 2178742,
+    "a": "Banda Eva",
+    "t": "Eva",
+    "y": 1997
+   }
+  ],
+  "Brazilian hip hop": [
+   {
+    "dz": 140639841,
+    "a": "Racionais MC's",
+    "t": "Diário de um Detento",
+    "y": 1997
+   },
+   {
+    "dz": 945986042,
+    "a": "Sabotage",
+    "t": "Um Bom Lugar",
+    "y": 2001
+   },
+   {
+    "dz": 703133162,
+    "a": "Emicida",
+    "t": "AmarElo",
+    "y": 2019
+   }
+  ],
+  "Funk carioca": [
+   {
+    "dz": 4675185,
+    "a": "Claudinho & Buchecha",
+    "t": "Só Love",
+    "y": 1996
+   },
+   {
+    "dz": 2674499152,
+    "a": "Bonde do Tigrão",
+    "t": "Cerol na Mão",
+    "y": 2001
+   },
+   {
+    "dz": 553853832,
+    "a": "MC Marcinho",
+    "t": "Glamurosa",
+    "y": 2000
+   }
+  ],
+  "Pagode romântico": [
+   {
+    "dz": 705328182,
+    "a": "Raça Negra",
+    "t": "Cheia de Manias",
+    "y": 1991
+   },
+   {
+    "dz": 13252049,
+    "a": "Só Pra Contrariar",
+    "t": "Essa Tal Liberdade",
+    "y": 1994
+   },
+   {
+    "dz": 100327064,
+    "a": "Exaltasamba",
+    "t": "Tá Vendo Aquela Lua",
+    "y": 2006
+   }
+  ],
+  "Manguebeat": [
+   {
+    "dz": 13359627,
+    "a": "Chico Science & Nação Zumbi",
+    "t": "A Praieira",
+    "y": 1994
+   },
+   {
+    "dz": 16976899,
+    "a": "Chico Science & Nação Zumbi",
+    "t": "Maracatu Atômico",
+    "y": 1996
+   },
+   {
+    "dz": 96188780,
+    "a": "Mundo Livre S/A",
+    "t": "Meu Esquema",
+    "y": 1994
+   }
+  ],
+  "Forró eletrônico": [
+   {
+    "dz": 1747741217,
+    "a": "Mastruz com Leite",
+    "t": "Meu Vaqueiro, Meu Peão",
+    "y": 1995
+   },
+   {
+    "dz": 75242431,
+    "a": "Calcinha Preta",
+    "t": "Você Não Vale Nada",
+    "y": 2002
+   },
+   {
+    "dz": 21590881,
+    "a": "Aviões do Forró",
+    "t": "Correndo Atrás de Mim",
+    "y": 2008
+   }
+  ],
+  "Nova MPB": [
+   {
+    "dz": 953826662,
+    "a": "Marisa Monte",
+    "t": "Amor I Love You",
+    "y": 2000
+   },
+   {
+    "dz": 3261212201,
+    "a": "Seu Jorge",
+    "t": "Burguesinha",
+    "y": 2007
+   },
+   {
+    "dz": 13305147,
+    "a": "Los Hermanos",
+    "t": "Anna Júlia",
+    "y": 1999
+   }
+  ],
+  "Tecnobrega": [
+   {
+    "dz": 2338524855,
+    "a": "Gaby Amarantos",
+    "t": "Ex Mai Love",
+    "y": 2012
+   },
+   {
+    "dz": 1742369787,
+    "a": "Banda Calypso",
+    "t": "Dançando Calypso",
+    "y": 2004
+   },
+   {
+    "dz": 96167280,
+    "a": "Gang do Eletro",
+    "t": "Galera da Laje",
+    "y": 2011
+   }
+  ],
+  "Sertanejo universitário": [
+   {
+    "dz": 2266742737,
+    "a": "Michel Teló",
+    "t": "Ai Se Eu Te Pego",
+    "y": 2011
+   },
+   {
+    "dz": 119849606,
+    "a": "Marília Mendonça",
+    "t": "Infiel",
+    "y": 2016
+   },
+   {
+    "dz": 3723035902,
+    "a": "Jorge & Mateus",
+    "t": "Amo Noite e Dia",
+    "y": 2010
+   }
+  ],
+  "Funk ostentação": [
+   {
+    "dz": 93822256,
+    "a": "MC Guimê",
+    "t": "Plaque de 100",
+    "y": 2012
+   },
+   {
+    "dz": 909701872,
+    "a": "MC Kevinho",
+    "t": "Olha a Explosão",
+    "y": 2016
+   },
+   {
+    "dz": 1448349632,
+    "a": "MC Livinho",
+    "t": "Fazer Falta",
+    "y": 2017
+   }
+  ],
+  "Brazilian pop": [
+   {
+    "dz": 68530321,
+    "a": "Anitta",
+    "t": "Show das Poderosas",
+    "y": 2013
+   },
+   {
+    "dz": 4396689981,
+    "a": "Pabllo Vittar",
+    "t": "K.O.",
+    "y": 2017
+   },
+   {
+    "dz": 131980072,
+    "a": "Ludmilla",
+    "t": "Cheguei",
+    "y": 2016
+   }
+  ],
+  "Brazilian bass": [
+   {
+    "dz": 137791013,
+    "a": "Alok",
+    "t": "Hear Me Now",
+    "y": 2016
+   },
+   {
+    "dz": 459713502,
+    "a": "Vintage Culture",
+    "t": "Wild Kidz",
+    "y": 2017
+   },
+   {
+    "dz": 452769052,
+    "a": "Alok",
+    "t": "Never Let Me Go",
+    "y": 2017
+   }
+  ],
+  "Trap BR": [
+   {
+    "dz": 1049882352,
+    "a": "Matuê",
+    "t": "Máquina do Tempo",
+    "y": 2020
+   },
+   {
+    "dz": 3056821261,
+    "a": "Filipe Ret",
+    "t": "Neurotico de Guerra",
+    "y": 2021
+   },
+   {
+    "dz": 1690856697,
+    "a": "Teto",
+    "t": "Fim de Semana no Rio",
+    "y": 2021
+   }
+  ],
+  "Brega funk": [
+   {
+    "dz": 1568082352,
+    "a": "MC Loma e as Gêmeas Lacração",
+    "t": "Envolvimento",
+    "y": 2018
+   },
+   {
+    "dz": 1144367392,
+    "a": "Shevchenko e Elloco",
+    "t": "Brega Funk",
+    "y": 2020
+   },
+   {
+    "dz": 2873595252,
+    "a": "Dadá Boladão",
+    "t": "Surtada (Brega Funk Remix)",
+    "y": 2019
+   }
+  ],
+  "Piseiro": [
+   {
+    "dz": 1102523572,
+    "a": "Barões da Pisadinha",
+    "t": "Basta Você Me Ligar",
+    "y": 2020
+   },
+   {
+    "dz": 2136004987,
+    "a": "João Gomes",
+    "t": "Meu Pedaço de Pecado",
+    "y": 2021
+   },
+   {
+    "dz": 1360289612,
+    "a": "Zé Vaqueiro",
+    "t": "Letícia",
+    "y": 2020
+   }
+  ],
+  "Brazilian phonk": [
+   {
+    "dz": 2309690385,
+    "a": "KSLV Noh",
+    "t": "Override",
+    "y": 2022
+   },
+   {
+    "dz": 2690486132,
+    "a": "DJ Holanda",
+    "t": "Montagem Coral",
+    "y": 2023
+   },
+   {
+    "dz": 2803680942,
+    "a": "DJ FNK",
+    "t": "Slide da Treme Melódica v2",
+    "y": 2024
+   }
+  ]
  }
 }

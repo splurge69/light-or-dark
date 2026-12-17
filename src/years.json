@@ -911,6 +911,53 @@
 "Future funk": 2013,
 "Streaming-era J-pop": 2019
 },
+"brazil": {
+"Capoeira": 1850,
+"Maracatu": 1850,
+"Choro": 1870,
+"Frevo": 1907,
+"Early samba": 1917,
+"Música caipira": 1929,
+"Samba-exaltação": 1939,
+"Baião": 1946,
+"Samba-canção": 1946,
+"Samba-enredo": 1950,
+"Forró pé-de-serra": 1953,
+"Bossa nova": 1958,
+"Carimbó": 1960,
+"Samba-rock": 1963,
+"Jovem Guarda": 1965,
+"MPB": 1965,
+"Tropicália": 1968,
+"Brega": 1970,
+"Brazilian soul": 1970,
+"Clube da Esquina": 1972,
+"Northeastern MPB": 1972,
+"Samba de raiz revival": 1974,
+"Brazilian jazz fusion": 1975,
+"Pagode": 1980,
+"BRock": 1982,
+"Sertanejo romântico": 1985,
+"Brazilian metal": 1985,
+"Lambada": 1985,
+"Samba-reggae": 1986,
+"Axé": 1987,
+"Brazilian hip hop": 1988,
+"Funk carioca": 1989,
+"Pagode romântico": 1990,
+"Manguebeat": 1993,
+"Forró eletrônico": 1995,
+"Nova MPB": 2000,
+"Tecnobrega": 2002,
+"Sertanejo universitário": 2005,
+"Funk ostentação": 2011,
+"Brazilian pop": 2013,
+"Brazilian bass": 2016,
+"Trap BR": 2016,
+"Brega funk": 2017,
+"Piseiro": 2019,
+"Brazilian phonk": 2022
+},
 "_gold": {
 "rock": [
 [
@@ -1287,6 +1334,18 @@
 1994,
 2000,
 "The million-seller nineties"
+]
+],
+"brazil": [
+[
+1958,
+1968,
+"Bossa nova and the song festivals"
+],
+[
+1985,
+1995,
+"The axé and BRock boom"
 ]
 ]
 }

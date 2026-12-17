@@ -761,6 +761,42 @@ h1{margin:8px 0 14px;font-size:60px;line-height:1.02;color:#FBF3E4;text-shadow:3
 #panel.tag #pb>:first-child{font-size:18px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    'brazil': dict(
+        font='https://fonts.googleapis.com/css2?family=Titan+One&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#0B1E3F', '#151518': '#10264D', '#2E2E33': '#24406E', '#232327': '#132C57', '#9A988F': '#BCCBE0',
+              '#E3FF4A': '#FFD23F'},
+        css="""
+html,body{background:radial-gradient(ellipse at 50% -20%,rgba(61,220,151,.14),transparent 55%),#0B1E3F fixed}
+h1,#site .home{font-family:'Titan One',sans-serif;font-weight:700;letter-spacing:.01em}
+h1{margin:8px 0 14px;font-size:60px;line-height:1.02;color:#FFF8E6;text-shadow:3px 3px 0 #FFD23F}
+.kick{display:table;color:#0B1E3F;background:#FFD23F;padding:5px 11px;letter-spacing:.16em;font-weight:700}
+.legend{font-size:13px;font-weight:600}
+#site{background:rgba(12,26,20,.96);border-bottom:6px solid transparent;border-image:repeating-linear-gradient(90deg,#FFD23F 0 18px,#FFD23F 18px 36px,#3DDC97 36px 54px,#FF6B4A 54px 72px) 6}
+#site .home{font-size:18px;color:#FFF8E6;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #FFD23F}
+#panel{border:2px solid #FFD23F;border-radius:4px;background:#FFF8E6;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:6px 6px 0 #FFD23F}
+#panel .ph{background:#0B1E3F;padding:9px 12px 9px 16px;margin:0;border-bottom:5px solid transparent;border-image:repeating-linear-gradient(90deg,#FFD23F 0 12px,#FFD23F 12px 24px,#3DDC97 24px 36px) 5}
+#panel #pk{color:#FFD23F!important;font-weight:700!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#0B1E3F!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Titan One',sans-serif!important;font-weight:400;font-size:30px!important;line-height:1.05!important;color:#FFD23F!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#FFF8E6!important;background:#3DDC97;font-weight:700;font-size:12px!important;padding:3px 9px;margin:0 0 6px!important}
+#pb>div{color:#0B1E3F!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid #E8DFCF;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#FFD23F!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#0B1E3F;text-decoration-color:#FFD23F;text-underline-offset:3px}
+#panel a.ar:hover{color:#FFD23F}
+#panel a.sp{border-radius:2px;background:#0B1E3F;color:#FFF8E6;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#FFD23F}
+#panel .pin{color:#7C8098!important;font-size:12px!important}
+#panel .rec .rp{background:#FFD23F;color:#0B1E3F}
+#panel .rec .rn{color:#5E6280}
+#panel .rec.box{border-top-color:#E8DFCF}
+#panel.tag{padding:0;box-shadow:4px 4px 0 #FFD23F}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:4px solid #3DDC97}
+#panel.tag #pb>:first-child{font-size:18px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
     'videogame': dict(
         font='https://fonts.googleapis.com/css2?family=Silkscreen:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
         swap={'#0E0E10': '#0B0B1A', '#151518': '#12122A', '#2E2E33': '#2A2A55', '#232327': '#17173A', '#9A988F': '#B0B0D8',
@@ -848,7 +884,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Reem+Kufi:wght@700&family=Syne:wght@700&family=Silkscreen:wght@700&family=Mountains+of+Christmas:wght@700&family=Dela+Gothic+One'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Reem+Kufi:wght@700&family=Syne:wght@700&family=Silkscreen:wght@700&family=Mountains+of+Christmas:wght@700&family=Dela+Gothic+One&family=Titan+One'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -918,4 +954,7 @@ HOME_CSS = """
 .t-japan{--bg:#101530;--plot:#151B3B;--line:#2C3566;--axis:#2C3566;--acc:#F0644A;border:2px solid #F0644A;border-radius:4px;box-shadow:inset 0 0 0 4px #101530,inset 0 0 0 5px #FBF3E433}
 .t-japan h2{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:28px;color:#FBF3E4;text-shadow:2px 2px 0 #F0644A}
 .t-japan .go{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:15px;color:#F0644A}
+.t-brazil{--bg:#0B1E3F;--plot:#10264D;--line:#24406E;--axis:#24406E;--acc:#FFD23F;border:2px solid #3DDC97;border-radius:4px;box-shadow:inset 0 -6px 0 #FFD23F}
+.t-brazil h2{font-family:'Titan One',sans-serif;font-weight:400;font-size:28px;color:#FFF8E6;text-shadow:2px 2px 0 #3DDC97}
+.t-brazil .go{font-family:'Titan One',sans-serif;font-weight:400;font-size:15px;color:#FFD23F}
 """
