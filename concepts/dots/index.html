@@ -25,6 +25,36 @@ h1{left:24px;bottom:max(18px,env(safe-area-inset-bottom))}
 <canvas></canvas>
 <div class="ink">
 <div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1></div><div class="grain"></div>
+<script>window.LOD=(()=>{let A,M,dry,wet,LG,DG,padL=[],padD=[],mix=.5,next=0,step=0,started=0,hp;const BPM=92,SP=60/BPM/4;
+const mtof=n=>440*Math.pow(2,(n-69)/12);const MAJ=[0,2,4,7,9],MIN=[0,3,7,8,10];
+const verb=()=>{const c=A.createConvolver(),len=A.sampleRate*3.2,b=A.createBuffer(2,len,A.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}c.buffer=b;return c};
+const noise=()=>{const b=A.createBuffer(1,A.sampleRate*.5,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};let NB;
+const voice=(t,f,type,dur,g,dest,cut)=>{const o=A.createOscillator(),v=A.createGain(),fl=A.createBiquadFilter();o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=cut||8000;
+v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(fl);fl.connect(v);v.connect(dest);o.start(t);o.stop(t+dur+.05)};
+const hat=(t,g)=>{const n=A.createBufferSource(),f=A.createBiquadFilter(),v=A.createGain();n.buffer=NB;f.type='highpass';f.frequency.value=7000;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+.06);n.connect(f);f.connect(v);v.connect(LG);n.start(t);n.stop(t+.08)};
+const thump=(t,g)=>{const o=A.createOscillator(),v=A.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(v);v.connect(DG);o.start(t);o.stop(t+.55)};
+const pad=(notes,type,g,dest,det)=>notes.map(n=>{const o=A.createOscillator(),v=A.createGain();o.type=type;o.frequency.value=mtof(n);o.detune.value=det*(Math.random()-.5);v.gain.value=g;o.connect(v);v.connect(dest);o.start();return v});
+let walk=2;
+const sched=()=>{const t0=A.currentTime;while(next<t0+.12){const t=next,i=step%16,L=1-mix,D=mix;
+LG.gain.setTargetAtTime(L,t,.15);DG.gain.setTargetAtTime(D,t,.15);dark.frequency.setTargetAtTime(300+L*2500,t,.2);
+wet.gain.setTargetAtTime(.25+D*.55,t,.3);
+// melody: each 8th, scale picked by mix so the two blur together
+if(i%2===0&&Math.random()<.55+L*.4){walk=Math.max(0,Math.min(9,walk+[-2,-1,1,1,2][Math.floor(Math.random()*5)]));const sc=Math.random()<D?MIN:MAJ,n=60+12*Math.floor(walk/5)+sc[walk%5]-(D>.5?12:0);
+voice(t,mtof(n),'triangle',.35+D*1.6,.16,LG,6000);voice(t,mtof(n),'sine',1.2+D*2,.1*D+.02,DG,900)}
+if(i%4===2)hat(t,.05*L);if(i%2===1&&L>.6)hat(t,.02*L);
+if(i===0||(i===8&&D>.6))thump(t,.35*D);
+if(i===0&&Math.random()<.7){const r=[0,-4,-2,-5][Math.floor(step/16)%4];voice(t,mtof(36+r),'sawtooth',3.4,.09,DG,400)}
+next+=SP;step++}};
+let dark,cur=0;
+return{start(){if(started)return;started=1;A=new(window.AudioContext||window.webkitAudioContext)();NB=noise();M=A.createGain();M.gain.value=0;
+const comp=A.createDynamicsCompressor();M.connect(comp);comp.connect(A.destination);
+const rv=verb();wet=A.createGain();wet.gain.value=.4;rv.connect(wet);wet.connect(M);
+LG=A.createGain();DG=A.createGain();dark=A.createBiquadFilter();dark.type='lowpass';dark.frequency.value=800;
+LG.connect(M);LG.connect(rv);DG.connect(dark);dark.connect(M);dark.connect(rv);
+const pl=A.createGain();pl.gain.value=.5;pl.connect(LG);pad([60,64,67,71,74],'sine',.025,pl,6);
+const pd=A.createGain();pd.gain.value=.5;pd.connect(DG);pad([36,43,48,51],'sawtooth',.03,pd,14);
+next=A.currentTime+.05;setInterval(sched,25)},setMix(m){mix=m},setVol(v){if(M)M.gain.setTargetAtTime(v*.8,A.currentTime,v>cur?.12:.6);cur=v},on(){return started},state(){return{mix:+mix.toFixed(2),vol:cur,gain:M?+M.gain.value.toFixed(2):0,ctx:A&&A.state}},beat(){return started?((A.currentTime-(next-SP*(step%4===0?4:step%4)))/(SP*4))%1:null},
+phase(){return started?(A.currentTime/(SP*4))%1:null}}})()</script>
 <script>(()=>{const C=document.querySelector('canvas'),X=C.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
 let W,H,P=[],mx=-1e4,my=-1e4,boom=0,t0=performance.now();
 const logo=(x,s)=>{// draws the logo into an offscreen ctx at scale s
@@ -39,13 +69,15 @@ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128){P.push({h
 build();addEventListener('resize',build);
 const set=e=>{const q=e.touches?e.touches[0]:e;mx=q.clientX;my=q.clientY};
 addEventListener('pointermove',set);addEventListener('touchmove',set,{passive:true});addEventListener('touchstart',set,{passive:true});addEventListener('touchend',()=>{mx=my=-1e4});
-const go=()=>{boom=1;setTimeout(()=>location.href='/menu/',650)};C.addEventListener('click',go);
-const tick=now=>{const s=(now-t0)/1000,beat=(s*92/60)%1,pulse=Math.exp(-beat*7),split=W*(.5+Math.sin(s*.4)*.08);
+const go=()=>{boom=1;setTimeout(()=>location.href='/menu/',650)};C.addEventListener('click',()=>{if(!LOD.on()){LOD.start();return}go()});let mix=.5;
+const tick=now=>{const s=(now-t0)/1000,ph=LOD.phase(),beat=ph==null?(s*92/60)%1:ph,split=W*(.5+Math.sin(s*.4)*.08);
+if(mx>-1e3){const d=(mx-split)/(W*.16),tm=1/(1+Math.exp(-d*2.4));mix+=(tm-mix)*.08;LOD.setMix(mix)}const pulse=Math.exp(-beat*7)*(LOD.on()?1.4:1);
 X.fillStyle='#EFEBE2';X.fillRect(0,0,split,H);X.fillStyle='#101012';X.fillRect(split,0,W-split,H);
-for(const q of P){let ax=(q.hx-q.x)*.06,ay=(q.hy-q.y)*.06;const dx=q.x-mx,dy=q.y-my,d2=dx*dx+dy*dy;
-if(d2<16000){const f=(16000-d2)/16000*6;const d=Math.sqrt(d2)||1;ax+=dx/d*f;ay+=dy/d*f}
+let near=0;for(const q of P){let ax=(q.hx-q.x)*.06,ay=(q.hy-q.y)*.06;const dx=q.x-mx,dy=q.y-my,d2=dx*dx+dy*dy;
+if(d2<16000){near++;const f=(16000-d2)/16000*6;const d=Math.sqrt(d2)||1;ax+=dx/d*f;ay+=dy/d*f}
 if(boom){const dx2=q.x-W/2,dy2=q.y-H/2,d=Math.hypot(dx2,dy2)||1;ax+=dx2/d*4;ay+=dy2/d*4}
 q.vx=(q.vx+ax)*.78;q.vy=(q.vy+ay)*.78;q.x+=q.vx;q.y+=q.vy;
 X.fillStyle=q.x<split?'#101012':'#EFEBE2';X.beginPath();X.arc(q.x,q.y,q.r*(1+pulse*.35),0,7);X.fill()}
-requestAnimationFrame(tick)};requestAnimationFrame(tick)})()</script>
+if(LOD.on()){const v=near>0?1:0;if(v!==lastV){LOD.setVol(v);lastV=v}}
+requestAnimationFrame(tick)};let lastV=-1;requestAnimationFrame(tick)})()</script>
 </body></html>
