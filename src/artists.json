@@ -7320,5 +7320,789 @@
         "Ana Roxanne"
       ]
     }
+  },
+  "videogame": {
+    "Arcade bleeps": {
+      "a": [
+        "Toshio Kai",
+        "Tomohiro Nishikado",
+        "Junko Ozawa",
+        "Nobuyuki Ohnogi",
+        "Yuriko Keino",
+        "Hirokazu Tanaka"
+      ]
+    },
+    "C64 SID": {
+      "a": [
+        "Rob Hubbard",
+        "Martin Galway",
+        "Ben Daglish",
+        "Jeroen Tel",
+        "David Whittaker",
+        "Chris Hülsbeck"
+      ]
+    },
+    "NES chiptune": {
+      "a": [
+        "Koji Kondo",
+        "Hirokazu Tanaka",
+        "Kinuyo Yamashita",
+        "Takashi Tateishi",
+        "Tim Follin",
+        "Yoshihiro Sakaguchi"
+      ]
+    },
+    "PC-88 and PC-98 FM": {
+      "a": [
+        "Yuzo Koshiro",
+        "Mieko Ishikawa",
+        "Ryo Yonemitsu",
+        "Hideya Nagata",
+        "ZUN",
+        "Takahito Abe"
+      ]
+    },
+    "Sci-fi atmosphere": {
+      "a": [
+        "Hirokazu Tanaka",
+        "Kenji Yamamoto",
+        "Disasterpeace",
+        "Simon Chylinski",
+        "Andrew Prahlow",
+        "Minako Hamano"
+      ]
+    },
+    "Arcade racing": {
+      "a": [
+        "Hiroshi Kawaguchi",
+        "S.S.T. Band",
+        "Takenobu Mitsuyoshi",
+        "Koichi Namiki",
+        "Hiroshi Miyauchi",
+        "Yoshiki Ishii"
+      ]
+    },
+    "JRPG fantasy": {
+      "a": [
+        "Nobuo Uematsu",
+        "Koichi Sugiyama",
+        "Yasunori Mitsuda",
+        "Yoko Shimomura",
+        "Motoi Sakuraba",
+        "Hiroki Kikuta"
+      ]
+    },
+    "Amiga tracker": {
+      "a": [
+        "Chris Hülsbeck",
+        "Allister Brimble",
+        "Barry Leitch",
+        "Jesper Kyd",
+        "Tim Wright",
+        "David Whittaker"
+      ]
+    },
+    "Symphonic game concerts": {
+      "a": [
+        "Koichi Sugiyama",
+        "London Philharmonic Orchestra",
+        "Royal Stockholm Philharmonic Orchestra",
+        "Distant Worlds",
+        "Tokyo Philharmonic Orchestra",
+        "Eímear Noone"
+      ]
+    },
+    "Demoscene": {
+      "a": [
+        "Purple Motion",
+        "Skaven",
+        "Jogeir Liljedahl",
+        "Lizardking",
+        "Jester",
+        "Dubmood"
+      ]
+    },
+    "Mega Drive FM": {
+      "a": [
+        "Masato Nakamura",
+        "Yuzo Koshiro",
+        "Motohiro Kawashima",
+        "Naofumi Hataya",
+        "Tim Follin",
+        "Takeshi Yanagawa"
+      ]
+    },
+    "Game Boy": {
+      "a": [
+        "Hirokazu Tanaka",
+        "Junichi Masuda",
+        "Go Ichinose",
+        "Kazumi Totaka",
+        "Minako Hamano",
+        "Ryoji Yoshitomi"
+      ]
+    },
+    "SNES sample era": {
+      "a": [
+        "Yasunori Mitsuda",
+        "David Wise",
+        "Nobuo Uematsu",
+        "Hiroki Kikuta",
+        "Yoko Shimomura",
+        "Koji Kondo"
+      ]
+    },
+    "Fighting game rock": {
+      "a": [
+        "Yoko Shimomura",
+        "Isao Abe",
+        "Daisuke Ishiwatari",
+        "Shinji Hosoe",
+        "Hideki Okugawa",
+        "Toshihiko Horiyama"
+      ]
+    },
+    "Beat ’em up house": {
+      "a": [
+        "Yuzo Koshiro",
+        "Motohiro Kawashima",
+        "Olivier Deriviere",
+        "Yoko Shimomura",
+        "Kotaro Hayama",
+        "Mitsuharu Fukuyama"
+      ]
+    },
+    "Adaptive MIDI": {
+      "a": [
+        "Michael Land",
+        "Peter McConnell",
+        "Clint Bajakian",
+        "George Sanger",
+        "Alexander Brandon",
+        "Bobby Prince"
+      ]
+    },
+    "Ridge Racer techno": {
+      "a": [
+        "Shinji Hosoe",
+        "Ayako Saso",
+        "Nobuyoshi Sano",
+        "Hiroto Sasaki",
+        "Kohta Takahashi",
+        "Tetsukazu Nakanishi"
+      ]
+    },
+    "Shooter metal": {
+      "a": [
+        "Bobby Prince",
+        "Trent Reznor",
+        "Mick Gordon",
+        "Andrew Hulshult",
+        "Sonic Mayhem",
+        "Aubrey Hodges"
+      ]
+    },
+    "WipEout electronica": {
+      "a": [
+        "CoLD SToRAGE",
+        "The Chemical Brothers",
+        "Orbital",
+        "Leftfield",
+        "The Prodigy",
+        "Underworld"
+      ]
+    },
+    "Final boss": {
+      "a": [
+        "Nobuo Uematsu",
+        "Motoi Sakuraba",
+        "Yoko Shimomura",
+        "Masashi Hamauzu",
+        "Shoji Meguro",
+        "Hitoshi Sakimoto"
+      ]
+    },
+    "Rhythm game J-core": {
+      "a": [
+        "Naoki Maeda",
+        "DJ Taka",
+        "L.E.D.",
+        "kors k",
+        "Camellia",
+        "t+pazolite"
+      ]
+    },
+    "Sports game anthems": {
+      "a": [
+        "Blur",
+        "Kasabian",
+        "Gorillaz",
+        "Bloc Party",
+        "M.I.A.",
+        "Avicii"
+      ]
+    },
+    "Western orchestral": {
+      "a": [
+        "Michael Giacchino",
+        "Harry Gregson-Williams",
+        "Inon Zur",
+        "Bear McCreary",
+        "Jason Hayes",
+        "Gordy Haab"
+      ]
+    },
+    "Survival horror": {
+      "a": [
+        "Akira Yamaoka",
+        "Masami Ueda",
+        "Jason Graves",
+        "Arkadiusz Reikowski",
+        "Akihiko Narita",
+        "Mikolai Stroinski"
+      ]
+    },
+    "Skate punk soundtracks": {
+      "a": [
+        "Goldfinger",
+        "Dead Kennedys",
+        "Suicidal Tendencies",
+        "Primus",
+        "The Vandals",
+        "Bad Religion"
+      ]
+    },
+    "Street funk": {
+      "a": [
+        "Hideki Naganuma",
+        "Richard Jacques",
+        "Guitar Vader",
+        "Deavid Soul",
+        "Jun Senoue",
+        "BS 2000"
+      ]
+    },
+    "Sonic speed rock": {
+      "a": [
+        "Crush 40",
+        "Jun Senoue",
+        "Tomoya Ohtani",
+        "Hyper Potions",
+        "Tee Lopes",
+        "Johnny Gioeli"
+      ]
+    },
+    "Choral epic": {
+      "a": [
+        "Martin O’Donnell",
+        "Michael Salvatori",
+        "Jeremy Soule",
+        "Christopher Tin",
+        "Jesper Kyd",
+        "Bear McCreary"
+      ]
+    },
+    "Nordic fantasy": {
+      "a": [
+        "Jeremy Soule",
+        "Inon Zur",
+        "Bear McCreary",
+        "Einar Selvik",
+        "Jesper Kyd",
+        "Petri Alanko"
+      ]
+    },
+    "Nintendocore": {
+      "a": [
+        "HORSE the Band",
+        "The Advantage",
+        "The Minibosses",
+        "Powerglove",
+        "Math the Band",
+        "Rolo Tomassi"
+      ]
+    },
+    "Chiptune revival": {
+      "a": [
+        "Anamanaguchi",
+        "Bit Shifter",
+        "Sabrepulse",
+        "Chipzel",
+        "Danimal Cannon",
+        "Nullsleep"
+      ]
+    },
+    "Menu and shop bossa": {
+      "a": [
+        "Kazumi Totaka",
+        "Kenta Nagata",
+        "Shiho Fujii",
+        "Mahito Yokota",
+        "Asuka Hayazaki",
+        "Hajime Wakai"
+      ]
+    },
+    "Persona acid jazz": {
+      "a": [
+        "Shoji Meguro",
+        "Lotus Juice",
+        "Lyn",
+        "Yumi Kawamura",
+        "Atsushi Kitajoh",
+        "Toshiki Konishi"
+      ]
+    },
+    "Cosy games": {
+      "a": [
+        "C418",
+        "Lena Raine",
+        "Aaron Cherof",
+        "ConcernedApe",
+        "Manaka Kataoka",
+        "Yasuaki Iwata"
+      ]
+    },
+    "Invented-language vocals": {
+      "a": [
+        "Keiichi Okabe",
+        "Emi Evans",
+        "Monaca",
+        "Yoko Shimomura",
+        "Hiroyuki Sawano",
+        "Masashi Hamauzu"
+      ]
+    },
+    "Indie acoustic": {
+      "a": [
+        "Darren Korb",
+        "Jim Guthrie",
+        "Ashley Barrett",
+        "Ben Prunty",
+        "Jessica Curry",
+        "Austin Wintory"
+      ]
+    },
+    "Synthwave": {
+      "a": [
+        "M|O|O|N",
+        "Perturbator",
+        "Carpenter Brut",
+        "Jasper Byrne",
+        "Scattle",
+        "Power Glove"
+      ]
+    },
+    "Indie orchestral": {
+      "a": [
+        "Austin Wintory",
+        "Gareth Coker",
+        "Christopher Larkin",
+        "Kevin Penkin",
+        "Jessica Curry",
+        "Christopher Tin"
+      ]
+    },
+    "Indie RPG and platformer": {
+      "a": [
+        "Toby Fox",
+        "Lena Raine",
+        "Disasterpeace",
+        "Jake Kaufman",
+        "Kozilek",
+        "Chipzel"
+      ]
+    },
+    "Anime RPG": {
+      "a": [
+        "Yu-Peng Chen",
+        "HOYO-MiX",
+        "Hiroyuki Sawano",
+        "Mili",
+        "Keiichi Okabe",
+        "Yasunori Mitsuda"
+      ]
+    }
+  },
+  "christmas": {
+    "Advent plainchant": {
+      "a": [
+        "Benedictine monks",
+        "Anonymous 4",
+        "The Tallis Scholars",
+        "Schola Gregoriana",
+        "Choir of the Abbey of Solesmes",
+        "The Sixteen"
+      ]
+    },
+    "Medieval carol": {
+      "a": [
+        "Steeleye Span",
+        "The King’s Singers",
+        "Anonymous 4",
+        "Mediaeval Baebes",
+        "The Hilliard Ensemble",
+        "Sting"
+      ]
+    },
+    "Tudor carol": {
+      "a": [
+        "The Tallis Scholars",
+        "The Sixteen",
+        "The King’s Singers",
+        "Stile Antico",
+        "Voces8",
+        "Annie Lennox"
+      ]
+    },
+    "Baroque Christmas": {
+      "a": [
+        "Johann Sebastian Bach",
+        "George Frideric Handel",
+        "Arcangelo Corelli",
+        "John Eliot Gardiner",
+        "The Sixteen",
+        "Academy of Ancient Music"
+      ]
+    },
+    "Alpine carol": {
+      "a": [
+        "Vienna Boys’ Choir",
+        "Mahalia Jackson",
+        "Bing Crosby",
+        "Enya",
+        "Sinéad O’Connor",
+        "Kelly Clarkson"
+      ]
+    },
+    "Victorian carols": {
+      "a": [
+        "Choir of King’s College, Cambridge",
+        "The Choir of Westminster Abbey",
+        "Aled Jones",
+        "Libera",
+        "The Salvation Army",
+        "Bournemouth Symphony Chorus"
+      ]
+    },
+    "French noël": {
+      "a": [
+        "Luciano Pavarotti",
+        "Josh Groban",
+        "Céline Dion",
+        "Tino Rossi",
+        "Roberto Alagna",
+        "Nana Mouskouri"
+      ]
+    },
+    "Nutcracker": {
+      "a": [
+        "Pyotr Ilyich Tchaikovsky",
+        "Duke Ellington",
+        "Valery Gergiev",
+        "London Symphony Orchestra",
+        "Royal Opera House",
+        "Pentatonix"
+      ]
+    },
+    "Ukrainian carol": {
+      "a": [
+        "Ukrainian National Chorus",
+        "Pentatonix",
+        "Trans-Siberian Orchestra",
+        "Lindsey Stirling",
+        "Mormon Tabernacle Choir",
+        "George Winston"
+      ]
+    },
+    "English choral carols": {
+      "a": [
+        "Choir of King’s College, Cambridge",
+        "Gustav Holst",
+        "Benjamin Britten",
+        "Harold Darke",
+        "The Sixteen",
+        "Choir of St John’s College, Cambridge"
+      ]
+    },
+    "Tin Pan Alley Christmas": {
+      "a": [
+        "Eddie Cantor",
+        "The Andrews Sisters",
+        "Perry Como",
+        "Frank Sinatra",
+        "The Jackson 5",
+        "Bruce Springsteen"
+      ]
+    },
+    "Swing Christmas": {
+      "a": [
+        "Glenn Miller",
+        "Benny Goodman",
+        "The Andrews Sisters",
+        "Louis Prima",
+        "Brian Setzer Orchestra",
+        "Michael Bublé"
+      ]
+    },
+    "Crooner Christmas": {
+      "a": [
+        "Bing Crosby",
+        "Nat King Cole",
+        "Frank Sinatra",
+        "Perry Como",
+        "Dean Martin",
+        "Andy Williams"
+      ]
+    },
+    "Country Christmas": {
+      "a": [
+        "Gene Autry",
+        "Elvis Presley",
+        "Dolly Parton",
+        "Willie Nelson",
+        "Brenda Lee",
+        "Garth Brooks"
+      ]
+    },
+    "Christmas blues": {
+      "a": [
+        "Charles Brown",
+        "B.B. King",
+        "Lightnin’ Hopkins",
+        "Albert King",
+        "Eagles",
+        "Chuck Berry"
+      ]
+    },
+    "Gospel Christmas": {
+      "a": [
+        "Mahalia Jackson",
+        "The Staple Singers",
+        "Sister Rosetta Tharpe",
+        "Kirk Franklin",
+        "The Blind Boys of Alabama",
+        "Take 6"
+      ]
+    },
+    "Christmas doo-wop": {
+      "a": [
+        "The Drifters",
+        "The Platters",
+        "The Orioles",
+        "The Harptones",
+        "The Five Keys",
+        "The Moonglows"
+      ]
+    },
+    "Rock and roll Christmas": {
+      "a": [
+        "Elvis Presley",
+        "Brenda Lee",
+        "Bobby Helms",
+        "Chuck Berry",
+        "The Beach Boys",
+        "Shakin’ Stevens"
+      ]
+    },
+    "Novelty Christmas": {
+      "a": [
+        "The Chipmunks",
+        "Elmo & Patsy",
+        "Weird Al Yankovic",
+        "Spike Jones",
+        "Bob Rivers",
+        "Mr Blobby"
+      ]
+    },
+    "Jazz vocal Christmas": {
+      "a": [
+        "Ella Fitzgerald",
+        "Louis Armstrong",
+        "Eartha Kitt",
+        "Peggy Lee",
+        "Diana Krall",
+        "Michael Bublé"
+      ]
+    },
+    "Wall of Sound": {
+      "a": [
+        "Darlene Love",
+        "The Ronettes",
+        "The Crystals",
+        "Bob B. Soxx & the Blue Jeans",
+        "Mariah Carey",
+        "She & Him"
+      ]
+    },
+    "Peanuts jazz": {
+      "a": [
+        "Vince Guaraldi Trio",
+        "Dave Brubeck",
+        "Duke Ellington",
+        "Ramsey Lewis",
+        "Kenny Burrell",
+        "Wynton Marsalis"
+      ]
+    },
+    "Modern choral carols": {
+      "a": [
+        "John Rutter",
+        "Morten Lauridsen",
+        "Eric Whitacre",
+        "Bob Chilcott",
+        "Ola Gjeilo",
+        "Voces8"
+      ]
+    },
+    "Soul Christmas": {
+      "a": [
+        "Donny Hathaway",
+        "Otis Redding",
+        "Stevie Wonder",
+        "The Temptations",
+        "The Jackson 5",
+        "Luther Vandross"
+      ]
+    },
+    "Latin Christmas": {
+      "a": [
+        "José Feliciano",
+        "El Gran Combo",
+        "Marc Anthony",
+        "Gloria Estefan",
+        "Héctor Lavoe",
+        "Willie Colón"
+      ]
+    },
+    "Peace songs": {
+      "a": [
+        "John Lennon",
+        "Greg Lake",
+        "Band Aid",
+        "Chris de Burgh",
+        "Jethro Tull",
+        "U2"
+      ]
+    },
+    "Sad Christmas songs": {
+      "a": [
+        "Joni Mitchell",
+        "The Pogues",
+        "Kirsty MacColl",
+        "The Pretenders",
+        "Tom Waits",
+        "Sufjan Stevens"
+      ]
+    },
+    "Glam rock Christmas": {
+      "a": [
+        "Slade",
+        "Wizzard",
+        "Mud",
+        "Elton John",
+        "Showaddywaddy",
+        "The Darkness"
+      ]
+    },
+    "Reggae Christmas": {
+      "a": [
+        "Jacob Miller",
+        "Yellowman",
+        "Boney M.",
+        "Eek-A-Mouse",
+        "Gregory Isaacs",
+        "Tinga Stewart"
+      ]
+    },
+    "Christmas rap": {
+      "a": [
+        "Kurtis Blow",
+        "Run-DMC",
+        "Snoop Dogg",
+        "Chance the Rapper",
+        "Treacherous Three",
+        "Lil Dicky"
+      ]
+    },
+    "Punk Christmas": {
+      "a": [
+        "The Damned",
+        "Ramones",
+        "The Waitresses",
+        "Blink-182",
+        "The Vandals",
+        "Stiff Little Fingers"
+      ]
+    },
+    "Japanese Christmas": {
+      "a": [
+        "Tatsuro Yamashita",
+        "Yumi Matsutoya",
+        "Masaharu Fukuyama",
+        "Keisuke Kuwata",
+        "Hikaru Utada",
+        "B’z"
+      ]
+    },
+    "Synth-pop Christmas": {
+      "a": [
+        "Wham!",
+        "Band Aid",
+        "Paul McCartney",
+        "Pet Shop Boys",
+        "Erasure",
+        "Kylie Minogue"
+      ]
+    },
+    "Filipino Christmas": {
+      "a": [
+        "Jose Mari Chan",
+        "APO Hiking Society",
+        "Gary Valenciano",
+        "Sharon Cuneta",
+        "Ray Valera",
+        "Ben&Ben"
+      ]
+    },
+    "Nineties diva Christmas": {
+      "a": [
+        "Mariah Carey",
+        "Whitney Houston",
+        "Celine Dion",
+        "Destiny’s Child",
+        "TLC",
+        "East 17"
+      ]
+    },
+    "Christmas metal": {
+      "a": [
+        "Trans-Siberian Orchestra",
+        "Christopher Lee",
+        "Twisted Sister",
+        "Savatage",
+        "Halford",
+        "August Burns Red"
+      ]
+    },
+    "Indie Christmas": {
+      "a": [
+        "Low",
+        "Sufjan Stevens",
+        "The Killers",
+        "Phoebe Bridgers",
+        "She & Him",
+        "Sharon Van Etten"
+      ]
+    },
+    "Modern pop Christmas": {
+      "a": [
+        "Michael Bublé",
+        "Ariana Grande",
+        "Kelly Clarkson",
+        "Justin Bieber",
+        "Sia",
+        "Sabrina Carpenter"
+      ]
+    }
   }
 }

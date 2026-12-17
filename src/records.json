@@ -14983,5 +14983,1569 @@
     "y": 2019
    }
   ]
+ },
+ "videogame": {
+  "Arcade bleeps": [
+   {
+    "dz": 413316772,
+    "a": "Yellow Magic Orchestra",
+    "t": "Computer Game",
+    "y": 1978
+   },
+   {
+    "dz": 1259394,
+    "a": "Buckner & Garcia",
+    "t": "Pac-Man Fever",
+    "y": 1981
+   },
+   {
+    "dz": 527958991,
+    "a": "Buckner & Garcia",
+    "t": "Do the Donkey Kong",
+    "y": 1982
+   }
+  ],
+  "C64 SID": [
+   {
+    "dz": 972225792,
+    "a": "Rob Hubbard",
+    "t": "Commando",
+    "y": 1985
+   },
+   {
+    "dz": 135158592,
+    "a": "Martin Galway",
+    "t": "Wizball",
+    "y": 1987
+   },
+   {
+    "dz": 11421912,
+    "a": "Chris Hülsbeck",
+    "t": "Great Giana Sisters",
+    "y": 1987
+   }
+  ],
+  "NES chiptune": [
+   {
+    "dz": 639180512,
+    "a": "Koji Kondo",
+    "t": "Super Mario Bros. Theme",
+    "y": 1985
+   },
+   {
+    "dz": 639180472,
+    "a": "Koji Kondo",
+    "t": "The Legend of Zelda main theme",
+    "y": 1986
+   },
+   {
+    "dz": 621145862,
+    "a": "Konami Kukeiha Club",
+    "t": "Vampire Killer",
+    "y": 1986
+   }
+  ],
+  "PC-88 and PC-98 FM": [
+   {
+    "dz": 2953098561,
+    "a": "Falcom Sound Team jdk",
+    "t": "Feena (PC-88 mode)",
+    "y": 1987
+   },
+   {
+    "dz": 2954213771,
+    "a": "Falcom Sound Team jdk",
+    "t": "Quickening Dream (PC-88)",
+    "y": 1989
+   },
+   {
+    "dz": 2954213681,
+    "a": "Falcom Sound Team jdk",
+    "t": "Prelude to the Adventure (PC-88)",
+    "y": 1989
+   }
+  ],
+  "Sci-fi atmosphere": [
+   {
+    "dz": 2972772651,
+    "a": "Disasterpeace",
+    "t": "Adventure",
+    "y": 2012
+   },
+   {
+    "dz": 460797642,
+    "a": "Simon Chylinski",
+    "t": "Into the Unknown",
+    "y": 2018
+   },
+   {
+    "dz": 1563909472,
+    "a": "Andrew Prahlow",
+    "t": "Outer Wilds",
+    "y": 2019
+   }
+  ],
+  "Arcade racing": [
+   {
+    "dz": 1727488467,
+    "a": "Hiroshi Kawaguchi",
+    "t": "Magical Sound Shower",
+    "y": 1986
+   },
+   {
+    "dz": 1727488487,
+    "a": "Hiroshi Kawaguchi",
+    "t": "Splash Wave",
+    "y": 1986
+   },
+   {
+    "dz": 3144440311,
+    "a": "Takenobu Mitsuyoshi",
+    "t": "Let’s Go Away (Daytona USA)",
+    "y": 1994
+   }
+  ],
+  "JRPG fantasy": [
+   {
+    "dz": 568720562,
+    "a": "Nobuo Uematsu",
+    "t": "Prelude",
+    "y": 1987
+   },
+   {
+    "dz": 568720642,
+    "a": "Nobuo Uematsu",
+    "t": "Terra's Theme",
+    "y": 1994
+   },
+   {
+    "dz": 2192149857,
+    "a": "Yasunori Mitsuda",
+    "t": "Corridors of Time",
+    "y": 1995
+   }
+  ],
+  "Amiga tracker": [
+   {
+    "dz": 87750071,
+    "a": "Allister Brimble",
+    "t": "Alien Breed",
+    "y": 1991
+   },
+   {
+    "dz": 427101232,
+    "a": "Allister Brimble",
+    "t": "Shadow of the Beast (intro)",
+    "y": 1989
+   },
+   {
+    "dz": 11357729,
+    "a": "Chris Hülsbeck",
+    "t": "Turrican medley",
+    "y": 1990
+   }
+  ],
+  "Symphonic game concerts": [
+   {
+    "dz": 14779843,
+    "a": "Andrew Skeet",
+    "t": "Final Fantasy VIII: Liberi Fatali",
+    "y": 2012
+   },
+   {
+    "dz": 3261395131,
+    "a": "Arnie Roth",
+    "t": "Distant Worlds",
+    "y": 2025
+   },
+   {
+    "dz": 83216610,
+    "a": "Video Games Live",
+    "t": "Zelda 25th Anniversary Overture",
+    "y": 2014
+   }
+  ],
+  "Demoscene": [
+   {
+    "dz": 3508945131,
+    "a": "Purple Motion",
+    "t": "Second Reality",
+    "y": 1993
+   },
+   {
+    "dz": 9298235,
+    "a": "Jogeir Liljedahl",
+    "t": "Guitar Slinger",
+    "y": 1995
+   },
+   {
+    "dz": 104617754,
+    "a": "Lizardking",
+    "t": "Compulsion to Obey",
+    "y": 1994
+   }
+  ],
+  "Mega Drive FM": [
+   {
+    "dz": 1402032692,
+    "a": "Masato Nakamura",
+    "t": "Green Hill Zone",
+    "y": 1991
+   },
+   {
+    "dz": 1402032872,
+    "a": "Masato Nakamura",
+    "t": "Chemical Plant Zone",
+    "y": 1992
+   },
+   {
+    "dz": 1550120832,
+    "a": "Yuzo Koshiro",
+    "t": "The Revenge of Shinobi: Opening",
+    "y": 1989
+   }
+  ],
+  "Game Boy": [
+   {
+    "dz": 78517449,
+    "a": "The Greatest Bits",
+    "t": "Pokémon Red and Blue ending",
+    "y": 1996
+   },
+   {
+    "dz": 93156300,
+    "a": "The Greatest Bits",
+    "t": "Pokémon Gold and Silver: Route 29",
+    "y": 1999
+   },
+   {
+    "dz": 4339413752,
+    "a": "Video Game Players",
+    "t": "Tetris theme",
+    "y": 1989
+   }
+  ],
+  "SNES sample era": [
+   {
+    "dz": 2192149367,
+    "a": "Yasunori Mitsuda",
+    "t": "Wind Scene",
+    "y": 1995
+   },
+   {
+    "dz": 2192164777,
+    "a": "Nobuo Uematsu",
+    "t": "Dancing Mad",
+    "y": 1994
+   },
+   {
+    "dz": 2190396467,
+    "a": "Hiroki Kikuta",
+    "t": "Into the Thick of It",
+    "y": 1993
+   }
+  ],
+  "Fighting game rock": [
+   {
+    "dz": 2705684212,
+    "a": "Capcom Sound Team",
+    "t": "Guile’s Theme",
+    "y": 1991
+   },
+   {
+    "dz": 1271712292,
+    "a": "Daisuke Ishiwatari",
+    "t": "Heavy Day",
+    "y": 2014
+   },
+   {
+    "dz": 2705731302,
+    "a": "Capcom Sound Team",
+    "t": "Psych Out",
+    "y": 1999
+   }
+  ],
+  "Beat ’em up house": [
+   {
+    "dz": 955969422,
+    "a": "Yuzo Koshiro",
+    "t": "Go Straight",
+    "y": 1992
+   },
+   {
+    "dz": 959754382,
+    "a": "Yuzo Koshiro",
+    "t": "The Street of Rage",
+    "y": 1991
+   },
+   {
+    "dz": 932214802,
+    "a": "Yuzo Koshiro",
+    "t": "Streets of Rage 4 main theme",
+    "y": 2020
+   }
+  ],
+  "Adaptive MIDI": [
+   {
+    "dz": 2444515405,
+    "a": "Michael Land",
+    "t": "Monkey Island theme",
+    "y": 1990
+   },
+   {
+    "dz": 46411011,
+    "a": "Peter McConnell",
+    "t": "The Censors Unleashed",
+    "y": 2005
+   },
+   {
+    "dz": 616855852,
+    "a": "Video Games Live",
+    "t": "Monkey Island",
+    "y": 2009
+   }
+  ],
+  "Ridge Racer techno": [
+   {
+    "dz": 3846671331,
+    "a": "Namco",
+    "t": "Ridge Racer (Power Remix)",
+    "y": 1993
+   },
+   {
+    "dz": 3846671341,
+    "a": "Namco",
+    "t": "Rare Hero (Sanodigy mix)",
+    "y": 1995
+   },
+   {
+    "dz": 3846671371,
+    "a": "Namco",
+    "t": "Speedster",
+    "y": 1993
+   }
+  ],
+  "Shooter metal": [
+   {
+    "dz": 3974936331,
+    "a": "Bobby Prince",
+    "t": "At Doom's Gate",
+    "y": 1993
+   },
+   {
+    "dz": 3905421581,
+    "a": "Mick Gordon",
+    "t": "BFG Division",
+    "y": 2016
+   },
+   {
+    "dz": 3905421491,
+    "a": "Mick Gordon",
+    "t": "Rip & Tear",
+    "y": 2016
+   }
+  ],
+  "WipEout electronica": [
+   {
+    "dz": 374130361,
+    "a": "CoLD SToRAGE",
+    "t": "Cardinal Dancer",
+    "y": 1995
+   },
+   {
+    "dz": 3128271,
+    "a": "The Chemical Brothers",
+    "t": "Chemical Beats",
+    "y": 1995
+   },
+   {
+    "dz": 428850182,
+    "a": "Orbital",
+    "t": "Petrol",
+    "y": 1995
+   }
+  ],
+  "Final boss": [
+   {
+    "dz": 998526552,
+    "a": "Nobuo Uematsu",
+    "t": "One-Winged Angel",
+    "y": 1997
+   },
+   {
+    "dz": 3069067941,
+    "a": "Motoi Sakuraba",
+    "t": "Gwyn, Lord of Cinder",
+    "y": 2011
+   },
+   {
+    "dz": 1130969422,
+    "a": "Yoko Shimomura",
+    "t": "Dearly Beloved",
+    "y": 2002
+   }
+  ],
+  "Rhythm game J-core": [
+   {
+    "dz": 893667872,
+    "a": "Camellia",
+    "t": "Ghost",
+    "y": 2016
+   },
+   {
+    "dz": 2037118597,
+    "a": "t+pazolite",
+    "t": "Chrome VOX",
+    "y": 2016
+   },
+   {
+    "dz": 3267608,
+    "a": "Smile.dk",
+    "t": "Butterfly",
+    "y": 1998
+   }
+  ],
+  "Sports game anthems": [
+   {
+    "dz": 3102130,
+    "a": "Blur",
+    "t": "Song 2",
+    "y": 1997
+   },
+   {
+    "dz": 16401956,
+    "a": "Kasabian",
+    "t": "Club Foot",
+    "y": 2004
+   },
+   {
+    "dz": 14383881,
+    "a": "Avicii",
+    "t": "Levels",
+    "y": 2011
+   }
+  ],
+  "Western orchestral": [
+   {
+    "dz": 862106292,
+    "a": "Michael Giacchino",
+    "t": "Medal of Honor Main Theme",
+    "y": 1999
+   },
+   {
+    "dz": 484077812,
+    "a": "Bear McCreary",
+    "t": "God of War",
+    "y": 2018
+   },
+   {
+    "dz": 3637805102,
+    "a": "Inon Zur",
+    "t": "Fallout 4 main theme",
+    "y": 2015
+   }
+  ],
+  "Survival horror": [
+   {
+    "dz": 621145402,
+    "a": "Akira Yamaoka",
+    "t": "Theme of Laura",
+    "y": 2001
+   },
+   {
+    "dz": 621145452,
+    "a": "Akira Yamaoka",
+    "t": "Promise (Reprise)",
+    "y": 2001
+   },
+   {
+    "dz": 738615782,
+    "a": "Jason Graves",
+    "t": "Dead Space",
+    "y": 2008
+   }
+  ],
+  "Skate punk soundtracks": [
+   {
+    "dz": 7978573,
+    "a": "Goldfinger",
+    "t": "Superman",
+    "y": 1997
+   },
+   {
+    "dz": 1668747012,
+    "a": "Dead Kennedys",
+    "t": "Police Truck",
+    "y": 1980
+   },
+   {
+    "dz": 1575503,
+    "a": "Primus",
+    "t": "Jerry Was a Race Car Driver",
+    "y": 1991
+   }
+  ],
+  "Street funk": [
+   {
+    "dz": 1243895782,
+    "a": "Hideki Naganuma",
+    "t": "Let Mom Sleep",
+    "y": 2000
+   },
+   {
+    "dz": 1243895792,
+    "a": "Hideki Naganuma",
+    "t": "Humming the Bassline",
+    "y": 2000
+   },
+   {
+    "dz": 1243900732,
+    "a": "Hideki Naganuma",
+    "t": "Funky Dealer",
+    "y": 2002
+   }
+  ],
+  "Sonic speed rock": [
+   {
+    "dz": 1643354832,
+    "a": "Crush 40",
+    "t": "Open Your Heart",
+    "y": 1998
+   },
+   {
+    "dz": 1643355912,
+    "a": "Crush 40",
+    "t": "Live & Learn",
+    "y": 2001
+   },
+   {
+    "dz": 1672724537,
+    "a": "Crush 40",
+    "t": "I Am... All of Me",
+    "y": 2005
+   }
+  ],
+  "Choral epic": [
+   {
+    "dz": 2239340967,
+    "a": "Martin O'Donnell",
+    "t": "Halo",
+    "y": 2001
+   },
+   {
+    "dz": 1046366092,
+    "a": "Christopher Tin",
+    "t": "Baba Yetu",
+    "y": 2005
+   },
+   {
+    "dz": 2239671307,
+    "a": "Martin O’Donnell",
+    "t": "Movement (Halo 3)",
+    "y": 2007
+   }
+  ],
+  "Nordic fantasy": [
+   {
+    "dz": 3627500332,
+    "a": "Jeremy Soule",
+    "t": "Dragonborn",
+    "y": 2011
+   },
+   {
+    "dz": 3627500572,
+    "a": "Jeremy Soule",
+    "t": "Far Horizons",
+    "y": 2011
+   },
+   {
+    "dz": 484077842,
+    "a": "Bear McCreary",
+    "t": "Lullaby of the Giants",
+    "y": 2018
+   }
+  ],
+  "Nintendocore": [
+   {
+    "dz": 11317757,
+    "a": "HORSE the Band",
+    "t": "Cutsman",
+    "y": 2005
+   },
+   {
+    "dz": 378622641,
+    "a": "Minibosses",
+    "t": "Megaman II",
+    "y": 2002
+   },
+   {
+    "dz": 30529701,
+    "a": "The Advantage",
+    "t": "Kraid’s Lair",
+    "y": 2006
+   }
+  ],
+  "Chiptune revival": [
+   {
+    "dz": 1982235487,
+    "a": "Anamanaguchi",
+    "t": "Endless Fantasy",
+    "y": 2013
+   },
+   {
+    "dz": 76638268,
+    "a": "Chipzel",
+    "t": "Focus",
+    "y": 2012
+   },
+   {
+    "dz": 120724700,
+    "a": "Bit Shifter",
+    "t": "Particle Charge",
+    "y": 2005
+   }
+  ],
+  "Menu and shop bossa": [
+   {
+    "dz": 2461668375,
+    "a": "Blue Brew Music",
+    "t": "Wii Shop Channel",
+    "y": 2021
+   },
+   {
+    "dz": 73963944,
+    "a": "The OneUps",
+    "t": "Mii Channel",
+    "y": 2009
+   },
+   {
+    "dz": 1009146142,
+    "a": "Arcade Player",
+    "t": "K.K. Bossa",
+    "y": 2019
+   }
+  ],
+  "Persona acid jazz": [
+   {
+    "dz": 2070289227,
+    "a": "Shoji Meguro",
+    "t": "Beneath the Mask",
+    "y": 2016
+   },
+   {
+    "dz": 2070289137,
+    "a": "Shoji Meguro",
+    "t": "Burn My Dread",
+    "y": 2006
+   },
+   {
+    "dz": 1248334362,
+    "a": "Lyn Inaizumi",
+    "t": "Last Surprise",
+    "y": 2016
+   }
+  ],
+  "Cosy games": [
+   {
+    "dz": 3765726752,
+    "a": "C418",
+    "t": "Sweden",
+    "y": 2011
+   },
+   {
+    "dz": 3765726602,
+    "a": "C418",
+    "t": "Subwoofer Lullaby",
+    "y": 2011
+   },
+   {
+    "dz": 132826014,
+    "a": "ConcernedApe",
+    "t": "Stardew Valley Overture",
+    "y": 2016
+   }
+  ],
+  "Invented-language vocals": [
+   {
+    "dz": 2192598137,
+    "a": "Keiichi Okabe",
+    "t": "Song of the Ancients",
+    "y": 2010
+   },
+   {
+    "dz": 2192598227,
+    "a": "Keiichi Okabe",
+    "t": "Weight of the World",
+    "y": 2017
+   },
+   {
+    "dz": 2190082127,
+    "a": "Keiichi Okabe",
+    "t": "Kaine",
+    "y": 2010
+   }
+  ],
+  "Indie acoustic": [
+   {
+    "dz": 636945212,
+    "a": "Darren Korb",
+    "t": "Build That Wall",
+    "y": 2011
+   },
+   {
+    "dz": 636945302,
+    "a": "Darren Korb",
+    "t": "Setting Sail, Coming Home",
+    "y": 2011
+   },
+   {
+    "dz": 22732961,
+    "a": "Jim Guthrie",
+    "t": "Dark Flute",
+    "y": 2011
+   }
+  ],
+  "Synthwave": [
+   {
+    "dz": 75642950,
+    "a": "Perturbator",
+    "t": "Vengeance",
+    "y": 2015
+   },
+   {
+    "dz": 3904277521,
+    "a": "M|O|O|N",
+    "t": "Hydrogen",
+    "y": 2012
+   },
+   {
+    "dz": 375302091,
+    "a": "Carpenter Brut",
+    "t": "Roller Mobster",
+    "y": 2012
+   }
+  ],
+  "Indie orchestral": [
+   {
+    "dz": 1240919852,
+    "a": "Austin Wintory",
+    "t": "Nascence",
+    "y": 2012
+   },
+   {
+    "dz": 95629122,
+    "a": "Gareth Coker",
+    "t": "Light of Nibel",
+    "y": 2015
+   },
+   {
+    "dz": 3495446801,
+    "a": "Christopher Larkin",
+    "t": "Hollow Knight",
+    "y": 2017
+   }
+  ],
+  "Indie RPG and platformer": [
+   {
+    "dz": 413935242,
+    "a": "Toby Fox",
+    "t": "Megalovania",
+    "y": 2015
+   },
+   {
+    "dz": 1177977552,
+    "a": "Lena Raine",
+    "t": "Resurrections",
+    "y": 2018
+   },
+   {
+    "dz": 413935112,
+    "a": "Toby Fox",
+    "t": "Hopes and Dreams",
+    "y": 2015
+   }
+  ],
+  "Anime RPG": [
+   {
+    "dz": 1130319452,
+    "a": "Yu-Peng Chen",
+    "t": "Liyue",
+    "y": 2020
+   },
+   {
+    "dz": 1860794827,
+    "a": "HOYO-MiX",
+    "t": "Mondstadt",
+    "y": 2020
+   },
+   {
+    "dz": 995694672,
+    "a": "Yu-Peng Chen",
+    "t": "Genshin Impact Main Theme",
+    "y": 2020
+   }
+  ]
+ },
+ "christmas": {
+  "Advent plainchant": [
+   {
+    "dz": 3416990,
+    "a": "Choir of King's College, Cambridge",
+    "t": "O Come, O Come, Emmanuel",
+    "y": 1999
+   },
+   {
+    "dz": 92549054,
+    "a": "Choir of the Abbey of Ligugé",
+    "t": "Rorate caeli",
+    "y": 1990
+   },
+   {
+    "dz": 4394750171,
+    "a": "Voces8",
+    "t": "Veni, veni Emmanuel",
+    "y": 2023
+   }
+  ],
+  "Medieval carol": [
+   {
+    "dz": 1787553367,
+    "a": "Steeleye Span",
+    "t": "Gaudete",
+    "y": 1972
+   },
+   {
+    "dz": 1402350,
+    "a": "The King's Singers",
+    "t": "In dulci jubilo",
+    "y": 1990
+   },
+   {
+    "dz": 1634546662,
+    "a": "Mediaeval Baebes",
+    "t": "Gaudete",
+    "y": 2003
+   }
+  ],
+  "Tudor carol": [
+   {
+    "dz": 1402330,
+    "a": "The King's Singers",
+    "t": "Coventry Carol",
+    "y": 1990
+   },
+   {
+    "dz": 7561974,
+    "a": "Annie Lennox",
+    "t": "Coventry Carol",
+    "y": 2010
+   },
+   {
+    "dz": 396942042,
+    "a": "Stile Antico",
+    "t": "Puer natus est",
+    "y": 2010
+   }
+  ],
+  "Baroque Christmas": [
+   {
+    "dz": 2377604255,
+    "a": "The Sixteen",
+    "t": "Hallelujah",
+    "y": 1988
+   },
+   {
+    "dz": 7785483,
+    "a": "Arcangelo Corelli",
+    "t": "Christmas Concerto",
+    "y": 1714
+   },
+   {
+    "dz": 2955475681,
+    "a": "Monteverdi Choir",
+    "t": "Christmas Oratorio: Jauchzet, frohlocket",
+    "y": 1987
+   }
+  ],
+  "Alpine carol": [
+   {
+    "dz": 1066494052,
+    "a": "Vienna Boys' Choir",
+    "t": "Stille Nacht",
+    "y": 1990
+   },
+   {
+    "dz": 1787703527,
+    "a": "Sinéad O'Connor",
+    "t": "Silent Night",
+    "y": 1991
+   },
+   {
+    "dz": 1129783,
+    "a": "Mahalia Jackson",
+    "t": "Silent Night",
+    "y": 1962
+   }
+  ],
+  "Victorian carols": [
+   {
+    "dz": 3081389701,
+    "a": "Choir of King's College, Cambridge",
+    "t": "Hark! The Herald Angels Sing",
+    "y": 1999
+   },
+   {
+    "dz": 4222653,
+    "a": "Aled Jones",
+    "t": "Good King Wenceslas",
+    "y": 2004
+   },
+   {
+    "dz": 14772911,
+    "a": "Libera",
+    "t": "Joy to the World",
+    "y": 2011
+   }
+  ],
+  "French noël": [
+   {
+    "dz": 6052888,
+    "a": "Luciano Pavarotti",
+    "t": "O Holy Night",
+    "y": 1976
+   },
+   {
+    "dz": 420324602,
+    "a": "Josh Groban",
+    "t": "O Holy Night",
+    "y": 2002
+   },
+   {
+    "dz": 3104809,
+    "a": "Tino Rossi",
+    "t": "Petit Papa Noël",
+    "y": 1946
+   }
+  ],
+  "Nutcracker": [
+   {
+    "dz": 947242032,
+    "a": "Valery Gergiev",
+    "t": "Dance of the Sugar Plum Fairy",
+    "y": 1998
+   },
+   {
+    "dz": 2030566987,
+    "a": "Duke Ellington",
+    "t": "Sugar Rum Cherry",
+    "y": 1960
+   },
+   {
+    "dz": 780043522,
+    "a": "Pentatonix",
+    "t": "Dance of the Sugar Plum Fairy",
+    "y": 2014
+   }
+  ],
+  "Ukrainian carol": [
+   {
+    "dz": 780043492,
+    "a": "Pentatonix",
+    "t": "Carol of the Bells",
+    "y": 2012
+   },
+   {
+    "dz": 568148612,
+    "a": "Lindsey Stirling",
+    "t": "Carol of the Bells",
+    "y": 2017
+   },
+   {
+    "dz": 2580997112,
+    "a": "George Winston",
+    "t": "Carol of the Bells",
+    "y": 1982
+   }
+  ],
+  "English choral carols": [
+   {
+    "dz": 3081389691,
+    "a": "Choir of King's College, Cambridge",
+    "t": "Once in Royal David's City",
+    "y": 1999
+   },
+   {
+    "dz": 3524168,
+    "a": "Choir of King's College, Cambridge",
+    "t": "In the Bleak Midwinter",
+    "y": 1999
+   },
+   {
+    "dz": 70800873,
+    "a": "Choir of King’s College, Cambridge",
+    "t": "A Ceremony of Carols",
+    "y": 1953
+   }
+  ],
+  "Tin Pan Alley Christmas": [
+   {
+    "dz": 595502,
+    "a": "Bruce Springsteen",
+    "t": "Santa Claus Is Comin' to Town",
+    "y": 1985
+   },
+   {
+    "dz": 4601779,
+    "a": "The Jackson 5",
+    "t": "Santa Claus Is Coming to Town",
+    "y": 1970
+   },
+   {
+    "dz": 14716432,
+    "a": "Perry Como",
+    "t": "It's Beginning to Look a Lot Like Christmas",
+    "y": 1951
+   }
+  ],
+  "Swing Christmas": [
+   {
+    "dz": 62960649,
+    "a": "Glenn Miller",
+    "t": "Jingle Bells",
+    "y": 1941
+   },
+   {
+    "dz": 3717733772,
+    "a": "Brian Setzer Orchestra",
+    "t": "Jingle Bells",
+    "y": 2002
+   },
+   {
+    "dz": 72418787,
+    "a": "Louis Prima",
+    "t": "What Will Santa Claus Say",
+    "y": 1957
+   }
+  ],
+  "Crooner Christmas": [
+   {
+    "dz": 788295,
+    "a": "Bing Crosby",
+    "t": "White Christmas",
+    "y": 1942
+   },
+   {
+    "dz": 4228126,
+    "a": "Nat King Cole",
+    "t": "The Christmas Song",
+    "y": 1961
+   },
+   {
+    "dz": 110148078,
+    "a": "Frank Sinatra",
+    "t": "Have Yourself a Merry Little Christmas",
+    "y": 1957
+   }
+  ],
+  "Country Christmas": [
+   {
+    "dz": 609537,
+    "a": "Gene Autry",
+    "t": "Rudolph the Red-Nosed Reindeer",
+    "y": 1949
+   },
+   {
+    "dz": 571387052,
+    "a": "Gene Autry",
+    "t": "Here Comes Santa Claus",
+    "y": 1947
+   },
+   {
+    "dz": 1076105,
+    "a": "Dolly Parton",
+    "t": "Hard Candy Christmas",
+    "y": 1982
+   }
+  ],
+  "Christmas blues": [
+   {
+    "dz": 537895732,
+    "a": "Charles Brown",
+    "t": "Merry Christmas Baby",
+    "y": 1947
+   },
+   {
+    "dz": 1116086092,
+    "a": "Charles Brown",
+    "t": "Please Come Home for Christmas",
+    "y": 1960
+   },
+   {
+    "dz": 68099545,
+    "a": "Eagles",
+    "t": "Please Come Home for Christmas",
+    "y": 1978
+   }
+  ],
+  "Gospel Christmas": [
+   {
+    "dz": 1129782,
+    "a": "Mahalia Jackson",
+    "t": "Go Tell It on the Mountain",
+    "y": 1962
+   },
+   {
+    "dz": 1178096,
+    "a": "The Staple Singers",
+    "t": "Who Took the Merry Out of Christmas",
+    "y": 1970
+   },
+   {
+    "dz": 2559633012,
+    "a": "The Blind Boys of Alabama",
+    "t": "Go Tell It on the Mountain",
+    "y": 2003
+   }
+  ],
+  "Christmas doo-wop": [
+   {
+    "dz": 736386,
+    "a": "The Drifters",
+    "t": "White Christmas",
+    "y": 1954
+   },
+   {
+    "dz": 451863292,
+    "a": "The Platters",
+    "t": "White Christmas",
+    "y": 1963
+   },
+   {
+    "dz": 15140086,
+    "a": "The Orioles",
+    "t": "Lonely Christmas",
+    "y": 1949
+   }
+  ],
+  "Rock and roll Christmas": [
+   {
+    "dz": 593706102,
+    "a": "Brenda Lee",
+    "t": "Rockin' Around the Christmas Tree",
+    "y": 1958
+   },
+   {
+    "dz": 1171418,
+    "a": "Bobby Helms",
+    "t": "Jingle Bell Rock",
+    "y": 1957
+   },
+   {
+    "dz": 571386742,
+    "a": "Elvis Presley",
+    "t": "Blue Christmas",
+    "y": 1957
+   }
+  ],
+  "Novelty Christmas": [
+   {
+    "dz": 60842341,
+    "a": "The Chipmunks",
+    "t": "The Chipmunk Song",
+    "y": 1958
+   },
+   {
+    "dz": 13243104,
+    "a": "Elmo & Patsy",
+    "t": "Grandma Got Run Over by a Reindeer",
+    "y": 1979
+   },
+   {
+    "dz": 959295,
+    "a": "Spike Jones",
+    "t": "All I Want for Christmas Is My Two Front Teeth",
+    "y": 1948
+   }
+  ],
+  "Jazz vocal Christmas": [
+   {
+    "dz": 548795452,
+    "a": "Ella Fitzgerald",
+    "t": "Sleigh Ride",
+    "y": 1960
+   },
+   {
+    "dz": 960351,
+    "a": "Eartha Kitt",
+    "t": "Santa Baby",
+    "y": 1953
+   },
+   {
+    "dz": 135010108,
+    "a": "Louis Armstrong",
+    "t": "Christmas in New Orleans",
+    "y": 1955
+   }
+  ],
+  "Wall of Sound": [
+   {
+    "dz": 13073002,
+    "a": "Darlene Love",
+    "t": "Christmas (Baby Please Come Home)",
+    "y": 1963
+   },
+   {
+    "dz": 13072996,
+    "a": "The Ronettes",
+    "t": "Sleigh Ride",
+    "y": 1963
+   },
+   {
+    "dz": 13072995,
+    "a": "The Crystals",
+    "t": "Santa Claus Is Coming to Town",
+    "y": 1963
+   }
+  ],
+  "Peanuts jazz": [
+   {
+    "dz": 134403698,
+    "a": "Vince Guaraldi Trio",
+    "t": "Christmas Time Is Here",
+    "y": 1965
+   },
+   {
+    "dz": 134403694,
+    "a": "Vince Guaraldi Trio",
+    "t": "Linus and Lucy",
+    "y": 1965
+   },
+   {
+    "dz": 134403700,
+    "a": "Vince Guaraldi Trio",
+    "t": "Skating",
+    "y": 1965
+   }
+  ],
+  "Modern choral carols": [
+   {
+    "dz": 2780001571,
+    "a": "John Rutter",
+    "t": "Shepherd's Pipe Carol",
+    "y": 1967
+   },
+   {
+    "dz": 7198152,
+    "a": "Eric Whitacre",
+    "t": "Lux Aurumque",
+    "y": 2000
+   },
+   {
+    "dz": 4394750201,
+    "a": "Voces8",
+    "t": "Lauridsen: O magnum mysterium",
+    "y": 2023
+   }
+  ],
+  "Soul Christmas": [
+   {
+    "dz": 675107,
+    "a": "Donny Hathaway",
+    "t": "This Christmas",
+    "y": 1970
+   },
+   {
+    "dz": 74663420,
+    "a": "Otis Redding",
+    "t": "Merry Christmas Baby",
+    "y": 1968
+   },
+   {
+    "dz": 608694892,
+    "a": "Stevie Wonder",
+    "t": "Someday at Christmas",
+    "y": 1967
+   }
+  ],
+  "Latin Christmas": [
+   {
+    "dz": 571386632,
+    "a": "José Feliciano",
+    "t": "Feliz Navidad",
+    "y": 1970
+   },
+   {
+    "dz": 368663561,
+    "a": "Héctor Lavoe",
+    "t": "La Murga",
+    "y": 1970
+   },
+   {
+    "dz": 4604849,
+    "a": "Gilberto Santa Rosa",
+    "t": "Me gustan las Navidades",
+    "y": 1998
+   }
+  ],
+  "Peace songs": [
+   {
+    "dz": 7163389,
+    "a": "John Lennon",
+    "t": "Happy Xmas (War Is Over)",
+    "y": 1971
+   },
+   {
+    "dz": 3782846202,
+    "a": "Greg Lake",
+    "t": "I Believe in Father Christmas",
+    "y": 1975
+   },
+   {
+    "dz": 522700172,
+    "a": "Chris de Burgh",
+    "t": "A Spaceman Came Travelling",
+    "y": 1975
+   }
+  ],
+  "Sad Christmas songs": [
+   {
+    "dz": 2607674,
+    "a": "Joni Mitchell",
+    "t": "River",
+    "y": 1971
+   },
+   {
+    "dz": 674162,
+    "a": "The Pogues",
+    "t": "Fairytale of New York",
+    "y": 1987
+   },
+   {
+    "dz": 661225,
+    "a": "The Pretenders",
+    "t": "2000 Miles",
+    "y": 1983
+   }
+  ],
+  "Glam rock Christmas": [
+   {
+    "dz": 4093543081,
+    "a": "Slade",
+    "t": "Merry Xmas Everybody",
+    "y": 1973
+   },
+   {
+    "dz": 3167852,
+    "a": "Wizzard",
+    "t": "I Wish It Could Be Christmas Everyday",
+    "y": 1973
+   },
+   {
+    "dz": 3123854,
+    "a": "Mud",
+    "t": "Lonely This Christmas",
+    "y": 1974
+   }
+  ],
+  "Reggae Christmas": [
+   {
+    "dz": 3814069032,
+    "a": "Yellowman",
+    "t": "Santa Claus Never Come to the Ghetto",
+    "y": 1983
+   },
+   {
+    "dz": 571386682,
+    "a": "Boney M.",
+    "t": "Mary's Boy Child",
+    "y": 1978
+   },
+   {
+    "dz": 2557587692,
+    "a": "Jacob Miller",
+    "t": "Deck the Halls",
+    "y": 1978
+   }
+  ],
+  "Christmas rap": [
+   {
+    "dz": 1580526,
+    "a": "Kurtis Blow",
+    "t": "Christmas Rappin'",
+    "y": 1979
+   },
+   {
+    "dz": 571386892,
+    "a": "Run-DMC",
+    "t": "Christmas in Hollis",
+    "y": 1987
+   },
+   {
+    "dz": 1183642632,
+    "a": "Chance the Rapper",
+    "t": "Chi-Town Christmas",
+    "y": 2016
+   }
+  ],
+  "Punk Christmas": [
+   {
+    "dz": 1733919507,
+    "a": "The Damned",
+    "t": "There Ain't No Sanity Clause",
+    "y": 1980
+   },
+   {
+    "dz": 3245804,
+    "a": "Ramones",
+    "t": "Merry Christmas (I Don't Want to Fight Tonight)",
+    "y": 1989
+   },
+   {
+    "dz": 540501982,
+    "a": "The Waitresses",
+    "t": "Christmas Wrapping",
+    "y": 1981
+   }
+  ],
+  "Japanese Christmas": [
+   {
+    "dz": 556739432,
+    "a": "Yumi Matsutoya",
+    "t": "Koibito ga Santa Claus",
+    "y": 1980
+   },
+   {
+    "dz": 2583575712,
+    "a": "Keisuke Kuwata",
+    "t": "Kissin’ Christmas",
+    "y": 1986
+   },
+   {
+    "dz": 629550492,
+    "a": "back number",
+    "t": "Christmas Song",
+    "y": 2015
+   }
+  ],
+  "Synth-pop Christmas": [
+   {
+    "dz": 1036586,
+    "a": "Wham!",
+    "t": "Last Christmas",
+    "y": 1984
+   },
+   {
+    "dz": 2261793,
+    "a": "Band Aid",
+    "t": "Do They Know It's Christmas?",
+    "y": 1984
+   },
+   {
+    "dz": 640963102,
+    "a": "Paul McCartney",
+    "t": "Wonderful Christmastime",
+    "y": 1979
+   }
+  ],
+  "Filipino Christmas": [
+   {
+    "dz": 2071415007,
+    "a": "Jose Mari Chan",
+    "t": "Christmas in Our Hearts",
+    "y": 1990
+   },
+   {
+    "dz": 2071415027,
+    "a": "Jose Mari Chan",
+    "t": "A Perfect Christmas",
+    "y": 1990
+   },
+   {
+    "dz": 2081569657,
+    "a": "APO Hiking Society",
+    "t": "Pasko na Sinta Ko",
+    "y": 1992
+   }
+  ],
+  "Nineties diva Christmas": [
+   {
+    "dz": 62710442,
+    "a": "Mariah Carey",
+    "t": "All I Want for Christmas Is You",
+    "y": 1994
+   },
+   {
+    "dz": 428735552,
+    "a": "East 17",
+    "t": "Stay Another Day",
+    "y": 1994
+   },
+   {
+    "dz": 5323024,
+    "a": "Whitney Houston",
+    "t": "Do You Hear What I Hear",
+    "y": 1987
+   }
+  ],
+  "Christmas metal": [
+   {
+    "dz": 113507786,
+    "a": "Christopher Lee",
+    "t": "Jingle Hell",
+    "y": 2013
+   },
+   {
+    "dz": 3725479642,
+    "a": "Twisted Sister",
+    "t": "Oh Come All Ye Faithful",
+    "y": 2006
+   },
+   {
+    "dz": 14615485,
+    "a": "Trans-Siberian Orchestra",
+    "t": "Wizards in Winter",
+    "y": 2004
+   }
+  ],
+  "Indie Christmas": [
+   {
+    "dz": 62319713,
+    "a": "Low",
+    "t": "Just Like Christmas",
+    "y": 1999
+   },
+   {
+    "dz": 62719164,
+    "a": "Sufjan Stevens",
+    "t": "Come On! Let's Boogey to the Elf Dance!",
+    "y": 2006
+   },
+   {
+    "dz": 1149023282,
+    "a": "The Killers",
+    "t": "A Great Big Sled",
+    "y": 2006
+   }
+  ],
+  "Modern pop Christmas": [
+   {
+    "dz": 3498124201,
+    "a": "Michael Bublé",
+    "t": "It's Beginning to Look a Lot Like Christmas",
+    "y": 2011
+   },
+   {
+    "dz": 90728983,
+    "a": "Ariana Grande",
+    "t": "Santa Tell Me",
+    "y": 2014
+   },
+   {
+    "dz": 71675345,
+    "a": "Kelly Clarkson",
+    "t": "Underneath the Tree",
+    "y": 2013
+   }
+  ]
  }
 }

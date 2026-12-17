@@ -786,6 +786,88 @@
 "Lo-fi beats": 2013,
 "Ambient revival": 2013
 },
+"videogame": {
+"Arcade bleeps": 1978,
+"C64 SID": 1983,
+"NES chiptune": 1985,
+"PC-88 and PC-98 FM": 1985,
+"Sci-fi atmosphere": 1986,
+"Arcade racing": 1986,
+"JRPG fantasy": 1987,
+"Amiga tracker": 1987,
+"Symphonic game concerts": 1987,
+"Demoscene": 1987,
+"Mega Drive FM": 1988,
+"Game Boy": 1989,
+"SNES sample era": 1991,
+"Fighting game rock": 1991,
+"Beat ’em up house": 1991,
+"Adaptive MIDI": 1991,
+"Ridge Racer techno": 1993,
+"Shooter metal": 1993,
+"WipEout electronica": 1995,
+"Final boss": 1997,
+"Rhythm game J-core": 1997,
+"Sports game anthems": 1997,
+"Western orchestral": 1999,
+"Survival horror": 1999,
+"Skate punk soundtracks": 1999,
+"Street funk": 2000,
+"Sonic speed rock": 1998,
+"Choral epic": 2001,
+"Nordic fantasy": 2002,
+"Nintendocore": 2003,
+"Chiptune revival": 2003,
+"Menu and shop bossa": 2006,
+"Persona acid jazz": 2006,
+"Cosy games": 2009,
+"Invented-language vocals": 2010,
+"Indie acoustic": 2011,
+"Synthwave": 2012,
+"Indie orchestral": 2012,
+"Indie RPG and platformer": 2015,
+"Anime RPG": 2020
+},
+"christmas": {
+"Advent plainchant": 900,
+"Medieval carol": 1328,
+"Tudor carol": 1534,
+"Baroque Christmas": 1734,
+"Alpine carol": 1818,
+"Victorian carols": 1840,
+"French noël": 1847,
+"Nutcracker": 1892,
+"Ukrainian carol": 1916,
+"English choral carols": 1918,
+"Tin Pan Alley Christmas": 1934,
+"Swing Christmas": 1941,
+"Crooner Christmas": 1942,
+"Country Christmas": 1947,
+"Christmas blues": 1947,
+"Gospel Christmas": 1950,
+"Christmas doo-wop": 1954,
+"Rock and roll Christmas": 1957,
+"Novelty Christmas": 1958,
+"Jazz vocal Christmas": 1960,
+"Wall of Sound": 1963,
+"Peanuts jazz": 1965,
+"Modern choral carols": 1966,
+"Soul Christmas": 1968,
+"Latin Christmas": 1970,
+"Peace songs": 1971,
+"Sad Christmas songs": 1971,
+"Glam rock Christmas": 1973,
+"Reggae Christmas": 1978,
+"Christmas rap": 1979,
+"Punk Christmas": 1980,
+"Japanese Christmas": 1983,
+"Synth-pop Christmas": 1984,
+"Filipino Christmas": 1990,
+"Nineties diva Christmas": 1994,
+"Christmas metal": 1996,
+"Indie Christmas": 1999,
+"Modern pop Christmas": 2011
+},
 "_gold": {
 "rock": [
 [
@@ -1121,6 +1203,35 @@
 1990,
 2001,
 "Chill-out rooms and Warp"
+]
+],
+"videogame": [
+[
+1985,
+1991,
+"The 8-bit and 16-bit golden age"
+],
+[
+1995,
+2002,
+"CD and PlayStation soundtracks"
+],
+[
+2009,
+2015,
+"The indie wave"
+]
+],
+"christmas": [
+[
+1934,
+1963,
+"The great Christmas songbook"
+],
+[
+1973,
+1994,
+"The race for Christmas number one"
 ]
 ]
 }

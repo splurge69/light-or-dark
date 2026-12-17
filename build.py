@@ -23,10 +23,12 @@ PAGES = [
     ('seasia', 'South East Asian', 'South East Asian music: gamelan, pinpeat and kulintang, kroncong, luk thung and mor lam, Cambodian rock, dangdut, Vietnamese bolero, the Manila sound, OPM and P-pop. Real records only.'),
     ('mideast', 'Middle Eastern', 'Middle Eastern music: Sufi ney, Ottoman and Persian classical, Umm Kulthum and Fairuz, Arabesk, Anatolian rock, Googoosh, Amr Diab, Mizrahi, Arabic rap and mahraganat. Real records only.'),
     ('ambient', 'Ambient and experimental', 'Ambient and experimental music: Satie and Futurist noise, musique concrète, drone and minimalism, Eno, industrial, Japanoise, chill-out, IDM, glitch, hauntology and lo-fi beats. Real records only.'),
+    ('videogame', 'Video game music', 'Video game music: arcade bleeps, NES chiptune, the C64 SID and Mega Drive FM, JRPG orchestras, Out Run, Streets of Rage, WipEout, Silent Hill, Halo, Persona, Minecraft and Undertale. Real records only.'),
+    ('christmas', 'Christmas music', 'Christmas music: plainchant and medieval carols, Bach and Silent Night, King’s College, Bing Crosby, the Wall of Sound, Slade, the Pogues, Wham! and Mariah Carey. Real records only.'),
     ('metal', 'Metal', 'Metal from Black Sabbath and Iron Maiden to thrash, death metal, Norwegian black metal, funeral doom, nu metal, djent and BABYMETAL. Real records only.'),
 ]
 # guides that play only real records: no generated loops, no switch, no Sound button
-REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast', 'ambient'}
+REC_ONLY = {'reggae', 'country', 'classical', 'electronic', 'latin', 'pop', 'blues', 'african', 'indian', 'metal', 'seasia', 'mideast', 'ambient', 'videogame', 'christmas'}
 COLOURS = ['#FFB547', '#FF6FA8', '#5CD3FF', '#B79CFF', '#E3FF4A', '#FF9A4D']
 
 
@@ -72,7 +74,7 @@ GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'ambient']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast']),
           ('Concert hall', 'Concert', ['jazz', 'classical']),
-          ('Pop', 'Pop', ['pop'])]
+          ('Pop, games and Christmas', 'Pop', ['pop', 'videogame', 'christmas'])]
 NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
 const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
 gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
@@ -656,7 +658,9 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
        'pop': 'Tin Pan Alley to K-pop and Billie Eilish', 'blues': 'Spirituals and the Delta to Kirk Franklin',
        'african': 'Highlife and Afrobeat to Afrobeats', 'indian': 'Dhrupad and qawwali to Punjabi rap',
        'seasia': 'Gamelan and luk thung to P-pop', 'mideast': 'Sufi ney and Umm Kulthum to mahraganat',
-       'ambient': 'Satie and drone to IDM and lo-fi beats', 'metal': 'Black Sabbath to BABYMETAL'}
+       'ambient': 'Satie and drone to IDM and lo-fi beats', 'metal': 'Black Sabbath to BABYMETAL',
+       'videogame': 'Arcade bleeps to Undertale and Genshin',
+       'christmas': 'Plainchant and carols to Mariah Carey'}
 
 
 def mini(fam, rows):
@@ -686,7 +690,7 @@ def home(data):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? Field guides to music</title>
-{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with real records to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from and what it led to.">
+{head_meta('Light or dark? Field guides to music', 'Every subgenre plotted by how light or dark it feels, with real records to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from and what it led to.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet">
 <style>
@@ -708,7 +712,7 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 .card{{display:flex;flex-direction:column;border:1px solid #26262B;border-radius:12px;padding:16px 18px 18px;background:#111114;color:inherit;text-decoration:none;transition:transform .15s}}
 .card:hover{{transform:translateY(-3px)}}
 .card .mini{{width:100%;height:64px;display:block;margin-bottom:14px}}
-.cards .card h2{{margin:0 0 6px;font-family:'Archivo Black',sans-serif;font-size:24px;line-height:1.25;text-transform:uppercase;text-wrap:balance}}
+.card h2{{text-transform:uppercase}}.cards .card h2{{margin:0 0 6px;font-size:24px;line-height:1.25;text-wrap:balance}}
 .card p{{margin:0 0 12px;font-size:15px;color:#B9B7AE;line-height:1.4;flex:1}}
 .go{{font-weight:600;font-size:15px;color:#E3FF4A}}
 {HOME_CSS}.cards .t-rock h2{{font-size:28px;padding:0 10px;align-self:flex-start}}.cards .t-rock p{{font-size:16px;color:#2A2724}}
