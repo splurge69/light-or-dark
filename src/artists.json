@@ -5632,5 +5632,427 @@
         "Bohemia"
       ]
     }
+  },
+  "metal": {
+    "Proto-metal": {
+      "a": [
+        "Blue Cheer",
+        "Deep Purple",
+        "Led Zeppelin",
+        "Steppenwolf",
+        "Iron Butterfly",
+        "Pentagram"
+      ]
+    },
+    "Heavy metal": {
+      "a": [
+        "Black Sabbath",
+        "Judas Priest",
+        "Rainbow",
+        "Dio",
+        "Scorpions",
+        "UFO"
+      ]
+    },
+    "NWOBHM": {
+      "a": [
+        "Iron Maiden",
+        "Saxon",
+        "Diamond Head",
+        "Def Leppard",
+        "Angel Witch",
+        "Tygers of Pan Tang"
+      ]
+    },
+    "Speed metal": {
+      "a": [
+        "Motörhead",
+        "Accept",
+        "Exciter",
+        "Agent Steel",
+        "Razor",
+        "Anvil"
+      ]
+    },
+    "First-wave black metal": {
+      "a": [
+        "Venom",
+        "Bathory",
+        "Celtic Frost",
+        "Hellhammer",
+        "Mercyful Fate",
+        "Sarcófago"
+      ]
+    },
+    "Glam metal": {
+      "a": [
+        "Mötley Crüe",
+        "Poison",
+        "Ratt",
+        "Twisted Sister",
+        "Skid Row",
+        "Bon Jovi"
+      ]
+    },
+    "Thrash metal": {
+      "a": [
+        "Metallica",
+        "Slayer",
+        "Megadeth",
+        "Anthrax",
+        "Exodus",
+        "Testament"
+      ]
+    },
+    "Doom metal": {
+      "a": [
+        "Candlemass",
+        "Saint Vitus",
+        "Trouble",
+        "Pentagram",
+        "Cathedral",
+        "Witchfinder General"
+      ]
+    },
+    "Power metal": {
+      "a": [
+        "Helloween",
+        "Blind Guardian",
+        "Gamma Ray",
+        "Stratovarius",
+        "Sonata Arctica",
+        "Sabaton"
+      ]
+    },
+    "Teutonic thrash": {
+      "a": [
+        "Kreator",
+        "Sodom",
+        "Destruction",
+        "Tankard",
+        "Assassin",
+        "Living Death"
+      ]
+    },
+    "Crossover thrash": {
+      "a": [
+        "D.R.I.",
+        "Suicidal Tendencies",
+        "S.O.D.",
+        "Nuclear Assault",
+        "Municipal Waste",
+        "Cro-Mags"
+      ]
+    },
+    "Death metal": {
+      "a": [
+        "Death",
+        "Morbid Angel",
+        "Obituary",
+        "Cannibal Corpse",
+        "Deicide",
+        "Possessed"
+      ]
+    },
+    "Grindcore": {
+      "a": [
+        "Napalm Death",
+        "Carcass",
+        "Repulsion",
+        "Terrorizer",
+        "Pig Destroyer",
+        "Nasum"
+      ]
+    },
+    "Viking metal": {
+      "a": [
+        "Bathory",
+        "Enslaved",
+        "Moonsorrow",
+        "Einherjer",
+        "Týr",
+        "Amon Amarth"
+      ]
+    },
+    "Industrial metal": {
+      "a": [
+        "Ministry",
+        "Godflesh",
+        "Fear Factory",
+        "Static-X",
+        "Nine Inch Nails",
+        "Rob Zombie"
+      ]
+    },
+    "Progressive metal": {
+      "a": [
+        "Dream Theater",
+        "Queensrÿche",
+        "Fates Warning",
+        "Symphony X",
+        "Haken",
+        "Devin Townsend"
+      ]
+    },
+    "Sludge metal": {
+      "a": [
+        "Melvins",
+        "Eyehategod",
+        "Crowbar",
+        "Acid Bath",
+        "Down",
+        "Thou"
+      ]
+    },
+    "Groove metal": {
+      "a": [
+        "Pantera",
+        "Sepultura",
+        "Machine Head",
+        "Lamb of God",
+        "Exhorder",
+        "Gojira"
+      ]
+    },
+    "Death-doom": {
+      "a": [
+        "My Dying Bride",
+        "Paradise Lost",
+        "Anathema",
+        "Winter",
+        "Asphyx",
+        "Hooded Menace"
+      ]
+    },
+    "Swedish death metal": {
+      "a": [
+        "Entombed",
+        "Dismember",
+        "Grave",
+        "Unleashed",
+        "Bloodbath",
+        "Nihilist"
+      ]
+    },
+    "Norwegian black metal": {
+      "a": [
+        "Mayhem",
+        "Darkthrone",
+        "Burzum",
+        "Emperor",
+        "Immortal",
+        "Gorgoroth"
+      ]
+    },
+    "Technical death metal": {
+      "a": [
+        "Atheist",
+        "Cynic",
+        "Gorguts",
+        "Necrophagist",
+        "Obscura",
+        "Archspire"
+      ]
+    },
+    "Brutal death metal": {
+      "a": [
+        "Suffocation",
+        "Cryptopsy",
+        "Dying Fetus",
+        "Nile",
+        "Devourment",
+        "Origin"
+      ]
+    },
+    "Folk metal": {
+      "a": [
+        "Korpiklaani",
+        "Eluveitie",
+        "Finntroll",
+        "Ensiferum",
+        "Skyclad",
+        "The Hu"
+      ]
+    },
+    "Funeral doom": {
+      "a": [
+        "Skepticism",
+        "Thergothon",
+        "Esoteric",
+        "Mournful Congregation",
+        "Evoken",
+        "Ahab"
+      ]
+    },
+    "Stoner doom": {
+      "a": [
+        "Sleep",
+        "Electric Wizard",
+        "Kyuss",
+        "Bongripper",
+        "Windhand",
+        "Om"
+      ]
+    },
+    "Gothic metal": {
+      "a": [
+        "Type O Negative",
+        "Tiamat",
+        "Theatre of Tragedy",
+        "Moonspell",
+        "Lacuna Coil",
+        "HIM"
+      ]
+    },
+    "Melodic death metal": {
+      "a": [
+        "At the Gates",
+        "In Flames",
+        "Dark Tranquillity",
+        "Arch Enemy",
+        "Children of Bodom",
+        "Insomnium"
+      ]
+    },
+    "Metalcore": {
+      "a": [
+        "Killswitch Engage",
+        "Parkway Drive",
+        "Architects",
+        "As I Lay Dying",
+        "Bullet for My Valentine",
+        "Earth Crisis"
+      ]
+    },
+    "Drone metal": {
+      "a": [
+        "Earth",
+        "Sunn O)))",
+        "Boris",
+        "Khanate",
+        "Nadja",
+        "Bell Witch"
+      ]
+    },
+    "Symphonic black metal": {
+      "a": [
+        "Dimmu Borgir",
+        "Cradle of Filth",
+        "Emperor",
+        "Carach Angren",
+        "Limbonic Art",
+        "Old Man’s Child"
+      ]
+    },
+    "Nu metal": {
+      "a": [
+        "Korn",
+        "Deftones",
+        "Slipknot",
+        "Limp Bizkit",
+        "Linkin Park",
+        "System of a Down"
+      ]
+    },
+    "Neue Deutsche Härte": {
+      "a": [
+        "Rammstein",
+        "Oomph!",
+        "Eisbrecher",
+        "Megaherz",
+        "Die Krupps",
+        "Lord of the Lost"
+      ]
+    },
+    "Atmospheric black metal": {
+      "a": [
+        "Wolves in the Throne Room",
+        "Summoning",
+        "Agalloch",
+        "Drudkh",
+        "Saor",
+        "Burzum"
+      ]
+    },
+    "Post-metal": {
+      "a": [
+        "Neurosis",
+        "Isis",
+        "Cult of Luna",
+        "Pelican",
+        "Russian Circles",
+        "Rosetta"
+      ]
+    },
+    "Symphonic metal": {
+      "a": [
+        "Nightwish",
+        "Within Temptation",
+        "Epica",
+        "Therion",
+        "Delain",
+        "Xandria"
+      ]
+    },
+    "Mathcore": {
+      "a": [
+        "The Dillinger Escape Plan",
+        "Converge",
+        "Botch",
+        "Car Bomb",
+        "Norma Jean",
+        "Psyopus"
+      ]
+    },
+    "Deathcore": {
+      "a": [
+        "Suicide Silence",
+        "Whitechapel",
+        "Job for a Cowboy",
+        "Thy Art Is Murder",
+        "Lorna Shore",
+        "Chelsea Grin"
+      ]
+    },
+    "Blackgaze": {
+      "a": [
+        "Alcest",
+        "Deafheaven",
+        "Lantlôs",
+        "Amesoeurs",
+        "Les Discrets",
+        "Harakiri for the Sky"
+      ]
+    },
+    "Djent": {
+      "a": [
+        "Meshuggah",
+        "Periphery",
+        "TesseracT",
+        "Animals as Leaders",
+        "Monuments",
+        "Vildhjarta"
+      ]
+    },
+    "Kawaii metal": {
+      "a": [
+        "BABYMETAL",
+        "Hanabie.",
+        "Ladybaby",
+        "Lovebites",
+        "Band-Maid",
+        "Crossfaith"
+      ]
+    },
+    "Trap metal": {
+      "a": [
+        "Ghostemane",
+        "Scarlxrd",
+        "City Morgue",
+        "Kim Dracula",
+        "Zillakami",
+        "Bones"
+      ]
+    }
   }
 }

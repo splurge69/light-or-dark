@@ -610,6 +610,50 @@
 "Hindi indie": 2015,
 "Punjabi rap": 2017
 },
+"metal": {
+"Proto-metal": 1968,
+"Heavy metal": 1970,
+"NWOBHM": 1979,
+"Speed metal": 1981,
+"First-wave black metal": 1982,
+"Glam metal": 1983,
+"Thrash metal": 1983,
+"Doom metal": 1984,
+"Power metal": 1985,
+"Teutonic thrash": 1985,
+"Crossover thrash": 1985,
+"Death metal": 1985,
+"Grindcore": 1987,
+"Viking metal": 1988,
+"Industrial metal": 1988,
+"Progressive metal": 1988,
+"Sludge metal": 1988,
+"Groove metal": 1990,
+"Death-doom": 1990,
+"Swedish death metal": 1990,
+"Norwegian black metal": 1991,
+"Technical death metal": 1991,
+"Brutal death metal": 1991,
+"Folk metal": 1991,
+"Funeral doom": 1992,
+"Stoner doom": 1992,
+"Gothic metal": 1993,
+"Melodic death metal": 1993,
+"Metalcore": 1993,
+"Drone metal": 1993,
+"Symphonic black metal": 1994,
+"Nu metal": 1994,
+"Neue Deutsche Härte": 1995,
+"Atmospheric black metal": 1996,
+"Post-metal": 1996,
+"Symphonic metal": 1997,
+"Mathcore": 1997,
+"Deathcore": 2005,
+"Blackgaze": 2005,
+"Djent": 2008,
+"Kawaii metal": 2013,
+"Trap metal": 2016
+},
 "_gold": {
 "rock": [
 [
@@ -877,6 +921,23 @@
 2014,
 2024,
 "Streaming and the Punjabi wave"
+]
+],
+"metal": [
+[
+1980,
+1986,
+"NWOBHM and the thrash boom"
+],
+[
+1991,
+1996,
+"Norwegian black metal"
+],
+[
+1998,
+2004,
+"Nu metal on the radio"
 ]
 ]
 }
