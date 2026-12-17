@@ -917,7 +917,17 @@ requestAnimationFrame(tick)}};requestAnimationFrame(tick)}})()</script>
 
 if __name__ == '__main__':
     data = [build_page(n, t) for n, t, _ in PAGES]
-    (ROOT / 'index.html').write_text(menu_page(data, ''))  # until a concept from /concepts/ is picked
+    # homepage = the dots concept (picked 17 Dec), with real meta instead of noindex
+    _home = (ROOT / 'concepts' / 'dots' / 'index.html').read_text()
+    _meta = ('<meta name="description" content="Field guides to music: every genre plotted by how light or dark it feels, with real records to hear.">'
+             '<link rel="canonical" href="https://lightordark.co.uk/">'
+             '<meta property="og:type" content="website"><meta property="og:site_name" content="Light or dark?">'
+             '<meta property="og:title" content="Light or dark? Field guides to music">'
+             '<meta property="og:description" content="Every genre plotted by how light or dark it feels, with real records to hear.">'
+             '<meta property="og:url" content="https://lightordark.co.uk/"><meta property="og:image" content="https://lightordark.co.uk/og/home.png">'
+             '<meta name="twitter:card" content="summary_large_image">')
+    assert '<meta name="robots" content="noindex">' in _home
+    (ROOT / 'index.html').write_text(_home.replace('<meta name="robots" content="noindex">', _meta))
     (ROOT / 'menu').mkdir(exist_ok=True)
     (ROOT / 'menu' / 'index.html').write_text(menu_page(data))
     (ROOT / '.nojekyll').write_text('')
