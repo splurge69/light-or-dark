@@ -917,7 +917,7 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 </style></head>
 <body><main>
 <div class="kick">Field guides to music</div>
-<a class="brand" href="{up}">{MARK}<h1>Every genre, light to dark</h1></a>
+<a class="brand" href="{up}">{MARK}<h1>Every artist, every genre, light to dark</h1></a>
 <p class="lede">Every genre plotted by how light or dark it feels. Open a guide to hear each style, where it came from and what it led to.</p>
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
