@@ -87,7 +87,7 @@ const draw=n=>{const pn=performance.now();while(Q.length&&Q[0].t<=now()){if(Q[0]
    shown.a=e.a;HF.style.transform=`rotate(${e.a.toFixed(0)}deg)`;
    if(!still&&e.burst){B.classList.add('jolt');R.style.setProperty('--jx',(Math.random()*16-8).toFixed(0)+'px');R.style.setProperty('--jy',(Math.random()*8-4).toFixed(0)+'px')}}
   else if(!still&&B.classList.contains('jolt')&&Math.random()<.5){B.classList.remove('jolt');R.style.setProperty('--jx','0px');R.style.setProperty('--jy','0px')}
-  tears(e.burst&&(e.flip||Math.random()<.25))}
+  if(e.flip)tears(e.burst);else if(Math.random()<.2)tears(false)}
  if(tw){const k=Math.min(1,(pn-tw.t0)/600),e=k*k*(3-2*k);shown.x=tw.from+(tw.to-tw.from)*e;R.style.setProperty('--x',(shown.x*100).toFixed(1)+'%');if(k>=1)tw=null}
  requestAnimationFrame(draw)};
 R.style.setProperty('--x',(cur.x*100)+'%');requestAnimationFrame(draw);
