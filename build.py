@@ -912,6 +912,9 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 .mt{{position:relative;height:6px;border-radius:3px;margin:9px 0 3px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);box-shadow:inset 0 0 0 1px #34343A}}.mt i{{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#E3FF4A;border:2px solid #0E0E10}}
 .ml{{display:flex;justify-content:space-between;font-size:11px;color:#77756E;letter-spacing:.06em;text-transform:uppercase}}
 .sim{{display:block}}.vd{{display:flex;align-items:center;gap:22px;margin:6px 0 26px}}.vg{{width:clamp(96px,16vw,150px);height:auto;flex:none;overflow:visible}}.vf{{transform-box:fill-box;transform-origin:left;animation:vfin .9s cubic-bezier(.2,.7,.2,1) both}}@keyframes vfin{{from{{transform:scaleX(0)}}}}.vt{{min-width:0}}.vn{{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9A988F;font-weight:600}}.vw{{font-family:'Archivo Black',sans-serif;font-size:clamp(34px,6vw,58px);line-height:1;text-transform:uppercase;margin:4px 0 2px}}.vs{{font-size:14px;color:#77756E}}.vc{{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}}.chip{{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid #34343A;border-radius:99px;padding:4px 10px}}.chip i{{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px #4A4A50}}.chip.like{{color:#9A988F}}.more{{font-size:14px;color:#9A988F;align-self:center}}.none{{color:#B9B7AE;font-size:17px}}
+/* artist search on desktop: verdict and the guides it appears in share one row */
+@media (min-width:761px){{.arow{{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px 40px;align-items:start;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid #26262B}}.arow .vd{{margin:0;position:sticky;top:76px;gap:18px}}.arow .vg{{width:96px}}.arow .vw{{font-size:clamp(34px,3.4vw,46px)}}.agr{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;align-items:start}}.agr .rh{{grid-column:1/-1;margin:0 0 -4px}}.agr .row{{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:0;margin:0;border:0}}.agr .hits{{grid-template-columns:1fr}}.agr .card{{min-height:0!important;height:auto!important}}}}
+html.light .arow{{border-color:#D8D4C9}}
 @media (max-width:760px){{.row{{grid-template-columns:1fr}}.srch{{flex-basis:100%;max-width:none}}}}
 @media (max-width:1060px){{.cards .card h2{{font-size:21px}}.cards .t-hiphop h2,.cards .t-jazz h2{{font-size:26px}}}}
 /* light mode: desktop only; the guide cards keep their own colours */
@@ -1030,7 +1033,7 @@ function draw(){{tok++;const v=q.value,r=find(v);try{{history.replaceState(null,
     const hs=el('div','hits');const shown=x.hits.slice(0,8);
     for(const{{s,who}}of shown)hs.append(tile(x.g,s,who&&who.slice(0,3).join(', ')));
     if(x.hits.length>shown.length)hs.append(el('span','more','+'+(x.hits.length-shown.length)+' more in the guide'));
-    if(x.hits.length)row.append(hs);res.append(row)}}if(box&&exact)res.append(box)}}
+    if(x.hits.length)row.append(hs);res.append(row)}}if(direct.length&&vd.isConnected){{const ar=el('div','arow'),gr=el('div','agr');vd.before(ar);ar.append(vd,gr);gr.append(h,...res.querySelectorAll(':scope>.row:not(.sim)'))}}if(box&&exact)res.append(box)}}
 let t;q.addEventListener('input',()=>{{clearTimeout(t);t=setTimeout(draw,120)}});
 q.addEventListener('keydown',e=>{{if(e.key==='Escape'){{q.value='';draw()}}}});
 document.addEventListener('keydown',e=>{{if(e.key==='/'&&document.activeElement!==q){{e.preventDefault();q.focus()}}}});
