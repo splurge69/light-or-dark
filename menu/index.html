@@ -35,6 +35,7 @@ h1{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(40px,8vw,84px
 .jump a{color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #34343A;border-radius:99px;padding:7px 14px;background:#0E0E10}
 .jump a:hover{background:#E3FF4A;border-color:#E3FF4A;color:#0E0E10}
 .jump .n{margin-left:auto;color:#77756E;font-size:14px}
+.srch-on .jump a{display:none}
 .grp{margin-top:26px;scroll-margin-top:70px}
 h3{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-family:'Archivo Black',sans-serif;font-size:21px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid #26262B;padding-bottom:10px}
 h3 span{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;color:#77756E;text-transform:none;letter-spacing:0}
@@ -248,7 +249,7 @@ async function like(v,box,shown,known,vd,direct){const my=++tok;
     const hs=el('div','hits');top.forEach(o=>{const[g,title,,st]=IX[o.gi];const t=tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title);t.classList.add('hasp');t.append(el('span','pct',Math.min(99,Math.round(o.w/wm*100))+'%'));hs.append(t)});box.append(hs)}
   catch(e){if(my===tok){if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}
 function draw(){tok++;const v=q.value,r=find(v);try{history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname)}catch(e){}
-  if(!r){res.hidden=true;all.hidden=false;res.textContent='';return}
+  document.body.classList.toggle('srch-on',!!r);if(!r){res.hidden=true;all.hidden=false;res.textContent='';return}
   all.hidden=true;res.hidden=false;res.textContent='';
   const nh=r.reduce((n,x)=>n+x.hits.length,0),h=el('p','rh');
   const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v)))),shown=new Set();
