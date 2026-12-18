@@ -2,7 +2,7 @@
 """Build the site: src/<page>.html -> <page>/index.html with the shared nav, plus the home page.
 Run: python3 build.py"""
 from themes import theme, HOME_FONTS, HOME_CSS
-import json, re, pathlib, html
+import json, math, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
 PAGES = [
@@ -539,24 +539,26 @@ const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e
 const lede=document.querySelector('#poster .lede'),ledeT=lede&&lede.textContent;
 const fd=document.querySelector('#poster .foot>div'),fdT=fd&&fd.textContent;
 const gs=[...document.querySelectorAll('#pts .g')],labs=gs.map(g=>g.querySelector('.lab')),rgs=gs.map(g=>g.querySelector('.rg')),rgT=rgs.map(r=>r&&r.textContent);
-const sideT=labs.map(l=>({left:l.style.left,top:l.style.top,transform:l.style.transform,textAlign:l.style.textAlign}));let sideE=null;
-function placeEra(){// labels go right or left of the dot, nudged up or down, or just above or below it; never over a dot or a label.
+let sideT=null,sideE=null;
+function placeEra(xf,pref){xf=xf||(i=>EX[i]);// labels go right or left of the dot, nudged up or down, or just above or below it; never over a dot or a label.
   // Greedy placement depends on the order, so many orders are tried and the layout whose furthest label is closest wins.
   let seed=7;const rnd=()=>(seed=(seed*16807)%%2147483647)/2147483647;
   const base=[...D.keys()].sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||D[b][2]-D[a][2]);let best=null;
   for(let t=0;t<160;t++){let ord=base.slice();if(t){for(let k=ord.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}}
     if(best&&best.fail.length)ord=[...best.fail,...ord.filter(i=>!best.fail.includes(i))];
-    const r=tryEra(ord);if(!best||r.fail.length<best.fail.length||(r.fail.length===best.fail.length&&(r.max<best.max||(r.max===best.max&&r.sum<best.sum))))best=r}
-  best.fail.forEach(i=>console.warn('era label: no room for',D[i][0]));return best.out}
-function tryEra(ord){
-  const boxes=D.map((d,i)=>{const x=EX[i],y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[],fail=[];let max=0,sum=0;
-  ord.forEach(i=>{const x=EX[i],y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;const C=[];
-    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54,-64,64,-76,76])for(const s of ['R','L'])C.push({s,dy,c:Math.abs(dy)+(s==='L'?2:0),L:s==='R'?x+16:x-16-w,T:y-h/2+dy});
+    const r=tryEra(ord,xf,pref);if(!best||r.fail.length<best.fail.length||(r.fail.length===best.fail.length&&(r.max<best.max||(r.max===best.max&&r.sum<best.sum))))best=r}
+  best.fail.forEach(i=>console.warn('label: no room for',D[i][0]));return best.out}
+function tryEra(ord,xf,pref){
+  const boxes=D.map((d,i)=>{const x=xf(i),y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[],fail=[];let max=0,sum=0;
+  ord.forEach(i=>{const x=xf(i),y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;const C=[];
+    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54,-64,64,-76,76])for(const s of ['R','L'])C.push({s,dy,c:Math.abs(dy)+(pref?(s===pref(i)?0:3):(s==='L'?2:0)),L:s==='R'?x+16:x-16-w,T:y-h/2+dy});
     for(const s of ['T','B'])for(const dx of [0,-12,12,-24,24])C.push({s,dy:0,dx,c:12+Math.abs(dx),L:x-w/2+dx,T:s==='T'?y-11-h:y+11});
     C.sort((a,b)=>a.c-b.c);let best=null;
     for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
       if(!placed.some(p=>p!==boxes[i]&&bx.l<p.r+4&&bx.r>p.l-4&&bx.t<p.b&&bx.b>p.t)){best={...k,bx};break}}
-    if(!best){fail.push(i);best={s:'R',dy:0,c:0,bx:null}}if(best.bx)placed.push(best.bx);max=Math.max(max,best.c);sum+=best.c;
+    if(!best){fail.push(i);let lo=1e9;for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
+      let o=0;for(const p of placed){if(p===boxes[i])continue;const ox=Math.min(bx.r,p.r+4)-Math.max(bx.l,p.l-4),oy=Math.min(bx.b,p.b)-Math.max(bx.t,p.t);if(ox>0&&oy>0)o+=ox*oy}
+      o+=k.c*4;if(o<lo){lo=o;best={...k,bx}}}if(!best)best={s:'R',dy:0,c:0,bx:null}}if(best.bx)placed.push(best.bx);max=Math.max(max,best.c);sum+=best.c;
     let lead=null;if(best.bx&&best.c>11){const px=Math.max(best.bx.l,Math.min(x,best.bx.r)),py=Math.max(best.bx.t,Math.min(y,best.bx.b)),dx=px-x,dy=py-y,len=Math.hypot(dx,dy);if(len>12)lead={len:len-9,ang:Math.atan2(dy,dx)*180/Math.PI}}
     out[i]=best.s==='T'||best.s==='B'?{left:best.dx+'px',top:(best.s==='T'?-11:11)+'px',transform:best.s==='T'?'translate(-50%%,-100%%)':'translate(-50%%,0)',textAlign:'center'}
       :{left:(best.s==='L'?-16:16)+'px',top:best.dy+'px',transform:best.s==='L'?'translate(-100%%,-50%%)':'translateY(-50%%)',textAlign:best.s==='L'?'right':''};out[i].lead=lead});
@@ -565,9 +567,9 @@ function links(){LK.forEach((l,k)=>{const A=D[l.a],B=D[l.b],xa=era?EX[l.a]:X(A[1
   e.style.left=xa+'px';e.style.top=ay+'px';e.style.width=Math.round(Math.hypot(dx,dy))+'px';e.style.transform=`rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)`})}
 function apply(){
   rgs.forEach((r,i)=>{if(r)r.textContent=era?String(YR[D[i][0]]):rgT[i]});
-  document.body.classList.toggle('era',era);if(era&&!sideE)sideE=placeEra();
+  document.body.classList.toggle('era',era);if(era&&!sideE)sideE=placeEra();if(!era&&!sideT)sideT=placeEra(i=>X(D[i][1]),i=>D[i][4]);
   gs.forEach((g,i)=>{g.style.left=(era?EX[i]:X(D[i][1]))+'px';const st=era?sideE[i]:sideT[i];Object.assign(labs[i].style,{left:st.left,top:st.top,transform:st.transform,textAlign:st.textAlign});
-    let ld=g.querySelector('.lead');const L=era&&sideE[i].lead;if(L&&!ld){ld=document.createElement('span');ld.className='lead';g.prepend(ld)}
+    let ld=g.querySelector('.lead');const L=(era?sideE:sideT)[i].lead;if(L&&!ld){ld=document.createElement('span');ld.className='lead';g.prepend(ld)}
     if(ld){ld.style.width=L?L.len+'px':'0';ld.style.transform=L?'rotate('+L.ang.toFixed(1)+'deg) translateX(9px)':'none';ld.style.opacity=L?'':'0'}});
   links();G.style.opacity=0;setTimeout(()=>{G.innerHTML=era?gE:gT;G.style.opacity=1},250);
   if(axt)axt.textContent=era?'Era: the year each genre took shape':axT;
@@ -612,7 +614,7 @@ function alignAx(){vw.style.marginLeft='';if(axw.classList.contains('float')||!c
   const v2=vw.getBoundingClientRect(),d=(r.left+r.width/2)-(v2.left+v2.width/2);if(Math.abs(d)>1)vw.style.marginLeft=Math.max(0,parseFloat(vw.style.marginLeft)+d/k)+'px'}
 addEventListener('resize',()=>requestAnimationFrame(alignAx));addEventListener('load',alignAx);if(document.fonts)document.fonts.ready.then(alignAx);setTimeout(alignAx,900);if(window.ResizeObserver&&chartEl)new ResizeObserver(()=>requestAnimationFrame(alignAx)).observe(chartEl);
 function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  if(first&&!era)return;if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
+  if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
 vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
 home();BQ.addEventListener('change',home);
 let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';
@@ -674,6 +676,14 @@ def build_page(name, title):
     if tree:
         missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
         assert not missing, (name, 'no year for', missing)
+    # light is on one scale across guides (LIGHT_SCALE.md), so each chart zooms its light axis to the guide's own range
+    ls = [r[2] for r in read_data(src)[1]]
+    lo, hi = max(0, math.floor(min(ls) - .4)), min(10, math.ceil(max(ls) + .4))
+    for x, y in (('Y=v=>Math.round((10-v)/10*H)', f'Y=v=>Math.round(({hi}-v)/{hi - lo}*H)'),
+                 ('ylab.forEach((l,i)=>{const y=Y(i*2);', f'ylab.forEach((l,i)=>{{if(i*2<{lo}||i*2>{hi})return;const y=Y(i*2);')):
+        assert src.count(x) == 1, (name, x)
+        src = src.replace(x, y)
+    i = src.rindex('}', 0, src.rindex('</script>'))
     # a style that appears in several guides keeps one tempo, light and year everywhere (src/shared.json)
     for r in read_data(src)[1]:
         sh = SHARED.get(r[0])
@@ -843,6 +853,62 @@ a.addEventListener('touchstart',e=>{if(cur!==a){e.preventDefault();cur&&cur.clas
 B.forEach(b=>b.addEventListener('click',()=>{g=g===b.dataset.g?null:b.dataset.g;B.forEach(x=>x.classList.toggle('on',x.dataset.g===g));s.classList.toggle('hl',!!g);D.forEach(a=>a.classList.toggle('lit',a.dataset.g===g))}))})()</script>"""
 
 
+def scale_page():
+    """/scale/: LIGHT_SCALE.md for readers, without the notes meant for whoever edits the guides."""
+    md = (ROOT / 'LIGHT_SCALE.md').read_text()
+    md = md.replace(' (from `src/shared.json`, the same in every guide)', '')
+    def inl(t):
+        t = html.escape(t)
+        t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+        t = re.sub(r'(?<![*\w])\*([^*]+)\*(?![*\w])', r'<em>\1</em>', t)
+        return re.sub(r'`(.+?)`', r'<code>\1</code>', t)
+    out, rows, lst = [], [], []
+    def flush():
+        if lst: out.append('<ul>' + ''.join(f'<li>{x}</li>' for x in lst) + '</ul>'); lst.clear()
+        if rows:
+            h, *body = rows
+            out.append('<table><tr>' + ''.join(f'<th>{c}</th>' for c in h) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in body) + '</table>'); rows.clear()
+    for line in md.split('\n'):
+        if 'src/' in line or 'build.py' in line or line.startswith('Every new guide is scored') or line.startswith('Every style in every guide has'):
+            continue
+        if line.startswith('|'):
+            if set(line) <= set('|- '): continue
+            rows.append([inl(c.strip()) for c in line.strip('|').split('|')]); continue
+        if line.startswith('- '):
+            lst.append(inl(line[2:])); continue
+        flush()
+        if line.startswith('# '): out.append(f'<h1>{inl(line[2:])}</h1>')
+        elif line.startswith('## '): out.append(f'<h2>{inl(line[3:])}</h2>')
+        elif line.strip(): out.append(f'<p>{inl(line)}</p>')
+    flush()
+    intro = '<p>Every style in every guide has a light score from 0, the darkest, to 10, the lightest, on one scale shared by all the guides. A 7 in Christmas music feels as light as a 7 in Metal, so a mostly bright guide sits mostly high and a mostly dark one mostly low.</p>'
+    body = '\n'.join(out).replace('</h1>', '</h1>' + intro, 1)
+    page = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+{head_meta('Light or dark? How light and dark are scored', 'How every style in every guide gets its light score: one scale from 0 to 10 shared by all the guides, with anchor styles for each band.', '/scale/', 'home')}
+<style>
+:root{{color-scheme:dark}}*{{box-sizing:border-box}}
+body{{margin:0;background:#0E0E10;color:#F2F0EA;font:17px/1.55 'Space Grotesk',system-ui,sans-serif}}
+main{{max-width:820px;margin:0 auto;padding:40px 24px 72px}}
+.kick{{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}}.kick a{{color:#77756E;text-decoration:none}}.kick a:hover{{color:inherit}}
+h1{{margin:12px 0 18px;font-family:'Archivo Black',sans-serif;font-size:clamp(34px,6vw,60px);line-height:.95;text-transform:uppercase}}
+h2{{margin:36px 0 10px;font-size:22px}}p,li{{color:#C9C6BD}}b{{color:#F2F0EA}}code{{font-size:.9em}}
+table{{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}}th{{text-align:left;color:#77756E;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px 8px 0}}
+td{{padding:10px 10px 10px 0;border-top:1px solid #26262B;vertical-align:top;color:#C9C6BD}}td:first-child{{white-space:nowrap;font-weight:600;color:#F2F0EA;padding-left:14px;position:relative}}
+td:first-child::before{{content:'';position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--sw)}}
+html.light{{color-scheme:light}}html.light body{{background:#F3F1EA;color:#141416}}html.light p,html.light li,html.light td{{color:#3A3934}}html.light b,html.light td:first-child{{color:#141416}}html.light td{{border-color:#D8D4C9}}
+</style></head><body><main>
+<div class="kick"><a href="/menu/">← All the guides</a></div>
+{body}
+</main>
+<script>document.querySelectorAll('tr').forEach((r,i)=>{{if(!i)return;const v=10-i+.5,g=Math.round(239-(239-10)*(1-v/10));r.firstElementChild.style.setProperty('--sw',`rgb(${{g}},${{g-2}},${{g-8}})`)}})</script>
+</body></html>"""
+    (ROOT / 'scale').mkdir(exist_ok=True)
+    (ROOT / 'scale' / 'index.html').write_text(page)
+
+
 def menu_page(data, up='../'):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
     total = sum(len(r) for _, _, r in info.values())
@@ -954,7 +1020,7 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
 <div id="all">{cards}</div>
-<p class="foot">Every chart plays 30-second previews of real records from Deezer. Tempos and moods are a typical reading, not a rule. Best on a computer with headphones.</p>
+<p class="foot">Every chart plays 30-second previews of real records from Deezer. Tempos and moods are a typical reading, not a rule; <a href="../scale/">here is how light and dark are scored</a>. Best on a computer with headphones.</p>
 </main>
 <script>
 (()=>{{const IX={idx_js},up={json.dumps(up)};
@@ -1142,6 +1208,7 @@ if __name__ == '__main__':
     (ROOT / 'menu').mkdir(exist_ok=True)
     (ROOT / 'menu' / 'index.html').write_text(menu_page(data))
     # concept: every guide on one chart, as a way into the guides (not linked from the site yet)
+    scale_page()
     for slug, src in (('chart', 'chart_concept.html'), ('spectrum', 'spectrum_concept.html')):
         (ROOT / 'concepts' / slug).mkdir(parents=True, exist_ok=True)
         (ROOT / 'concepts' / slug / 'index.html').write_text((ROOT / 'src' / src).read_text()

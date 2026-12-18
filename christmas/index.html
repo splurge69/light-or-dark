@@ -285,54 +285,54 @@ let PIN=null;const EX={"Advent plainchant": {"a": ["Benedictine monks", "Anonymo
 const C={carol:'#E8C76A',croon:'#E8574F',pop:'#4FCB86',world:'#8CCBF2'};
 // name, plotBpm, light, family, side, range, origin, ledTo, drums, bass, lead, playBpm
 const D=[
-['Advent plainchant',60,4.0,'carol','R','Free rhythm','monasteries across Europe, around 900, the O Antiphons sung in the dark weeks before Christmas, later O Come, O Come, Emmanuel','medieval carols','rock16','funkbass','organ',60],
-['Alpine carol',62,5.8,'carol','L','50–70 BPM','Oberndorf, Austria, 1818, Silent Night first sung to a guitar, then O Tannenbaum and the German carols','crooner Christmas','rock16','funkbass','organ',62],
-['Modern choral carols',66,5.9,'carol','R','55–75 BPM','Cambridge, 1966, John Rutter’s carols, then Lauridsen and Whitacre’s glowing chords','choral Christmas today','rock16','funkbass','organ',66],
-['Tudor carol',68,3.2,'carol','L','55–80 BPM','Coventry, 1534, the mystery-play lullaby of the Coventry Carol, then Byrd and Tallis','English choral carols','rock16','funkbass','organ',68],
-['Crooner Christmas',68,6.4,'croon','L','60–80 BPM','Hollywood, 1942, Bing Crosby’s White Christmas, still the best-selling single of all time','lounge and modern pop Christmas','rock16','funkbass','organ',68],
-['French noël',69,6.5,'carol','R','60–80 BPM','France, 1847, Adolphe Adam’s Minuit, chrétiens (O Holy Night) and old noëls like Il est né','modern choral','rock16','funkbass','organ',71],
-['Christmas blues',71,3.2,'croon','R','60–80 BPM','Los Angeles, 1947, Charles Brown’s Merry Christmas Baby, then Please Come Home for Christmas','soul Christmas and sad Christmas songs','rock16','funkbass','organ',71],
-['English choral carols',72,5.2,'carol','L','60–85 BPM','Cambridge, 1918, the first Festival of Nine Lessons and Carols at King’s, opened every year by one boy treble','modern choral carols','rock16','funkbass','organ',72],
-['Reggae Christmas',76,8.0,'world','L','70–90 BPM','Kingston, 1978, Jacob Miller’s Natty Christmas and Christmas versions in rockers and lovers rock','modern Christmas','rock16','funkbass','organ',77],
-['Sad Christmas songs',80,2.6,'pop','L','65–95 BPM','Los Angeles and London, 1971, Joni Mitchell’s River and the Pogues’ Fairytale of New York','indie Christmas','rock16','funkbass','organ',80],
-['Peace songs',90,5.0,'pop','L','75–100 BPM','New York and London, 1971, John Lennon’s Happy Xmas (War Is Over), then Greg Lake’s I Believe in Father Christmas','charity singles','rock16','funkbass','organ',90],
-['Christmas doo-wop',94,7.1,'croon','R','85–115 BPM','New York, 1954, The Drifters’ White Christmas, then The Ronettes and girl groups','Wall of Sound','rock16','funkbass','organ',94],
-['Filipino Christmas',93,8.0,'world','L','85–110 BPM','Manila, 1990, Jose Mari Chan’s Christmas in Our Hearts, played from September onwards','modern pop Christmas','rock16','funkbass','organ',94],
-['Medieval carol',97,6.5,'carol','R','90–120 BPM','Germany and England, 1328, round dances and Latin-and-English songs such as In dulci jubilo and Gaudete','Tudor carols and Victorian revivals','rock16','funkbass','organ',97],
-['Victorian carols',94,6.8,'carol','L','80–110 BPM','London, 1840, Hark! The Herald and the carol revival that gave us Good King Wenceslas and Christmas cards','English choral carols','rock16','funkbass','organ',97],
-['Soul Christmas',97,6.2,'croon','L','80–110 BPM','Memphis and Chicago, 1968, Otis Redding’s Merry Christmas Baby, then Donny Hathaway’s This Christmas','Motown and nineties diva Christmas','rock16','funkbass','organ',97],
-['Indie Christmas',100,5.0,'pop','R','80–115 BPM','Duluth and Detroit, 1999, Low’s Christmas EP and Sufjan Stevens’s homemade Songs for Christmas','indie Christmas today','rock16','funkbass','organ',100],
-['Christmas rap',110,7.9,'pop','R','95–115 BPM','New York, 1979, Kurtis Blow’s Christmas Rappin’, then Run-DMC’s Christmas in Hollis','modern pop Christmas','rock16','funkbass','organ',108],
-['Country Christmas',110,8.4,'pop','L','100–125 BPM','Hollywood and Nashville, 1947, Gene Autry’s Here Comes Santa Claus, then Rudolph the Red-Nosed Reindeer','rock and roll Christmas','rock16','funkbass','organ',110],
-['Baroque Christmas',112,7.3,'carol','R','90–130 BPM','Leipzig and Dublin, 1734, Bach’s Christmas Oratorio, then Handel’s Messiah and Corelli’s Christmas Concerto','the concert-hall Christmas','rock16','funkbass','organ',111],
-['Gospel Christmas',110,7.7,'carol','L','90–125 BPM','Chicago, 1950, Mahalia Jackson’s Christmas records, and spirituals like Go Tell It on the Mountain','soul Christmas','rock16','funkbass','organ',111],
-['Peanuts jazz',111,5.8,'croon','L','90–120 BPM','San Francisco, 1965, Vince Guaraldi’s piano trio for A Charlie Brown Christmas','indie Christmas','rock16','funkbass','organ',111],
-['Synth-pop Christmas',111,6.1,'pop','R','100–120 BPM','London, 1984, Wham!’s Last Christmas and Band Aid’s Do They Know It’s Christmas?','nineties diva Christmas','rock16','funkbass','organ',112],
-['Ukrainian carol',120,3.6,'world','R','110–140 BPM','Kyiv, 1916, Mykola Leontovych’s Shchedryk, a New Year song that became Carol of the Bells','Christmas metal','rock16','funkbass','organ',120],
-['Tin Pan Alley Christmas',120,9.1,'croon','L','110–135 BPM','New York, 1934, Santa Claus Is Comin’ to Town, the start of the Christmas song business','crooner and swing Christmas','rock16','funkbass','organ',120],
-['Nutcracker',123,6.7,'carol','L','100–140 BPM','St Petersburg, 1892, Tchaikovsky’s ballet with its celesta Sugar Plum Fairy','the concert-hall Christmas and Christmas jazz','rock16','funkbass','organ',123],
-['Modern pop Christmas',124,9.7,'pop','L','110–140 BPM','Vancouver and Los Angeles, 2011, Michael Bublé’s Christmas, then Ariana Grande and Kelly Clarkson','Christmas pop today','rock16','funkbass','organ',124],
-['Japanese Christmas',127,6.6,'world','R','110–135 BPM','Tokyo, 1983, Tatsuro Yamashita’s Christmas Eve, city pop for a date-night Christmas','modern pop Christmas','rock16','funkbass','organ',126],
-['Rock and roll Christmas',130,7.2,'pop','R','115–145 BPM','Memphis and Nashville, 1957, Elvis’s Blue Christmas, Jingle Bell Rock and Rockin’ Around the Christmas Tree','Wall of Sound and glam Christmas','rock16','funkbass','organ',130],
-['Jazz vocal Christmas',130,8.5,'croon','L','110–150 BPM','Los Angeles, 1960, Ella Wishes You a Swinging Christmas','modern pop Christmas','rock16','funkbass','organ',130],
-['Glam rock Christmas',130,8.8,'pop','R','115–145 BPM','Britain, 1973, Slade’s Merry Xmas Everybody and Wizzard racing for the Christmas number one','Christmas number one novelties and synth-pop','rock16','funkbass','organ',130],
-['Christmas metal',140,3.8,'pop','R','120–160 BPM','New York, 1996, Trans-Siberian Orchestra’s Christmas Eve/Sarajevo 12/24, then Christopher Lee’s heavy metal Christmas','metal Christmas today','rock16','funkbass','organ',140],
-['Novelty Christmas',141,9.4,'pop','L','120–160 BPM','Los Angeles, 1958, The Chipmunks’ sped-up Christmas Don’t Be Late, then Grandma Got Run Over by a Reindeer','Christmas number one novelties','rock16','funkbass','organ',141],
+['Advent plainchant',60,4.6,'carol','R','Free rhythm','monasteries across Europe, around 900, the O Antiphons sung in the dark weeks before Christmas, later O Come, O Come, Emmanuel','medieval carols','rock16','funkbass','organ',60],
+['Alpine carol',62,6.8,'carol','L','50–70 BPM','Oberndorf, Austria, 1818, Silent Night first sung to a guitar, then O Tannenbaum and the German carols','crooner Christmas','rock16','funkbass','organ',62],
+['Modern choral carols',66,7.2,'carol','R','55–75 BPM','Cambridge, 1966, John Rutter’s carols, then Lauridsen and Whitacre’s glowing chords','choral Christmas today','rock16','funkbass','organ',66],
+['Tudor carol',68,4.2,'carol','L','55–80 BPM','Coventry, 1534, the mystery-play lullaby of the Coventry Carol, then Byrd and Tallis','English choral carols','rock16','funkbass','organ',68],
+['Crooner Christmas',68,7.4,'croon','L','60–80 BPM','Hollywood, 1942, Bing Crosby’s White Christmas, still the best-selling single of all time','lounge and modern pop Christmas','rock16','funkbass','organ',68],
+['French noël',69,7.2,'carol','R','60–80 BPM','France, 1847, Adolphe Adam’s Minuit, chrétiens (O Holy Night) and old noëls like Il est né','modern choral','rock16','funkbass','organ',71],
+['Christmas blues',71,4.6,'croon','R','60–80 BPM','Los Angeles, 1947, Charles Brown’s Merry Christmas Baby, then Please Come Home for Christmas','soul Christmas and sad Christmas songs','rock16','funkbass','organ',71],
+['English choral carols',72,6.6,'carol','L','60–85 BPM','Cambridge, 1918, the first Festival of Nine Lessons and Carols at King’s, opened every year by one boy treble','modern choral carols','rock16','funkbass','organ',72],
+['Reggae Christmas',76,7.8,'world','L','70–90 BPM','Kingston, 1978, Jacob Miller’s Natty Christmas and Christmas versions in rockers and lovers rock','modern Christmas','rock16','funkbass','organ',77],
+['Sad Christmas songs',80,4.0,'pop','L','65–95 BPM','Los Angeles and London, 1971, Joni Mitchell’s River and the Pogues’ Fairytale of New York','indie Christmas','rock16','funkbass','organ',80],
+['Peace songs',90,6.0,'pop','L','75–100 BPM','New York and London, 1971, John Lennon’s Happy Xmas (War Is Over), then Greg Lake’s I Believe in Father Christmas','charity singles','rock16','funkbass','organ',90],
+['Christmas doo-wop',94,8.2,'croon','R','85–115 BPM','New York, 1954, The Drifters’ White Christmas, then The Ronettes and girl groups','Wall of Sound','rock16','funkbass','organ',94],
+['Filipino Christmas',93,7.8,'world','L','85–110 BPM','Manila, 1990, Jose Mari Chan’s Christmas in Our Hearts, played from September onwards','modern pop Christmas','rock16','funkbass','organ',94],
+['Medieval carol',97,7.4,'carol','R','90–120 BPM','Germany and England, 1328, round dances and Latin-and-English songs such as In dulci jubilo and Gaudete','Tudor carols and Victorian revivals','rock16','funkbass','organ',97],
+['Victorian carols',94,8.0,'carol','L','80–110 BPM','London, 1840, Hark! The Herald and the carol revival that gave us Good King Wenceslas and Christmas cards','English choral carols','rock16','funkbass','organ',97],
+['Soul Christmas',97,7.6,'croon','L','80–110 BPM','Memphis and Chicago, 1968, Otis Redding’s Merry Christmas Baby, then Donny Hathaway’s This Christmas','Motown and nineties diva Christmas','rock16','funkbass','organ',97],
+['Indie Christmas',100,5.6,'pop','R','80–115 BPM','Duluth and Detroit, 1999, Low’s Christmas EP and Sufjan Stevens’s homemade Songs for Christmas','indie Christmas today','rock16','funkbass','organ',100],
+['Christmas rap',110,8.0,'pop','R','95–115 BPM','New York, 1979, Kurtis Blow’s Christmas Rappin’, then Run-DMC’s Christmas in Hollis','modern pop Christmas','rock16','funkbass','organ',108],
+['Country Christmas',110,8.8,'pop','L','100–125 BPM','Hollywood and Nashville, 1947, Gene Autry’s Here Comes Santa Claus, then Rudolph the Red-Nosed Reindeer','rock and roll Christmas','rock16','funkbass','organ',110],
+['Baroque Christmas',112,8.0,'carol','R','90–130 BPM','Leipzig and Dublin, 1734, Bach’s Christmas Oratorio, then Handel’s Messiah and Corelli’s Christmas Concerto','the concert-hall Christmas','rock16','funkbass','organ',111],
+['Gospel Christmas',110,8.0,'carol','L','90–125 BPM','Chicago, 1950, Mahalia Jackson’s Christmas records, and spirituals like Go Tell It on the Mountain','soul Christmas','rock16','funkbass','organ',111],
+['Peanuts jazz',111,6.6,'croon','L','90–120 BPM','San Francisco, 1965, Vince Guaraldi’s piano trio for A Charlie Brown Christmas','indie Christmas','rock16','funkbass','organ',111],
+['Synth-pop Christmas',111,6.8,'pop','R','100–120 BPM','London, 1984, Wham!’s Last Christmas and Band Aid’s Do They Know It’s Christmas?','nineties diva Christmas','rock16','funkbass','organ',112],
+['Ukrainian carol',120,4.8,'world','R','110–140 BPM','Kyiv, 1916, Mykola Leontovych’s Shchedryk, a New Year song that became Carol of the Bells','Christmas metal','rock16','funkbass','organ',120],
+['Tin Pan Alley Christmas',120,9.0,'croon','L','110–135 BPM','New York, 1934, Santa Claus Is Comin’ to Town, the start of the Christmas song business','crooner and swing Christmas','rock16','funkbass','organ',120],
+['Nutcracker',123,7.6,'carol','L','100–140 BPM','St Petersburg, 1892, Tchaikovsky’s ballet with its celesta Sugar Plum Fairy','the concert-hall Christmas and Christmas jazz','rock16','funkbass','organ',123],
+['Modern pop Christmas',124,9.4,'pop','L','110–140 BPM','Vancouver and Los Angeles, 2011, Michael Bublé’s Christmas, then Ariana Grande and Kelly Clarkson','Christmas pop today','rock16','funkbass','organ',124],
+['Japanese Christmas',127,6.4,'world','R','110–135 BPM','Tokyo, 1983, Tatsuro Yamashita’s Christmas Eve, city pop for a date-night Christmas','modern pop Christmas','rock16','funkbass','organ',126],
+['Rock and roll Christmas',130,8.6,'pop','R','115–145 BPM','Memphis and Nashville, 1957, Elvis’s Blue Christmas, Jingle Bell Rock and Rockin’ Around the Christmas Tree','Wall of Sound and glam Christmas','rock16','funkbass','organ',130],
+['Jazz vocal Christmas',130,8.6,'croon','L','110–150 BPM','Los Angeles, 1960, Ella Wishes You a Swinging Christmas','modern pop Christmas','rock16','funkbass','organ',130],
+['Glam rock Christmas',130,9.2,'pop','R','115–145 BPM','Britain, 1973, Slade’s Merry Xmas Everybody and Wizzard racing for the Christmas number one','Christmas number one novelties and synth-pop','rock16','funkbass','organ',130],
+['Christmas metal',140,5.4,'pop','R','120–160 BPM','New York, 1996, Trans-Siberian Orchestra’s Christmas Eve/Sarajevo 12/24, then Christopher Lee’s heavy metal Christmas','metal Christmas today','rock16','funkbass','organ',140],
+['Novelty Christmas',141,9.5,'pop','L','120–160 BPM','Los Angeles, 1958, The Chipmunks’ sped-up Christmas Don’t Be Late, then Grandma Got Run Over by a Reindeer','Christmas number one novelties','rock16','funkbass','organ',141],
 ['Wall of Sound',126,7.8,'pop','R','105–155 BPM','Los Angeles, 1963, Phil Spector’s A Christmas Gift for You, with Darlene Love and The Ronettes','nineties diva Christmas','rock16','funkbass','organ',126],
-['Latin Christmas',149,8.6,'world','R','130–170 BPM','Puerto Rico and New York, 1970, José Feliciano’s Feliz Navidad, out of the parrandas and aguinaldos','modern pop Christmas','rock16','funkbass','organ',149],
-['Nineties diva Christmas',152,9.2,'pop','R','130–160 BPM','New York, 1994, Mariah Carey’s All I Want for Christmas Is You, a Wall of Sound for a new generation','modern pop Christmas','rock16','funkbass','organ',152],
-['Swing Christmas',164,8.6,'croon','R','140–180 BPM','American dance halls, 1941, Glenn Miller’s Jingle Bells and the big bands','rock and roll Christmas','rock16','funkbass','organ',164],
-['Punk Christmas',170,5.8,'pop','R','150–190 BPM','London and New York, 1980, The Damned’s There Ain’t No Sanity Clause, then the Ramones and Blink-182','Christmas metal','rock16','funkbass','organ',170]
+['Latin Christmas',149,9.2,'world','R','130–170 BPM','Puerto Rico and New York, 1970, José Feliciano’s Feliz Navidad, out of the parrandas and aguinaldos','modern pop Christmas','rock16','funkbass','organ',149],
+['Nineties diva Christmas',152,9.4,'pop','R','130–160 BPM','New York, 1994, Mariah Carey’s All I Want for Christmas Is You, a Wall of Sound for a new generation','modern pop Christmas','rock16','funkbass','organ',152],
+['Swing Christmas',164,9.0,'croon','R','140–180 BPM','American dance halls, 1941, Glenn Miller’s Jingle Bells and the big bands','rock and roll Christmas','rock16','funkbass','organ',164],
+['Punk Christmas',170,6.6,'pop','R','150–190 BPM','London and New York, 1980, The Damned’s There Ain’t No Sanity Clause, then the Ramones and Blink-182','Christmas metal','rock16','funkbass','organ',170]
 ];
 const TREE=[['Advent plainchant','Medieval carol'],['Medieval carol','Tudor carol'],['Medieval carol','Victorian carols'],['Tudor carol','English choral carols'],['Tudor carol','Baroque Christmas'],['Baroque Christmas','Nutcracker'],['Victorian carols','English choral carols'],['English choral carols','Modern choral carols'],['Alpine carol','Crooner Christmas'],['Alpine carol','Victorian carols'],['French noël','Modern choral carols'],['Baroque Christmas','French noël'],['Ukrainian carol','Christmas metal'],['Nutcracker','Peanuts jazz'],['Tin Pan Alley Christmas','Crooner Christmas'],['Tin Pan Alley Christmas','Swing Christmas'],['Swing Christmas','Rock and roll Christmas'],['Swing Christmas','Jazz vocal Christmas'],['Crooner Christmas','Jazz vocal Christmas'],['Crooner Christmas','Modern pop Christmas'],['Jazz vocal Christmas','Modern pop Christmas'],['Country Christmas','Rock and roll Christmas'],['Christmas blues','Rock and roll Christmas'],['Christmas blues','Soul Christmas'],['Christmas blues','Sad Christmas songs'],['Gospel Christmas','Soul Christmas'],['Christmas doo-wop','Wall of Sound'],['Rock and roll Christmas','Wall of Sound'],['Rock and roll Christmas','Glam rock Christmas'],['Novelty Christmas','Glam rock Christmas'],['Wall of Sound','Nineties diva Christmas'],['Soul Christmas','Nineties diva Christmas'],['Peanuts jazz','Indie Christmas'],['Sad Christmas songs','Indie Christmas'],['Peace songs','Synth-pop Christmas'],['Glam rock Christmas','Synth-pop Christmas'],['Glam rock Christmas','Punk Christmas'],['Punk Christmas','Christmas metal'],['Soul Christmas','Christmas rap'],['Latin Christmas','Modern pop Christmas'],['Synth-pop Christmas','Nineties diva Christmas'],['Nineties diva Christmas','Modern pop Christmas'],['Crooner Christmas','Japanese Christmas'],['Soul Christmas','Reggae Christmas'],['Crooner Christmas','Filipino Christmas']];
-const W=1300,H=740,X=b=>Math.round((b-50)/135*W),Y=v=>Math.round((10-v)/10*H);
+const W=1300,H=740,X=b=>Math.round((b-50)/135*W),Y=v=>Math.round((10-v)/7*H);
 const $=id=>document.getElementById(id);
 const idx={};D.forEach((d,i)=>idx[d[0]]=i);
 
 // grid
 const ylab=['Midwinter night', 'Empty chair', 'Snow falling', 'By the fire', 'Office party', 'Christmas morning'];
 let g='';
-ylab.forEach((l,i)=>{const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #24412F"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#B8CBBE">${i*2} / 10</div></div>`});
+ylab.forEach((l,i)=>{if(i*2<3||i*2>10)return;const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #24412F"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#B8CBBE">${i*2} / 10</div></div>`});
 for(let b=60;b<=160;b+=20){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #14291F"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#B8CBBE;font-weight:500">${b}</div>`}
 // tempo zones: named bands across the top, split by faint lines (the shaded zone above has its own label)
 const TZ=[[50,90,'Fireside'],[90,130,'Sleigh ride'],[130,185,'Party']];window.TEMPO_ZONES=TZ;window.ERA_TICKS=[1000,1350,1550,1750,1850,1900,1950,1980,2010];window.ERA_STEP=50;const _EW=[[890,0],[1340,.06],[1540,.1],[1740,.15],[1840,.2],[1900,.25],[2015,1]];window.ERA_WARP=y=>{for(let k=1;k<_EW.length;k++)if(y<=_EW[k][0]||k===_EW.length-1){const[a,p]=_EW[k-1],[b,q]=_EW[k];return p+(y-a)/(b-a)*(q-p)}};
@@ -970,24 +970,26 @@ const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e
 const lede=document.querySelector('#poster .lede'),ledeT=lede&&lede.textContent;
 const fd=document.querySelector('#poster .foot>div'),fdT=fd&&fd.textContent;
 const gs=[...document.querySelectorAll('#pts .g')],labs=gs.map(g=>g.querySelector('.lab')),rgs=gs.map(g=>g.querySelector('.rg')),rgT=rgs.map(r=>r&&r.textContent);
-const sideT=labs.map(l=>({left:l.style.left,top:l.style.top,transform:l.style.transform,textAlign:l.style.textAlign}));let sideE=null;
-function placeEra(){// labels go right or left of the dot, nudged up or down, or just above or below it; never over a dot or a label.
+let sideT=null,sideE=null;
+function placeEra(xf,pref){xf=xf||(i=>EX[i]);// labels go right or left of the dot, nudged up or down, or just above or below it; never over a dot or a label.
   // Greedy placement depends on the order, so many orders are tried and the layout whose furthest label is closest wins.
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const base=[...D.keys()].sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||D[b][2]-D[a][2]);let best=null;
   for(let t=0;t<160;t++){let ord=base.slice();if(t){for(let k=ord.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}}
     if(best&&best.fail.length)ord=[...best.fail,...ord.filter(i=>!best.fail.includes(i))];
-    const r=tryEra(ord);if(!best||r.fail.length<best.fail.length||(r.fail.length===best.fail.length&&(r.max<best.max||(r.max===best.max&&r.sum<best.sum))))best=r}
-  best.fail.forEach(i=>console.warn('era label: no room for',D[i][0]));return best.out}
-function tryEra(ord){
-  const boxes=D.map((d,i)=>{const x=EX[i],y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[],fail=[];let max=0,sum=0;
-  ord.forEach(i=>{const x=EX[i],y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;const C=[];
-    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54,-64,64,-76,76])for(const s of ['R','L'])C.push({s,dy,c:Math.abs(dy)+(s==='L'?2:0),L:s==='R'?x+16:x-16-w,T:y-h/2+dy});
+    const r=tryEra(ord,xf,pref);if(!best||r.fail.length<best.fail.length||(r.fail.length===best.fail.length&&(r.max<best.max||(r.max===best.max&&r.sum<best.sum))))best=r}
+  best.fail.forEach(i=>console.warn('label: no room for',D[i][0]));return best.out}
+function tryEra(ord,xf,pref){
+  const boxes=D.map((d,i)=>{const x=xf(i),y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[],fail=[];let max=0,sum=0;
+  ord.forEach(i=>{const x=xf(i),y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;const C=[];
+    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54,-64,64,-76,76])for(const s of ['R','L'])C.push({s,dy,c:Math.abs(dy)+(pref?(s===pref(i)?0:3):(s==='L'?2:0)),L:s==='R'?x+16:x-16-w,T:y-h/2+dy});
     for(const s of ['T','B'])for(const dx of [0,-12,12,-24,24])C.push({s,dy:0,dx,c:12+Math.abs(dx),L:x-w/2+dx,T:s==='T'?y-11-h:y+11});
     C.sort((a,b)=>a.c-b.c);let best=null;
     for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
       if(!placed.some(p=>p!==boxes[i]&&bx.l<p.r+4&&bx.r>p.l-4&&bx.t<p.b&&bx.b>p.t)){best={...k,bx};break}}
-    if(!best){fail.push(i);best={s:'R',dy:0,c:0,bx:null}}if(best.bx)placed.push(best.bx);max=Math.max(max,best.c);sum+=best.c;
+    if(!best){fail.push(i);let lo=1e9;for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
+      let o=0;for(const p of placed){if(p===boxes[i])continue;const ox=Math.min(bx.r,p.r+4)-Math.max(bx.l,p.l-4),oy=Math.min(bx.b,p.b)-Math.max(bx.t,p.t);if(ox>0&&oy>0)o+=ox*oy}
+      o+=k.c*4;if(o<lo){lo=o;best={...k,bx}}}if(!best)best={s:'R',dy:0,c:0,bx:null}}if(best.bx)placed.push(best.bx);max=Math.max(max,best.c);sum+=best.c;
     let lead=null;if(best.bx&&best.c>11){const px=Math.max(best.bx.l,Math.min(x,best.bx.r)),py=Math.max(best.bx.t,Math.min(y,best.bx.b)),dx=px-x,dy=py-y,len=Math.hypot(dx,dy);if(len>12)lead={len:len-9,ang:Math.atan2(dy,dx)*180/Math.PI}}
     out[i]=best.s==='T'||best.s==='B'?{left:best.dx+'px',top:(best.s==='T'?-11:11)+'px',transform:best.s==='T'?'translate(-50%,-100%)':'translate(-50%,0)',textAlign:'center'}
       :{left:(best.s==='L'?-16:16)+'px',top:best.dy+'px',transform:best.s==='L'?'translate(-100%,-50%)':'translateY(-50%)',textAlign:best.s==='L'?'right':''};out[i].lead=lead});
@@ -996,9 +998,9 @@ function links(){LK.forEach((l,k)=>{const A=D[l.a],B=D[l.b],xa=era?EX[l.a]:X(A[1
   e.style.left=xa+'px';e.style.top=ay+'px';e.style.width=Math.round(Math.hypot(dx,dy))+'px';e.style.transform=`rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)`})}
 function apply(){
   rgs.forEach((r,i)=>{if(r)r.textContent=era?String(YR[D[i][0]]):rgT[i]});
-  document.body.classList.toggle('era',era);if(era&&!sideE)sideE=placeEra();
+  document.body.classList.toggle('era',era);if(era&&!sideE)sideE=placeEra();if(!era&&!sideT)sideT=placeEra(i=>X(D[i][1]),i=>D[i][4]);
   gs.forEach((g,i)=>{g.style.left=(era?EX[i]:X(D[i][1]))+'px';const st=era?sideE[i]:sideT[i];Object.assign(labs[i].style,{left:st.left,top:st.top,transform:st.transform,textAlign:st.textAlign});
-    let ld=g.querySelector('.lead');const L=era&&sideE[i].lead;if(L&&!ld){ld=document.createElement('span');ld.className='lead';g.prepend(ld)}
+    let ld=g.querySelector('.lead');const L=(era?sideE:sideT)[i].lead;if(L&&!ld){ld=document.createElement('span');ld.className='lead';g.prepend(ld)}
     if(ld){ld.style.width=L?L.len+'px':'0';ld.style.transform=L?'rotate('+L.ang.toFixed(1)+'deg) translateX(9px)':'none';ld.style.opacity=L?'':'0'}});
   links();G.style.opacity=0;setTimeout(()=>{G.innerHTML=era?gE:gT;G.style.opacity=1},250);
   if(axt)axt.textContent=era?'Era: the year each genre took shape':axT;
@@ -1043,7 +1045,7 @@ function alignAx(){vw.style.marginLeft='';if(axw.classList.contains('float')||!c
   const v2=vw.getBoundingClientRect(),d=(r.left+r.width/2)-(v2.left+v2.width/2);if(Math.abs(d)>1)vw.style.marginLeft=Math.max(0,parseFloat(vw.style.marginLeft)+d/k)+'px'}
 addEventListener('resize',()=>requestAnimationFrame(alignAx));addEventListener('load',alignAx);if(document.fonts)document.fonts.ready.then(alignAx);setTimeout(alignAx,900);if(window.ResizeObserver&&chartEl)new ResizeObserver(()=>requestAnimationFrame(alignAx)).observe(chartEl);
 function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  if(first&&!era)return;if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
+  if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
 vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
 home();BQ.addEventListener('change',home);
 let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';

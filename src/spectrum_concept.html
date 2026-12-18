@@ -39,7 +39,7 @@ li a:focus-visible{outline:2px solid #E3FF4A;outline-offset:2px;border-radius:6p
 <h1>Every guide, light to dark</h1>
 <div class="scale"><div></div><div><div class="bar"></div><div class="ends"><span>Light</span><span>Dark</span></div></div></div>
 <ol id="list"></ol>
-<p class="note">A simpler take on the chart concept: one row per guide, lightest at the top. The dot is how light or dark the guide feels overall; the band shows how widely its styles range around that.</p>
+<p class="note">A simpler take on the chart concept: one row per guide, lightest at the top. The dot is the middle of a guide's styles on <a href="/scale/" style="color:inherit">the shared light scale</a>; the band covers the middle half of them.</p>
 </main>
 <script>
 (()=>{
@@ -47,10 +47,7 @@ const IX=__IX__,GROUPS=__GROUPS__;
 const COL=['#B98CFF','#FF7A52','#FFC233','#2EE6A8','#5CC8FF','#FF5FC8'];const gcol={};GROUPS.forEach(([,,gs],i)=>gs.forEach(g=>gcol[g]=COL[i]));
 const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,lo=Math.floor(i);return s[lo]+(s[Math.ceil(i)]-s[lo])*(i-lo)};
 const pct=l=>((10-l)*10).toFixed(1)+'%';  // light 10 at the left
-// How light each guide feels overall (10 light, 0 dark). Style scores are set within each guide, so their medians all bunch near 6.
-const FEEL={christmas:9,pop:8.6,soul:8,latin:7.8,brazil:7.6,house:7.4,reggae:7.2,african:7,pacific:7,country:6.6,videogame:6.6,indian:6.4,dance:6.2,seasia:6.2,celtic:6,japan:6,jazz:5.8,classical:5.4,balkans:5.4,electronic:5.2,rock:4.8,film:4.8,blues:4.6,mideast:4.6,indie:4.4,hiphop:4,ambient:3.6,metal:2};
-const cl=v=>Math.max(0,Math.min(10,v));
-const rows=IX.map(([g,title,tag,st])=>{const L=st.map(s=>s[2]),md=q(L,.5),m=FEEL[g]??md;return{g,title,tag,n:st.length,m,a:cl(m+q(L,.75)-md),b:cl(m+q(L,.25)-md)}}).sort((x,y)=>y.m-x.m);
+const rows=IX.map(([g,title,tag,st])=>{const L=st.map(s=>s[2]);return{g,title,tag,n:st.length,m:q(L,.5),a:q(L,.75),b:q(L,.25)}}).sort((x,y)=>y.m-x.m);
 const ol=document.getElementById('list');
 rows.forEach((r,i)=>{const li=document.createElement('li'),a=document.createElement('a');a.href='/'+r.g+'/';a.title=r.tag;
   a.style.cssText=`--i:${i};--c:${gcol[r.g]};--m:${pct(r.m)};--a:${pct(r.a)};--w:${((r.a-r.b)*10).toFixed(1)}%`;
