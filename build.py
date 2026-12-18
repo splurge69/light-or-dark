@@ -43,6 +43,9 @@ def slug(name):
     return re.sub(r'[^a-z0-9]+', '-', name.lower().replace('’', '')).strip('-')
 
 
+SHARED = json.loads((pathlib.Path(__file__).parent / 'src' / 'shared.json').read_text())
+
+
 def read_data(src):
     """Pull C (family colours), D (rows) and the X domain out of a page's script."""
     fam = dict(re.findall(r"(\w+):'(#[0-9A-Fa-f]{6})'", re.search(r'const C=\{(.*?)\};', src).group(1)))
@@ -668,6 +671,11 @@ def build_page(name, title):
     if tree:
         missing = [d for d in re.findall(r"^\['([^']+)'", src, re.M) if d not in YEARS[name]]
         assert not missing, (name, 'no year for', missing)
+    # a style that appears in several guides keeps one tempo, light and year everywhere (src/shared.json)
+    for r in read_data(src)[1]:
+        sh = SHARED.get(r[0])
+        if sh:
+            assert r[2] == sh['light'] and (name == 'classical' or r[1] == sh['bpm']) and YEARS[name][r[0]] == sh['year'], (name, r[0], 'differs from src/shared.json')
     src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.REC_ONLY=1;\n' if name in REC_ONLY else '') + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC and name not in REC_ONLY else '') + src[i:]
     src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + ('#snd,.foot{display:none!important}' if name in REC_ONLY else '') + ('.vw{display:none!important}' if name == 'classical' else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
