@@ -941,6 +941,42 @@ h1{margin:8px 0 14px;font-size:58px;line-height:1.05;color:#F4ECDD;text-shadow:0
 #panel.tag #pb>:first-child{font-size:17px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    'house': dict(
+        font='https://fonts.googleapis.com/css2?family=Krona+One&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#120A1F', '#151518': '#1A1029', '#2E2E33': '#3A2752', '#232327': '#1F1430', '#9A988F': '#C9BEDC',
+              '#E3FF4A': '#FFE135'},
+        css="""
+html,body{background:radial-gradient(ellipse at 50% -20%,rgba(255,95,200,.14),transparent 55%),#120A1F fixed}
+h1,#site .home{font-family:'Krona One',sans-serif;font-weight:400;letter-spacing:.01em}
+h1{margin:8px 0 14px;font-size:46px;line-height:1.05;color:#F7F1FF;text-shadow:0 3px 0 #000}
+.kick{display:table;color:#120A1F;background:#FFE135;padding:5px 11px;letter-spacing:.16em;font-weight:700}
+.legend{font-size:13px;font-weight:600}
+#site{background:rgba(16,8,28,.96);border-bottom:6px solid transparent;border-image:repeating-linear-gradient(90deg,#FFE135 0 10px,#FF5FC8 10px 20px,#5CC8FF 20px 30px,#2EE6A8 30px 40px) 6}
+#site .home{font-size:18px;color:#F7F1FF;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #FFE135}
+#panel{border:2px solid #FFE135;border-radius:6px;background:#F7F1FF;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:0 0 0 4px #120A1F,0 0 0 6px #FF5FC8}
+#panel .ph{background:#120A1F;padding:9px 12px 9px 16px;margin:0;border-bottom:5px solid transparent;border-image:repeating-linear-gradient(90deg,#FFE135 0 8px,#FF5FC8 8px 16px,#5CC8FF 16px 24px,#2EE6A8 24px 32px) 5}
+#panel #pk{color:#FFE135!important;font-weight:700!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#120A1F!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Krona One',sans-serif!important;font-weight:400;font-size:21px!important;line-height:1.2!important;color:#6B2BD9!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#F7F1FF!important;background:#6B2BD9;font-weight:700;font-size:12px!important;padding:3px 9px;margin:0 0 6px!important}
+#pb>div{color:#120A1F!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid #E2D6F2;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#FF5FC8!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#120A1F;text-decoration-color:#FFE135;text-underline-offset:3px}
+#panel a.ar:hover{color:#6B2BD9}
+#panel a.sp{border-radius:3px;background:#120A1F;color:#F7F1FF;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#6B2BD9}
+#panel .pin{color:#7C6E92!important;font-size:12px!important}
+#panel .rec .rp{background:#6B2BD9;color:#F7F1FF}
+#panel .rec .rn{color:#6A5E80}
+#panel .rec.box{border-top-color:#E2D6F2}
+#panel.tag{padding:0;box-shadow:0 0 0 3px #FF5FC8}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:4px solid #FFE135}
+#panel.tag #pb>:first-child{font-size:17px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
     'pacific': dict(
         font='https://fonts.googleapis.com/css2?family=Paytone+One&family=Space+Grotesk:wght@400;500;600;700&display=swap',
         swap={'#0E0E10': '#06303A', '#151518': '#0A3B47', '#2E2E33': '#1D5866', '#232327': '#0C4350', '#9A988F': '#B5D4D6',
@@ -1064,7 +1100,7 @@ def theme(name, src):
 
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
-              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Yeseva+One&family=Limelight&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Reem+Kufi:wght@700&family=Syne:wght@700&family=Silkscreen:wght@700&family=Mountains+of+Christmas:wght@700&family=Dela+Gothic+One&family=Titan+One&family=Uncial+Antiqua&family=Paytone+One&family=Special+Elite'
+              '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Yeseva+One&family=Limelight&family=Krona+One&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Reem+Kufi:wght@700&family=Syne:wght@700&family=Silkscreen:wght@700&family=Mountains+of+Christmas:wght@700&family=Dela+Gothic+One&family=Titan+One&family=Uncial+Antiqua&family=Paytone+One&family=Special+Elite'
               '&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
@@ -1152,4 +1188,7 @@ HOME_CSS = """
 .t-film{--bg:#0C0B0E;--plot:#141217;--line:#34303A;--axis:#34303A;--acc:#E8C26A;border:2px solid #B3202A;border-radius:4px;box-shadow:inset 0 -6px 0 #E8C26A}
 .t-film h2{font-family:'Limelight',serif;font-weight:400;font-size:26px;color:#F4ECDD}
 .t-film .go{font-family:'Limelight',serif;font-weight:400;font-size:15px;color:#E8C26A}
+.t-house{--bg:#120A1F;--plot:#1A1029;--line:#3A2752;--axis:#3A2752;--acc:#FFE135;border:2px solid #FF5FC8;border-radius:4px;box-shadow:inset 0 -6px 0 #FFE135}
+.t-house h2{font-family:'Krona One',sans-serif;font-weight:400;font-size:19px;color:#F7F1FF}
+.t-house .go{font-family:'Krona One',sans-serif;font-weight:400;font-size:12px;color:#FFE135}
 """

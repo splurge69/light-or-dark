@@ -1207,6 +1207,47 @@
 "Prestige TV": 2011,
 "Ambient dread": 2014
 },
+"house": {
+"Disco": 1974,
+"New York garage": 1983,
+"Chicago house": 1984,
+"Jackin’ house": 1986,
+"Deep house": 1986,
+"Acid house": 1987,
+"Balearic": 1987,
+"Hip house": 1988,
+"Italo house": 1988,
+"Latin house": 1989,
+"Ambient house": 1990,
+"Diva house": 1990,
+"Baltimore club": 1991,
+"Progressive house": 1992,
+"Ghetto house": 1993,
+"Tribal house": 1993,
+"Soulful house": 1994,
+"UK garage": 1994,
+"Kwaito": 1994,
+"Hard house": 1995,
+"Speed garage": 1996,
+"French touch": 1996,
+"Tech house": 1997,
+"Microhouse": 2000,
+"Electro house": 2004,
+"Afro house": 2005,
+"Jersey club": 2006,
+"UK funky": 2007,
+"Big room house": 2011,
+"Gqom": 2012,
+"Deep house boom": 2013,
+"Tropical house": 2014,
+"Bass house": 2014,
+"Future house": 2014,
+"Melodic house": 2015,
+"Lo-fi house": 2016,
+"Amapiano": 2016,
+"Organic house": 2018,
+"Slap house": 2019
+},
 "_gold": {
 "rock": [
 [
@@ -1655,6 +1696,18 @@
 1975,
 1993,
 "Williams, synths and the blockbuster"
+]
+],
+"house": [
+[
+1984,
+1992,
+"Chicago, New York and the Second Summer of Love"
+],
+[
+2012,
+2020,
+"Gqom, amapiano and the deep house boom"
 ]
 ]
 }

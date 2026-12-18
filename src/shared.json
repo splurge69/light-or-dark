@@ -1,9 +1,27 @@
 {
+ "Acid house": {
+  "bpm": 122,
+  "light": 7.0,
+  "year": 1987,
+  "range": "118–125 BPM"
+ },
  "Alternative rock": {
   "bpm": 125,
   "light": 4.8,
   "year": 1991,
   "range": "110–140 BPM"
+ },
+ "Amapiano": {
+  "bpm": 107,
+  "light": 7.7,
+  "year": 2016,
+  "range": "108–115 BPM"
+ },
+ "Ambient house": {
+  "bpm": 98,
+  "light": 6.0,
+  "year": 1990,
+  "range": "90–110 BPM"
  },
  "Anime film scores": {
   "bpm": 82,
@@ -22,6 +40,12 @@
   "light": 9.5,
   "year": 1985,
   "range": "125–150 BPM"
+ },
+ "Balearic": {
+  "bpm": 108,
+  "light": 8.2,
+  "year": 1987,
+  "range": "100–120 BPM"
  },
  "Bedroom pop": {
   "bpm": 92,
@@ -51,6 +75,12 @@
   "bpm": 123,
   "light": 5.6,
   "year": 1998,
+  "range": "115–130 BPM"
+ },
+ "Chicago house": {
+  "bpm": 122,
+  "light": 7.9,
+  "year": 1984,
   "range": "115–130 BPM"
  },
  "Chillwave": {
@@ -95,6 +125,24 @@
   "year": 1985,
   "range": "160–240 BPM"
  },
+ "Deep house": {
+  "bpm": 118,
+  "light": 6.4,
+  "year": 1986,
+  "range": "115–125 BPM"
+ },
+ "Deep house boom": {
+  "bpm": 121,
+  "light": 8.1,
+  "year": 2013,
+  "range": "118–125 BPM"
+ },
+ "Disco": {
+  "bpm": 120,
+  "light": 9.6,
+  "year": 1974,
+  "range": "110–130 BPM"
+ },
  "Djent": {
   "bpm": 122,
   "light": 3.8,
@@ -125,6 +173,12 @@
   "year": 1965,
   "range": "Free time"
  },
+ "French touch": {
+  "bpm": 124,
+  "light": 8.5,
+  "year": 1996,
+  "range": "118–128 BPM"
+ },
  "Garage rock": {
   "bpm": 142,
   "light": 6.8,
@@ -149,6 +203,12 @@
   "year": 1994,
   "range": "No beat to 130 BPM"
  },
+ "Gqom": {
+  "bpm": 119,
+  "light": 2.7,
+  "year": 2012,
+  "range": "120–128 BPM"
+ },
  "Grindcore": {
   "bpm": 225,
   "light": 1.4,
@@ -161,6 +221,12 @@
   "year": 1988,
   "range": "100–140 BPM"
  },
+ "Hard house": {
+  "bpm": 147,
+  "light": 6.0,
+  "year": 1995,
+  "range": "140–150 BPM"
+ },
  "Hardcore punk": {
   "bpm": 190,
   "light": 2.6,
@@ -172,6 +238,12 @@
   "light": 3.0,
   "year": 1970,
   "range": "90–170 BPM"
+ },
+ "Hip house": {
+  "bpm": 122,
+  "light": 8.5,
+  "year": 1988,
+  "range": "115–125 BPM"
  },
  "Holy minimalism": {
   "bpm": 56,
@@ -233,6 +305,12 @@
   "year": 1970,
   "range": "110–140 BPM"
  },
+ "Kwaito": {
+  "bpm": 103,
+  "light": 5.0,
+  "year": 1994,
+  "range": "100–118 BPM"
+ },
  "Latin trap": {
   "bpm": 140,
   "light": 2.8,
@@ -269,6 +347,12 @@
   "year": 1993,
   "range": "120–180 BPM"
  },
+ "Microhouse": {
+  "bpm": 121,
+  "light": 5.8,
+  "year": 2000,
+  "range": "118–126 BPM"
+ },
  "Minimalism": {
   "bpm": 110,
   "light": 6.8,
@@ -286,6 +370,12 @@
   "light": 2.1,
   "year": 1948,
   "range": "Irregular"
+ },
+ "New York garage": {
+  "bpm": 118,
+  "light": 9.1,
+  "year": 1983,
+  "range": "110–125 BPM"
  },
  "Nu metal": {
   "bpm": 101,
@@ -335,6 +425,12 @@
   "year": 1972,
   "range": "120–160 BPM"
  },
+ "Progressive house": {
+  "bpm": 126,
+  "light": 6.2,
+  "year": 1992,
+  "range": "120–130 BPM"
+ },
  "Proto-punk": {
   "bpm": 145,
   "light": 3.4,
@@ -377,11 +473,23 @@
   "year": 1988,
   "range": "60–100 BPM"
  },
+ "Speed garage": {
+  "bpm": 131,
+  "light": 6.6,
+  "year": 1996,
+  "range": "130–138 BPM"
+ },
  "Synthwave": {
   "bpm": 114,
   "light": 4.2,
   "year": 2010,
   "range": "95–130 BPM"
+ },
+ "Tech house": {
+  "bpm": 125,
+  "light": 5.0,
+  "year": 1997,
+  "range": "122–128 BPM"
  },
  "Thrash metal": {
   "bpm": 200,
@@ -395,11 +503,29 @@
   "year": 2015,
   "range": "130–160 BPM"
  },
+ "Tropical house": {
+  "bpm": 104,
+  "light": 9.6,
+  "year": 2014,
+  "range": "100–115 BPM"
+ },
  "Tropicália": {
   "bpm": 118,
   "light": 5.4,
   "year": 1968,
   "range": "100–140 BPM"
+ },
+ "UK funky": {
+  "bpm": 128,
+  "light": 7.8,
+  "year": 2007,
+  "range": "128–132 BPM"
+ },
+ "UK garage": {
+  "bpm": 133,
+  "light": 8.6,
+  "year": 1994,
+  "range": "130–135 BPM"
  },
  "Vocaloid": {
   "bpm": 162,

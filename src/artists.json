@@ -11370,5 +11370,385 @@
         "Disasterpeace"
       ]
     }
+  },
+  "house": {
+    "Disco": {
+      "a": [
+        "Donna Summer",
+        "Chic",
+        "Gloria Gaynor",
+        "Sister Sledge",
+        "Bee Gees",
+        "The Trammps"
+      ]
+    },
+    "New York garage": {
+      "a": [
+        "Larry Levan",
+        "Peech Boys",
+        "Ten City",
+        "Kerri Chandler",
+        "Masters at Work",
+        "Inner Life"
+      ]
+    },
+    "Chicago house": {
+      "a": [
+        "Frankie Knuckles",
+        "Marshall Jefferson",
+        "Jesse Saunders",
+        "Farley “Jackmaster” Funk",
+        "Steve “Silk” Hurley",
+        "Jamie Principle"
+      ]
+    },
+    "Jackin’ house": {
+      "a": [
+        "Farley “Jackmaster” Funk",
+        "Steve “Silk” Hurley",
+        "Chip E.",
+        "J.M. Silk",
+        "Lil Louis",
+        "Bad Boy Bill"
+      ]
+    },
+    "Deep house": {
+      "a": [
+        "Larry Heard",
+        "Mr. Fingers",
+        "Kerri Chandler",
+        "Joe Smooth",
+        "Moodymann",
+        "Theo Parrish"
+      ]
+    },
+    "Acid house": {
+      "a": [
+        "Phuture",
+        "DJ Pierre",
+        "Adonis",
+        "A Guy Called Gerald",
+        "808 State",
+        "D Mob"
+      ]
+    },
+    "Balearic": {
+      "a": [
+        "Alfredo",
+        "Paul Oakenfold",
+        "Danny Rampling",
+        "Nicky Holloway",
+        "Andrew Weatherall"
+      ]
+    },
+    "Hip house": {
+      "a": [
+        "Fast Eddie",
+        "Tyree Cooper",
+        "Jungle Brothers",
+        "Doug Lazy",
+        "Technotronic",
+        "Twenty 4 Seven"
+      ]
+    },
+    "Italo house": {
+      "a": [
+        "Black Box",
+        "Starlight",
+        "49ers",
+        "Cappella",
+        "Mixmaster",
+        "Sueño Latino"
+      ]
+    },
+    "Latin house": {
+      "a": [
+        "Masters at Work",
+        "Todd Terry",
+        "Nuyorican Soul",
+        "India",
+        "Little Louie Vega",
+        "Kenny Dope"
+      ]
+    },
+    "Ambient house": {
+      "a": [
+        "The Orb",
+        "The KLF",
+        "The Future Sound of London",
+        "System 7"
+      ]
+    },
+    "Diva house": {
+      "a": [
+        "CeCe Peniston",
+        "Crystal Waters",
+        "Robin S.",
+        "Ultra Naté",
+        "Barbara Tucker",
+        "Kristine W"
+      ]
+    },
+    "Baltimore club": {
+      "a": [
+        "DJ Technics",
+        "Rod Lee",
+        "Scottie B",
+        "Blaqstarr",
+        "DJ Class",
+        "Debonair Samir"
+      ]
+    },
+    "Progressive house": {
+      "a": [
+        "Sasha",
+        "John Digweed",
+        "Leftfield",
+        "Underworld",
+        "Spooky"
+      ]
+    },
+    "Ghetto house": {
+      "a": [
+        "DJ Funk",
+        "DJ Deeon",
+        "Jammin Gerald",
+        "DJ Slugo",
+        "Paul Johnson",
+        "DJ Rashad"
+      ]
+    },
+    "Tribal house": {
+      "a": [
+        "Danny Tenaglia",
+        "Junior Vasquez",
+        "Peter Rauhofer",
+        "Deep Dish",
+        "Josh Wink",
+        "Victor Calderone"
+      ]
+    },
+    "Soulful house": {
+      "a": [
+        "Blaze",
+        "Kerri Chandler",
+        "Masters at Work",
+        "Barbara Tucker",
+        "Joey Negro",
+        "Dennis Ferrer"
+      ]
+    },
+    "UK garage": {
+      "a": [
+        "Todd Edwards",
+        "MJ Cole",
+        "Artful Dodger",
+        "DJ EZ",
+        "Dreem Teem"
+      ]
+    },
+    "Kwaito": {
+      "a": [
+        "Arthur Mafokate",
+        "Boom Shaka",
+        "Mandoza",
+        "TKZee",
+        "Trompies",
+        "Mafikizolo"
+      ]
+    },
+    "Hard house": {
+      "a": [
+        "Tony De Vit",
+        "BK",
+        "Lisa Lashes",
+        "Paul Glazby"
+      ]
+    },
+    "Speed garage": {
+      "a": [
+        "Armand Van Helden",
+        "187 Lockdown",
+        "Double 99",
+        "Tuff Jam",
+        "Grant Nelson"
+      ]
+    },
+    "French touch": {
+      "a": [
+        "Daft Punk",
+        "Stardust",
+        "Cassius",
+        "Modjo",
+        "Bob Sinclar",
+        "Alan Braxe"
+      ]
+    },
+    "Tech house": {
+      "a": [
+        "Terry Francis",
+        "Eddie Richards",
+        "Mr C",
+        "Nathan Coles"
+      ]
+    },
+    "Microhouse": {
+      "a": [
+        "Akufen",
+        "Isolée",
+        "Luomo",
+        "Matthew Herbert",
+        "Michael Mayer",
+        "Ricardo Villalobos"
+      ]
+    },
+    "Electro house": {
+      "a": [
+        "Benny Benassi",
+        "Fedde le Grand",
+        "Deadmau5",
+        "Steve Angello",
+        "Dirty South",
+        "The Bloody Beetroots"
+      ]
+    },
+    "Afro house": {
+      "a": [
+        "Black Coffee",
+        "Culoe De Song",
+        "Da Capo",
+        "Shimza",
+        "Enoo Napa",
+        "Caiiro"
+      ]
+    },
+    "Jersey club": {
+      "a": [
+        "DJ Tameil",
+        "DJ Sliink",
+        "UNIIQU3",
+        "DJ Jayhood",
+        "Cookiee Kawaii",
+        "Bandmanrill"
+      ]
+    },
+    "UK funky": {
+      "a": [
+        "Crazy Cousinz",
+        "Roska",
+        "Donae'o",
+        "Marcus Nasty"
+      ]
+    },
+    "Big room house": {
+      "a": [
+        "Swedish House Mafia",
+        "Avicii",
+        "Martin Garrix",
+        "Hardwell",
+        "David Guetta",
+        "Calvin Harris"
+      ]
+    },
+    "Gqom": {
+      "a": [
+        "DJ Lag",
+        "Distruction Boyz",
+        "Babes Wodumo",
+        "Rudeboyz",
+        "Citizen Boy",
+        "Griffit Vigo"
+      ]
+    },
+    "Deep house boom": {
+      "a": [
+        "Disclosure",
+        "Duke Dumont",
+        "MK",
+        "Gorgon City",
+        "Route 94",
+        "Storm Queen"
+      ]
+    },
+    "Tropical house": {
+      "a": [
+        "Kygo",
+        "Thomas Jack",
+        "Felix Jaehn",
+        "Robin Schulz",
+        "Lost Frequencies",
+        "Sam Feldt"
+      ]
+    },
+    "Bass house": {
+      "a": [
+        "Jack Beats",
+        "Chris Lorenzo",
+        "Jauz",
+        "Habstrakt",
+        "AC Slater",
+        "Joyryde"
+      ]
+    },
+    "Future house": {
+      "a": [
+        "Oliver Heldens",
+        "Tchami",
+        "Don Diablo",
+        "Curbi",
+        "Mesto",
+        "Lucas & Steve"
+      ]
+    },
+    "Melodic house": {
+      "a": [
+        "Tale of Us",
+        "Dixon",
+        "Âme",
+        "Mind Against",
+        "Stephan Bodzin",
+        "Adriatique"
+      ]
+    },
+    "Lo-fi house": {
+      "a": [
+        "DJ Boring",
+        "Ross From Friends",
+        "Mall Grab",
+        "DJ Seinfeld",
+        "Baltra",
+        "Palms Trax"
+      ]
+    },
+    "Amapiano": {
+      "a": [
+        "Kabza De Small",
+        "DJ Maphorisa",
+        "Focalistic",
+        "Uncle Waffles",
+        "Major League DJz",
+        "Tyla"
+      ]
+    },
+    "Organic house": {
+      "a": [
+        "Bedouin",
+        "Monolink",
+        "Sabo",
+        "Acid Pauli",
+        "Be Svendsen",
+        "Nicola Cruz"
+      ]
+    },
+    "Slap house": {
+      "a": [
+        "Alok",
+        "Imanbek",
+        "Dynoro",
+        "Vintage Culture",
+        "KVSH",
+        "Topic"
+      ]
+    }
   }
 }

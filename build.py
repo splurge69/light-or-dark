@@ -29,6 +29,7 @@ PAGES = [
     ('pacific', 'Pacific and Oceania', 'Music from the Pacific and Oceania: Yolŋu song cycles, hula and kapa haka, Solomon panpipes and PNG string bands, slack key, the steel guitar and exotica, Iz and Jawaiian, Slim Dusty, AC/DC and the Saints, Nick Cave, Yothu Yindi, Kylie, Split Enz, the Dunedin sound, Herbs, Fat Freddy’s Drop, Tame Impala, OneFour and Lorde, plotted by tempo and light or dark.'),
     ('balkans', 'Balkans and Eastern Europe', 'Music from the Balkans and Eastern Europe: Byzantine chant, Bulgarian voices, rebetiko and laïko, sevdalinka, doina, klezmer, Roma lăutari, čoček and Balkan brass, turbo-folk, chalga, manele and disco polo, Soviet estrada, bard songs, Kino and Siberian punk, Yugoslav rock and novi val, and doomer post-punk, plotted by tempo and light or dark, with real records from Deezer.'),
     ('film', 'Film and TV scores', 'Film and TV scores: silent film accompaniment, golden-age Hollywood, movie musicals and Disney, film noir, Bernard Herrmann, jazz scores, Bond and spy films, Morricone and spaghetti westerns, giallo, library music, John Williams, synth scores and John Carpenter, Hans Zimmer and trailer music, anime, Korean thrillers, prestige TV and ambient dread, plotted by tempo and light or dark, with real records from Deezer.'),
+    ('house', 'House worldwide', 'House music around the world: Chicago house, jackin’ and acid house, New York garage, diva, Latin, tribal and soulful house, hip house, Baltimore and Jersey club, Italo house, Balearic, progressive and hard house, UK garage and speed garage, French touch, microhouse, electro and big room house, Afro house, kwaito, gqom and amapiano, deep house, lo-fi, melodic, organic and slap house, plotted by tempo and light or dark, with real records from Deezer.'),
     ('ambient', 'Ambient and experimental', 'Ambient and experimental music: Satie and Futurist noise, musique concrète, drone and minimalism, Eno, industrial, Japanoise, chill-out, IDM, glitch, hauntology and lo-fi beats. Real records only.'),
     ('videogame', 'Video game music', 'Video game music: arcade bleeps, NES chiptune, the C64 SID and Mega Drive FM, JRPG orchestras, Out Run, Streets of Rage, WipEout, Silent Hill, Halo, Persona, Minecraft and Undertale. Real records only.'),
     ('christmas', 'Christmas music', 'Christmas music: plainchant and medieval carols, Bach and Silent Night, King’s College, Bing Crosby, the Wall of Sound, Slade, the Pogues, Wham! and Mariah Carey. Real records only.'),
@@ -58,7 +59,8 @@ def read_data(src):
             continue
         cells = json.loads(line.replace("'", '"'))
         rows.append(cells)
-    x0, span = map(float, re.search(r'X=b=>Math\.round\(\(b-(\d+)\)/(\d+)\*W\)', src).groups())
+    m = re.search(r'X=b=>Math\.round\(\(b-(\d+)\)/(\d+)\*W\)', src)  # a warped axis (house) has no single domain
+    x0, span = map(float, m.groups()) if m else (None, None)
     return fam, rows, x0, span
 
 
@@ -80,7 +82,7 @@ def label(p, t):
 
 
 # the top bar groups the guides into short menus; the current guide shows beside its group
-GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'ambient']),
+GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'ambient']),
           ('Rock and roots', 'Roots', ['rock', 'indie', 'metal', 'country', 'celtic', 'blues']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil', 'pacific', 'balkans']),
@@ -719,6 +721,7 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
        'celtic': 'Sean-nós and pibroch to Riverdance and Lankum',
        'pacific': 'Hula and slack key to AC/DC and Lorde',
        'balkans': 'Byzantine chant and klezmer to turbo-folk and Molchat Doma',
+       'house': 'Disco and Frankie Knuckles to amapiano and slap house',
        'film': 'Silent film and Max Steiner to Hans Zimmer and Hildur Guðnadóttir',
        'indie': 'The Velvet Underground to black midi'}
 
@@ -727,7 +730,7 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
 GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8'}
 MAPLAB = {'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
           'indian': 'Indian', 'seasia': 'SE Asia', 'mideast': 'Mid East', 'ambient': 'Ambient', 'videogame': 'Games', 'christmas': 'Christmas',
-          'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'pacific': 'Pacific', 'balkans': 'Balkans', 'film': 'Film', 'indie': 'Indie', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
+          'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'pacific': 'Pacific', 'balkans': 'Balkans', 'film': 'Film', 'house': 'House', 'indie': 'Indie', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
 
 
 def logo_map(info, group_of, up='../'):
