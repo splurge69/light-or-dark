@@ -1142,8 +1142,9 @@ if __name__ == '__main__':
     (ROOT / 'menu').mkdir(exist_ok=True)
     (ROOT / 'menu' / 'index.html').write_text(menu_page(data))
     # concept: every guide on one chart, as a way into the guides (not linked from the site yet)
-    (ROOT / 'concepts' / 'chart').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'concepts' / 'chart' / 'index.html').write_text((ROOT / 'src' / 'chart_concept.html').read_text()
-        .replace('__IX__', menu_page.idx_js).replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in GROUPS])))
+    for slug, src in (('chart', 'chart_concept.html'), ('spectrum', 'spectrum_concept.html')):
+        (ROOT / 'concepts' / slug).mkdir(parents=True, exist_ok=True)
+        (ROOT / 'concepts' / slug / 'index.html').write_text((ROOT / 'src' / src).read_text()
+            .replace('__IX__', menu_page.idx_js).replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in GROUPS])))
     (ROOT / '.nojekyll').write_text('')
     print('built', ', '.join(f'{n} ({len(d[1])})' for (n, _, _), d in zip(PAGES, data)))

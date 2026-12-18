@@ -28,7 +28,8 @@ svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulat
 .g{cursor:pointer;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .35s}
 .g circle{transition:r .25s,stroke-width .25s}
 #ch .g text{transition:transform .9s cubic-bezier(.6,0,.2,1)}.strip .g text{font-size:12px;font-weight:600}
-.g text{font:700 13px 'Space Grotesk',sans-serif;fill:#F2F0EA;paint-order:stroke;stroke:#0E0E10;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.g text{font:600 12px 'Space Grotesk',sans-serif;fill:#B9B7AE;transition:opacity .25s;paint-order:stroke;stroke:#0E0E10;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.g.nolab text{opacity:0}.g.on text,.strip .g text{opacity:1;fill:#F2F0EA;font-weight:700}
 .dim .g:not(.on){opacity:.18}.dim .dot:not(.on){opacity:.06}
 .dot.on{opacity:1}.spoke.on{opacity:.5}.g.on circle{stroke-width:3}
 .pre .dot,.pre .g{transition:none!important}
@@ -50,7 +51,7 @@ svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulat
   <div class="chips" id="chips"></div>
 </div>
 <div class="stage"><svg id="ch" viewBox="0 0 1200 660" role="img" aria-label="Every guide plotted from light to dark"></svg><div id="card"></div></div>
-<p class="note">A concept for the menu page. Bubbles sit at each guide's median: how light its styles feel across, and when they took shape up the side. Colours are the menu's six groups.</p>
+<p class="note">A concept for the menu page. Bubbles sit at each guide's median: how light its styles feel across, and when they took shape down the side, roots at the top like a family tree. Colours are the menu's six groups.</p>
 </main>
 <script>
 (()=>{
@@ -63,8 +64,8 @@ const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.set
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 // light 10 sits on the left, dark 0 on the right, as the guides' meters run
 let LL=L;const X=l=>LL+(10-l)/10*(R-LL);
-// time up the side: ancient roots squeezed at the bottom, 1900 onwards given most of the height
-const YS=[[0,B],[1600,B-40],[1900,B-130],[1960,B-330],[2025,T]];
+// time down the side like a family tree: ancient roots squeezed at the top, 1900 onwards given most of the height
+const YS=[[0,T],[1600,T+40],[1900,T+130],[1960,T+330],[2025,B]];
 const Y=y=>{if(!y)y=1950;for(let k=1;k<YS.length;k++)if(y<=YS[k][0]||k===YS.length-1){const[a,p]=YS[k-1],[c,q]=YS[k];return p+(Math.min(y,c)-a)/(c-a)*(q-p)}};
 const gs=IX.map(([g,title,tag,st])=>({g,title,tag,st,col:gcol[g]||'#999',grp:gname[g],l:med(st.map(s=>s[2])),y:med(st.filter(s=>s[3]).map(s=>s[3])),r:7+Math.sqrt(st.length)*2.4}));
 // axes
@@ -88,11 +89,21 @@ function stack(){const placed=[];gs.forEach(o=>{o.px=o.tx});
     const fits=y=>placed.every(p=>Math.abs(p.px-o.px)>=(p.w+o.w)/2+2||Math.abs((p.py-p.h/2+p.r)-(y-o.h/2+o.r))>=(p.h+o.h)/2+2);
     for(let k=0;k<400;k++){const st=Math.floor(k/2)*4,y=k%2?330+36+o.r+st:330-14-o.r-st;if(fits(y)){o.py=y;break}}
     placed.push(o)}}
-function relax(key){if(key==='strip'){gs.forEach(o=>{if(!o.w){const bb=o.el.querySelector('text').getBBox();o.w=Math.max(2*o.r,bb.width)+8;o.h=2*o.r+22}});return stack()}const strip=false;gs.forEach(o=>{o.px=o.tx;o.py=o.ty;if(!o.w){const bb=o.el.querySelector('text').getBBox();o.w=Math.max(2*o.r,bb.width)+8;o.h=2*o.r+22}});
+function relax(key){if(key==='strip'){gs.forEach(o=>{if(!o.w){const bb=o.el.querySelector('text').getBBox();o.w=Math.max(2*o.r,bb.width)+8;o.h=2*o.r+22}});return stack()}const strip=false;gs.forEach(o=>{o.px=o.tx;o.py=o.ty;if(!o.w){o.w=2*o.r+16;o.h=2*o.r+16}});
   for(let it=0;it<400;it++){for(const a of gs){a.px+=(a.tx-a.px)*.03;a.py+=(a.ty-a.py)*(strip?.01:.03);
     for(const b of gs){if(a===b)continue;const dx=a.px-b.px,dy=(a.py-a.h/2+a.r)-(b.py-b.h/2+b.r),ox=(a.w+b.w)/2-Math.abs(dx),oy=(a.h+b.h)/2-Math.abs(dy);
       if(ox>0&&oy>0){if(!strip&&ox<oy)a.px+=(dx<0?-1:1)*ox*.25;else a.py+=(dy<0?-1:1)*oy*.25}}
-    a.px=Math.max(L+a.w/2,Math.min(R-a.w/2,a.px));a.py=Math.max(T+a.h-a.r,Math.min(B-a.r,a.py))}}}
+    a.px=Math.max(L+a.w/2,Math.min(R-a.w/2,a.px));a.py=Math.max(T+a.r,Math.min(B-a.r,a.py))}}
+  labels()}
+// labels: biggest guides first, each shown only if it clears every other label and bubble; the rest appear on hover
+function labels(){const boxes=gs.map(o=>({x:o.px-o.r,y:o.py-o.r,w:2*o.r,h:2*o.r,o}));const shown=[];
+  for(const o of [...gs].sort((a,b)=>b.st.length-a.st.length)){const t=o.el.querySelector('text'),bw=t.getBBox().width+4,r=o.r;
+    // try above, below, right, left of the bubble
+    const opts=[[{x:o.px-bw/2,y:o.py-r-19,w:bw,h:15},0,-r-6,'middle'],[{x:o.px-bw/2,y:o.py+r+3,w:bw,h:15},0,r+15,'middle'],
+      [{x:o.px+r+3,y:o.py-8,w:bw,h:15},r+5,4,'start'],[{x:o.px-r-3-bw,y:o.py-8,w:bw,h:15},-r-5,4,'end']];
+    const hit=bx=>r2=>bx.x<r2.x+r2.w&&r2.x<bx.x+bx.w&&bx.y<r2.y+r2.h&&r2.y<bx.y+bx.h;
+    const pick=opts.find(([bx])=>!shown.some(hit(bx))&&!boxes.some(b=>b.o!==o&&hit(bx)(b))&&bx.x>=L-40&&bx.x+bx.w<=R+40);
+    o.el.classList.toggle('nolab',!pick);o.lab=pick||opts[0];const[bx,x,y,an]=o.lab;t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',an);if(pick)shown.push(bx)}}
 let mode='map';
 const br=p=>mode==='strip'?7:p.r,RH=(B-T)/IX.length;
 function layout(){
@@ -101,7 +112,7 @@ function layout(){
   const rank=[...gs].sort((a,b)=>b.l-a.l);
   gs.forEach(o=>{o.tx=X(o.l);o.ty=strip?T+RH*(rank.indexOf(o)+.5):Y(o.y)});if(strip)gs.forEach(o=>{o.px=o.tx;o.py=o.ty});else relax(mode);
   gs.forEach(o=>{o.el.style.transform=`translate(${o.px}px,${o.py}px)`;const c=o.el.querySelector('circle'),t=o.el.querySelector('text');c.setAttribute('r',br(o));const h=o.el.querySelector('.hit');if(strip){h.setAttribute('x',LL-o.px-230);h.setAttribute('width',R-LL+240);h.setAttribute('y',-RH/2);h.setAttribute('height',RH)}else h.setAttribute('width',0);
-    if(strip){t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('text-anchor','end');t.style.transform=`translate(${LL-o.px-18}px,4px)`}else{t.setAttribute('y',-o.r-6);t.setAttribute('text-anchor','middle');t.style.transform=''}
+    if(strip){t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('text-anchor','end');t.style.transform=`translate(${LL-o.px-18}px,4px)`}else{t.style.transform=''}
     o.dots.forEach(({s,d,sp})=>{const x=X(s[2]),y=strip?o.py+(Math.random()-.5)*6:Y(s[3]);d.style.transform=`translate(${x}px,${y}px)`;
       sp.setAttribute('x1',o.px);sp.setAttribute('y1',o.py);sp.setAttribute('x2',x);sp.setAttribute('y2',y)})})}
 // hover: one guide's styles light up, with spokes from the bubble to where each style really sits
