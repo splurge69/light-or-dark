@@ -1119,6 +1119,50 @@
 "Bedroom pop": 2017,
 "Windmill post-punk": 2018
 },
+"balkans": {
+"Byzantine chant": 900,
+"Russian Orthodox choral": 1790,
+"Bulgarian voices": 1952,
+"Epirus clarinet and polyphony": 1900,
+"Rebetiko": 1922,
+"Entechno": 1960,
+"Sevdalinka": 1900,
+"Doina": 1850,
+"Táncház": 1972,
+"Polish village bands": 1880,
+"Tamburica": 1880,
+"Klapa": 1880,
+"Cretan lyra": 1950,
+"Bulgarian wedding music": 1975,
+"Russian romance": 1850,
+"Klezmer": 1880,
+"Gypsy violin": 1780,
+"Lăutari music": 1880,
+"Čoček": 1900,
+"Balkan brass": 1961,
+"Balkan beat": 2002,
+"Laïko": 1955,
+"Novokomponovana": 1965,
+"Yugo pop-folk": 1982,
+"Turbo-folk": 1991,
+"Chalga": 1992,
+"Manele": 1992,
+"Disco polo": 1989,
+"Soviet estrada": 1965,
+"Russian chanson": 1975,
+"Eurovision Balkan pop": 2004,
+"Romanian dance pop": 2003,
+"Balkan trap": 2016,
+"Bard songs": 1960,
+"Polish jazz": 1956,
+"Czech underground": 1968,
+"Yugoslav rock": 1974,
+"Novi val": 1979,
+"Soviet rock underground": 1981,
+"Siberian punk": 1984,
+"Ukrainian folk revival": 2004,
+"Doomer post-punk": 2017
+},
 "_gold": {
 "rock": [
 [
@@ -1543,6 +1587,18 @@
 1991,
 1996,
 "Nevermind, Lollapalooza and Britpop"
+]
+],
+"balkans": [
+[
+1974,
+1991,
+"Yugoslav rock and the Leningrad Rock Club"
+],
+[
+1990,
+2005,
+"Turbo-folk, chalga and manele"
 ]
 ]
 }

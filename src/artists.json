@@ -10526,5 +10526,427 @@
         "Dry Cleaning"
       ]
     }
+  },
+  "balkans": {
+    "Byzantine chant": {
+      "a": [
+        "Divna Ljubojević",
+        "Cappella Romana",
+        "Lycourgos Angelopoulos",
+        "Theodoros Vasilikos",
+        "Byzantine Choir of Greece",
+        "Chanters of Vatopedi"
+      ]
+    },
+    "Russian Orthodox choral": {
+      "a": [
+        "Sretensky Monastery Choir",
+        "The Patriarchal Choir of Moscow",
+        "Valaam Monastery Choir",
+        "Kiev Chamber Choir",
+        "Russian State Symphonic Cappella",
+        "Optina Pustyn Male Choir"
+      ]
+    },
+    "Bulgarian voices": {
+      "a": [
+        "Le Mystère des Voix Bulgares",
+        "Trio Bulgarka",
+        "Angelite",
+        "Valya Balkanska",
+        "Eva Quartet",
+        "Philip Koutev National Folk Ensemble"
+      ]
+    },
+    "Epirus clarinet and polyphony": {
+      "a": [
+        "Petro Loukas Halkias",
+        "Saz’iso",
+        "Vasilis Saleas",
+        "Grigoris Kapsalis",
+        "Kostas Lekkas",
+        "Ensemble Gjirokastra"
+      ]
+    },
+    "Rebetiko": {
+      "a": [
+        "Markos Vamvakaris",
+        "Vassilis Tsitsanis",
+        "Rosa Eskenazi",
+        "Sotiria Bellou",
+        "Stelios Keromytis",
+        "Giorgos Batis"
+      ]
+    },
+    "Entechno": {
+      "a": [
+        "Mikis Theodorakis",
+        "Manos Hadjidakis",
+        "Maria Farantouri",
+        "Dionysis Savvopoulos",
+        "Nana Mouskouri",
+        "Giorgos Dalaras"
+      ]
+    },
+    "Sevdalinka": {
+      "a": [
+        "Safet Isović",
+        "Himzo Polovina",
+        "Zaim Imamović",
+        "Amira Medunjanin",
+        "Damir Imamović",
+        "Beba Selimović"
+      ]
+    },
+    "Doina": {
+      "a": [
+        "Maria Tănase",
+        "Gheorghe Zamfir",
+        "Grigore Leșe",
+        "Maria Lătărețu",
+        "Dumitru Fărcaș",
+        "Taraf de Haïdouks"
+      ]
+    },
+    "Táncház": {
+      "a": [
+        "Muzsikás",
+        "Márta Sebestyén",
+        "Téka",
+        "Ferenc Sebő",
+        "Béla Halmos",
+        "Vujicsics"
+      ]
+    },
+    "Polish village bands": {
+      "a": [
+        "Kapela ze Wsi Warszawa",
+        "Trebunie-Tutki",
+        "Janusz Prusinowski Kompania",
+        "Mazowsze",
+        "Śląsk",
+        "Muzykanci"
+      ]
+    },
+    "Tamburica": {
+      "a": [
+        "Zlatni Dukati",
+        "Krunoslav Kićo Slabinac",
+        "Gazde",
+        "Slavonske Lole",
+        "Najbolji Hrvatski Tamburaši",
+        "Ex Panonia"
+      ]
+    },
+    "Klapa": {
+      "a": [
+        "Klapa Cambi",
+        "Klapa Intrade",
+        "Klapa Šufit",
+        "Oliver Dragojević",
+        "Klapa Kampanel",
+        "Klapa Rišpet"
+      ]
+    },
+    "Cretan lyra": {
+      "a": [
+        "Nikos Xylouris",
+        "Psarantonis",
+        "Ross Daly",
+        "Thanasis Skordalos",
+        "Kostas Moundakis",
+        "Vasilis Skoulas"
+      ]
+    },
+    "Bulgarian wedding music": {
+      "a": [
+        "Ivo Papazov",
+        "Yuri Yunakov",
+        "Petar Ralchev",
+        "Orkestar Kristal",
+        "Nikola Iliev",
+        "Kanarite"
+      ]
+    },
+    "Russian romance": {
+      "a": [
+        "Alla Bayanova",
+        "Pyotr Leshchenko",
+        "Vadim Kozin",
+        "Nikolai Slichenko",
+        "Valentina Ponomaryova",
+        "Isabella Yurieva"
+      ]
+    },
+    "Klezmer": {
+      "a": [
+        "Naftule Brandwein",
+        "Dave Tarras",
+        "The Klezmatics",
+        "Klezmer Conservatory Band",
+        "Brave Old World",
+        "Budowitz"
+      ]
+    },
+    "Gypsy violin": {
+      "a": [
+        "Roby Lakatos",
+        "Sándor Lakatos",
+        "Félix Lajkó",
+        "Budapest Gypsy Symphony Orchestra",
+        "Lajos Sárközi",
+        "Gyula Csepeli"
+      ]
+    },
+    "Lăutari music": {
+      "a": [
+        "Taraf de Haïdouks",
+        "Toni Iordache",
+        "Romica Puceanu",
+        "Ion Petre Stoican",
+        "Damian Drăghici",
+        "Gabi Lunca"
+      ]
+    },
+    "Čoček": {
+      "a": [
+        "Kočani Orkestar",
+        "Esma Redžepova",
+        "Džambo Aguševi",
+        "Ferus Mustafov",
+        "Šaban Bajramović",
+        "Muharem Serbezovski"
+      ]
+    },
+    "Balkan brass": {
+      "a": [
+        "Boban Marković",
+        "Fanfare Ciocărlia",
+        "Fejat Sejdić",
+        "Marko Marković",
+        "Goran Bregović",
+        "Dejan Petrović Big Band"
+      ]
+    },
+    "Balkan beat": {
+      "a": [
+        "Gogol Bordello",
+        "Shantel",
+        "Balkan Beat Box",
+        "Beirut",
+        "Emir Kusturica & The No Smoking Orchestra",
+        "Kultur Shock"
+      ]
+    },
+    "Laïko": {
+      "a": [
+        "Stelios Kazantzidis",
+        "Grigoris Bithikotsis",
+        "Marinella",
+        "Glykeria",
+        "Stratos Dionysiou",
+        "Haris Alexiou"
+      ]
+    },
+    "Novokomponovana": {
+      "a": [
+        "Toma Zdravković",
+        "Šaban Šaulić",
+        "Silvana Armenulić",
+        "Lepa Lukić",
+        "Halid Bešlić",
+        "Vida Pavlović"
+      ]
+    },
+    "Yugo pop-folk": {
+      "a": [
+        "Lepa Brena",
+        "Dragana Mirković",
+        "Vesna Zmijanac",
+        "Zorica Brunclik",
+        "Šemsa Suljaković",
+        "Mile Kitić"
+      ]
+    },
+    "Turbo-folk": {
+      "a": [
+        "Ceca",
+        "Jelena Karleuša",
+        "Dara Bubamara",
+        "Seka Aleksić",
+        "Indira Radić",
+        "Aca Lukas"
+      ]
+    },
+    "Chalga": {
+      "a": [
+        "Azis",
+        "Preslava",
+        "Gloria",
+        "Andrea",
+        "Sofi Marinova",
+        "Galena"
+      ]
+    },
+    "Manele": {
+      "a": [
+        "Florin Salam",
+        "Nicolae Guță",
+        "Adrian Minune",
+        "Costi Ioniță",
+        "Sorinel Puștiu",
+        "Dani Mocanu"
+      ]
+    },
+    "Disco polo": {
+      "a": [
+        "Boys",
+        "Akcent",
+        "Bayer Full",
+        "Weekend",
+        "Classic",
+        "Top One"
+      ]
+    },
+    "Soviet estrada": {
+      "a": [
+        "Alla Pugacheva",
+        "Muslim Magomayev",
+        "Sofia Rotaru",
+        "Valery Leontiev",
+        "Lev Leshchenko",
+        "Edita Piekha"
+      ]
+    },
+    "Russian chanson": {
+      "a": [
+        "Mikhail Krug",
+        "Arkady Severny",
+        "Alexander Rosenbaum",
+        "Mikhail Shufutinsky",
+        "Ivan Kuchin",
+        "Willi Tokarev"
+      ]
+    },
+    "Eurovision Balkan pop": {
+      "a": [
+        "Ruslana",
+        "Helena Paparizou",
+        "Marija Šerifović",
+        "Eleni Foureira",
+        "Željko Joksimović",
+        "Sakis Rouvas"
+      ]
+    },
+    "Romanian dance pop": {
+      "a": [
+        "O-Zone",
+        "Inna",
+        "Alexandra Stan",
+        "Akcent",
+        "Edward Maya",
+        "Morandi"
+      ]
+    },
+    "Balkan trap": {
+      "a": [
+        "Rasta",
+        "Jala Brat",
+        "Buba Corelli",
+        "Devito",
+        "Coby",
+        "Senidah"
+      ]
+    },
+    "Bard songs": {
+      "a": [
+        "Vladimir Vysotsky",
+        "Bulat Okudzhava",
+        "Alexander Galich",
+        "Yuri Vizbor",
+        "Sergey Nikitin",
+        "Elena Frolova"
+      ]
+    },
+    "Polish jazz": {
+      "a": [
+        "Krzysztof Komeda",
+        "Tomasz Stańko",
+        "Michał Urbaniak",
+        "Zbigniew Seifert",
+        "Andrzej Kurylewicz",
+        "Zbigniew Namysłowski"
+      ]
+    },
+    "Czech underground": {
+      "a": [
+        "The Plastic People of the Universe",
+        "DG 307",
+        "Garáž",
+        "Psí vojáci",
+        "Už jsme doma",
+        "Pulnoc"
+      ]
+    },
+    "Yugoslav rock": {
+      "a": [
+        "Bijelo Dugme",
+        "Riblja Čorba",
+        "YU Grupa",
+        "Smak",
+        "Parni Valjak",
+        "Indexi"
+      ]
+    },
+    "Novi val": {
+      "a": [
+        "Azra",
+        "Idoli",
+        "Električni Orgazam",
+        "Šarlo Akrobata",
+        "Haustor",
+        "Prljavo Kazalište"
+      ]
+    },
+    "Soviet rock underground": {
+      "a": [
+        "Kino",
+        "Akvarium",
+        "Zoopark",
+        "DDT",
+        "Nautilus Pompilius",
+        "Alisa"
+      ]
+    },
+    "Siberian punk": {
+      "a": [
+        "Grazhdanskaya Oborona",
+        "Yanka Dyagileva",
+        "Instruktsiya po Vyzhivaniyu",
+        "Kommunizm",
+        "Chernyi Lukich",
+        "Yegor Letov"
+      ]
+    },
+    "Ukrainian folk revival": {
+      "a": [
+        "DakhaBrakha",
+        "Go_A",
+        "Onuka",
+        "Kalush Orchestra",
+        "Kozak System",
+        "Mavka"
+      ]
+    },
+    "Doomer post-punk": {
+      "a": [
+        "Molchat Doma",
+        "Ploho",
+        "Buerak",
+        "Motorama",
+        "Super Besse",
+        "Utro"
+      ]
+    }
   }
 }

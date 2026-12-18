@@ -43805,5 +43805,1645 @@
     "y": 2022
    }
   ]
+ },
+ "balkans": {
+  "Byzantine chant": [
+   {
+    "dz": 597143002,
+    "a": "Divna Ljubojevic",
+    "t": "In The Black Sea / В чернем мори",
+    "y": 2008
+   },
+   {
+    "dz": 597142992,
+    "a": "Divna Ljubojevic",
+    "t": "Aghni Parthene / Агни Парфене",
+    "y": 2008
+   },
+   {
+    "dz": 597142982,
+    "a": "Divna Ljubojević",
+    "t": "Kratima (Terirem)",
+    "y": 2004
+   },
+   {
+    "dz": 597142972,
+    "a": "Divna Ljubojević",
+    "t": "Lord, I Have Cried",
+    "y": 2004
+   },
+   {
+    "dz": 822473952,
+    "a": "Valaam Monastery Choir",
+    "t": "Trisagion (Byzantine chant)",
+    "y": 2000
+   }
+  ],
+  "Russian Orthodox choral": [
+   {
+    "dz": 2799359582,
+    "a": "Valaam Monastery Choir",
+    "t": "Cherubic Hymn",
+    "y": 2000
+   },
+   {
+    "dz": 3985135831,
+    "a": "Valaam Monastery Choir",
+    "t": "Great Doxology (Valaam chant)",
+    "y": 2000
+   },
+   {
+    "dz": 822474012,
+    "a": "Valaam Monastery Choir",
+    "t": "Ne otvrati litsa tvoego",
+    "y": 2000
+   },
+   {
+    "dz": 4108465271,
+    "a": "Sretensky Monastery Choir",
+    "t": "Magnificat",
+    "y": 2010
+   }
+  ],
+  "Bulgarian voices": [
+   {
+    "dz": 1813071907,
+    "a": "Valya Balkanska",
+    "t": "Izlel E Delyo Haydutin",
+    "y": 1977
+   },
+   {
+    "dz": 2424422,
+    "a": "Le Mystère Des Voix Bulgares",
+    "t": "Kaval Sviri",
+    "y": 0
+   },
+   {
+    "dz": 1813071937,
+    "a": "Eva Quartet",
+    "t": "Sevdice",
+    "y": 2022
+   },
+   {
+    "dz": 2424428,
+    "a": "Le Mystère Des Voix Bulgares",
+    "t": "Tche Da Ti Kupin Bela Seitsa",
+    "y": 0
+   },
+   {
+    "dz": 10890032,
+    "a": "Valya Balkanska",
+    "t": "Izlel e Delyu Haidutin",
+    "y": 2009
+   },
+   {
+    "dz": 1813071927,
+    "a": "Eva Quartet",
+    "t": "Ibish Aga",
+    "y": 2022
+   }
+  ],
+  "Epirus clarinet and polyphony": [
+   {
+    "dz": 757090272,
+    "a": "Petro Loukas Halkias",
+    "t": "Skaros",
+    "y": 1998
+   },
+   {
+    "dz": 410457612,
+    "a": "Saz'iso",
+    "t": "Kaba",
+    "y": 2017
+   },
+   {
+    "dz": 1110024822,
+    "a": "Grigoris Kapsalis",
+    "t": "Αλαμπέης - Λιάσκος",
+    "y": 2020
+   },
+   {
+    "dz": 35720751,
+    "a": "Petroloukas Halkias",
+    "t": "Barb' Apostoli",
+    "y": 0
+   },
+   {
+    "dz": 410457562,
+    "a": "Saz'iso",
+    "t": "Valle Postenançe",
+    "y": 2017
+   }
+  ],
+  "Rebetiko": [
+   {
+    "dz": 66943821,
+    "a": "Markos Vamvakaris",
+    "t": "Frangosyriani",
+    "y": 1935
+   },
+   {
+    "dz": 138515039,
+    "a": "Sotiria Bellou",
+    "t": "Synnefiasmeni Kyriaki",
+    "y": 1966
+   },
+   {
+    "dz": 13802202,
+    "a": "Vassilis Tsitsanis",
+    "t": "Baxe tsifliki",
+    "y": 0
+   },
+   {
+    "dz": 1683490277,
+    "a": "Rosa Eskenazi",
+    "t": "I'm a Drug Addict",
+    "y": 2022
+   },
+   {
+    "dz": 1226581,
+    "a": "Markos Vamvakaris",
+    "t": "Ta Matoklada Sou Lamboun",
+    "y": 2008
+   },
+   {
+    "dz": 3847080221,
+    "a": "Vassilis Tsitsanis",
+    "t": "Apopse To Bouzouki Sou (Ki An Pathis Ke Kamia Zimia)",
+    "y": 2026
+   },
+   {
+    "dz": 104685116,
+    "a": "Sotiria Bellou",
+    "t": "San Apokliros Gyrizo",
+    "y": 0
+   }
+  ],
+  "Entechno": [
+   {
+    "dz": 93059780,
+    "a": "Mikis Theodorakis",
+    "t": "Zorba's Dance",
+    "y": 1964
+   },
+   {
+    "dz": 429988912,
+    "a": "Manos Hadjidakis",
+    "t": "Ta Pedia Tou Pirea",
+    "y": 1960
+   },
+   {
+    "dz": 1023254762,
+    "a": "Maria Farantouri",
+    "t": "To Gelasto Paidi",
+    "y": 1974
+   },
+   {
+    "dz": 64498785,
+    "a": "Nana Mouskouri",
+    "t": "Ta Pedia Tou Pirea",
+    "y": 1961
+   },
+   {
+    "dz": 75920838,
+    "a": "Mikis Theodorakis",
+    "t": "Sto Perigiali To Krifo",
+    "y": 1960
+   },
+   {
+    "dz": 139603687,
+    "a": "Dionysis Savvopoulos",
+    "t": "As Kratisoun Oi Horoi",
+    "y": 1983
+   },
+   {
+    "dz": 4101844131,
+    "a": "Giorgos Dalaras",
+    "t": "S'Agapo",
+    "y": 2026
+   }
+  ],
+  "Sevdalinka": [
+   {
+    "dz": 472625012,
+    "a": "Safet Isović",
+    "t": "Moj dilbere",
+    "y": 1965
+   },
+   {
+    "dz": 2998663261,
+    "a": "Himzo Polovina",
+    "t": "Emina",
+    "y": 1965
+   },
+   {
+    "dz": 989499802,
+    "a": "Amira Medunjanin",
+    "t": "Kad ja pođoh na Bembašu",
+    "y": 2005
+   },
+   {
+    "dz": 2144246267,
+    "a": "Damir Imamovic",
+    "t": "Teško je ljubit tajno (It’s Hard to Love in Secret)",
+    "y": 2023
+   },
+   {
+    "dz": 3041111211,
+    "a": "Safet Isovic",
+    "t": "Rijeko Bosno",
+    "y": 0
+   },
+   {
+    "dz": 2998395551,
+    "a": "Himzo Polovina",
+    "t": "Prošetala Suljgina Fata",
+    "y": 2013
+   },
+   {
+    "dz": 1003639332,
+    "a": "Amira Medunjanin",
+    "t": "Telal viče",
+    "y": 2020
+   }
+  ],
+  "Doina": [
+   {
+    "dz": 70680579,
+    "a": "Maria Tănase",
+    "t": "Cine iubește și lasă",
+    "y": 1958
+   },
+   {
+    "dz": 2601494,
+    "a": "Gheorghe Zamfir",
+    "t": "Doina de jale",
+    "y": 1970
+   },
+   {
+    "dz": 54723431,
+    "a": "Taraf de Haïdouks",
+    "t": "Doina",
+    "y": 1991
+   },
+   {
+    "dz": 90450429,
+    "a": "Grigore Lese",
+    "t": "Canta cucu bata-l vina (Cantec despre Bucovina)",
+    "y": 2014
+   },
+   {
+    "dz": 3720636742,
+    "a": "Maria Lataretu",
+    "t": "Radu Mamii, Radule",
+    "y": 0
+   },
+   {
+    "dz": 97707540,
+    "a": "Dumitru Farcas",
+    "t": "Fecioreasca de pe Mures",
+    "y": 1998
+   },
+   {
+    "dz": 70680581,
+    "a": "Maria Tanase",
+    "t": "Bun ii vinul ghiurghiuliu",
+    "y": 2014
+   }
+  ],
+  "Táncház": [
+   {
+    "dz": 2788143982,
+    "a": "Márta Sebestyén",
+    "t": "Szerelem, Szerelem",
+    "y": 1987
+   },
+   {
+    "dz": 2778733491,
+    "a": "Muzsikas",
+    "t": "Repulj madar, repulj (Fly Bird, Fly)",
+    "y": 2014
+   },
+   {
+    "dz": 2792671792,
+    "a": "Ferenc Sebő",
+    "t": "Lydiahoz",
+    "y": 2015
+   },
+   {
+    "dz": 2776178991,
+    "a": "Bela Halmos",
+    "t": "Vajdakamarasi tancok (Dances from Vajdakamaras)",
+    "y": 2014
+   },
+   {
+    "dz": 2778733441,
+    "a": "Muzsikas",
+    "t": "Rabnota – Nem arrol hajnallik (Prisoner's Song – the Light Does Not Appear): Rabnota – Nem arrol hajnallik [Prisoner’s Song – the ",
+    "y": 2014
+   }
+  ],
+  "Polish village bands": [
+   {
+    "dz": 81630360,
+    "a": "Trebunie-Tutki",
+    "t": "Pod Giewontem",
+    "y": 1993
+   },
+   {
+    "dz": 565606822,
+    "a": "Mazowsze",
+    "t": "Kukułeczka",
+    "y": 1950
+   },
+   {
+    "dz": 4019286641,
+    "a": "Janusz Prusinowski Kompania",
+    "t": "Mazurek",
+    "y": 2012
+   },
+   {
+    "dz": 709422422,
+    "a": "Kapela ze Wsi Warszawa",
+    "t": "Czerwone jabłuszko",
+    "y": 2019
+   },
+   {
+    "dz": 109180384,
+    "a": "Kapela ze Wsi Warszawa",
+    "t": "Leeeć",
+    "y": 2015
+   },
+   {
+    "dz": 684403652,
+    "a": "Janusz Prusinowski Kompania",
+    "t": "Gdzie jest ta mitość",
+    "y": 2019
+   }
+  ],
+  "Tamburica": [
+   {
+    "dz": 2995290721,
+    "a": "Zlatni Dukati",
+    "t": "Ne Dirajte Mi Ravnicu",
+    "y": 1987
+   },
+   {
+    "dz": 2994545111,
+    "a": "Krunoslav Kićo Slabinac",
+    "t": "Zbog Jedne Divne Crne Žene",
+    "y": 1974
+   },
+   {
+    "dz": 2994565071,
+    "a": "Gazde",
+    "t": "Zbog Tebe Sam To Što Jesam",
+    "y": 1994
+   },
+   {
+    "dz": 3018624311,
+    "a": "Slavonske Lole",
+    "t": "Kad Procvatu Jabuke",
+    "y": 2007
+   },
+   {
+    "dz": 3014607091,
+    "a": "NAJBOLJI HRVATSKI TAMBURAŠI",
+    "t": "Vukovar, Vukovar",
+    "y": 2017
+   },
+   {
+    "dz": 2995564041,
+    "a": "Zlatni Dukati",
+    "t": "Ustani Bane",
+    "y": 2011
+   }
+  ],
+  "Klapa": [
+   {
+    "dz": 877621902,
+    "a": "Klapa Cambi",
+    "t": "Dalmacijo",
+    "y": 2010
+   },
+   {
+    "dz": 913359072,
+    "a": "Oliver Dragojević",
+    "t": "Cesarica",
+    "y": 1993
+   },
+   {
+    "dz": 896189012,
+    "a": "Klapa Intrade",
+    "t": "Croatio iz duše te ljubim",
+    "y": 2010
+   },
+   {
+    "dz": 886907942,
+    "a": "Klapa Sufit",
+    "t": "Ne diraj moju ljubav",
+    "y": 2014
+   },
+   {
+    "dz": 1448905732,
+    "a": "Klapa Kampanel",
+    "t": "Ne Budi Me Mati",
+    "y": 2008
+   },
+   {
+    "dz": 3018913501,
+    "a": "KLAPA RIŠPET",
+    "t": "Prsti zapleteni",
+    "y": 2016
+   },
+   {
+    "dz": 57765971,
+    "a": "Klapa Cambi",
+    "t": "Otvori mi svoje dvore",
+    "y": 2012
+   }
+  ],
+  "Cretan lyra": [
+   {
+    "dz": 3005096191,
+    "a": "Nikos Xylouris",
+    "t": "Pote Tha Kanei Xasteria",
+    "y": 1970
+   },
+   {
+    "dz": 17323812,
+    "a": "Psarantonis",
+    "t": "Erotokritos",
+    "y": 1982
+   },
+   {
+    "dz": 2098841,
+    "a": "Ross Daly",
+    "t": "Kontilies",
+    "y": 1991
+   },
+   {
+    "dz": 1785472937,
+    "a": "Nikos Xylouris",
+    "t": "Anyfantou",
+    "y": 1973
+   },
+   {
+    "dz": 2171882287,
+    "a": "Thanasis Skordalos",
+    "t": "Mantinades (Ithela To Mnimeio Sou)",
+    "y": 2023
+   },
+   {
+    "dz": 1177458572,
+    "a": "Vasilis Skoulas",
+    "t": "I Fabrika",
+    "y": 2020
+   },
+   {
+    "dz": 30694061,
+    "a": "Psarantonis",
+    "t": "Petres peto tou feggariou",
+    "y": 2004
+   }
+  ],
+  "Bulgarian wedding music": [
+   {
+    "dz": 4018882081,
+    "a": "Ivo Papazov",
+    "t": "Kopanitsa",
+    "y": 1989
+   },
+   {
+    "dz": 64016796,
+    "a": "Yuri Yunakov",
+    "t": "Balada",
+    "y": 2015
+   },
+   {
+    "dz": 3946208241,
+    "a": "Kanarite",
+    "t": "Кара Кольо",
+    "y": 2026
+   },
+   {
+    "dz": 9391332,
+    "a": "Ivo Papazov",
+    "t": "Chelekovsko Horo",
+    "y": 1989
+   },
+   {
+    "dz": 9391329,
+    "a": "Ivo Papazov",
+    "t": "Dyadkova Ratchenitza",
+    "y": 1989
+   }
+  ],
+  "Russian romance": [
+   {
+    "dz": 2772306871,
+    "a": "Vadim Kozin",
+    "t": "Osen",
+    "y": 1938
+   },
+   {
+    "dz": 11727372,
+    "a": "Pyotr Leshchenko",
+    "t": "Trintse brintse - Tschastuschki (1937)",
+    "y": 2009
+   },
+   {
+    "dz": 365986751,
+    "a": "Pyotr Leshchenko",
+    "t": "Chubchik",
+    "y": 1933
+   },
+   {
+    "dz": 82096910,
+    "a": "Pyotr Leshchenko",
+    "t": "Chornye glaza",
+    "y": 1937
+   },
+   {
+    "dz": 1976411097,
+    "a": "Isabella Yurieva",
+    "t": "No ya znayu, ty lyubish drugogo",
+    "y": 1930
+   }
+  ],
+  "Klezmer": [
+   {
+    "dz": 37016031,
+    "a": "The Klezmatics",
+    "t": "Ershter Vals",
+    "y": 1990
+   },
+   {
+    "dz": 905245812,
+    "a": "Brave Old World",
+    "t": "Basarabye",
+    "y": 1990
+   },
+   {
+    "dz": 1369111862,
+    "a": "Dave Tarras",
+    "t": "Die Goldene Chasene",
+    "y": 2005
+   }
+  ],
+  "Gypsy violin": [
+   {
+    "dz": 3212504491,
+    "a": "Roby Lakatos",
+    "t": "Csárdás",
+    "y": 1999
+   },
+   {
+    "dz": 144816326,
+    "a": "Sándor Lakatos",
+    "t": "Csárdás",
+    "y": 1970
+   },
+   {
+    "dz": 971623492,
+    "a": "Roby Lakatos",
+    "t": "O Field, My Field",
+    "y": 2020
+   },
+   {
+    "dz": 98480092,
+    "a": "Sándor Lakatos",
+    "t": "Verbunkos in A Major - Csárdás Rhapsody",
+    "y": 2015
+   }
+  ],
+  "Lăutari music": [
+   {
+    "dz": 54723231,
+    "a": "Taraf de Haïdouks",
+    "t": "Balada Conducătorului",
+    "y": 1994
+   },
+   {
+    "dz": 75069331,
+    "a": "Toni Iordache",
+    "t": "Canta cucul primavara",
+    "y": 2014
+   },
+   {
+    "dz": 75296628,
+    "a": "Romica Puceanu",
+    "t": "Nu Stiu Cu Ce Ti-am Gresit",
+    "y": 2015
+   },
+   {
+    "dz": 2993735671,
+    "a": "Damian Draghici",
+    "t": "Te-am iubit",
+    "y": 2024
+   },
+   {
+    "dz": 75270827,
+    "a": "Gabi Lunca",
+    "t": "Intr-o zi la poarta mea",
+    "y": 2015
+   },
+   {
+    "dz": 54723691,
+    "a": "Taraf de Haïdouks",
+    "t": "A La Turk (Turcoaica Angali)",
+    "y": 2001
+   },
+   {
+    "dz": 75069351,
+    "a": "Toni Iordache",
+    "t": "Cantec si Breaza ca la Fantanele",
+    "y": 2014
+   }
+  ],
+  "Čoček": [
+   {
+    "dz": 54722551,
+    "a": "Kočani Orkestar",
+    "t": "Siki Siki Baba",
+    "y": 1997
+   },
+   {
+    "dz": 54722601,
+    "a": "Kočani Orkestar",
+    "t": "Usti Usti Baba",
+    "y": 1997
+   },
+   {
+    "dz": 457456822,
+    "a": "Esma Redzepova",
+    "t": "Prava Ljubav",
+    "y": 2018
+   },
+   {
+    "dz": 5466785,
+    "a": "Ferus Mustafov",
+    "t": "Mister Sa-Sa",
+    "y": 2004
+   },
+   {
+    "dz": 71413485,
+    "a": "Saban Bajramovic",
+    "t": "Lake, lake",
+    "y": 2013
+   },
+   {
+    "dz": 2104011487,
+    "a": "Muharem Serbezovski",
+    "t": "Ramo, ramo",
+    "y": 2015
+   },
+   {
+    "dz": 64092218,
+    "a": "Esma Redzepova",
+    "t": "Chaje Shukarije",
+    "y": 2015
+   }
+  ],
+  "Balkan brass": [
+   {
+    "dz": 37621971,
+    "a": "Fanfare Ciocărlia",
+    "t": "Asfalt Tango",
+    "y": 2001
+   },
+   {
+    "dz": 37623621,
+    "a": "Boban i Marko Marković Orkestar",
+    "t": "Go Marko Go",
+    "y": 2006
+   },
+   {
+    "dz": 488093022,
+    "a": "Fanfare Ciocărlia",
+    "t": "Born to Be Wild",
+    "y": 2007
+   },
+   {
+    "dz": 80674522,
+    "a": "Boban Markovic",
+    "t": "Izvorski biseri",
+    "y": 2014
+   },
+   {
+    "dz": 1149556,
+    "a": "Goran Bregović",
+    "t": "Gas Gas",
+    "y": 2007
+   },
+   {
+    "dz": 3011646971,
+    "a": "Dejan Petrovic Big Band",
+    "t": "Andjeo srece",
+    "y": 2024
+   },
+   {
+    "dz": 1098417302,
+    "a": "Goran Bregović",
+    "t": "Ausencia",
+    "y": 1995
+   }
+  ],
+  "Balkan beat": [
+   {
+    "dz": 3872103771,
+    "a": "Gogol Bordello",
+    "t": "Start Wearing Purple",
+    "y": 2005
+   },
+   {
+    "dz": 3841379,
+    "a": "Shantel",
+    "t": "Disko Partizani",
+    "y": 2007
+   },
+   {
+    "dz": 3785880,
+    "a": "Balkan Beat Box",
+    "t": "Hermetico",
+    "y": 2007
+   },
+   {
+    "dz": 426434752,
+    "a": "Beirut",
+    "t": "Postcards from Italy",
+    "y": 2006
+   },
+   {
+    "dz": 2435120,
+    "a": "Emir Kusturica & The No Smoking Orchestra",
+    "t": "Moldavian Song",
+    "y": 2004
+   },
+   {
+    "dz": 480053842,
+    "a": "Kultur Shock",
+    "t": "Refugee Song",
+    "y": 2018
+   },
+   {
+    "dz": 3872319091,
+    "a": "Gogol Bordello",
+    "t": "Wonderlust King",
+    "y": 2007
+   }
+  ],
+  "Laïko": [
+   {
+    "dz": 2546803902,
+    "a": "Haris Alexiou",
+    "t": "To Tango Tis Nefelis",
+    "y": 1996
+   },
+   {
+    "dz": 409476402,
+    "a": "Stelios Kazantzidis",
+    "t": "Den Tha Xanagapiso",
+    "y": 0
+   },
+   {
+    "dz": 3149720,
+    "a": "Grigoris Bithikotsis",
+    "t": "Episimi Agapimeni",
+    "y": 2005
+   },
+   {
+    "dz": 3752609232,
+    "a": "Marinella",
+    "t": "Anoixe Petra",
+    "y": 2014
+   },
+   {
+    "dz": 14221062,
+    "a": "Stelios Kazantzidis",
+    "t": "Efyge Efyge",
+    "y": 0
+   },
+   {
+    "dz": 3089456,
+    "a": "Grigoris Bithikotsis",
+    "t": "Milise Mou",
+    "y": 2005
+   },
+   {
+    "dz": 115483432,
+    "a": "Marinella",
+    "t": "Stalia Stalia",
+    "y": 2015
+   }
+  ],
+  "Novokomponovana": [
+   {
+    "dz": 4365851661,
+    "a": "Toma Zdravković",
+    "t": "Dotak'o sam dno života",
+    "y": 1975
+   },
+   {
+    "dz": 68038434,
+    "a": "Šaban Šaulić",
+    "t": "Dva Galeba Bela",
+    "y": 1976
+   },
+   {
+    "dz": 94061248,
+    "a": "Silvana Armenulić",
+    "t": "Šta će mi život",
+    "y": 1972
+   },
+   {
+    "dz": 472629212,
+    "a": "Lepa Lukić",
+    "t": "Od izvora dva putića",
+    "y": 1964
+   },
+   {
+    "dz": 66429321,
+    "a": "Halid Bešlić",
+    "t": "Miljacka",
+    "y": 1986
+   },
+   {
+    "dz": 2150567917,
+    "a": "Vida Pavlovic",
+    "t": "Ostala je pesma moja",
+    "y": 1984
+   },
+   {
+    "dz": 67519680,
+    "a": "Toma Zdravkovic",
+    "t": "Kafana Je Moja Istina",
+    "y": 1990
+   }
+  ],
+  "Yugo pop-folk": [
+   {
+    "dz": 995385502,
+    "a": "Lepa Brena",
+    "t": "Jugoslovenka",
+    "y": 1989
+   },
+   {
+    "dz": 4184367452,
+    "a": "Lepa Brena",
+    "t": "Čačak, Čačak",
+    "y": 1984
+   },
+   {
+    "dz": 134621853,
+    "a": "Dragana Mirković",
+    "t": "Pitaju me u mom kraju",
+    "y": 1990
+   },
+   {
+    "dz": 697502252,
+    "a": "Mile Kitić",
+    "t": "Kraljica Trotoara",
+    "y": 1991
+   },
+   {
+    "dz": 3477220471,
+    "a": "Vesna Zmijanac",
+    "t": "Kad zamirišu jorgovani",
+    "y": 2025
+   },
+   {
+    "dz": 2208970887,
+    "a": "Zorica Brunclik",
+    "t": "Kada Bi Me Pitali",
+    "y": 2023
+   },
+   {
+    "dz": 903833682,
+    "a": "Semsa Suljakovic",
+    "t": "Pristajem na sve",
+    "y": 0
+   }
+  ],
+  "Turbo-folk": [
+   {
+    "dz": 4100565851,
+    "a": "Ceca",
+    "t": "Kukavica",
+    "y": 2001
+   },
+   {
+    "dz": 3918486731,
+    "a": "Ceca",
+    "t": "Beograd",
+    "y": 2004
+   },
+   {
+    "dz": 66592218,
+    "a": "Dara Bubamara",
+    "t": "Galama",
+    "y": 2004
+   },
+   {
+    "dz": 458482352,
+    "a": "Seka Aleksić",
+    "t": "Aspirin",
+    "y": 2004
+   },
+   {
+    "dz": 4154581412,
+    "a": "Jelena Karleusa",
+    "t": "Mata Hari",
+    "y": 2026
+   },
+   {
+    "dz": 1530383982,
+    "a": "Indira Radic",
+    "t": "Lopov",
+    "y": 2021
+   },
+   {
+    "dz": 898922682,
+    "a": "Aca Lukas",
+    "t": "Ista kao ja",
+    "y": 0
+   }
+  ],
+  "Chalga": [
+   {
+    "dz": 66624157,
+    "a": "Azis",
+    "t": "Kak Boli",
+    "y": 2005
+   },
+   {
+    "dz": 4000257801,
+    "a": "Preslava",
+    "t": "Писмо",
+    "y": 2024
+   },
+   {
+    "dz": 66653107,
+    "a": "Sofi Marinova",
+    "t": "Beli rozi",
+    "y": 2013
+   },
+   {
+    "dz": 3947677641,
+    "a": "Galena",
+    "t": "Sama",
+    "y": 2026
+   },
+   {
+    "dz": 2238712827,
+    "a": "Azis",
+    "t": "Sen Trope",
+    "y": 2023
+   },
+   {
+    "dz": 4000257641,
+    "a": "Preslava",
+    "t": "Спомени (Anamniseis)",
+    "y": 2023
+   }
+  ],
+  "Manele": [
+   {
+    "dz": 2186587587,
+    "a": "Adrian Minune",
+    "t": "Of, viața mea",
+    "y": 1998
+   },
+   {
+    "dz": 1671600792,
+    "a": "Florin Salam",
+    "t": "Saint Tropez",
+    "y": 2014
+   },
+   {
+    "dz": 3216601311,
+    "a": "Nicolae Guta",
+    "t": "Glasul tău îl aud mereu",
+    "y": 0
+   },
+   {
+    "dz": 2216980747,
+    "a": "Costi Ionita",
+    "t": "Kak Go Pravish",
+    "y": 2023
+   },
+   {
+    "dz": 2469707145,
+    "a": "Sorinel Pustiu",
+    "t": "Dau Tun Dupa Tun",
+    "y": 0
+   },
+   {
+    "dz": 3884548341,
+    "a": "Dani Mocanu",
+    "t": "Cariceps",
+    "y": 2026
+   },
+   {
+    "dz": 2043447027,
+    "a": "Florin Salam",
+    "t": "Cap si pajura noi suntem steagul si stema",
+    "y": 2018
+   }
+  ],
+  "Disco polo": [
+   {
+    "dz": 95437038,
+    "a": "Boys",
+    "t": "Szalona",
+    "y": 1997
+   },
+   {
+    "dz": 87171601,
+    "a": "Akcent",
+    "t": "Przez twe oczy zielone",
+    "y": 2015
+   },
+   {
+    "dz": 780389842,
+    "a": "Bayer Full",
+    "t": "Wszyscy Polacy",
+    "y": 1994
+   },
+   {
+    "dz": 64304452,
+    "a": "Weekend",
+    "t": "Ona tańczy dla mnie",
+    "y": 2012
+   },
+   {
+    "dz": 925422612,
+    "a": "Top One",
+    "t": "Ciao Italia",
+    "y": 0
+   },
+   {
+    "dz": 901764252,
+    "a": "Akcent",
+    "t": "Wspomnienie",
+    "y": 1999
+   }
+  ],
+  "Soviet estrada": [
+   {
+    "dz": 751505112,
+    "a": "Edita Piekha",
+    "t": "Nash Sosed",
+    "y": 1968
+   },
+   {
+    "dz": 129871904,
+    "a": "Alla Pugacheva",
+    "t": "Миллион алых роз",
+    "y": 1983
+   },
+   {
+    "dz": 3829772441,
+    "a": "Muslim Magomayev",
+    "t": "Sevgili Canan",
+    "y": 2026
+   },
+   {
+    "dz": 67763437,
+    "a": "Sofia Rotaru",
+    "t": "Lavanda",
+    "y": 2013
+   },
+   {
+    "dz": 1190196712,
+    "a": "Valery Leontiev",
+    "t": "Deltaplan",
+    "y": 1983
+   }
+  ],
+  "Russian chanson": [
+   {
+    "dz": 350286281,
+    "a": "Mikhail Krug",
+    "t": "Исповедь",
+    "y": 2017
+   },
+   {
+    "dz": 11408407,
+    "a": "Mikhail Shufutinsky",
+    "t": "Dusha Bolit (Душа болит)",
+    "y": 2008
+   },
+   {
+    "dz": 11408401,
+    "a": "Mikhail Shufutinsky",
+    "t": "September 3rd (3-е сентября)",
+    "y": 2008
+   },
+   {
+    "dz": 74945673,
+    "a": "Arkady Severny",
+    "t": "Alyosha, sha",
+    "y": 1975
+   },
+   {
+    "dz": 118415578,
+    "a": "Alexander Rosenbaum",
+    "t": "Gop-stop",
+    "y": 1983
+   },
+   {
+    "dz": 65279605,
+    "a": "Mikhail Krug",
+    "t": "Kupola",
+    "y": 1998
+   }
+  ],
+  "Eurovision Balkan pop": [
+   {
+    "dz": 3137454,
+    "a": "Ruslana",
+    "t": "Wild Dances",
+    "y": 2004
+   },
+   {
+    "dz": 13189747,
+    "a": "Helena Paparizou",
+    "t": "My Number One",
+    "y": 2005
+   },
+   {
+    "dz": 1841884507,
+    "a": "Marija Šerifović",
+    "t": "Molitva",
+    "y": 2007
+   },
+   {
+    "dz": 501879292,
+    "a": "Eleni Foureira",
+    "t": "Fuego",
+    "y": 2018
+   },
+   {
+    "dz": 543692512,
+    "a": "Željko Joksimović",
+    "t": "Lane Moje",
+    "y": 2004
+   },
+   {
+    "dz": 12649793,
+    "a": "Sakis Rouvas",
+    "t": "Ola Giro Sou Girizoun",
+    "y": 2006
+   },
+   {
+    "dz": 3040263651,
+    "a": "RUSLANA",
+    "t": "LA BALADA",
+    "y": 2024
+   }
+  ],
+  "Romanian dance pop": [
+   {
+    "dz": 1411240392,
+    "a": "O-Zone",
+    "t": "Dragostea Din Tei",
+    "y": 2003
+   },
+   {
+    "dz": 81661454,
+    "a": "Inna",
+    "t": "Hot",
+    "y": 2008
+   },
+   {
+    "dz": 1077700922,
+    "a": "Alexandra Stan",
+    "t": "Mr. Saxobeat",
+    "y": 2010
+   },
+   {
+    "dz": 1254389442,
+    "a": "Edward Maya",
+    "t": "Stereo Love",
+    "y": 2009
+   },
+   {
+    "dz": 884013,
+    "a": "Morandi",
+    "t": "Angels (Love Is The Answer)",
+    "y": 2008
+   },
+   {
+    "dz": 1539125042,
+    "a": "O-Zone",
+    "t": "Despre tine",
+    "y": 2002
+   }
+  ],
+  "Balkan trap": [
+   {
+    "dz": 2826423592,
+    "a": "Buba Corelli",
+    "t": "Balenciaga",
+    "y": 2017
+   },
+   {
+    "dz": 2874735392,
+    "a": "Rasta",
+    "t": "Kavali",
+    "y": 2017
+   },
+   {
+    "dz": 3746732432,
+    "a": "Senidah",
+    "t": "Mišići",
+    "y": 2018
+   },
+   {
+    "dz": 2728591171,
+    "a": "Devito",
+    "t": "Tutu",
+    "y": 2019
+   },
+   {
+    "dz": 2826274222,
+    "a": "Jala Brat",
+    "t": "Benga Po Snijegu",
+    "y": 2024
+   },
+   {
+    "dz": 1458266352,
+    "a": "Coby",
+    "t": "Leto je",
+    "y": 2019
+   },
+   {
+    "dz": 2892773812,
+    "a": "Rasta",
+    "t": "Matematika",
+    "y": 2018
+   }
+  ],
+  "Bard songs": [
+   {
+    "dz": 742951842,
+    "a": "Vladimir Vysotsky",
+    "t": "Koni Priveredlivye",
+    "y": 1972
+   },
+   {
+    "dz": 972677762,
+    "a": "Bulat Okudzhava",
+    "t": "Molitva",
+    "y": 1963
+   },
+   {
+    "dz": 742951982,
+    "a": "Vladimir Vysotsky",
+    "t": "Kupola",
+    "y": 1975
+   },
+   {
+    "dz": 783693852,
+    "a": "Bulat Okudzhava",
+    "t": "Pesenka o pekhote",
+    "y": 2019
+   },
+   {
+    "dz": 3986952161,
+    "a": "Yuri Vizbor",
+    "t": "Ty u menya odna",
+    "y": 1965
+   },
+   {
+    "dz": 349115451,
+    "a": "Vladimir Vysotsky",
+    "t": "Chuzhaya koleya",
+    "y": 1973
+   }
+  ],
+  "Polish jazz": [
+   {
+    "dz": 126431317,
+    "a": "Krzysztof Komeda",
+    "t": "Astigmatic",
+    "y": 1966
+   },
+   {
+    "dz": 1140751,
+    "a": "Tomasz Stańko",
+    "t": "Litania",
+    "y": 1997
+   },
+   {
+    "dz": 98624250,
+    "a": "Zbigniew Seifert",
+    "t": "Man of the Light",
+    "y": 1977
+   },
+   {
+    "dz": 572549732,
+    "a": "Zbigniew Namysłowski",
+    "t": "Kujaviak Goes Funky",
+    "y": 1975
+   },
+   {
+    "dz": 13253032,
+    "a": "Michał Urbaniak",
+    "t": "Bahamian Harvest",
+    "y": 1998
+   },
+   {
+    "dz": 94315838,
+    "a": "Krzysztof Komeda",
+    "t": "Innocent Sorcerers V",
+    "y": 2014
+   },
+   {
+    "dz": 1152680,
+    "a": "Tomasz Stanko",
+    "t": "Die Weisheit von Le Comte Lautréamont",
+    "y": 1997
+   }
+  ],
+  "Czech underground": [
+   {
+    "dz": 481393572,
+    "a": "Už jsme doma",
+    "t": "Uprostřed slov",
+    "y": 1990
+   },
+   {
+    "dz": 97743134,
+    "a": "Psí vojáci",
+    "t": "Žiletky",
+    "y": 1990
+   },
+   {
+    "dz": 380840061,
+    "a": "The Plastic People Of The Universe",
+    "t": "Co Znamená Vésti Koně",
+    "y": 2017
+   },
+   {
+    "dz": 97743126,
+    "a": "Psi Vojaci",
+    "t": "Russian Mystic Pop Op. IV.",
+    "y": 2015
+   }
+  ],
+  "Yugoslav rock": [
+   {
+    "dz": 66624536,
+    "a": "Bijelo Dugme",
+    "t": "Lipe Cvatu",
+    "y": 1984
+   },
+   {
+    "dz": 2464031485,
+    "a": "Riblja Čorba",
+    "t": "Lutka Sa Naslovne Strane",
+    "y": 1979
+   },
+   {
+    "dz": 93131256,
+    "a": "YU Grupa",
+    "t": "Crni Leptir",
+    "y": 1973
+   },
+   {
+    "dz": 3020609441,
+    "a": "Parni Valjak",
+    "t": "Jesen u meni",
+    "y": 1985
+   },
+   {
+    "dz": 3016879121,
+    "a": "Bijelo Dugme",
+    "t": "Đurđevdan",
+    "y": 1988
+   },
+   {
+    "dz": 1189113232,
+    "a": "Smak",
+    "t": "Daire",
+    "y": 0
+   },
+   {
+    "dz": 3017269481,
+    "a": "Indexi",
+    "t": "Blago",
+    "y": 1978
+   }
+  ],
+  "Novi val": [
+   {
+    "dz": 23797711,
+    "a": "Idoli",
+    "t": "Maljčiki",
+    "y": 1981
+   },
+   {
+    "dz": 629698742,
+    "a": "Električni Orgazam",
+    "t": "Igra Rokenrol Cela Jugoslavija",
+    "y": 1988
+   },
+   {
+    "dz": 3020775931,
+    "a": "Šarlo Akrobata",
+    "t": "Ona se budi",
+    "y": 1981
+   },
+   {
+    "dz": 928549682,
+    "a": "Haustor",
+    "t": "Moja prva ljubav",
+    "y": 1981
+   },
+   {
+    "dz": 2994292481,
+    "a": "Prljavo Kazaliste",
+    "t": "Bye, Bye",
+    "y": 2011
+   },
+   {
+    "dz": 23817391,
+    "a": "IDOLI",
+    "t": "Ona To Zna",
+    "y": 1985
+   }
+  ],
+  "Soviet rock underground": [
+   {
+    "dz": 559889142,
+    "a": "Nautilus Pompilius",
+    "t": "Shar tsveta khaki",
+    "y": 0
+   },
+   {
+    "dz": 559889112,
+    "a": "Nautilus Pompilius",
+    "t": "Skovannye odnoy tsep'ju",
+    "y": 0
+   },
+   {
+    "dz": 448260732,
+    "a": "Kino",
+    "t": "Gruppa krovi",
+    "y": 1988
+   },
+   {
+    "dz": 491201142,
+    "a": "Kino",
+    "t": "Khochu peremen",
+    "y": 1986
+   },
+   {
+    "dz": 491201782,
+    "a": "Kino",
+    "t": "Pachka sigaret",
+    "y": 1989
+   },
+   {
+    "dz": 3273307991,
+    "a": "Akvarium",
+    "t": "Kapitan Afrika",
+    "y": 1984
+   },
+   {
+    "dz": 2738179801,
+    "a": "DDT",
+    "t": "Chto takoe osen",
+    "y": 1991
+   }
+  ],
+  "Siberian punk": [
+   {
+    "dz": 464269052,
+    "a": "Grazhdanskaya Oborona",
+    "t": "Moya oborona",
+    "y": 1988
+   },
+   {
+    "dz": 421333392,
+    "a": "Grazhdanskaya Oborona",
+    "t": "Gosudarstvo",
+    "y": 1988
+   },
+   {
+    "dz": 464269102,
+    "a": "Grazhdanskaya Oborona",
+    "t": "Vsyo kak u lyudey",
+    "y": 1989
+   },
+   {
+    "dz": 421334792,
+    "a": "Grazhdanskaya Oborona",
+    "t": "Daleko bezhit doroga",
+    "y": 1990
+   },
+   {
+    "dz": 615464232,
+    "a": "Grazhdanskaya Oborona",
+    "t": "Beloe bezmolvie",
+    "y": 1990
+   },
+   {
+    "dz": 615464282,
+    "a": "Grazhdanskaya Oborona",
+    "t": "Svoy sredi chuzhikh",
+    "y": 1988
+   }
+  ],
+  "Ukrainian folk revival": [
+   {
+    "dz": 1454324742,
+    "a": "Go_A",
+    "t": "Shum",
+    "y": 2021
+   },
+   {
+    "dz": 1689242257,
+    "a": "Kalush Orchestra",
+    "t": "Stefania",
+    "y": 2022
+   },
+   {
+    "dz": 1969383807,
+    "a": "Onuka",
+    "t": "Vidlik",
+    "y": 2016
+   },
+   {
+    "dz": 74470343,
+    "a": "DakhaBrakha",
+    "t": "Baby",
+    "y": 2016
+   },
+   {
+    "dz": 2040606227,
+    "a": "Kozak System",
+    "t": "Херсон",
+    "y": 2022
+   },
+   {
+    "dz": 74470339,
+    "a": "DakhaBrakha",
+    "t": "Karpatskyi Rep",
+    "y": 2014
+   },
+   {
+    "dz": 1591927431,
+    "a": "Go_A",
+    "t": "Жальменiна",
+    "y": 2021
+   }
+  ],
+  "Doomer post-punk": [
+   {
+    "dz": 2603688662,
+    "a": "Motorama",
+    "t": "Alps",
+    "y": 2010
+   },
+   {
+    "dz": 836932812,
+    "a": "Molchat Doma",
+    "t": "Судно (Борис Рыжий)",
+    "y": 2018
+   },
+   {
+    "dz": 955202892,
+    "a": "Ploho",
+    "t": "1991",
+    "y": 2018
+   },
+   {
+    "dz": 3388853581,
+    "a": "Super Besse",
+    "t": "Holod",
+    "y": 2015
+   },
+   {
+    "dz": 2752020531,
+    "a": "Molchat Doma",
+    "t": "Ты Же Не Знаешь Кто Я / Ty Zhe Ne Znaesh Kto Ya",
+    "y": 2024
+   },
+   {
+    "dz": 2603688632,
+    "a": "Motorama",
+    "t": "Letter Home",
+    "y": 2010
+   },
+   {
+    "dz": 849643172,
+    "a": "Super Besse",
+    "t": "Ozhog",
+    "y": 2020
+   }
+  ]
  }
 }
