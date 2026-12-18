@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Light or dark? Field guides to music</title>
+<link rel="canonical" href="https://lightordark.co.uk/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>if(location.hash==='#home')history.replaceState(null,'','/')</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101012;overscroll-behavior:none}
+body{-webkit-tap-highlight-color:transparent}
+.bg{position:fixed;inset:0;background:linear-gradient(90deg,#EFEBE2 var(--x,50%),#101012 var(--x,50%))}
+.ink{position:fixed;inset:0;mix-blend-mode:difference;color:#fff;pointer-events:none;z-index:1}
+.k{position:absolute;top:max(26px,env(safe-area-inset-top));left:28px;font:500 12px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase}
+h1{position:absolute;left:24px;right:24px;bottom:max(18px,env(safe-area-inset-bottom));margin:0;font:italic 400 clamp(54px,11vw,170px)/.9 'Instrument Serif',serif;letter-spacing:-.02em}
+h1 a{color:inherit;text-decoration:none;pointer-events:auto}
+h1 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+.lg{position:absolute;left:50%;top:45%;width:min(70vmin,600px);transform:translate(calc(-50% + var(--jx,0px)),calc(-50% + var(--jy,0px)));overflow:visible;pointer-events:auto;cursor:pointer}
+.half{transform-origin:320px 350px}
+.jolt h1,.jolt .k{translate:var(--jx,0) 0;letter-spacing:.01em}
+.tear{position:fixed;left:0;right:0;z-index:2;pointer-events:none;-webkit-backdrop-filter:invert(1);backdrop-filter:invert(1);display:none}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (max-width:600px){.lg{top:44%;width:92vw}h1{left:18px}.k{left:20px}}
+</style></head><body>
+<div class="bg"></div>
+<div class="ink">
+<div class="k">Field guides to music</div>
+<svg class="lg" viewBox="40 100 560 470" role="link" tabindex="0" aria-label="Open the guides">
+<path d="M110 330a210 210 0 0 1 420 0" fill="none" stroke="#fff" stroke-width="35" stroke-linecap="round"/>
+<rect x="70" y="280" width="75" height="140" rx="37.5" fill="#fff"/><rect x="495" y="280" width="75" height="140" rx="37.5" fill="#fff"/>
+<circle cx="320" cy="350" r="170" fill="none" stroke="#fff" stroke-width="35"/><path class="half" d="M320 180a170 170 0 0 0 0 340z" fill="#fff"/></svg>
+<h1><a href="/menu/">Light or dark?</a></h1>
+</div>
+<div class="tear"></div><div class="tear"></div><div class="tear"></div>
+<div class="grain"></div>
+<script src="/concepts/sound.js"></script>
+<script>/* glitch: nobody touches anything. One clock (16ths at 128 bpm) decides when the page flips between light, dark and a split,
+   and the same clock cuts the music between a light band and a dark band at the exact same moment.
+   Safety: full-screen flips at least 3 sixteenths (352 ms) apart and never more than 3 in any second (≤ 1.5 flashes a second).
+   Reduced motion: no tears or jolts, a flip every few seconds, eased over 600 ms. */
+(()=>{const R=document.documentElement,B=document.body,S=document.querySelector('.lg'),HF=S.querySelector('.half'),T=[...document.querySelectorAll('.tear')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BPM=128,ST=60/BPM/4,GAP=still?24:3,MAXPS=still?1:3;
+let K=null,off=0,LG,DG,gate,crushW,cleanW,lf,dfl,dpad,lpad,arp=0;
+const now=()=>K?K.A.currentTime+off:performance.now()/1000;
+// --- music: both bands always run in time; the flips decide which one you hear
+const ROOT=[45,41,38,40],LI=[[0,4,7,11,14],[0,4,7,11,18],[0,4,7,11,14],[0,4,7,9,16]],DI=[[0,3,7,1],[0,4,7,10],[0,3,7,10],[0,4,7,10]];
+const music=(t,i,burst)=>{const b=Math.floor(i/16)%4,s=i%16,r=ROOT[b];
+ if(s===0){lpad.set(LI[b].map(n=>r+24+n),t,.05);dpad.set([r-12,r-5,r,r+DI[b][1]],t,.05)}
+ const ch=LI[b];K.tone(t,{f:K.mtof(r+24+ch[arp%ch.length]+(arp%8>3?12:0)),type:'square',dur:.12,gain:.03,dest:LG,cut:3500});arp++;
+ if(s%4===2)K.hiss(t,.06,LG);else if(s%2)K.hiss(t,.02,LG,{dec:.025});
+ if(s%4===0)K.kick(t,.7,DG,140,42,.42);if(s===4||s===12)K.snare(t,.25,DG,.22);
+ if(s%4!==0)K.tone(t,{f:K.mtof(r-12+(s===15?DI[b][3]:0)),type:'sawtooth',dur:ST*.9,gain:.12,dest:dfl,cut:1200});
+ // glitch texture: 32nd-note chops and a bitcrusher while a burst is on
+ crushW.gain.setTargetAtTime(burst?.55:0,t,.01);cleanW.gain.setTargetAtTime(burst?.6:1,t,.01);
+ if(burst&&Math.random()<.4){gate.gain.setValueAtTime(0,t+ST*.5);gate.gain.setValueAtTime(1,t+ST)}};
+const mix=(t,x,flip)=>{if(!K)return;const a=Math.max(K.A.currentTime,t-off);LG.gain.setTargetAtTime(Math.pow(x,.7),a,.004);DG.gain.setTargetAtTime(Math.pow(1-x,.7),a,.004);
+ lf.frequency.setTargetAtTime(800+x*7000,a,.004);
+ if(flip&&!still){K.tone(a,{f:x>.5?2600:70,type:'square',dur:.035,gain:.06,dest:K.out});K.hiss(a,.08,K.out,{type:'bandpass',f:x>.5?6000:900,dec:.03,q:2})}};
+const startMusic=()=>{const KK=LODSound.kit(),A=KK.A;K=KK;
+ gate=K.g(1);gate.connect(K.out);cleanW=K.g(1);crushW=K.g(0);cleanW.connect(gate);const cr=K.crush(6);crushW.connect(cr);cr.connect(gate);
+ const bus=K.g(1);bus.connect(cleanW);bus.connect(crushW);K.send(bus,.22);
+ LG=K.g(0);LG.connect(bus);DG=K.g(0);DG.connect(bus);
+ lf=K.filt('lowpass',4000);lf.connect(LG);lpad=K.pad([69,73,76,80,83],'sine',.02,lf,6);
+ const d=K.dist(28),dl=K.filt('lowpass',700,5);d.connect(dl);dl.connect(DG);dfl=d;
+ const dp=K.filt('lowpass',320);dp.connect(DG);dpad=K.pad([33,40,45,48],'sawtooth',.03,dp,14);
+ K=null;const go=()=>{if(K)return;off=performance.now()/1000-A.currentTime;K=KK;mix(now(),cur.x,false)};
+ if(A.state==='running')go();else A.addEventListener('statechange',()=>{if(A.state==='running')go()})};
+// --- the flicker plan
+const Q=[],flips=window.__flips=[];let cur={x:Math.random()<.5?1:0,a:0},mode='hold',left=8,since=99,i=0,next=performance.now()/1000+.3,shown={x:cur.x,a:0};
+const pick=()=>{const r=Math.random();return r<.42?{x:cur.x>.5?0:1,a:Math.random()*360}:r<.8?{x:cur.x>.5?0:1,a:cur.a}:{x:.22+Math.random()*.56,a:Math.random()*360}};
+const okToFlip=t=>since>=GAP&&flips.filter(f=>t-f<1).length<MAXPS;
+const step=(t)=>{since++;left--;let flip=false;
+ if(mode==='hold'&&left<=0){if(!still&&Math.random()<.55){mode='burst';left=8+Math.floor(Math.random()*20)}else{left=(still?32:8)+Math.floor(Math.random()*(still?48:28));flip=okToFlip(t)}}
+ else if(mode==='burst'){if(left<=0){mode='hold';left=8+Math.floor(Math.random()*24)}if(Math.random()<.7)flip=okToFlip(t)}
+ if(flip){cur=pick();since=0;flips.push(t);if(flips.length>40)flips.shift()}
+ if(K)music(Math.max(K.A.currentTime,t-off),i,mode==='burst');Q.push({t,x:cur.x,a:cur.a,flip,burst:mode==='burst'});if(flip)mix(t,cur.x,true);i++};
+setInterval(()=>{const n=now();if(next<n-.5)next=n+.02;while(next<n+.12){step(next);next+=ST}},25);
+// --- drawing: apply each planned frame when its moment arrives
+let tw=null,log=window.__shown=[];
+const tears=on=>T.forEach((el,k)=>{if(!on||still||Math.random()<.4){el.style.display='none';return}
+ el.style.display='block';el.style.top=(Math.random()*92).toFixed(1)+'%';el.style.height=(.6+Math.random()*3.6).toFixed(1)+'vh';el.style.transform=`translateX(${(Math.random()*30-15).toFixed(0)}px)`});
+const MINMS=still?2000:340,LIM=still?1:3,safe=pn=>(!log.length||pn-log[log.length-1]>=MINMS)&&log.filter(v=>pn-v<1000).length<LIM;
+const draw=n=>{const pn=performance.now();while(Q.length&&Q[0].t<=now()){if(Q[0].flip&&!safe(pn))break;const e=Q.shift();
+  if(e.flip){log.push(pn);if(log.length>40)log.shift();
+   if(still)tw={from:shown.x,to:e.x,t0:pn};else{shown.x=e.x;R.style.setProperty('--x',(e.x*100).toFixed(1)+'%')}
+   shown.a=e.a;HF.style.transform=`rotate(${e.a.toFixed(0)}deg)`;
+   if(!still&&e.burst){B.classList.add('jolt');R.style.setProperty('--jx',(Math.random()*16-8).toFixed(0)+'px');R.style.setProperty('--jy',(Math.random()*8-4).toFixed(0)+'px')}}
+  else if(!still&&B.classList.contains('jolt')&&Math.random()<.5){B.classList.remove('jolt');R.style.setProperty('--jx','0px');R.style.setProperty('--jy','0px')}
+  tears(e.burst&&(e.flip||Math.random()<.25))}
+ if(tw){const k=Math.min(1,(pn-tw.t0)/600),e=k*k*(3-2*k);shown.x=tw.from+(tw.to-tw.from)*e;R.style.setProperty('--x',(shown.x*100).toFixed(1)+'%');if(k>=1)tw=null}
+ requestAnimationFrame(draw)};
+R.style.setProperty('--x',(cur.x*100)+'%');requestAnimationFrame(draw);
+S.addEventListener('click',()=>location.href='/menu/');S.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='/menu/'});
+LODSound.button({start:startMusic});
+window.GLITCH={state:()=>({x:shown.x,mode,still,light:LG?+LG.gain.value.toFixed(2):null,dark:DG?+DG.gain.value.toFixed(2):null})}})()</script>
+</body></html>
