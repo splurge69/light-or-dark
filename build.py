@@ -28,6 +28,7 @@ PAGES = [
     ('indie', 'Indie and alternative', 'Indie and alternative: garage rock, the Velvet Underground, krautrock and Big Star, post-punk, goth, R.E.M. and the Smiths, Sonic Youth, the Pixies, C86, shoegaze, grunge, riot grrrl, slowcore, Pavement, post-rock, Britpop, midwest emo, the Strokes, LCD Soundsystem, Arctic Monkeys, MGMT, Phoebe Bridgers, Clairo and black midi, plotted by tempo and light or dark.'),
     ('pacific', 'Pacific and Oceania', 'Music from the Pacific and Oceania: Yolŋu song cycles, hula and kapa haka, Solomon panpipes and PNG string bands, slack key, the steel guitar and exotica, Iz and Jawaiian, Slim Dusty, AC/DC and the Saints, Nick Cave, Yothu Yindi, Kylie, Split Enz, the Dunedin sound, Herbs, Fat Freddy’s Drop, Tame Impala, OneFour and Lorde, plotted by tempo and light or dark.'),
     ('balkans', 'Balkans and Eastern Europe', 'Music from the Balkans and Eastern Europe: Byzantine chant, Bulgarian voices, rebetiko and laïko, sevdalinka, doina, klezmer, Roma lăutari, čoček and Balkan brass, turbo-folk, chalga, manele and disco polo, Soviet estrada, bard songs, Kino and Siberian punk, Yugoslav rock and novi val, and doomer post-punk, plotted by tempo and light or dark, with real records from Deezer.'),
+    ('film', 'Film and TV scores', 'Film and TV scores: silent film accompaniment, golden-age Hollywood, movie musicals and Disney, film noir, Bernard Herrmann, jazz scores, Bond and spy films, Morricone and spaghetti westerns, giallo, library music, John Williams, synth scores and John Carpenter, Hans Zimmer and trailer music, anime, Korean thrillers, prestige TV and ambient dread, plotted by tempo and light or dark, with real records from Deezer.'),
     ('ambient', 'Ambient and experimental', 'Ambient and experimental music: Satie and Futurist noise, musique concrète, drone and minimalism, Eno, industrial, Japanoise, chill-out, IDM, glitch, hauntology and lo-fi beats. Real records only.'),
     ('videogame', 'Video game music', 'Video game music: arcade bleeps, NES chiptune, the C64 SID and Mega Drive FM, JRPG orchestras, Out Run, Streets of Rage, WipEout, Silent Hill, Halo, Persona, Minecraft and Undertale. Real records only.'),
     ('christmas', 'Christmas music', 'Christmas music: plainchant and medieval carols, Bach and Silent Night, King’s College, Bing Crosby, the Wall of Sound, Slade, the Pogues, Wham! and Mariah Carey. Real records only.'),
@@ -83,7 +84,7 @@ GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'ambient']),
           ('Rock and roots', 'Roots', ['rock', 'indie', 'metal', 'country', 'celtic', 'blues']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil', 'pacific', 'balkans']),
-          ('Concert hall', 'Concert', ['jazz', 'classical']),
+          ('Concert hall', 'Concert', ['jazz', 'classical', 'film']),
           ('Pop, games and Christmas', 'Pop', ['pop', 'videogame', 'christmas'])]
 NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
 const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
@@ -718,6 +719,7 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
        'celtic': 'Sean-nós and pibroch to Riverdance and Lankum',
        'pacific': 'Hula and slack key to AC/DC and Lorde',
        'balkans': 'Byzantine chant and klezmer to turbo-folk and Molchat Doma',
+       'film': 'Silent film and Max Steiner to Hans Zimmer and Hildur Guðnadóttir',
        'indie': 'The Velvet Underground to black midi'}
 
 
@@ -725,7 +727,7 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
 GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8'}
 MAPLAB = {'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
           'indian': 'Indian', 'seasia': 'SE Asia', 'mideast': 'Mid East', 'ambient': 'Ambient', 'videogame': 'Games', 'christmas': 'Christmas',
-          'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'pacific': 'Pacific', 'balkans': 'Balkans', 'indie': 'Indie', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
+          'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'pacific': 'Pacific', 'balkans': 'Balkans', 'film': 'Film', 'indie': 'Indie', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
 
 
 def logo_map(info, group_of, up='../'):

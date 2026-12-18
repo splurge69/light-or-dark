@@ -45445,5 +45445,1682 @@
     "y": 2020
    }
   ]
+ },
+ "film": {
+  "Silent film accompaniment": [
+   {
+    "dz": 63750671,
+    "a": "Gaylord Carter",
+    "t": "The Phantom of the Opera",
+    "y": 1970
+   },
+   {
+    "dz": 1192791662,
+    "a": "Gottfried Huppertz",
+    "t": "Metropolis: Prélude",
+    "y": 1927
+   },
+   {
+    "dz": 3040325511,
+    "a": "Gaylord Carter",
+    "t": "Otherworldly Concerto",
+    "y": 1930,
+    "_al": "Disney Halloween"
+   },
+   {
+    "dz": 2788752472,
+    "a": "Carl Davis",
+    "t": "Napoléon: Overture",
+    "y": 1980
+   },
+   {
+    "dz": 1175999862,
+    "a": "Neil Brand",
+    "t": "Edwardian",
+    "y": 2020,
+    "_al": "Edwardian"
+   }
+  ],
+  "Movie musical": [
+   {
+    "dz": 3991703,
+    "a": "Gene Kelly",
+    "t": "Singin' in the Rain",
+    "y": 1952
+   },
+   {
+    "dz": 523060,
+    "a": "Judy Garland",
+    "t": "Over the Rainbow",
+    "y": 1939
+   },
+   {
+    "dz": 72300704,
+    "a": "Fred Astaire",
+    "t": "Cheek to Cheek",
+    "y": 1935
+   },
+   {
+    "dz": 1217345822,
+    "a": "Julie Andrews",
+    "t": "My Favorite Things",
+    "y": 1965
+   },
+   {
+    "dz": 130851126,
+    "a": "Doris Day",
+    "t": "Secret Love",
+    "y": 1953
+   },
+   {
+    "dz": 16234543,
+    "a": "Judy Garland",
+    "t": "The Trolley Song",
+    "y": 1944
+   },
+   {
+    "dz": 506650332,
+    "a": "Howard Keel",
+    "t": "Bless Your Beautiful Hide",
+    "y": 1954
+   }
+  ],
+  "Golden age Hollywood": [
+   {
+    "dz": 4380614,
+    "a": "Max Steiner",
+    "t": "Tara's Theme",
+    "y": 1939
+   },
+   {
+    "dz": 584306602,
+    "a": "Erich Wolfgang Korngold",
+    "t": "The Adventures of Robin Hood",
+    "y": 1938
+   },
+   {
+    "dz": 36608191,
+    "a": "Max Steiner",
+    "t": "King Kong",
+    "y": 1933
+   },
+   {
+    "dz": 62675417,
+    "a": "Alfred Newman",
+    "t": "Street Scene",
+    "y": 1931
+   },
+   {
+    "dz": 539031172,
+    "a": "Dimitri Tiomkin",
+    "t": "Do Not Forsake Me",
+    "y": 1952
+   },
+   {
+    "dz": 4380624,
+    "a": "Victor Young",
+    "t": "Around the World",
+    "y": 1956
+   }
+  ],
+  "Cartoon scoring": [
+   {
+    "dz": 856422,
+    "a": "Raymond Scott",
+    "t": "Powerhouse",
+    "y": 1937
+   },
+   {
+    "dz": 853964,
+    "a": "Raymond Scott",
+    "t": "The Toy Trumpet",
+    "y": 1937
+   },
+   {
+    "dz": 102783300,
+    "a": "Hoyt Curtin",
+    "t": "The Flintstones",
+    "y": 1960
+   },
+   {
+    "dz": 853962,
+    "a": "Raymond Scott",
+    "t": "Dinner Music for a Pack of Hungry Cannibals",
+    "y": 1937
+   },
+   {
+    "dz": 3660119,
+    "a": "Carl Stalling",
+    "t": "Porky in Wackyland",
+    "y": 1938
+   },
+   {
+    "dz": 10286452,
+    "a": "Scott Bradley",
+    "t": "Touche', Pussy Cat! (1954",
+    "y": 1954,
+    "_al": "Tom & Jerry Cartoon Classics"
+   },
+   {
+    "dz": 10286466,
+    "a": "Scott Bradley",
+    "t": "Tot Watchers",
+    "y": 1958,
+    "_al": "Tom & Jerry Cartoon Classics"
+   }
+  ],
+  "Disney animation": [
+   {
+    "dz": 833154462,
+    "a": "Adriana Caselotti",
+    "t": "Someday My Prince Will Come",
+    "y": 1937
+   },
+   {
+    "dz": 677778432,
+    "a": "Cliff Edwards",
+    "t": "When You Wish Upon a Star",
+    "y": 1940
+   },
+   {
+    "dz": 145187392,
+    "a": "Samuel E. Wright",
+    "t": "Under the Sea",
+    "y": 1989
+   },
+   {
+    "dz": 130320338,
+    "a": "Phil Harris",
+    "t": "The Bare Necessities",
+    "y": 1967
+   },
+   {
+    "dz": 72371930,
+    "a": "Idina Menzel",
+    "t": "Let It Go",
+    "y": 2013
+   },
+   {
+    "dz": 81105456,
+    "a": "Elton John",
+    "t": "Circle of Life",
+    "y": 1994
+   },
+   {
+    "dz": 122831946,
+    "a": "Frank Churchill",
+    "t": "Never Smile at a Crocodile",
+    "y": 1953,
+    "_al": "Peter Pan (Original Motion Picture Soundtrack)"
+   }
+  ],
+  "Soviet cinema": [
+   {
+    "dz": 2316955045,
+    "a": "Sergei Prokofiev",
+    "t": "The Battle on the Ice",
+    "y": 1938
+   },
+   {
+    "dz": 4169593632,
+    "a": "Eduard Artemyev",
+    "t": "Solaris",
+    "y": 1972
+   },
+   {
+    "dz": 71763695,
+    "a": "Isaak Dunayevsky",
+    "t": "Circus",
+    "y": 1936
+   },
+   {
+    "dz": 4169593872,
+    "a": "Eduard Artemyev",
+    "t": "Stalker",
+    "y": 1979
+   },
+   {
+    "dz": 2126208617,
+    "a": "Mikael Tariverdiev",
+    "t": "What Is Happening to Me",
+    "y": 1975,
+    "_al": "The Irony of Fate (Original Motion Picture Soundtrack)"
+   }
+  ],
+  "Film noir": [
+   {
+    "dz": 3515005911,
+    "a": "Miklós Rózsa",
+    "t": "Double Indemnity",
+    "y": 1944
+   },
+   {
+    "dz": 10023340,
+    "a": "David Raksin",
+    "t": "Laura",
+    "y": 1944
+   },
+   {
+    "dz": 123815506,
+    "a": "Bernard Herrmann",
+    "t": "Taxi Driver",
+    "y": 1976
+   },
+   {
+    "dz": 3515005981,
+    "a": "Miklós Rózsa",
+    "t": "The Killers",
+    "y": 1946
+   },
+   {
+    "dz": 1747762407,
+    "a": "Adolph Deutsch",
+    "t": "The Maltese Falcon",
+    "y": 1941
+   },
+   {
+    "dz": 17065872,
+    "a": "Miklós Rózsa",
+    "t": "Spellbound",
+    "y": 1945
+   },
+   {
+    "dz": 121595316,
+    "a": "Roy Webb",
+    "t": "Notorious: Main Title / Unica / Troubled Mind / Alicia Collapses / Finale And End Cast",
+    "y": 1946,
+    "_al": "Music From The Films Of Alfred Hitchcock: Family Plot, Strangers On A Train, Suspicion & Notorious (Original Motion Picture Scores)"
+   }
+  ],
+  "Historical epic": [
+   {
+    "dz": 63691207,
+    "a": "Miklós Rózsa",
+    "t": "Ben-Hur",
+    "y": 1959
+   },
+   {
+    "dz": 100061970,
+    "a": "Maurice Jarre",
+    "t": "Lawrence of Arabia",
+    "y": 1962
+   },
+   {
+    "dz": 3699156902,
+    "a": "Alex North",
+    "t": "Spartacus",
+    "y": 1960
+   },
+   {
+    "dz": 16229996,
+    "a": "Elmer Bernstein",
+    "t": "The Ten Commandments",
+    "y": 1956
+   },
+   {
+    "dz": 76329576,
+    "a": "Ernest Gold",
+    "t": "Exodus",
+    "y": 1960
+   },
+   {
+    "dz": 2896913381,
+    "a": "Miklós Rózsa",
+    "t": "El Cid",
+    "y": 1961
+   },
+   {
+    "dz": 365070811,
+    "a": "Dimitri Tiomkin",
+    "t": "The Fall of the Roman Empire",
+    "y": 1964
+   }
+  ],
+  "Japanese film score": [
+   {
+    "dz": 554045422,
+    "a": "Akira Ifukube",
+    "t": "Godzilla",
+    "y": 1954
+   },
+   {
+    "dz": 353608651,
+    "a": "Fumio Hayasaka",
+    "t": "Seven Samurai",
+    "y": 1954
+   },
+   {
+    "dz": 1171041072,
+    "a": "Masaru Sato",
+    "t": "Yojimbo",
+    "y": 1961
+   },
+   {
+    "dz": 1463712272,
+    "a": "Ryuichi Sakamoto",
+    "t": "Merry Christmas Mr. Lawrence",
+    "y": 1983
+   },
+   {
+    "dz": 1028120532,
+    "a": "Akira Ifukube",
+    "t": "Main Title / [Invasion Of Astro Monster] - Version 2",
+    "y": 1965,
+    "_al": "Shin Godzilla (Original Motion Picture Soundtrack)"
+   }
+  ],
+  "Italian art film": [
+   {
+    "dz": 114694862,
+    "a": "Nino Rota",
+    "t": "La Strada",
+    "y": 1954
+   },
+   {
+    "dz": 4204626992,
+    "a": "Nino Rota",
+    "t": "La Dolce Vita",
+    "y": 1960
+   },
+   {
+    "dz": 4204589612,
+    "a": "Nino Rota",
+    "t": "Amarcord",
+    "y": 1973
+   },
+   {
+    "dz": 124386708,
+    "a": "Piero Piccioni",
+    "t": "Il Disprezzo",
+    "y": 1963
+   },
+   {
+    "dz": 11554108,
+    "a": "Nicola Piovani",
+    "t": "La Vita È Bella",
+    "y": 1997
+   },
+   {
+    "dz": 78821485,
+    "a": "Armando Trovajoli",
+    "t": "L'amore dice Ciao (Main Titles)",
+    "y": 1968,
+    "_al": "The Libertine (Original Motion Picture Soundtrack)"
+   }
+  ],
+  "Jazz scores": [
+   {
+    "dz": 508354682,
+    "a": "Miles Davis",
+    "t": "Générique",
+    "y": 1958
+   },
+   {
+    "dz": 3812764722,
+    "a": "Henry Mancini",
+    "t": "Peter Gunn",
+    "y": 1958
+   },
+   {
+    "dz": 4008985,
+    "a": "Elmer Bernstein",
+    "t": "The Man with the Golden Arm",
+    "y": 1955
+   },
+   {
+    "dz": 13163276,
+    "a": "Henry Mancini",
+    "t": "The Pink Panther Theme",
+    "y": 1963
+   },
+   {
+    "dz": 101312670,
+    "a": "Duke Ellington",
+    "t": "Anatomy of a Murder",
+    "y": 1959
+   },
+   {
+    "dz": 72268688,
+    "a": "Krzysztof Komeda",
+    "t": "Rosemary's Baby",
+    "y": 1968
+   },
+   {
+    "dz": 2507005,
+    "a": "Quincy Jones",
+    "t": "Soul Bossa Nova",
+    "y": 1962
+   }
+  ],
+  "Early electronic scores": [
+   {
+    "dz": 3508495781,
+    "a": "Delia Derbyshire",
+    "t": "Doctor Who",
+    "y": 1963
+   },
+   {
+    "dz": 281969,
+    "a": "Daphne Oram",
+    "t": "Four Aspects",
+    "y": 1960
+   },
+   {
+    "dz": 2362595815,
+    "a": "Daphne Oram",
+    "t": "Rotolock",
+    "y": 1962,
+    "_al": "Endless Waves"
+   },
+   {
+    "dz": 1105410342,
+    "a": "Wendy Carlos",
+    "t": "Main Title (The Shining)",
+    "y": 1980,
+    "_al": "The Shining (Selections from the Original Motion Picture Soundtrack)"
+   }
+  ],
+  "Classic TV themes": [
+   {
+    "dz": 129308090,
+    "a": "Lalo Schifrin",
+    "t": "Mission: Impossible",
+    "y": 1967
+   },
+   {
+    "dz": 3508607621,
+    "a": "Barry Gray",
+    "t": "Thunderbirds",
+    "y": 1965
+   },
+   {
+    "dz": 756636,
+    "a": "Mike Post",
+    "t": "Hill Street Blues",
+    "y": 1981
+   },
+   {
+    "dz": 1082671962,
+    "a": "Earle Hagen",
+    "t": "The Andy Griffith Show",
+    "y": 1960
+   },
+   {
+    "dz": 5625263,
+    "a": "Laurie Johnson",
+    "t": "The Avengers",
+    "y": 1965
+   },
+   {
+    "dz": 115556752,
+    "a": "Ron Grainer",
+    "t": "The Maigret Theme",
+    "y": 1960,
+    "_al": "The Inspector Maigret Themes"
+   }
+  ],
+  "Suspense thriller": [
+   {
+    "dz": 2163880167,
+    "a": "Bernard Herrmann",
+    "t": "Psycho",
+    "y": 1960
+   },
+   {
+    "dz": 2163880177,
+    "a": "Bernard Herrmann",
+    "t": "Vertigo",
+    "y": 1958
+   },
+   {
+    "dz": 2163880017,
+    "a": "Bernard Herrmann",
+    "t": "North by Northwest",
+    "y": 1959
+   },
+   {
+    "dz": 3434648151,
+    "a": "Lalo Schifrin",
+    "t": "Dirty Harry",
+    "y": 1971
+   }
+  ],
+  "Nouvelle vague": [
+   {
+    "dz": 3408009531,
+    "a": "Georges Delerue",
+    "t": "Thème de Camille",
+    "y": 1963
+   },
+   {
+    "dz": 3507481121,
+    "a": "Michel Legrand",
+    "t": "Les Parapluies de Cherbourg",
+    "y": 1964
+   },
+   {
+    "dz": 16898414,
+    "a": "Michel Legrand",
+    "t": "The Windmills of Your Mind",
+    "y": 1968
+   },
+   {
+    "dz": 2665700,
+    "a": "Francis Lai",
+    "t": "Un Homme et une Femme",
+    "y": 1966
+   },
+   {
+    "dz": 69097234,
+    "a": "Georges Delerue",
+    "t": "Jules et Jim",
+    "y": 1962
+   },
+   {
+    "dz": 1200402942,
+    "a": "Antoine Duhamel",
+    "t": "Pierrot le Fou",
+    "y": 1965
+   },
+   {
+    "dz": 108916164,
+    "a": "Martial Solal",
+    "t": "New York Herald Tribune",
+    "y": 1960,
+    "_al": "A Bout De Souffle OST"
+   }
+  ],
+  "Spy film": [
+   {
+    "dz": 75672738,
+    "a": "Monty Norman",
+    "t": "James Bond Theme",
+    "y": 1962
+   },
+   {
+    "dz": 1037311,
+    "a": "John Barry",
+    "t": "Goldfinger",
+    "y": 1964
+   },
+   {
+    "dz": 3093484,
+    "a": "Shirley Bassey",
+    "t": "Goldfinger",
+    "y": 1964
+   },
+   {
+    "dz": 3169682,
+    "a": "John Barry",
+    "t": "On Her Majesty's Secret Service",
+    "y": 1969
+   },
+   {
+    "dz": 1037339,
+    "a": "John Barry",
+    "t": "The Ipcress File",
+    "y": 1965
+   },
+   {
+    "dz": 779186182,
+    "a": "Roy Budd",
+    "t": "Get Carter",
+    "y": 1971
+   },
+   {
+    "dz": 3434648271,
+    "a": "Lalo Schifrin",
+    "t": "The Man from U.N.C.L.E.",
+    "y": 1964
+   }
+  ],
+  "Spaghetti western": [
+   {
+    "dz": 3089012,
+    "a": "Ennio Morricone",
+    "t": "The Good, the Bad and the Ugly",
+    "y": 1966
+   },
+   {
+    "dz": 3089031,
+    "a": "Ennio Morricone",
+    "t": "The Ecstasy of Gold",
+    "y": 1966
+   },
+   {
+    "dz": 64643538,
+    "a": "Ennio Morricone",
+    "t": "A Fistful of Dollars",
+    "y": 1964
+   },
+   {
+    "dz": 62953943,
+    "a": "Luis Bacalov",
+    "t": "Django",
+    "y": 1966
+   },
+   {
+    "dz": 55131501,
+    "a": "Ennio Morricone",
+    "t": "For a Few Dollars More",
+    "y": 1965
+   },
+   {
+    "dz": 10015271,
+    "a": "Riz Ortolani",
+    "t": "Day of Anger",
+    "y": 1967
+   }
+  ],
+  "Library music": [
+   {
+    "dz": 661316102,
+    "a": "Alan Hawkshaw",
+    "t": "The Champ",
+    "y": 1968
+   },
+   {
+    "dz": 132035380,
+    "a": "Keith Mansfield",
+    "t": "Funky Fanfare",
+    "y": 1969
+   },
+   {
+    "dz": 3930400,
+    "a": "Piero Umiliani",
+    "t": "Mah Nà Mah Nà",
+    "y": 1968
+   },
+   {
+    "dz": 4136197331,
+    "a": "Alan Hawkshaw",
+    "t": "Chicken Man",
+    "y": 1972
+   },
+   {
+    "dz": 141697651,
+    "a": "Johnny Pearson",
+    "t": "Heavy Action",
+    "y": 1975
+   },
+   {
+    "dz": 63519201,
+    "a": "Alessandro Alessandroni",
+    "t": "White Sands",
+    "y": 1972,
+    "_al": "Panoramic Feelings (Mellow Carefree Lounge Music)"
+   }
+  ],
+  "Needle-drop soundtrack": [
+   {
+    "dz": 16148946,
+    "a": "Simon & Garfunkel",
+    "t": "Mrs. Robinson",
+    "y": 1968
+   },
+   {
+    "dz": 540202122,
+    "a": "Steppenwolf",
+    "t": "Born to Be Wild",
+    "y": 1968
+   },
+   {
+    "dz": 2915013771,
+    "a": "Dick Dale",
+    "t": "Misirlou",
+    "y": 1962
+   },
+   {
+    "dz": 1110233612,
+    "a": "Nancy Sinatra",
+    "t": "Bang Bang",
+    "y": 1966
+   },
+   {
+    "dz": 1104538,
+    "a": "Dusty Springfield",
+    "t": "Son of a Preacher Man",
+    "y": 1968
+   },
+   {
+    "dz": 95988012,
+    "a": "The Delfonics",
+    "t": "Didn't I (Blow Your Mind This Time)",
+    "y": 1970
+   },
+   {
+    "dz": 1577612,
+    "a": "Stealers Wheel",
+    "t": "Stuck in the Middle with You",
+    "y": 1972
+   }
+  ],
+  "Giallo and Euro horror": [
+   {
+    "dz": 6827850,
+    "a": "Goblin",
+    "t": "Suspiria",
+    "y": 1977
+   },
+   {
+    "dz": 3972068111,
+    "a": "Goblin",
+    "t": "Profondo Rosso",
+    "y": 1975
+   },
+   {
+    "dz": 70395224,
+    "a": "Goblin",
+    "t": "Tenebre",
+    "y": 1982
+   },
+   {
+    "dz": 3401112331,
+    "a": "Fabio Frizzi",
+    "t": "Zombi 2",
+    "y": 1979
+   },
+   {
+    "dz": 4296088112,
+    "a": "Stelvio Cipriani",
+    "t": "Tentacles",
+    "y": 1977
+   },
+   {
+    "dz": 6829546,
+    "a": "Claudio Simonetti",
+    "t": "Phenomena",
+    "y": 1985
+   }
+  ],
+  "Romantic weepie": [
+   {
+    "dz": 3507449481,
+    "a": "Francis Lai",
+    "t": "Love Story",
+    "y": 1970
+   },
+   {
+    "dz": 13143672,
+    "a": "James Horner",
+    "t": "My Heart Will Go On",
+    "y": 1997
+   },
+   {
+    "dz": 119876658,
+    "a": "John Barry",
+    "t": "Out of Africa",
+    "y": 1985
+   },
+   {
+    "dz": 123809324,
+    "a": "Gabriel Yared",
+    "t": "The English Patient",
+    "y": 1996
+   },
+   {
+    "dz": 561867102,
+    "a": "Thomas Newman",
+    "t": "Any Other Name",
+    "y": 1999
+   },
+   {
+    "dz": 427235572,
+    "a": "Dario Marianelli",
+    "t": "Dawn",
+    "y": 2005
+   },
+   {
+    "dz": 118994892,
+    "a": "John Barry",
+    "t": "Somewhere in Time",
+    "y": 1980
+   }
+  ],
+  "Blaxploitation": [
+   {
+    "dz": 4639913,
+    "a": "Isaac Hayes",
+    "t": "Theme from Shaft",
+    "y": 1971
+   },
+   {
+    "dz": 74658385,
+    "a": "Curtis Mayfield",
+    "t": "Superfly",
+    "y": 1972
+   },
+   {
+    "dz": 741548,
+    "a": "Curtis Mayfield",
+    "t": "Pusherman",
+    "y": 1972
+   },
+   {
+    "dz": 919955,
+    "a": "Roy Ayers",
+    "t": "Coffy Is the Color",
+    "y": 1973
+   },
+   {
+    "dz": 465417242,
+    "a": "Willie Hutch",
+    "t": "Brothers Gonna Work It Out",
+    "y": 1973
+   },
+   {
+    "dz": 2531220,
+    "a": "Marvin Gaye",
+    "t": "Trouble Man",
+    "y": 1972
+   },
+   {
+    "dz": 3403454,
+    "a": "Bobby Womack",
+    "t": "Across 110th Street",
+    "y": 1972
+   }
+  ],
+  "Hong Kong cinema": [
+   {
+    "dz": 66906841,
+    "a": "Shigeru Umebayashi",
+    "t": "Yumeji's Theme",
+    "y": 2000
+   },
+   {
+    "dz": 1384165,
+    "a": "Peter Kam",
+    "t": "Isabella",
+    "y": 2006
+   },
+   {
+    "dz": 6342958,
+    "a": "Lalo Schifrin",
+    "t": "Enter the Dragon",
+    "y": 1973
+   },
+   {
+    "dz": 131764204,
+    "a": "Leslie Cheung",
+    "t": "Love of the Past",
+    "y": 1986
+   },
+   {
+    "dz": 2314801,
+    "a": "Faye Wong",
+    "t": "Dreams",
+    "y": 1994
+   }
+  ],
+  "Sitcom themes": [
+   {
+    "dz": 769477,
+    "a": "The Rembrandts",
+    "t": "I'll Be There for You",
+    "y": 1995
+   },
+   {
+    "dz": 3350206711,
+    "a": "Mike Post",
+    "t": "The Rockford Files",
+    "y": 1974
+   },
+   {
+    "dz": 2083623,
+    "a": "Gary Portnoy",
+    "t": "Where Everybody Knows Your Name",
+    "y": 1982
+   },
+   {
+    "dz": 2766878181,
+    "a": "Johnny Mandel",
+    "t": "Suicide Is Painless",
+    "y": 1970
+   },
+   {
+    "dz": 531413901,
+    "a": "Bob James",
+    "t": "Angela",
+    "y": 1978
+   },
+   {
+    "dz": 1405392672,
+    "a": "Jonathan Wolff",
+    "t": "Seinfeld Theme",
+    "y": 1989
+   }
+  ],
+  "Blockbuster symphonic": [
+   {
+    "dz": 493885742,
+    "a": "John Williams",
+    "t": "Star Wars Main Title",
+    "y": 1977
+   },
+   {
+    "dz": 518473892,
+    "a": "John Williams",
+    "t": "Raiders March",
+    "y": 1981
+   },
+   {
+    "dz": 3393078661,
+    "a": "John Williams",
+    "t": "Jaws",
+    "y": 1975
+   },
+   {
+    "dz": 93631702,
+    "a": "John Williams",
+    "t": "Flying",
+    "y": 1982
+   },
+   {
+    "dz": 119871328,
+    "a": "Alan Silvestri",
+    "t": "Back to the Future",
+    "y": 1985
+   },
+   {
+    "dz": 7695319,
+    "a": "Jerry Goldsmith",
+    "t": "Star Trek",
+    "y": 1987
+   },
+   {
+    "dz": 17000044,
+    "a": "James Horner",
+    "t": "Southampton",
+    "y": 1997
+   }
+  ],
+  "Synth scores": [
+   {
+    "dz": 41319291,
+    "a": "Vangelis",
+    "t": "Chariots of Fire",
+    "y": 1981
+   },
+   {
+    "dz": 691099,
+    "a": "Vangelis",
+    "t": "Blade Runner Blues",
+    "y": 1982
+   },
+   {
+    "dz": 691120,
+    "a": "Vangelis",
+    "t": "Tears in Rain",
+    "y": 1982
+   },
+   {
+    "dz": 3125540,
+    "a": "Tangerine Dream",
+    "t": "Love on a Real Train",
+    "y": 1983
+   },
+   {
+    "dz": 2446608,
+    "a": "Giorgio Moroder",
+    "t": "Chase",
+    "y": 1978
+   },
+   {
+    "dz": 906590,
+    "a": "Jan Hammer",
+    "t": "Miami Vice Theme",
+    "y": 1985
+   },
+   {
+    "dz": 906594,
+    "a": "Harold Faltermeyer",
+    "t": "Axel F",
+    "y": 1984
+   }
+  ],
+  "Synth horror": [
+   {
+    "dz": 555263792,
+    "a": "John Carpenter",
+    "t": "Halloween Theme",
+    "y": 1978
+   },
+   {
+    "dz": 409233202,
+    "a": "John Carpenter",
+    "t": "Assault on Precinct 13",
+    "y": 1976
+   },
+   {
+    "dz": 409233242,
+    "a": "John Carpenter",
+    "t": "Escape from New York",
+    "y": 1981
+   },
+   {
+    "dz": 409233212,
+    "a": "John Carpenter",
+    "t": "The Fog",
+    "y": 1980
+   },
+   {
+    "dz": 647289582,
+    "a": "Charles Bernstein",
+    "t": "A Nightmare on Elm Street",
+    "y": 1984
+   },
+   {
+    "dz": 2739949301,
+    "a": "John Carpenter",
+    "t": "Christine",
+    "y": 1983
+   },
+   {
+    "dz": 4424721081,
+    "a": "Harry Manfredini",
+    "t": "Oops! There Goes the Neighborhood! / Here We Go Again (Opening Titles)",
+    "y": 1980,
+    "_al": "Friday the 13th Part VI - Jason Lives: The Ultimate Cut (Music from the Motion Picture)"
+   }
+  ],
+  "Minimalist scores": [
+   {
+    "dz": 2329149,
+    "a": "Philip Glass",
+    "t": "Koyaanisqatsi",
+    "y": 1982
+   },
+   {
+    "dz": 3358366,
+    "a": "Michael Nyman",
+    "t": "The Heart Asks Pleasure First",
+    "y": 1993
+   },
+   {
+    "dz": 3089104,
+    "a": "Michael Nyman",
+    "t": "Chasing Sheep Is Best Left to Shepherds",
+    "y": 1982
+   },
+   {
+    "dz": 3599137,
+    "a": "Clint Mansell",
+    "t": "Lux Aeterna",
+    "y": 2000
+   },
+   {
+    "dz": 497150662,
+    "a": "Max Richter",
+    "t": "On the Nature of Daylight",
+    "y": 2004
+   },
+   {
+    "dz": 742481,
+    "a": "Philip Glass",
+    "t": "The Hours",
+    "y": 2002
+   },
+   {
+    "dz": 65434593,
+    "a": "Wim Mertens",
+    "t": "Struggle for Pleasure",
+    "y": 1983
+   }
+  ],
+  "Eighties movie soundtrack": [
+   {
+    "dz": 906571,
+    "a": "Irene Cara",
+    "t": "Flashdance... What a Feeling",
+    "y": 1983
+   },
+   {
+    "dz": 134012978,
+    "a": "Kenny Loggins",
+    "t": "Footloose",
+    "y": 1984
+   },
+   {
+    "dz": 7675051,
+    "a": "Kenny Loggins",
+    "t": "Danger Zone",
+    "y": 1986
+   },
+   {
+    "dz": 7675055,
+    "a": "Berlin",
+    "t": "Take My Breath Away",
+    "y": 1986
+   },
+   {
+    "dz": 576431,
+    "a": "Survivor",
+    "t": "Eye of the Tiger",
+    "y": 1982
+   },
+   {
+    "dz": 969252,
+    "a": "Ray Parker Jr.",
+    "t": "Ghostbusters",
+    "y": 1984
+   },
+   {
+    "dz": 3158150,
+    "a": "Simple Minds",
+    "t": "Don't You (Forget About Me)",
+    "y": 1985
+   }
+  ],
+  "Anime film scores": [
+   {
+    "dz": 879780582,
+    "a": "Joe Hisaishi",
+    "t": "One Summer's Day",
+    "y": 2001
+   },
+   {
+    "dz": 872359722,
+    "a": "Joe Hisaishi",
+    "t": "Merry-Go-Round of Life",
+    "y": 2004
+   },
+   {
+    "dz": 2930613731,
+    "a": "Joe Hisaishi",
+    "t": "My Neighbor Totoro",
+    "y": 1988
+   },
+   {
+    "dz": 3893761641,
+    "a": "Yoko Kanno",
+    "t": "Tank!",
+    "y": 1998
+   },
+   {
+    "dz": 1120333772,
+    "a": "Joe Hisaishi",
+    "t": "Princess Mononoke",
+    "y": 1997
+   },
+   {
+    "dz": 889804012,
+    "a": "Shiro Sagisu",
+    "t": "Decisive Battle",
+    "y": 1995
+   },
+   {
+    "dz": 1899980287,
+    "a": "Kenji Kawai",
+    "t": "Utai IV: Reawakening",
+    "y": 2008,
+    "_al": "Ghost in the Shell (Music Inspired by the Motion Picture)"
+   }
+  ],
+  "Gothic whimsy": [
+   {
+    "dz": 2949875941,
+    "a": "Danny Elfman",
+    "t": "Beetlejuice",
+    "y": 2024
+   },
+   {
+    "dz": 722927,
+    "a": "Danny Elfman",
+    "t": "The Batman Theme",
+    "y": 1989
+   },
+   {
+    "dz": 1097358,
+    "a": "Danny Elfman",
+    "t": "Ice Dance",
+    "y": 1990
+   },
+   {
+    "dz": 1762460387,
+    "a": "Danny Elfman",
+    "t": "This Is Halloween",
+    "y": 1993
+   },
+   {
+    "dz": 2786250902,
+    "a": "Danny Elfman",
+    "t": "The Simpsons",
+    "y": 1990
+   },
+   {
+    "dz": 647380262,
+    "a": "Shirley Walker",
+    "t": "Batman: The Animated Series",
+    "y": 1992
+   }
+  ],
+  "Hybrid action": [
+   {
+    "dz": 3507921871,
+    "a": "Hans Zimmer",
+    "t": "Now We Are Free",
+    "y": 2000
+   },
+   {
+    "dz": 6524423,
+    "a": "Hans Zimmer",
+    "t": "Time",
+    "y": 2010
+   },
+   {
+    "dz": 904628,
+    "a": "Hans Zimmer",
+    "t": "Why So Serious?",
+    "y": 2008
+   },
+   {
+    "dz": 119871686,
+    "a": "John Powell",
+    "t": "Bourne Identity",
+    "y": 2002
+   },
+   {
+    "dz": 1137370842,
+    "a": "Hans Zimmer",
+    "t": "Cornfield Chase",
+    "y": 2014
+   },
+   {
+    "dz": 3117919,
+    "a": "Klaus Badelt",
+    "t": "The Black Pearl",
+    "y": 2003,
+    "_al": "Pirates Of The Caribbean Original Soundtrack"
+   }
+  ],
+  "Family animation": [
+   {
+    "dz": 696962792,
+    "a": "Randy Newman",
+    "t": "You've Got a Friend in Me",
+    "y": 1995
+   },
+   {
+    "dz": 4232526,
+    "a": "Michael Giacchino",
+    "t": "Married Life",
+    "y": 2009
+   },
+   {
+    "dz": 119437636,
+    "a": "John Powell",
+    "t": "Test Drive",
+    "y": 2010
+   },
+   {
+    "dz": 602439992,
+    "a": "Thomas Newman",
+    "t": "Define Dancing",
+    "y": 2008
+   },
+   {
+    "dz": 61289644,
+    "a": "Henry Jackman",
+    "t": "Wreck-It Ralph",
+    "y": 2012
+   },
+   {
+    "dz": 123791854,
+    "a": "Harry Gregson-Williams",
+    "t": "Shrek",
+    "y": 2001
+   }
+  ],
+  "Epic fantasy": [
+   {
+    "dz": 14628816,
+    "a": "Howard Shore",
+    "t": "Concerning Hobbits",
+    "y": 2001
+   },
+   {
+    "dz": 14628831,
+    "a": "Howard Shore",
+    "t": "The Breaking of the Fellowship",
+    "y": 2001
+   },
+   {
+    "dz": 661779,
+    "a": "John Williams",
+    "t": "Hedwig's Theme",
+    "y": 2001
+   },
+   {
+    "dz": 789587,
+    "a": "Patrick Doyle",
+    "t": "Harry in Winter",
+    "y": 2005
+   },
+   {
+    "dz": 647394572,
+    "a": "Alexandre Desplat",
+    "t": "Lily's Theme",
+    "y": 2010
+   },
+   {
+    "dz": 3588280,
+    "a": "Howard Shore",
+    "t": "Into the West",
+    "y": 2003
+   }
+  ],
+  "Modern movie musical": [
+   {
+    "dz": 137727927,
+    "a": "Ryan Gosling",
+    "t": "City of Stars",
+    "y": 2016
+   },
+   {
+    "dz": 435175452,
+    "a": "Hugh Jackman",
+    "t": "The Greatest Show",
+    "y": 2017
+   },
+   {
+    "dz": 435175512,
+    "a": "Keala Settle",
+    "t": "This Is Me",
+    "y": 2017
+   },
+   {
+    "dz": 2768464301,
+    "a": "Lin-Manuel Miranda",
+    "t": "We Don't Talk About Bruno",
+    "y": 2021
+   },
+   {
+    "dz": 137727915,
+    "a": "Justin Hurwitz",
+    "t": "Mia & Sebastian’s Theme",
+    "y": 2016,
+    "_al": "La La Land (Original Motion Picture Soundtrack)"
+   },
+   {
+    "dz": 137727923,
+    "a": "Justin Hurwitz",
+    "t": "Planetarium",
+    "y": 2016,
+    "_al": "La La Land (Original Motion Picture Soundtrack)"
+   }
+  ],
+  "Korean thriller": [
+   {
+    "dz": 2653823702,
+    "a": "Mowg",
+    "t": "I Saw the Devil",
+    "y": 2010
+   },
+   {
+    "dz": 889847492,
+    "a": "Jo Yeong-wook",
+    "t": "The Last Waltz",
+    "y": 2003
+   },
+   {
+    "dz": 2653823712,
+    "a": "Mowg",
+    "t": "Soohyun's Theme",
+    "y": 2010,
+    "_al": "악마를 보았다 (Original Motion Picture Sondtrack)"
+   },
+   {
+    "dz": 1760376797,
+    "a": "Jung Jae-il",
+    "t": "Zappaguri",
+    "y": 2019
+   },
+   {
+    "dz": 1760376747,
+    "a": "Jung Jae-il",
+    "t": "The Belt of Faith",
+    "y": 2019
+   },
+   {
+    "dz": 1760376677,
+    "a": "Jung Jae-il",
+    "t": "Opening",
+    "y": 2019
+   }
+  ],
+  "Trailer music": [
+   {
+    "dz": 1610812942,
+    "a": "Audiomachine",
+    "t": "Breath and Life",
+    "y": 2012
+   },
+   {
+    "dz": 1458484592,
+    "a": "Thomas Bergersen",
+    "t": "Final Frontier",
+    "y": 2013
+   },
+   {
+    "dz": 3106124431,
+    "a": "Two Steps from Hell",
+    "t": "Victory",
+    "y": 2015
+   },
+   {
+    "dz": 3112605561,
+    "a": "Thomas Bergersen",
+    "t": "Heart of Courage",
+    "y": 2008
+   },
+   {
+    "dz": 3106124491,
+    "a": "Two Steps from Hell",
+    "t": "Cannon In D Minor",
+    "y": 2015,
+    "_al": "Battlecry"
+   },
+   {
+    "dz": 613182972,
+    "a": "Immediate Music",
+    "t": "Taking Flight",
+    "y": 2018,
+    "_al": "Dream Worlds"
+   },
+   {
+    "dz": 1273806672,
+    "a": "Really Slow Motion",
+    "t": "Deadwood",
+    "y": 2021,
+    "_al": "Deadwood"
+   }
+  ],
+  "Indie auteur scores": [
+   {
+    "dz": 617734502,
+    "a": "Jonny Greenwood",
+    "t": "Open Spaces",
+    "y": 2007
+   },
+   {
+    "dz": 443552742,
+    "a": "Jonny Greenwood",
+    "t": "House of Woodcock",
+    "y": 2017
+   },
+   {
+    "dz": 3357914281,
+    "a": "Mica Levi",
+    "t": "Love",
+    "y": 2013
+   },
+   {
+    "dz": 3807064342,
+    "a": "Nick Cave & Warren Ellis",
+    "t": "Song for Bob",
+    "y": 2007
+   },
+   {
+    "dz": 387278731,
+    "a": "Oneohtrix Point Never",
+    "t": "The Pure and the Damned",
+    "y": 2017
+   }
+  ],
+  "Scandi noir": [
+   {
+    "dz": 69500619,
+    "a": "Choir of Young Believers",
+    "t": "Hollow Talk",
+    "y": 2008
+   },
+   {
+    "dz": 1247903312,
+    "a": "Johan Söderqvist",
+    "t": "Let the Right One In",
+    "y": 2008
+   },
+   {
+    "dz": 92830740,
+    "a": "Ólafur Arnalds",
+    "t": "So Far",
+    "y": 2013
+   },
+   {
+    "dz": 1157041322,
+    "a": "Frans Bak",
+    "t": "The Killing",
+    "y": 2007,
+    "_al": "The Killing (Original Motion Picture Soundtrack)"
+   }
+  ],
+  "Synthwave": [
+   {
+    "dz": 64920072,
+    "a": "Kavinsky",
+    "t": "Nightcall",
+    "y": 2010
+   },
+   {
+    "dz": 5092738,
+    "a": "College",
+    "t": "A Real Hero",
+    "y": 2010
+   },
+   {
+    "dz": 130871168,
+    "a": "Kyle Dixon & Michael Stein",
+    "t": "Stranger Things",
+    "y": 2016
+   },
+   {
+    "dz": 882602352,
+    "a": "Chromatics",
+    "t": "Tick of the Clock",
+    "y": 2007
+   },
+   {
+    "dz": 1252497662,
+    "a": "Cliff Martinez",
+    "t": "Rubber Head",
+    "y": 2011
+   },
+   {
+    "dz": 878303212,
+    "a": "Desire",
+    "t": "Under Your Spell",
+    "y": 2009
+   },
+   {
+    "dz": 3452069431,
+    "a": "Disasterpeace",
+    "t": "Title",
+    "y": 2014
+   }
+  ],
+  "Prestige TV": [
+   {
+    "dz": 117729426,
+    "a": "Ramin Djawadi",
+    "t": "Main Title",
+    "y": 2011
+   },
+   {
+    "dz": 890421312,
+    "a": "Nicholas Britell",
+    "t": "Succession",
+    "y": 2018
+   },
+   {
+    "dz": 127563043,
+    "a": "Ramin Djawadi",
+    "t": "Light of the Seven",
+    "y": 2016
+   },
+   {
+    "dz": 384559681,
+    "a": "Jeff Russo",
+    "t": "Fargo",
+    "y": 2014
+   },
+   {
+    "dz": 647285412,
+    "a": "Max Richter",
+    "t": "The Leftovers",
+    "y": 2014
+   },
+   {
+    "dz": 1418010072,
+    "a": "Natalie Holt",
+    "t": "Loki Green Theme",
+    "y": 2021
+   },
+   {
+    "dz": 3507373791,
+    "a": "Murray Gold",
+    "t": "Doctor Who Theme",
+    "y": 2005
+   }
+  ],
+  "Ambient dread": [
+   {
+    "dz": 767121772,
+    "a": "Hildur Guðnadóttir",
+    "t": "Bathroom Dance",
+    "y": 2019
+   },
+   {
+    "dz": 106932762,
+    "a": "Jóhann Jóhannsson",
+    "t": "The Beast",
+    "y": 2015
+   },
+   {
+    "dz": 3357914211,
+    "a": "Mica Levi",
+    "t": "Lipstick to Void",
+    "y": 2013
+   },
+   {
+    "dz": 867337592,
+    "a": "Colin Stetson",
+    "t": "Reborn",
+    "y": 2018
+   },
+   {
+    "dz": 3186774281,
+    "a": "Ben Salisbury & Geoff Barrow",
+    "t": "The Alien",
+    "y": 2018
+   },
+   {
+    "dz": 1220710072,
+    "a": "Mica Levi",
+    "t": "Between",
+    "y": 2021,
+    "_al": "Blue Alibi"
+   }
+  ]
  }
 }

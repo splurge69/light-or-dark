@@ -10948,5 +10948,427 @@
         "Utro"
       ]
     }
+  },
+  "film": {
+    "Silent film accompaniment": {
+      "a": [
+        "Carl Davis",
+        "Gaylord Carter",
+        "Neil Brand",
+        "Robert Israel",
+        "Timothy Brock",
+        "Alloy Orchestra"
+      ]
+    },
+    "Movie musical": {
+      "a": [
+        "Judy Garland",
+        "Fred Astaire",
+        "Gene Kelly",
+        "Julie Andrews",
+        "Howard Keel",
+        "Doris Day"
+      ]
+    },
+    "Golden age Hollywood": {
+      "a": [
+        "Max Steiner",
+        "Erich Wolfgang Korngold",
+        "Alfred Newman",
+        "Franz Waxman",
+        "Dimitri Tiomkin",
+        "Victor Young"
+      ]
+    },
+    "Cartoon scoring": {
+      "a": [
+        "Carl Stalling",
+        "Scott Bradley",
+        "Raymond Scott",
+        "Milt Franklyn",
+        "Hoyt Curtin",
+        "Winston Sharples"
+      ]
+    },
+    "Disney animation": {
+      "a": [
+        "Frank Churchill",
+        "Leigh Harline",
+        "Oliver Wallace",
+        "Richard M. Sherman",
+        "Alan Menken",
+        "Kristen Anderson-Lopez"
+      ]
+    },
+    "Soviet cinema": {
+      "a": [
+        "Sergei Prokofiev",
+        "Dmitri Shostakovich",
+        "Eduard Artemyev",
+        "Isaak Dunayevsky",
+        "Mikael Tariverdiev",
+        "Gennady Gladkov"
+      ]
+    },
+    "Film noir": {
+      "a": [
+        "Miklós Rózsa",
+        "David Raksin",
+        "Bernard Herrmann",
+        "Adolph Deutsch",
+        "Roy Webb",
+        "Hugo Friedhofer"
+      ]
+    },
+    "Historical epic": {
+      "a": [
+        "Miklós Rózsa",
+        "Alex North",
+        "Maurice Jarre",
+        "Elmer Bernstein",
+        "Ernest Gold",
+        "Dimitri Tiomkin"
+      ]
+    },
+    "Japanese film score": {
+      "a": [
+        "Akira Ifukube",
+        "Fumio Hayasaka",
+        "Tōru Takemitsu",
+        "Masaru Sato",
+        "Ryuichi Sakamoto",
+        "Shigeru Umebayashi"
+      ]
+    },
+    "Italian art film": {
+      "a": [
+        "Nino Rota",
+        "Piero Piccioni",
+        "Armando Trovajoli",
+        "Carlo Rustichelli",
+        "Riz Ortolani",
+        "Nicola Piovani"
+      ]
+    },
+    "Jazz scores": {
+      "a": [
+        "Elmer Bernstein",
+        "Miles Davis",
+        "Henry Mancini",
+        "Duke Ellington",
+        "Krzysztof Komeda",
+        "Quincy Jones"
+      ]
+    },
+    "Early electronic scores": {
+      "a": [
+        "Bebe and Louis Barron",
+        "Delia Derbyshire",
+        "BBC Radiophonic Workshop",
+        "Daphne Oram",
+        "Wendy Carlos",
+        "Tod Dockstader"
+      ]
+    },
+    "Classic TV themes": {
+      "a": [
+        "Henry Mancini",
+        "Lalo Schifrin",
+        "Ron Grainer",
+        "Barry Gray",
+        "Mike Post",
+        "Earle Hagen"
+      ]
+    },
+    "Suspense thriller": {
+      "a": [
+        "Bernard Herrmann",
+        "Jerry Goldsmith",
+        "Lalo Schifrin",
+        "Pino Donaggio",
+        "Howard Shore",
+        "Marco Beltrami"
+      ]
+    },
+    "Nouvelle vague": {
+      "a": [
+        "Georges Delerue",
+        "Michel Legrand",
+        "Francis Lai",
+        "Antoine Duhamel",
+        "Martial Solal",
+        "Philippe Sarde"
+      ]
+    },
+    "Spy film": {
+      "a": [
+        "John Barry",
+        "Monty Norman",
+        "Shirley Bassey",
+        "David Arnold",
+        "Lalo Schifrin",
+        "Roy Budd"
+      ]
+    },
+    "Spaghetti western": {
+      "a": [
+        "Ennio Morricone",
+        "Luis Bacalov",
+        "Bruno Nicolai",
+        "Francesco De Masi",
+        "Riz Ortolani",
+        "Gianni Ferrio"
+      ]
+    },
+    "Library music": {
+      "a": [
+        "Alan Hawkshaw",
+        "Keith Mansfield",
+        "Piero Umiliani",
+        "Alessandro Alessandroni",
+        "Brian Bennett",
+        "Johnny Pearson"
+      ]
+    },
+    "Needle-drop soundtrack": {
+      "a": [
+        "Simon & Garfunkel",
+        "Steppenwolf",
+        "Dick Dale",
+        "Nancy Sinatra",
+        "Dusty Springfield",
+        "The Delfonics"
+      ]
+    },
+    "Giallo and Euro horror": {
+      "a": [
+        "Goblin",
+        "Ennio Morricone",
+        "Fabio Frizzi",
+        "Stelvio Cipriani",
+        "Bruno Nicolai",
+        "Claudio Simonetti"
+      ]
+    },
+    "Romantic weepie": {
+      "a": [
+        "Francis Lai",
+        "John Barry",
+        "James Horner",
+        "Gabriel Yared",
+        "Thomas Newman",
+        "Dario Marianelli"
+      ]
+    },
+    "Blaxploitation": {
+      "a": [
+        "Isaac Hayes",
+        "Curtis Mayfield",
+        "Roy Ayers",
+        "Willie Hutch",
+        "J.J. Johnson",
+        "Marvin Gaye"
+      ]
+    },
+    "Hong Kong cinema": {
+      "a": [
+        "Joseph Koo",
+        "James Wong",
+        "Frankie Chan",
+        "Lowell Lo",
+        "Shigeru Umebayashi",
+        "Peter Kam"
+      ]
+    },
+    "Sitcom themes": {
+      "a": [
+        "Ronnie Hazlehurst",
+        "Mike Post",
+        "Jack Elliott",
+        "Jesse Frederick",
+        "The Rembrandts",
+        "Mark Mothersbaugh"
+      ]
+    },
+    "Blockbuster symphonic": {
+      "a": [
+        "John Williams",
+        "Jerry Goldsmith",
+        "James Horner",
+        "Alan Silvestri",
+        "Basil Poledouris",
+        "Danny Elfman"
+      ]
+    },
+    "Synth scores": {
+      "a": [
+        "Vangelis",
+        "Tangerine Dream",
+        "Giorgio Moroder",
+        "Jan Hammer",
+        "Harold Faltermeyer",
+        "Wendy Carlos"
+      ]
+    },
+    "Synth horror": {
+      "a": [
+        "John Carpenter",
+        "Alan Howarth",
+        "Harry Manfredini",
+        "Charles Bernstein",
+        "Fabio Frizzi",
+        "Richard Band"
+      ]
+    },
+    "Minimalist scores": {
+      "a": [
+        "Philip Glass",
+        "Michael Nyman",
+        "Wim Mertens",
+        "Clint Mansell",
+        "Max Richter",
+        "Jóhann Jóhannsson"
+      ]
+    },
+    "Eighties movie soundtrack": {
+      "a": [
+        "Giorgio Moroder",
+        "Kenny Loggins",
+        "Irene Cara",
+        "Harold Faltermeyer",
+        "Berlin",
+        "Survivor"
+      ]
+    },
+    "Anime film scores": {
+      "a": [
+        "Joe Hisaishi",
+        "Yoko Kanno",
+        "Kenji Kawai",
+        "Hiroyuki Sawano",
+        "Shiro Sagisu",
+        "Yuki Kajiura"
+      ]
+    },
+    "Gothic whimsy": {
+      "a": [
+        "Danny Elfman",
+        "Shirley Walker",
+        "Christopher Young",
+        "Elliot Goldenthal",
+        "Bruno Coulais",
+        "Graeme Revell"
+      ]
+    },
+    "Hybrid action": {
+      "a": [
+        "Hans Zimmer",
+        "Harry Gregson-Williams",
+        "John Powell",
+        "Klaus Badelt",
+        "Steve Jablonsky",
+        "Lorne Balfe"
+      ]
+    },
+    "Family animation": {
+      "a": [
+        "Randy Newman",
+        "Michael Giacchino",
+        "Thomas Newman",
+        "John Powell",
+        "Harry Gregson-Williams",
+        "Henry Jackman"
+      ]
+    },
+    "Epic fantasy": {
+      "a": [
+        "Howard Shore",
+        "John Williams",
+        "Patrick Doyle",
+        "Ramin Djawadi",
+        "Bear McCreary",
+        "Alexandre Desplat"
+      ]
+    },
+    "Modern movie musical": {
+      "a": [
+        "Justin Hurwitz",
+        "Pasek and Paul",
+        "Lin-Manuel Miranda",
+        "Craig Armstrong",
+        "Hugh Jackman",
+        "Ryan Gosling"
+      ]
+    },
+    "Korean thriller": {
+      "a": [
+        "Jo Yeong-wook",
+        "Jung Jae-il",
+        "Mowg",
+        "Lee Byung-woo",
+        "Dalpalan",
+        "Kim Tae-seong"
+      ]
+    },
+    "Trailer music": {
+      "a": [
+        "Two Steps from Hell",
+        "Audiomachine",
+        "Immediate Music",
+        "Thomas Bergersen",
+        "Really Slow Motion",
+        "Hans Zimmer"
+      ]
+    },
+    "Indie auteur scores": {
+      "a": [
+        "Trent Reznor and Atticus Ross",
+        "Jonny Greenwood",
+        "Mica Levi",
+        "Nick Cave & Warren Ellis",
+        "Cliff Martinez",
+        "Oneohtrix Point Never"
+      ]
+    },
+    "Scandi noir": {
+      "a": [
+        "Frans Bak",
+        "Johan Söderqvist",
+        "Jon Ekstrand",
+        "Ólafur Arnalds",
+        "Martin Phipps",
+        "Hildur Guðnadóttir"
+      ]
+    },
+    "Synthwave": {
+      "a": [
+        "Kavinsky",
+        "College",
+        "Cliff Martinez",
+        "Chromatics",
+        "Kyle Dixon & Michael Stein",
+        "Disasterpeace"
+      ]
+    },
+    "Prestige TV": {
+      "a": [
+        "Ramin Djawadi",
+        "Nicholas Britell",
+        "Jeff Russo",
+        "Max Richter",
+        "Natalie Holt",
+        "Murray Gold"
+      ]
+    },
+    "Ambient dread": {
+      "a": [
+        "Mica Levi",
+        "Jóhann Jóhannsson",
+        "Hildur Guðnadóttir",
+        "Colin Stetson",
+        "Ben Salisbury & Geoff Barrow",
+        "Disasterpeace"
+      ]
+    }
   }
 }

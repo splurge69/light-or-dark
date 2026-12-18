@@ -1163,6 +1163,50 @@
 "Ukrainian folk revival": 2004,
 "Doomer post-punk": 2017
 },
+"film": {
+"Silent film accompaniment": 1910,
+"Movie musical": 1929,
+"Golden age Hollywood": 1933,
+"Cartoon scoring": 1936,
+"Disney animation": 1937,
+"Soviet cinema": 1938,
+"Film noir": 1944,
+"Historical epic": 1951,
+"Japanese film score": 1954,
+"Italian art film": 1954,
+"Jazz scores": 1955,
+"Early electronic scores": 1956,
+"Classic TV themes": 1958,
+"Suspense thriller": 1958,
+"Nouvelle vague": 1959,
+"Spy film": 1962,
+"Spaghetti western": 1964,
+"Library music": 1966,
+"Needle-drop soundtrack": 1967,
+"Giallo and Euro horror": 1970,
+"Romantic weepie": 1970,
+"Blaxploitation": 1971,
+"Hong Kong cinema": 1972,
+"Sitcom themes": 1972,
+"Blockbuster symphonic": 1975,
+"Synth scores": 1977,
+"Synth horror": 1978,
+"Minimalist scores": 1982,
+"Eighties movie soundtrack": 1983,
+"Anime film scores": 1984,
+"Gothic whimsy": 1988,
+"Hybrid action": 1991,
+"Family animation": 1995,
+"Epic fantasy": 2001,
+"Modern movie musical": 2001,
+"Korean thriller": 2003,
+"Trailer music": 2006,
+"Indie auteur scores": 2007,
+"Scandi noir": 2007,
+"Synthwave": 2010,
+"Prestige TV": 2011,
+"Ambient dread": 2014
+},
 "_gold": {
 "rock": [
 [
@@ -1599,6 +1643,18 @@
 1990,
 2005,
 "Turbo-folk, chalga and manele"
+]
+],
+"film": [
+[
+1933,
+1960,
+"Hollywood’s golden age"
+],
+[
+1975,
+1993,
+"Williams, synths and the blockbuster"
 ]
 ]
 }
