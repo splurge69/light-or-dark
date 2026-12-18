@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? All the guides</title>
+<script>try{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <link rel="canonical" href="https://lightordark.co.uk/menu/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
@@ -148,10 +149,32 @@ h3 span{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px
 .sim{display:block}.vd{display:flex;align-items:center;gap:22px;margin:6px 0 26px}.vg{width:clamp(96px,16vw,150px);height:auto;flex:none;overflow:visible}.vf{transform-box:fill-box;transform-origin:left;animation:vfin .9s cubic-bezier(.2,.7,.2,1) both}@keyframes vfin{from{transform:scaleX(0)}}.vt{min-width:0}.vn{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9A988F;font-weight:600}.vw{font-family:'Archivo Black',sans-serif;font-size:clamp(34px,6vw,58px);line-height:1;text-transform:uppercase;margin:4px 0 2px}.vs{font-size:14px;color:#77756E}.vc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid #34343A;border-radius:99px;padding:4px 10px}.chip i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px #4A4A50}.chip.like{color:#9A988F}.more{font-size:14px;color:#9A988F;align-self:center}.none{color:#B9B7AE;font-size:17px}
 @media (max-width:760px){.row{grid-template-columns:1fr}.srch{flex-basis:100%;max-width:none}}
 @media (max-width:1060px){.cards .card h2{font-size:21px}.cards .t-hiphop h2,.cards .t-jazz h2{font-size:26px}}
+/* light mode: desktop only; the guide cards keep their own colours */
+#mode{position:absolute;top:50px;right:28px;display:flex;gap:2px;padding:3px;border:1px solid #34343A;border-radius:99px;background:#0E0E10}
+#mode button{display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:6px 12px;background:none;color:#9A988F;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer}
+#mode button[aria-pressed=true]{background:#F2F0EA;color:#0E0E10}#mode svg{width:14px;height:14px}
+main{position:relative}
+@media (min-width:601px){
+html.light{color-scheme:light}html.light body{background:#F3F1EA;color:#141416}
+html.light .kick,html.light .hit .who,html.light .hit .pct{color:#5A6A00}
+html.light .lede,html.light .rh,html.light .none{color:#4A4842}html.light .rh b{color:#141416}
+html.light .jump{background:linear-gradient(#F3F1EA 80%,rgba(243,241,234,0))}
+html.light .jump a,html.light .srch{background:#FBFAF6;border-color:#CFCBBF;color:#141416}html.light .srch input{color:#141416}
+html.light .jump a:hover{background:#141416;border-color:#141416;color:#F3F1EA}html.light .srch:focus-within{border-color:#141416}
+html.light .jump .n,html.light h3 span,html.light .foot,html.light .ml,html.light .vs,html.light .hit .pct::after{color:#6E6B63}
+html.light h3,html.light .row{border-color:#D8D4C9}
+html.light .hit{background:#FFFFFF;border-color:#D8D4C9}html.light .hit:hover{border-color:#141416}html.light .hit .at,html.light .vn,html.light .more,html.light .chip.like{color:#5E5B54}
+html.light .chip{border-color:#CFCBBF}
+html.light .brand .lg path[stroke],html.light .vg path,html.light .vg circle[stroke]{stroke:#141416}
+html.light .brand .lg rect,html.light .vg rect:not(.vf){fill:#141416}html.light .brand .lg circle{stroke:#141416}
+html.light #mode{background:#FBFAF6;border-color:#CFCBBF}html.light #mode button{color:#6E6B63}html.light #mode button[aria-pressed=true]{background:#141416;color:#F3F1EA}
+}
 @media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.cards{grid-template-columns:1fr}.jump .n{display:none}.jump a{padding:6px 11px;font-size:14px}main{padding:40px 18px 64px;position:relative}.brand .lg{position:absolute;top:26px;right:18px;width:48px}.kick{padding-right:60px}h1{font-size:clamp(28px,9.4vw,44px)}main>.lede{display:none}.brand{margin-bottom:18px}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}.jump .n{display:none}.jump a{padding:6px 11px;font-size:14px}main{padding:40px 18px 64px;position:relative}.brand .lg{position:absolute;top:26px;right:18px;width:48px}#mode{display:none}.kick{padding-right:60px}h1{font-size:clamp(28px,9.4vw,44px)}main>.lede{display:none}.brand{margin-bottom:18px}}
 </style></head>
 <body><main>
+<div id="mode" role="group" aria-label="Colour mode"><button type="button" data-m="dark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>Dark</button><button type="button" data-m="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Light</button></div>
+<script>(()=>{const R=document.documentElement,B=[...document.querySelectorAll('#mode button')];const set=m=>{R.classList.toggle('light',m==='light');B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('lod-mode',m)}catch(e){}};B.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===(R.classList.contains('light')?'light':'dark'));b.addEventListener('click',()=>set(b.dataset.m))})})();</script>
 <div class="kick">Field guides to music</div>
 <a class="brand" href="../"><svg class="lg" viewBox="5 9.5 54 46" aria-hidden="true"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></svg><h1>Every artist, every genre, light to dark</h1></a>
 <p class="lede">Every artist and genre plotted by how light or dark it feels. Open a guide to hear each style, where it came from and what it led to.</p>
