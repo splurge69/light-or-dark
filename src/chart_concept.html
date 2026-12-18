@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Light or dark? Every genre on one chart (concept)</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:40px 28px 60px}
+.kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}
+.kick a{color:#77756E;text-decoration:none;margin-right:14px}.kick a:hover{color:#F2F0EA}
+h1{margin:10px 0 6px;font-family:'Archivo Black',sans-serif;font-size:clamp(34px,5.4vw,64px);line-height:.95;text-transform:uppercase}
+.lede{margin:0 0 18px;font-size:17px;line-height:1.5;color:#B9B7AE;max-width:720px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.seg{display:flex;padding:3px;border:1px solid #34343A;border-radius:99px}
+.seg button{border:0;border-radius:99px;padding:7px 14px;background:none;color:#9A988F;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#F2F0EA;color:#0E0E10}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.chips button{display:flex;align-items:center;gap:7px;border:1px solid #34343A;border-radius:99px;padding:6px 12px;background:none;color:#F2F0EA;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer;transition:opacity .2s}
+.chips button i{width:10px;height:10px;border-radius:50%}.chips button.off{opacity:.35}
+.stage{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+.ax text{fill:#77756E;font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ax line{stroke:#26262B}.ax .yr{letter-spacing:0;font-weight:500}
+.dot{transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .35s,r .25s}
+.spoke{stroke-width:1;opacity:0;transition:opacity .3s}
+.g{cursor:pointer;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .35s}
+.g circle{transition:r .25s,stroke-width .25s}
+#ch .g text{transition:transform .9s cubic-bezier(.6,0,.2,1)}.strip .g text{font-size:12px;font-weight:600}
+.g text{font:700 13px 'Space Grotesk',sans-serif;fill:#F2F0EA;paint-order:stroke;stroke:#0E0E10;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.dim .g:not(.on){opacity:.18}.dim .dot:not(.on){opacity:.06}
+.dot.on{opacity:1}.spoke.on{opacity:.5}.g.on circle{stroke-width:3}
+.pre .dot,.pre .g{transition:none!important}
+.g.off,.dot.off{opacity:.05!important;pointer-events:none}
+#card{position:absolute;pointer-events:none;width:250px;padding:14px 16px;border:1px solid #34343A;border-radius:12px;background:#151518;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+#card.show{opacity:1;transform:none}
+#card b{display:block;font-family:'Archivo Black',sans-serif;font-size:19px;font-weight:400;text-transform:uppercase;line-height:1.05}
+#card p{margin:6px 0 10px;font-size:14px;color:#B9B7AE;line-height:1.35}
+#card .m{font-size:13px;color:#9A988F}#card .go{font-weight:700;font-size:14px}
+.note{font-size:14px;color:#77756E;margin-top:14px;line-height:1.5;max-width:760px}
+@media (max-width:700px){main{padding:28px 16px 48px}.chips{margin-left:0}.g text{font-size:15px}#card{width:210px}}
+</style></head>
+<body><main>
+<div class="kick"><a href="/menu/">← All the guides</a>Concept</div>
+<h1>Every genre on one chart</h1>
+<p class="lede">Each bubble is a guide, sitting where its styles sit on average. Point at one to see its styles spread out, then click to open it.</p>
+<div class="bar">
+  <div class="seg" role="group" aria-label="Chart"><button type="button" data-m="map" aria-pressed="true">Light and time</button><button type="button" data-m="strip" aria-pressed="false">Light to dark</button></div>
+  <div class="chips" id="chips"></div>
+</div>
+<div class="stage"><svg id="ch" viewBox="0 0 1200 660" role="img" aria-label="Every guide plotted from light to dark"></svg><div id="card"></div></div>
+<p class="note">A concept for the menu page. Bubbles sit at each guide's median: how light its styles feel across, and when they took shape up the side. Colours are the menu's six groups.</p>
+</main>
+<script>
+(()=>{
+const IX=__IX__,GROUPS=__GROUPS__;
+const COL=['#B98CFF','#FF7A52','#FFC233','#2EE6A8','#5CC8FF','#FF5FC8'];
+const gcol={},gname={};GROUPS.forEach(([n,s,gs],i)=>gs.forEach(g=>{gcol[g]=COL[i];gname[g]=i}));
+const W=1200,H=660,L=70,R=1170,T=40,B=600,NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('ch'),card=document.getElementById('card');
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).append(e);return e};
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+// light 10 sits on the left, dark 0 on the right, as the guides' meters run
+let LL=L;const X=l=>LL+(10-l)/10*(R-LL);
+// time up the side: ancient roots squeezed at the bottom, 1900 onwards given most of the height
+const YS=[[0,B],[1600,B-40],[1900,B-130],[1960,B-330],[2025,T]];
+const Y=y=>{if(!y)y=1950;for(let k=1;k<YS.length;k++)if(y<=YS[k][0]||k===YS.length-1){const[a,p]=YS[k-1],[c,q]=YS[k];return p+(Math.min(y,c)-a)/(c-a)*(q-p)}};
+const gs=IX.map(([g,title,tag,st])=>({g,title,tag,st,col:gcol[g]||'#999',grp:gname[g],l:med(st.map(s=>s[2])),y:med(st.filter(s=>s[3]).map(s=>s[3])),r:7+Math.sqrt(st.length)*2.4}));
+// axes
+const ax=mk('g',{class:'ax'});
+const axMap=mk('g',{},ax),axStrip=mk('g',{},ax);
+for(const y of [1600,1900,1930,1960,1980,2000,2020]){mk('line',{x1:L,x2:R,y1:Y(y),y2:Y(y)},axMap);mk('text',{x:L-10,y:Y(y)+4,'text-anchor':'end',class:'yr'},axMap).textContent=y===1600?'Roots':y}
+const grad=mk('linearGradient',{id:'lg'},mk('defs',{}));mk('stop',{offset:0,'stop-color':'#EFEBE2'},grad);mk('stop',{offset:.5,'stop-color':'#6E6C66'},grad);mk('stop',{offset:1,'stop-color':'#000'},grad);
+mk('rect',{x:250,y:B+12,width:R-250,height:6,rx:3,fill:'url(#lg)',stroke:'#34343A'},axStrip);
+for(const[t,x,a]of [['Light',L,'start'],['Dark',R,'end']]){mk('text',{x,y:B+40,'text-anchor':a},ax).textContent=t}
+mk('text',{x:(L+R)/2,y:B+40,'text-anchor':'middle'},ax).textContent='← lighter · darker →';
+// style dots and spokes under the bubbles
+const dl=mk('g',{}),bl=mk('g',{});
+gs.forEach(o=>{o.dots=o.st.map(s=>{const sp=mk('line',{class:'spoke',stroke:o.col},dl),d=mk('circle',{class:'dot',r:3,fill:o.col,opacity:.28},dl);d.dataset.g=o.g;sp.dataset.g=o.g;return{s,d,sp}});
+  const e=mk('g',{class:'g',tabindex:0,role:'link','aria-label':o.title+', '+o.st.length+' styles'},bl);e.dataset.g=o.g;
+  mk('rect',{class:'hit',fill:'transparent',width:0,height:0},e);mk('circle',{r:o.r,fill:o.col,'fill-opacity':.22,stroke:o.col,'stroke-width':1.5},e);
+  const t=mk('text',{'text-anchor':'middle',y:-o.r-6},e);t.textContent=o.title.replace(/ (worldwide|and alternative|and experimental|scores)$/i,'');o.el=e});
+// keep bubbles from sitting on each other: nudge apart, pulled back toward their true spot
+// strip: a beeswarm. Biggest guides first, each takes the nearest free spot above or below the bar at its true light
+function stack(){const placed=[];gs.forEach(o=>{o.px=o.tx});
+  for(const o of [...gs].sort((a,b)=>b.st.length-a.st.length)){
+    const fits=y=>placed.every(p=>Math.abs(p.px-o.px)>=(p.w+o.w)/2+2||Math.abs((p.py-p.h/2+p.r)-(y-o.h/2+o.r))>=(p.h+o.h)/2+2);
+    for(let k=0;k<400;k++){const st=Math.floor(k/2)*4,y=k%2?330+36+o.r+st:330-14-o.r-st;if(fits(y)){o.py=y;break}}
+    placed.push(o)}}
+function relax(key){if(key==='strip'){gs.forEach(o=>{if(!o.w){const bb=o.el.querySelector('text').getBBox();o.w=Math.max(2*o.r,bb.width)+8;o.h=2*o.r+22}});return stack()}const strip=false;gs.forEach(o=>{o.px=o.tx;o.py=o.ty;if(!o.w){const bb=o.el.querySelector('text').getBBox();o.w=Math.max(2*o.r,bb.width)+8;o.h=2*o.r+22}});
+  for(let it=0;it<400;it++){for(const a of gs){a.px+=(a.tx-a.px)*.03;a.py+=(a.ty-a.py)*(strip?.01:.03);
+    for(const b of gs){if(a===b)continue;const dx=a.px-b.px,dy=(a.py-a.h/2+a.r)-(b.py-b.h/2+b.r),ox=(a.w+b.w)/2-Math.abs(dx),oy=(a.h+b.h)/2-Math.abs(dy);
+      if(ox>0&&oy>0){if(!strip&&ox<oy)a.px+=(dx<0?-1:1)*ox*.25;else a.py+=(dy<0?-1:1)*oy*.25}}
+    a.px=Math.max(L+a.w/2,Math.min(R-a.w/2,a.px));a.py=Math.max(T+a.h-a.r,Math.min(B-a.r,a.py))}}}
+let mode='map';
+const br=p=>mode==='strip'?7:p.r,RH=(B-T)/IX.length;
+function layout(){
+  const strip=mode==='strip';LL=strip?250:L;svg.classList.toggle('strip',strip);axMap.style.opacity=strip?0:1;axStrip.style.opacity=strip?1:0;
+  // light to dark: one row per guide, lightest at the top, its styles spread along the row
+  const rank=[...gs].sort((a,b)=>b.l-a.l);
+  gs.forEach(o=>{o.tx=X(o.l);o.ty=strip?T+RH*(rank.indexOf(o)+.5):Y(o.y)});if(strip)gs.forEach(o=>{o.px=o.tx;o.py=o.ty});else relax(mode);
+  gs.forEach(o=>{o.el.style.transform=`translate(${o.px}px,${o.py}px)`;const c=o.el.querySelector('circle'),t=o.el.querySelector('text');c.setAttribute('r',br(o));const h=o.el.querySelector('.hit');if(strip){h.setAttribute('x',LL-o.px-230);h.setAttribute('width',R-LL+240);h.setAttribute('y',-RH/2);h.setAttribute('height',RH)}else h.setAttribute('width',0);
+    if(strip){t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('text-anchor','end');t.style.transform=`translate(${LL-o.px-18}px,4px)`}else{t.setAttribute('y',-o.r-6);t.setAttribute('text-anchor','middle');t.style.transform=''}
+    o.dots.forEach(({s,d,sp})=>{const x=X(s[2]),y=strip?o.py+(Math.random()-.5)*6:Y(s[3]);d.style.transform=`translate(${x}px,${y}px)`;
+      sp.setAttribute('x1',o.px);sp.setAttribute('y1',o.py);sp.setAttribute('x2',x);sp.setAttribute('y2',y)})})}
+// hover: one guide's styles light up, with spokes from the bubble to where each style really sits
+let cur=null;
+function focus(o,ev){cur=o;svg.classList.toggle('dim',!!o);
+  gs.forEach(p=>{const on=p===o;p.el.classList.toggle('on',on);p.el.querySelector('circle').setAttribute('r',on?br(p)+4:br(p));p.dots.forEach(({d,sp})=>{d.classList.toggle('on',on);sp.classList.toggle('on',on);d.setAttribute('r',on?4.5:3)})});
+  if(!o){card.classList.remove('show');return}
+  card.innerHTML='';const b=document.createElement('b');b.textContent=o.title;b.style.color=o.col;const p=document.createElement('p');p.textContent=o.tag;
+  const m=document.createElement('div');m.className='m';m.textContent=o.st.length+' styles · mostly '+(o.l>=6.5?'light':o.l>=4.5?'in between':'dark')+' · median '+(o.y||'');
+  const go=document.createElement('div');go.className='go';go.style.color=o.col;go.textContent='Open the guide →';card.append(b,p,m,go);
+  const sr=svg.getBoundingClientRect(),s=sr.width/W,x=o.px*s,y=o.py*s,cw=card.offsetWidth;
+  card.style.left=Math.max(0,Math.min(sr.width-cw,x+(x>sr.width/2?-cw-24:24)))+'px';card.style.top=Math.max(0,y-40)+'px';card.classList.add('show')}
+gs.forEach(o=>{o.el.addEventListener('pointerenter',()=>focus(o));o.el.addEventListener('focus',()=>focus(o));
+  o.el.addEventListener('click',e=>{if(e.pointerType==='touch'&&cur!==o){focus(o);return}location.href='/'+o.g+'/'});
+  o.el.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='/'+o.g+'/'})});
+svg.addEventListener('pointerleave',()=>focus(null));
+svg.addEventListener('click',e=>{if(!e.target.closest('.g'))focus(null)});
+// mode switch and group filter
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));focus(null);layout()}));
+const off=new Set(),chips=document.getElementById('chips');
+GROUPS.forEach(([n,s],i)=>{const b=document.createElement('button');b.type='button';const d=document.createElement('i');d.style.background=COL[i];b.append(d,s);chips.append(b);
+  b.addEventListener('click',()=>{off.has(i)?off.delete(i):off.add(i);b.classList.toggle('off',off.has(i));gs.forEach(o=>{const x=off.has(o.grp);o.el.classList.toggle('off',x);o.dots.forEach(({d})=>d.classList.toggle('off',x))})})});
+// entrance: everything blooms out from the middle
+svg.classList.add('pre');gs.forEach(o=>{o.el.style.transform=`translate(${W/2}px,${H/2}px)`;o.dots.forEach(({d})=>d.style.transform=`translate(${W/2}px,${H/2}px)`)});
+svg.getBoundingClientRect();requestAnimationFrame(()=>{svg.classList.remove('pre');layout()});
+})();
+</script>
+</body></html>

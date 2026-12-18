@@ -869,6 +869,7 @@ def menu_page(data, up='../'):
             st.append([r[0], r[1], r[2], YEARS.get(name, {}).get(r[0]), arts])
         idx.append([name, title, TAG[name], st])
     idx_js = json.dumps(idx, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    menu_page.idx_js = idx_js  # reused by the chart concept
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? All the guides</title>
@@ -1140,5 +1141,9 @@ if __name__ == '__main__':
     (ROOT / 'index.html').write_text(_home.replace('<meta name="robots" content="noindex">', _meta))
     (ROOT / 'menu').mkdir(exist_ok=True)
     (ROOT / 'menu' / 'index.html').write_text(menu_page(data))
+    # concept: every guide on one chart, as a way into the guides (not linked from the site yet)
+    (ROOT / 'concepts' / 'chart').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'concepts' / 'chart' / 'index.html').write_text((ROOT / 'src' / 'chart_concept.html').read_text()
+        .replace('__IX__', menu_page.idx_js).replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in GROUPS])))
     (ROOT / '.nojekyll').write_text('')
     print('built', ', '.join(f'{n} ({len(d[1])})' for (n, _, _), d in zip(PAGES, data)))
