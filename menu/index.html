@@ -153,19 +153,18 @@ h3 span{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px
 html.light .arow{border-color:#D8D4C9}
 @media (max-width:760px){.row{grid-template-columns:1fr}.srch{flex-basis:100%;max-width:none}}
 @media (max-width:1060px){.cards .card h2{font-size:21px}.cards .t-hiphop h2,.cards .t-jazz h2{font-size:26px}}
-/* light mode: desktop only; the guide cards keep their own colours */
-#mode{position:absolute;top:40px;right:28px;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#mode .disc{position:absolute;inset:6px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #F2F0EA;transform:rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.65,-0.35,.3,1.4),box-shadow .5s}
-#mode .disc::before,#mode .disc::after{content:'';position:absolute;top:0;bottom:0;width:50%}#mode .disc::before{left:0;background:#F2F0EA}#mode .disc::after{right:0;background:#0E0E10}
-#mode .halo{position:absolute;inset:0;border-radius:50%;border:1px dashed #4A4A50;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),border-color .5s}
-#mode:hover .disc{transform:rotate(calc(var(--r,0deg) + 28deg))}#mode:hover .halo{transform:rotate(90deg) scale(1.06);border-color:#E3FF4A}
-#mode:active .disc{transform:rotate(calc(var(--r,0deg) + 28deg)) scale(.9)}#mode:focus-visible{outline:2px solid #E3FF4A;outline-offset:3px}
-#mode .tip{position:absolute;top:100%;left:50%;transform:translate(-50%,4px);font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77756E;white-space:nowrap;opacity:0;transition:opacity .25s,transform .25s}
-#mode:hover .tip,#mode:focus-visible .tip{opacity:1;transform:translate(-50%,8px)}
+/* light mode: the logo top right is the switch; the guide cards keep their own colours */
+#mode{position:absolute;top:34px;right:28px;width:84px;padding:0;border:0;background:none;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+#mode svg{display:block;width:100%;height:auto;overflow:visible}
+#mode .face{transform-box:view-box;transform-origin:32px 35px;transform:rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.65,-0.35,.3,1.4)}
+#mode .cans{transform-box:view-box;transform-origin:32px 35px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#mode:hover .face{transform:rotate(calc(var(--r,0deg) + 28deg))}#mode:hover .cans{transform:translateY(-1.5px) scale(1.04)}
+#mode:active .face{transform:rotate(calc(var(--r,0deg) + 28deg)) scale(.9)}#mode:focus-visible{outline:2px solid #E3FF4A;outline-offset:6px;border-radius:12px}
+#mode .tip{position:absolute;top:100%;left:50%;transform:translate(-50%,0);font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77756E;white-space:nowrap;opacity:0;transition:opacity .25s,transform .25s}
+#mode:hover .tip,#mode:focus-visible .tip{opacity:1;transform:translate(-50%,6px)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-@media (prefers-reduced-motion:reduce){#mode .disc,#mode .halo{transition:none}}
-main{position:relative}
-@media (min-width:601px){
+@media (prefers-reduced-motion:reduce){#mode .face,#mode .cans{transition:none}}
+main{position:relative}.kick{padding-right:100px}
 html.light{color-scheme:light}html.light body{background:#F3F1EA;color:#141416}
 html.light .kick,html.light .hit .who,html.light .hit .pct{color:#5A6A00}
 html.light .lede,html.light .rh,html.light .none{color:#4A4842}html.light .rh b{color:#141416}
@@ -176,18 +175,16 @@ html.light .jump .n,html.light h3 span,html.light .foot,html.light .ml,html.ligh
 html.light h3,html.light .row{border-color:#D8D4C9}
 html.light .hit{background:#FFFFFF;border-color:#D8D4C9}html.light .hit:hover{border-color:#141416}html.light .hit .at,html.light .vn,html.light .more,html.light .chip.like{color:#5E5B54}
 html.light .chip{border-color:#CFCBBF}
-html.light .brand .lg path[stroke],html.light .vg path,html.light .vg circle[stroke]{stroke:#141416}
-html.light .brand .lg rect,html.light .vg rect:not(.vf){fill:#141416}html.light .brand .lg circle{stroke:#141416}
-html.light #mode .disc{box-shadow:0 0 0 2px #141416}html.light #mode .halo{border-color:#B9B5AA}html.light #mode:hover .halo{border-color:#5A6A00}
-}
+html.light #mode path[stroke],html.light .vg path,html.light .vg circle[stroke],html.light #mode circle{stroke:#141416}
+html.light #mode rect,html.light .vg rect:not(.vf){fill:#141416}
 @media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.cards{grid-template-columns:1fr}.jump .n{display:none}.jump a{padding:6px 11px;font-size:14px}main{padding:40px 18px 64px;position:relative}.brand .lg{position:absolute;top:26px;right:18px;width:48px}#mode{display:none}.kick{padding-right:60px}h1{font-size:clamp(28px,9.4vw,44px)}main>.lede{display:none}.brand{margin-bottom:18px}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}.jump .n{display:none}.jump a{padding:6px 11px;font-size:14px}main{padding:40px 18px 64px;position:relative}#mode{top:24px;right:18px;width:52px}.kick{padding-right:64px}h1{font-size:clamp(28px,9.4vw,44px)}main>.lede{display:none}.brand{margin-bottom:18px}}
 </style></head>
 <body><main>
-<button id="mode" type="button"><span class="halo"></span><span class="disc"></span><span class="tip"></span></button>
+<button id="mode" type="button"><svg viewBox="5 9.5 54 46" aria-hidden="true"><g class="cans"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/></g><g class="face"><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></g></svg><span class="tip"></span></button>
 <script>(()=>{const R=document.documentElement,b=document.getElementById('mode'),tip=b.querySelector('.tip');let turns=R.classList.contains('light')?1:0;b.style.setProperty('--r',turns*180+'deg');const label=()=>{const l=R.classList.contains('light');b.setAttribute('aria-label',l?'Switch to dark':'Switch to light');tip.textContent=l?'Go dark':'Go light'};const flip=()=>{const m=R.classList.contains('light')?'dark':'light';R.classList.toggle('light',m==='light');try{localStorage.setItem('lod-mode',m)}catch(e){}label()};label();b.addEventListener('click',()=>{turns++;b.style.setProperty('--r',turns*180+'deg');const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!document.startViewTransition||calm){flip();return}const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,e=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(flip).ready.then(()=>{R.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+e+'px at '+x+'px '+y+'px)']},{duration:900,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'})})})})();</script>
 <div class="kick">Field guides to music</div>
-<a class="brand" href="../"><svg class="lg" viewBox="5 9.5 54 46" aria-hidden="true"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></svg><h1>Every artist, every genre, light to dark</h1></a>
+<div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
 <p class="lede">Every artist and genre plotted by how light or dark it feels. Open a guide to hear each style, where it came from and what it led to.</p>
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label><a href="#dance">Dance</a><a href="#roots">Roots</a><a href="#groove">Groove</a><a href="#world">World</a><a href="#concert">Concert</a><a href="#pop">Pop</a><span class="n">28 guides · 1192 styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
