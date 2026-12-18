@@ -132,7 +132,7 @@ h3 span{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px
 #res{margin-top:10px}.rh{color:#B9B7AE;font-size:16px;margin:4px 0 18px}.rh b{color:#F2F0EA}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start;padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid #26262B}
 .row .card{margin:0!important}.hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.hit{display:block;border:1px solid #26262B;border-radius:10px;padding:11px 13px;color:inherit;text-decoration:none;background:#111114}.hit:hover{border-color:#E3FF4A}
+.hit{display:block;border:1px solid #26262B;border-radius:10px;padding:11px 13px;color:inherit;text-decoration:none;background:#111114}.hit:hover{border-color:#E3FF4A}.hit.hasp{position:relative;padding-right:64px}.hit .pct{position:absolute;top:10px;right:12px;font-family:'Archivo Black',sans-serif;font-size:20px;line-height:1;color:#E3FF4A}.hit .pct::after{content:'match';display:block;font:600 10px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#77756E;text-align:right;margin-top:3px}
 .hit b{display:block;font-size:16px}.hit .who{display:block;font-size:14px;color:#E3FF4A;margin-top:2px}.hit .at{display:block;font-size:13px;color:#9A988F;margin-top:4px}
 .mt{position:relative;height:6px;border-radius:3px;margin:9px 0 3px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);box-shadow:inset 0 0 0 1px #34343A}.mt i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#E3FF4A;border:2px solid #0E0E10}
 .ml{display:flex;justify-content:space-between;font-size:11px;color:#77756E;letter-spacing:.06em;text-transform:uppercase}
@@ -208,10 +208,12 @@ async function like(v,box,shown,known,vd,direct){const my=++tok;
     const va=new Map();rl.forEach((x,k)=>{(AM.get(nm(x.name))||[]).forEach(([gi,si])=>{const key=gi+'|'+si,o=va.get(key)||{l:IX[gi][3][si][2],w:0,via:[]};o.w+=Math.max(2,40-k);if(!o.via.includes(x.name))o.via.push(x.name);va.set(key,o)})});
     const vs=[...va.values()].sort((a,b)=>b.w-a.w),vtop=vs.filter(o=>o.w>=vs[0].w*.3).slice(0,8);
     verdict(vd,known?known:ar.name,direct,vtop);
+    // match %: of the similar artists that sit somewhere in the guides (weighted by Deezer's ranking), the share that sit in this style
+    const wm=rl.reduce((n,x,k)=>n+(AM.has(nm(x.name))?Math.max(2,40-k):0),0)||1;
     const all=[...sc.values()].sort((a,b)=>b.w-a.w),top=all.filter(o=>o.w>=all[0].w*.4).slice(0,6);box.textContent='';
     if(!top.length){if(known)box.remove();else box.append(el('p','none','No match for '+ar.name+' or anyone like them yet.'));return}
     const h=el('p','rh');h.append(el('b',null,known?'Also near':'Nearest styles'),' · from similar artists');box.append(h);
-    const hs=el('div','hits');top.forEach(o=>{const[g,title,,st]=IX[o.gi];hs.append(tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title))});box.append(hs)}
+    const hs=el('div','hits');top.forEach(o=>{const[g,title,,st]=IX[o.gi];const t=tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title);t.classList.add('hasp');t.append(el('span','pct',Math.min(99,Math.round(o.w/wm*100))+'%'));hs.append(t)});box.append(hs)}
   catch(e){if(my===tok){if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}
 function draw(){tok++;const v=q.value,r=find(v);try{history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname)}catch(e){}
   if(!r){res.hidden=true;all.hidden=false;res.textContent='';return}
