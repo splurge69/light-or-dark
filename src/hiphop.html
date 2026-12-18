@@ -61,6 +61,7 @@ h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-heig
       <div><span class="sw" style="background:#FF6FA8"></span>West Coast and gangsta</div>
       <div><span class="sw" style="background:#5CD3FF"></span>The South</div>
       <div><span class="sw" style="background:#B79CFF"></span>Trap and drill</div>
+      <div><span class="sw" style="background:#7CF29A"></span>Hip hop worldwide</div>
     </div>
   </div>
   <div class="chart">
@@ -84,46 +85,65 @@ h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-heig
 </div>
 <script>
 {
-const C={old:'#FFB547',west:'#FF6FA8',south:'#5CD3FF',trap:'#B79CFF'};
+const C={old:'#FFB547',west:'#FF6FA8',south:'#5CD3FF',trap:'#B79CFF',world:'#7CF29A'};
 // name, plotBpm, light, family, side, range, origin, ledTo, drums, bass, lead, playBpm
 const D=[
-['Chopped and screwed',64,3.6,'south','R','55–70 BPM','Houston, 1990s, DJ Screw slowing whole records to a crawl','cloud rap, phonk and vaporwave','screw','808','screw',64],
+['Chopped and screwed',64,3.4,'south','R','55–70 BPM','Houston, 1990s, DJ Screw slowing whole records to a crawl','cloud rap, phonk and vaporwave','screw','808','screw',64],
 ['Memphis rap',68,1.4,'south','R','60–75 BPM','Memphis, early 1990s, hissing tapes, cowbells and chants','crunk, trap and phonk','memphis','sub','triangle',68],
-['Lo-fi hip hop',76,6.4,'old','L','70–85 BPM','the internet, 2010s, study-beat livestreams','chillhop and bedroom beatmaking','lofi','sub','tapekeys',76],
-['Crunk',78,5.4,'south','R','70–105 BPM','Memphis and Atlanta, late 1990s, shouted hooks over booming 808s','trap and crunkcore','crunk','boom808','synthstab',78],
-['Horrorcore',84,0.4,'west','L','75–95 BPM','Detroit and Houston, early 1990s, horror-film lyrics over grim beats','underground rap and Midwest horrorcore labels','horror','sub','musicbox',84],
-['Abstract hip hop',86,4.4,'old','L','80–95 BPM','the US underground, late 1990s, off-grid beats and strange samples','lo-fi hip hop and the beat scene','dilla','sub','rhodes',86],
-['Boom bap',90,4.8,'old','R','85–95 BPM','New York, early 1990s, a hard kick and snare over dusty samples','Mafioso rap, abstract hip hop and lo-fi','boombap','sub','piano',90],
+['Lo-fi hip hop',74,6.4,'old','L','70–85 BPM','the internet, 2010s, study-beat livestreams','chillhop and bedroom beatmaking','lofi','sub','tapekeys',76],
+['Crunk',77,5.4,'south','L','70–105 BPM','Memphis and Atlanta, late 1990s, shouted hooks over booming 808s','trap and crunkcore','crunk','boom808','synthstab',78],
+['Horrorcore',84,0.4,'west','R','75–95 BPM','Detroit and Houston, early 1990s, horror-film lyrics over grim beats','underground rap and Midwest horrorcore labels','horror','sub','musicbox',84],
+['Abstract hip hop',83,4.6,'old','L','80–95 BPM','the US underground, late 1990s, off-grid beats and strange samples','lo-fi hip hop and the beat scene','dilla','sub','rhodes',86],
+['Boom bap',92,4.6,'old','L','85–95 BPM','New York, early 1990s, a hard kick and snare over dusty samples','Mafioso rap, abstract hip hop and lo-fi','boombap','sub','piano',90],
 ['Hardcore hip hop',92,2.0,'old','R','85–98 BPM','New York, mid 1980s, aggressive rhymes over hard, stripped-back beats','horrorcore and the mood of drill','hardcore','sub','grimpiano',92],
-['Jazz rap',92,8.2,'old','R','85–100 BPM','New York, late 1980s, jazz records sampled by the Native Tongues crew','abstract hip hop, neo-soul and lo-fi','jazzy','upright','vibes',92],
-['Gangsta rap',94,3.2,'west','R','85–100 BPM','Los Angeles and Compton, late 1980s, street reporting over hard funk','G-funk, horrorcore and most rap since','gangsta','boom808','stab',94],
-['Conscious hip hop',94,6.4,'old','R','85–100 BPM','the US from the late 1980s, lyrics about race, politics and life','backpack rap and the 2010s rap album','conscious','sub','soul',94],
-['G-funk',96,9.0,'west','R','90–100 BPM','Long Beach and LA, 1992, P-Funk samples and a whining synth lead','hyphy and sunny West Coast rap','gfunk','moog','whine',96],
-['UK hip hop',98,5.6,'old','R','88–100 BPM','London and beyond, 1980s on, British voices over American-style beats','grime and road rap','ukhh','sub','strings',98],
-['Bounce',100,9.6,'south','R','95–105 BPM','New Orleans, early 1990s, the Triggerman beat and call-and-response','twerk music and Southern party rap','bounce','808','chant',100],
-['Golden age hip hop',100,7.0,'old','R','90–110 BPM','New York, mid 1980s to early 1990s, the sampler era','boom bap, jazz rap, conscious and gangsta rap','golden','sub','horns',100],
-['Hyphy',104,8.0,'west','R','95–110 BPM','the Bay Area, early 2000s, sideshows and going dumb','jerk and ratchet music','hyphy','slap','squeal',104],
-['Old school hip hop',110,8.8,'old','R','100–120 BPM','the Bronx, mid 1970s, DJs looping funk breaks at block parties','electro, golden age hip hop','break','funkbass','funkgtr',110],
+['Jazz rap',90,8.1,'old','L','85–100 BPM','New York, late 1980s, jazz records sampled by the Native Tongues crew','abstract hip hop, neo-soul and lo-fi','jazzy','upright','vibes',92],
+['Gangsta rap',94,3.2,'west','L','85–100 BPM','Los Angeles and Compton, late 1980s, street reporting over hard funk','G-funk, horrorcore and most rap since','gangsta','boom808','stab',94],
+['Conscious hip hop',96,6.9,'old','R','85–100 BPM','the US from the late 1980s, lyrics about race, politics and life','backpack rap and the 2010s rap album','conscious','sub','soul',94],
+['G-funk',95,8.8,'west','R','90–100 BPM','Long Beach and LA, 1992, P-Funk samples and a whining synth lead','hyphy and sunny West Coast rap','gfunk','moog','whine',96],
+['UK hip hop',99,5.1,'old','R','88–100 BPM','London and beyond, 1980s on, British voices over American-style beats','grime and road rap','ukhh','sub','strings',98],
+['Bounce',100,9.6,'south','L','95–105 BPM','New Orleans, early 1990s, the Triggerman beat and call-and-response','twerk music and Southern party rap','bounce','808','chant',100],
+['Golden age hip hop',96,7.0,'old','L','90–110 BPM','New York, mid 1980s to early 1990s, the sampler era','boom bap, jazz rap, conscious and gangsta rap','golden','sub','horns',100],
+['Hyphy',101,8.2,'west','L','95–110 BPM','the Bay Area, early 2000s, sideshows and going dumb','jerk and ratchet music','hyphy','slap','squeal',104],
+['Old school hip hop',110,9.0,'old','R','100–120 BPM','the Bronx, mid 1970s, DJs looping funk breaks at block parties','electro, golden age hip hop','break','funkbass','funkgtr',110],
 ['Electro hip hop',122,7.4,'old','R','110–130 BPM','New York, early 1980s, Roland 808s and Kraftwerk','Miami bass, freestyle and Detroit techno','electro','synth','robot',122],
-['Phonk',130,2.4,'south','L','120–140 BPM','the internet, early 2010s, Memphis tape samples over lo-fi trap beats','drift phonk and Brazilian phonk','phonk','dist808','cowbell',130],
-['Miami bass',132,9.2,'south','R','125–140 BPM','Miami, mid 1980s, booming 808s built for car stereos','bounce, crunk and baile funk','miami','boom808','zap',132],
-['Chicago drill',136,1.6,'trap','L','130–145 BPM','Chicago’s South Side, early 2010s, bleak and blunt','UK drill and NY drill','chidrill','808','bells',136],
-['Trap',140,3.4,'trap','R','130–150 BPM','Atlanta, early 2000s, rattling hi-hats and sliding 808s','drill, cloud rap, emo rap and rage','trap','808','flute',140],
+['Phonk',130,2.4,'south','R','120–140 BPM','the internet, early 2010s, Memphis tape samples over lo-fi trap beats','drift phonk and Brazilian phonk','phonk','dist808','cowbell',130],
+['Miami bass',132,9.2,'south','L','125–140 BPM','Miami, mid 1980s, booming 808s built for car stereos','bounce, crunk and baile funk','miami','boom808','zap',132],
+['Chicago drill',136,1.6,'trap','R','130–145 BPM','Chicago’s South Side, early 2010s, bleak and blunt','UK drill and NY drill','chidrill','808','bells',136],
+['Trap',140,3.4,'trap','L','130–150 BPM','Atlanta, early 2000s, rattling hi-hats and sliding 808s','drill, cloud rap, emo rap and rage','trap','808','flute',140],
 ['Cloud rap',140,6.4,'trap','R','130–150 BPM','the internet, late 2000s, hazy and dreamy beats','emo rap, plugg and vaporwave rap','cloud','808','dreampad',140],
-['UK drill',143,0.6,'trap','R','138–145 BPM','Brixton, mid 2010s, Chicago drill rebuilt with sliding 808s','Brooklyn drill and drill worldwide','ukdrill','slide808','darkstr',143],
+['UK drill',143,0.6,'trap','L','138–145 BPM','Brixton, mid 2010s, Chicago drill rebuilt with sliding 808s','Brooklyn drill and drill worldwide','ukdrill','slide808','darkstr',143],
 ['Brooklyn drill',147,1.9,'trap','R','140–150 BPM','Brooklyn, late 2010s, Pop Smoke on UK-made beats','NY sample drill','nydrill','slide808','choir',147],
 ['Emo rap',150,4.2,'trap','R','140–160 BPM','SoundCloud, mid 2010s, sad guitar loops over trap drums','the pop-punk revival','emo','808','guitar',150],
 ['Plugg',152,7.6,'trap','R','140–160 BPM','Atlanta and Memphis SoundCloud, mid 2010s, bright bell melodies','pluggnb and rage','plugg','808','pluggbell',152],
 ['Rage',162,5.2,'trap','L','150–170 BPM','Atlanta, 2020, distorted synth leads built for mosh pits','hyperpop crossover rap','rage','dist808','ragesaw',162],
-['Mafioso rap',90,3.8,'old','R','85–95 BPM','New York, 1995, lush soul samples under crime-boss stories','the shiny bling era','boombap','sub','soul',90],
-['Dirty South',84,6.6,'south','R','70–100 BPM','Atlanta, Houston and New Orleans, mid 1990s, the South building its own sound','crunk and trap','gangsta','boom808','funkgtr',84],
-['Bling-era pop rap',94,8.6,'old','L','90–105 BPM','New York and beyond, 1997, shiny-suit party rap made for the charts','the pop crossover of the 2000s and 2010s','gangsta','808','synthstab',98],
-['Alternative hip hop',92,6.0,'old','L','80–100 BPM','Chicago, LA and beyond, early 2000s, a new wave breaking the gangsta mould, after De La Soul and The Pharcyde','cloud rap and emo rap','conscious','sub','soul',92],
+['Mafioso rap',87,3.8,'old','R','85–95 BPM','New York, 1995, lush soul samples under crime-boss stories','the shiny bling era','boombap','sub','soul',90],
+['Dirty South',84,6.5,'south','L','70–100 BPM','Atlanta, Houston and New Orleans, mid 1990s, the South building its own sound','crunk and trap','gangsta','boom808','funkgtr',84],
+['Bling-era pop rap',94,8.7,'old','L','90–105 BPM','New York and beyond, 1997, shiny-suit party rap made for the charts','the pop crossover of the 2000s and 2010s','gangsta','808','synthstab',98],
+['Alternative hip hop',92,5.8,'old','L','80–100 BPM','Chicago, LA and beyond, early 2000s, a new wave breaking the gangsta mould, after De La Soul and The Pharcyde','cloud rap and emo rap','conscious','sub','soul',92],
 ['Toronto sound',136,4.6,'trap','R','130–145 BPM','Toronto, 2011, moody half-sung rap over murky, underwater beats','the melodic rap of the late 2010s','trap','808','dreampad',136],
 ['Road rap',72,2.0,'old','L','65–80 BPM','south London, 2007, slow, dark street rap told from the estates','UK drill','hardcore','sub','darkstr',72],
-['Afroswing',104,7.6,'old','L','98–110 BPM','London, 2016, UK rap mixed with Afrobeats and dancehall','the Afrobeats crossover of the 2020s','bounce','808','vibes',104]
+['Afroswing',104,7.6,'old','R','98–110 BPM','London, 2016, UK rap mixed with Afrobeats and dancehall','the Afrobeats crossover of the 2020s','bounce','808','vibes',104],
+['Hip house',122,8.5,'old','R','115–125 BPM','Chicago and New York, 1988, rappers on house beats, from Fast Eddie to the Jungle Brothers','UK hip house and rave rap','electro','synth','robot',120],
+['Midwest chopper',80,4.0,'west','L','70–90 BPM','Chicago, Cleveland and Kansas City, mid 1990s, Twista, Bone Thugs and Tech N9ne rapping at machine-gun speed','fast-rap showcases ever since','gangsta','boom808','stab',80],
+['Snap music',76,8.4,'south','L','70–80 BPM','Atlanta, 2005, finger snaps in place of snares, made for dances like the Laffy Taffy','ringtone rap and jerk','crunk','boom808','synthstab',76],
+['Jerk',101,9.3,'west','R','95–105 BPM','Los Angeles, 2009, teenage dance crews, skinny jeans and sparse electro beats','ratchet music','hyphy','slap','squeal',100],
+['Ratchet music',101,8.2,'west','R','95–105 BPM','Los Angeles, 2012, DJ Mustard’s minimal handclap-and-bass beats under party rap','the West Coast pop hits of the 2010s','hyphy','slap','squeal',98],
+['Detroit street rap',100,3.0,'trap','R','90–110 BPM','Detroit, mid 2010s, off-beat flows over rattling, bass-heavy beats','Flint and Michigan rap','trap','808','flute',100],
+['Trap metal',150,0.8,'trap','R','140–160 BPM','SoundCloud, mid 2010s, screamed vocals and blown-out 808s','rage and the heavy side of hyperpop','rage','dist808','ragesaw',150],
+['Pluggnb',150,8.0,'trap','L','140–160 BPM','SoundCloud, 2019, plugg beats with R&B singing on top','the soft side of underground rap','plugg','808','pluggbell',150],
+['NY sample drill',145,3.0,'trap','R','140–150 BPM','the Bronx, 2021, drill beats flipping R&B and pop hooks','drill’s pop crossover','nydrill','slide808','choir',145],
+['Griselda sound',84,2.2,'old','L','75–90 BPM','Buffalo, 2016, Westside Gunn and Conway over drumless, eerie loops','the 2020s boom bap revival','boombap','sub','soul',84],
+['LA beat scene',87,5.2,'old','R','80–95 BPM','Los Angeles, 2006, Low End Theory club nights, Flying Lotus and wonky, off-grid beats','lo-fi hip hop and the jazz-rap revival','dilla','sub','rhodes',88],
+['Turntablism',96,6.4,'old','L','85–105 BPM','the Bay Area and New York, early 1990s, DJs playing turntables as instruments','scratch battles and instrumental hip hop','break','funkbass','funkgtr',96],
+['French rap',92,4.6,'world','R','85–100 BPM','Paris and Marseille, 1990, IAM, NTM and MC Solaar, then Booba and PNL','the world’s second-biggest rap market','boombap','sub','piano',92],
+['Afro trap',113,8.0,'world','R','100–115 BPM','Paris suburbs, 2015, MHD rapping over West African guitar and percussion','French drill and Afroswing','bounce','808','vibes',110],
+['Deutschrap',97,4.0,'world','R','85–100 BPM','Stuttgart, Frankfurt and Berlin, early 1990s, from Die Fantastischen Vier to Haftbefehl and Capital Bra','German street rap and cloud rap','gangsta','boom808','stab',94],
+['Latin trap',140,4.0,'world','L','130–150 BPM','San Juan, Puerto Rico, 2016, trap beats with Spanish rap and sung hooks','reggaeton’s darker side and corridos tumbados','trap','808','flute',140],
+['Korean hip hop',96,5.7,'world','R','85–105 BPM','Seoul, late 1990s, Drunken Tiger and Epik High, then Show Me the Money on TV','the rap verses in K-pop','trap','808','flute',96],
+['Aussie hip hop',96,6.3,'world','R','88–100 BPM','Adelaide and Sydney, late 1990s, Australian accents over boom bap','Australian festival rap','boombap','sub','piano',96],
+['South African hip hop',104,7.6,'world','L','95–110 BPM','Johannesburg and Mahikeng, 2000s, motswako mixing Setswana and English, then AKA and Nasty C','amapiano rap crossovers','bounce','808','vibes',104]
 ];
-const TREE=[['Boom bap','Lo-fi hip hop'],['Old school hip hop','Electro hip hop'],['Old school hip hop','Golden age hip hop'],['Electro hip hop','Miami bass'],['Golden age hip hop','Boom bap'],['Golden age hip hop','Jazz rap'],['Golden age hip hop','Conscious hip hop'],['Golden age hip hop','Gangsta rap'],['Boom bap','Abstract hip hop'],['Jazz rap','Abstract hip hop'],['Abstract hip hop','Lo-fi hip hop'],['Jazz rap','Lo-fi hip hop'],['Gangsta rap','G-funk'],['Gangsta rap','Horrorcore'],['G-funk','Hyphy'],['Miami bass','Bounce'],['Miami bass','Crunk'],['Memphis rap','Crunk'],['Memphis rap','Phonk'],['Memphis rap','Trap'],['Crunk','Trap'],['Chopped and screwed','Cloud rap'],['Chopped and screwed','Phonk'],['Trap','Chicago drill'],['Chicago drill','UK drill'],['UK drill','Brooklyn drill'],['Trap','Cloud rap'],['Cloud rap','Emo rap'],['Trap','Emo rap'],['Cloud rap','Plugg'],['Trap','Plugg'],['Plugg','Rage'],['Trap','Rage'],['Hardcore hip hop','Mafioso rap'],['Boom bap','Mafioso rap'],['Mafioso rap','Bling-era pop rap'],['Miami bass','Dirty South'],['Gangsta rap','Dirty South'],['Dirty South','Crunk'],['Dirty South','Trap'],['G-funk','Bling-era pop rap'],['Golden age hip hop','Bling-era pop rap'],['Jazz rap','Alternative hip hop'],['Conscious hip hop','Alternative hip hop'],['Alternative hip hop','Cloud rap'],['Alternative hip hop','Emo rap'],['Trap','Toronto sound'],['Alternative hip hop','Toronto sound'],['Toronto sound','Emo rap'],['UK hip hop','Road rap'],['Gangsta rap','Road rap'],['Road rap','UK drill'],['Road rap','Afroswing'],['UK hip hop','Afroswing'],['Golden age hip hop','Hardcore hip hop'],['Old school hip hop','UK hip hop'],['Gangsta rap','Memphis rap'],['Hardcore hip hop','Horrorcore'],['Gangsta rap','Chopped and screwed'],['Crunk','Hyphy'],['Chicago drill','Brooklyn drill']];
+const TREE=[['Electro hip hop','Hip house'],['Gangsta rap','Midwest chopper'],['Crunk','Snap music'],['Hyphy','Jerk'],['Jerk','Ratchet music'],['G-funk','Ratchet music'],['Trap','Detroit street rap'],['Emo rap','Trap metal'],['Trap metal','Rage'],['Plugg','Pluggnb'],['Brooklyn drill','NY sample drill'],['Boom bap','Griselda sound'],['Mafioso rap','Griselda sound'],['Abstract hip hop','LA beat scene'],['LA beat scene','Lo-fi hip hop'],['Old school hip hop','Turntablism'],['Golden age hip hop','French rap'],['French rap','Afro trap'],['Golden age hip hop','Deutschrap'],['Trap','Latin trap'],['Golden age hip hop','Korean hip hop'],['Boom bap','Aussie hip hop'],['Golden age hip hop','South African hip hop'],['Boom bap','Lo-fi hip hop'],['Old school hip hop','Electro hip hop'],['Old school hip hop','Golden age hip hop'],['Electro hip hop','Miami bass'],['Golden age hip hop','Boom bap'],['Golden age hip hop','Jazz rap'],['Golden age hip hop','Conscious hip hop'],['Golden age hip hop','Gangsta rap'],['Boom bap','Abstract hip hop'],['Jazz rap','Abstract hip hop'],['Abstract hip hop','Lo-fi hip hop'],['Jazz rap','Lo-fi hip hop'],['Gangsta rap','G-funk'],['Gangsta rap','Horrorcore'],['G-funk','Hyphy'],['Miami bass','Bounce'],['Miami bass','Crunk'],['Memphis rap','Crunk'],['Memphis rap','Phonk'],['Memphis rap','Trap'],['Crunk','Trap'],['Chopped and screwed','Cloud rap'],['Chopped and screwed','Phonk'],['Trap','Chicago drill'],['Chicago drill','UK drill'],['UK drill','Brooklyn drill'],['Trap','Cloud rap'],['Cloud rap','Emo rap'],['Trap','Emo rap'],['Cloud rap','Plugg'],['Trap','Plugg'],['Plugg','Rage'],['Trap','Rage'],['Hardcore hip hop','Mafioso rap'],['Boom bap','Mafioso rap'],['Mafioso rap','Bling-era pop rap'],['Miami bass','Dirty South'],['Gangsta rap','Dirty South'],['Dirty South','Crunk'],['Dirty South','Trap'],['G-funk','Bling-era pop rap'],['Golden age hip hop','Bling-era pop rap'],['Jazz rap','Alternative hip hop'],['Conscious hip hop','Alternative hip hop'],['Alternative hip hop','Cloud rap'],['Alternative hip hop','Emo rap'],['Trap','Toronto sound'],['Alternative hip hop','Toronto sound'],['Toronto sound','Emo rap'],['UK hip hop','Road rap'],['Gangsta rap','Road rap'],['Road rap','UK drill'],['Road rap','Afroswing'],['UK hip hop','Afroswing'],['Golden age hip hop','Hardcore hip hop'],['Old school hip hop','UK hip hop'],['Gangsta rap','Memphis rap'],['Hardcore hip hop','Horrorcore'],['Gangsta rap','Chopped and screwed'],['Crunk','Hyphy'],['Chicago drill','Brooklyn drill']];
 const W=1300,H=740,X=b=>Math.round((b-60)/110*W),Y=v=>Math.round((10-v)/10*H);
 const $=id=>document.getElementById(id);
 const idx={};D.forEach((d,i)=>idx[d[0]]=i);

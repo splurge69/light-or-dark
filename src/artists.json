@@ -1230,6 +1230,196 @@
         "Yxng Bane",
         "NSG"
       ]
+    },
+    "Hip house": {
+      "a": [
+        "Fast Eddie",
+        "Tyree Cooper",
+        "Jungle Brothers",
+        "Doug Lazy",
+        "Technotronic",
+        "Twenty 4 Seven"
+      ]
+    },
+    "Midwest chopper": {
+      "a": [
+        "Twista",
+        "Bone Thugs-N-Harmony",
+        "Tech N9ne",
+        "Do or Die",
+        "Krayzie Bone",
+        "Layzie Bone"
+      ]
+    },
+    "Snap music": {
+      "a": [
+        "D4L",
+        "Dem Franchize Boyz",
+        "Yung Joc",
+        "Unk",
+        "Soulja Boy",
+        "K-Rab"
+      ]
+    },
+    "Jerk": {
+      "a": [
+        "New Boyz",
+        "Audio Push",
+        "The Rej3ctz",
+        "Cali Swag District",
+        "Pink Dollaz",
+        "Ya Boy"
+      ]
+    },
+    "Ratchet music": {
+      "a": [
+        "DJ Mustard",
+        "YG",
+        "Tyga",
+        "Ty Dolla $ign",
+        "RJ",
+        "Kid Ink"
+      ]
+    },
+    "Detroit street rap": {
+      "a": [
+        "Tee Grizzley",
+        "Sada Baby",
+        "Babyface Ray",
+        "Icewear Vezzo",
+        "Veeze",
+        "42 Dugg"
+      ]
+    },
+    "Trap metal": {
+      "a": [
+        "Ghostemane",
+        "Scarlxrd",
+        "City Morgue",
+        "Bones",
+        "Kordhell",
+        "Zillakami"
+      ]
+    },
+    "Pluggnb": {
+      "a": [
+        "Summrs",
+        "Autumn!",
+        "Kankan",
+        "Eem Triplin",
+        "Ksuuvi",
+        "Joeyy"
+      ]
+    },
+    "NY sample drill": {
+      "a": [
+        "Kay Flock",
+        "B-Lovee",
+        "Dthang",
+        "Cash Cobain",
+        "Bizzy Banks",
+        "Sha EK"
+      ]
+    },
+    "Griselda sound": {
+      "a": [
+        "Westside Gunn",
+        "Conway the Machine",
+        "Benny the Butcher",
+        "Boldy James",
+        "Mach-Hommy",
+        "Daringer"
+      ]
+    },
+    "LA beat scene": {
+      "a": [
+        "Flying Lotus",
+        "Madlib",
+        "J Dilla",
+        "Daedelus",
+        "The Gaslamp Killer",
+        "Knxwledge"
+      ]
+    },
+    "Turntablism": {
+      "a": [
+        "Invisibl Skratch Piklz",
+        "DJ Qbert",
+        "The X-Ecutioners",
+        "Mix Master Mike",
+        "DJ Shadow",
+        "Kid Koala"
+      ]
+    },
+    "French rap": {
+      "a": [
+        "IAM",
+        "Suprême NTM",
+        "MC Solaar",
+        "Booba",
+        "PNL",
+        "Nekfeu"
+      ]
+    },
+    "Afro trap": {
+      "a": [
+        "MHD",
+        "Niska",
+        "Naza",
+        "KeBlack",
+        "Dadju",
+        "Tiakola"
+      ]
+    },
+    "Deutschrap": {
+      "a": [
+        "Die Fantastischen Vier",
+        "Kool Savas",
+        "Sido",
+        "Haftbefehl",
+        "Capital Bra",
+        "Bushido"
+      ]
+    },
+    "Latin trap": {
+      "a": [
+        "Bad Bunny",
+        "Anuel AA",
+        "Arcángel",
+        "De La Ghetto",
+        "Eladio Carrión",
+        "Ozuna"
+      ]
+    },
+    "Korean hip hop": {
+      "a": [
+        "Epik High",
+        "Drunken Tiger",
+        "Dynamic Duo",
+        "Zico",
+        "Jay Park",
+        "Beenzino"
+      ]
+    },
+    "Aussie hip hop": {
+      "a": [
+        "Hilltop Hoods",
+        "Bliss n Eso",
+        "Thundamentals",
+        "Seth Sentry",
+        "Briggs",
+        "Illy"
+      ]
+    },
+    "South African hip hop": {
+      "a": [
+        "Cassper Nyovest",
+        "AKA",
+        "Nasty C",
+        "HHP",
+        "Khuli Chana",
+        "Kwesta"
+      ]
     }
   },
   "soul": {
@@ -2405,6 +2595,156 @@
         "Alkaline",
         "Shenseea",
         "Skillibeng"
+      ]
+    },
+    "Rude boy ska": {
+      "a": [
+        "Desmond Dekker",
+        "The Wailers",
+        "Prince Buster",
+        "Derrick Morgan",
+        "Dandy Livingstone",
+        "The Clarendonians"
+      ]
+    },
+    "Roots harmony": {
+      "a": [
+        "The Abyssinians",
+        "The Mighty Diamonds",
+        "Culture",
+        "The Congos",
+        "Israel Vibration",
+        "The Wailing Souls"
+      ]
+    },
+    "Far East sound": {
+      "a": [
+        "Augustus Pablo",
+        "Hugh Mundell",
+        "Jacob Miller",
+        "Tetrack",
+        "Junior Delgado",
+        "Rockers All Stars"
+      ]
+    },
+    "Jamaican lovers": {
+      "a": [
+        "Gregory Isaacs",
+        "Dennis Brown",
+        "John Holt",
+        "Beres Hammond",
+        "Sugar Minott",
+        "Freddie McGregor"
+      ]
+    },
+    "Slackness": {
+      "a": [
+        "Yellowman",
+        "General Echo",
+        "Lady Saw",
+        "Clint Eastwood & General Saint",
+        "Josey Wales",
+        "Shabba Ranks"
+      ]
+    },
+    "Badman dancehall": {
+      "a": [
+        "Ninjaman",
+        "Bounty Killer",
+        "Mavado",
+        "Super Cat",
+        "Spragga Benz",
+        "Merciless"
+      ]
+    },
+    "Trap dancehall": {
+      "a": [
+        "Skillibeng",
+        "Squash",
+        "Rygin King",
+        "Valiant",
+        "Intence",
+        "Masicka"
+      ]
+    },
+    "Ragga hip hop": {
+      "a": [
+        "Shabba Ranks",
+        "Super Cat",
+        "Mad Lion",
+        "Born Jamericans",
+        "Patra",
+        "Shinehead"
+      ]
+    },
+    "Ragga jungle": {
+      "a": [
+        "Shy FX",
+        "M-Beat",
+        "Congo Natty",
+        "Rebel MC",
+        "General Levy",
+        "UK Apachi"
+      ]
+    },
+    "Samba-reggae": {
+      "a": [
+        "Olodum",
+        "Ilê Aiyê",
+        "Daniela Mercury",
+        "Timbalada",
+        "Margareth Menezes",
+        "Banda Reflexu's"
+      ]
+    },
+    "SoCal reggae": {
+      "a": [
+        "Sublime",
+        "Slightly Stoopid",
+        "Rebelution",
+        "Dirty Heads",
+        "Iration",
+        "The Expendables"
+      ]
+    },
+    "Pacific reggae": {
+      "a": [
+        "Katchafire",
+        "Herbs",
+        "Fat Freddy's Drop",
+        "Kolohe Kai",
+        "J Boog",
+        "Common Kings"
+      ]
+    },
+    "European reggae": {
+      "a": [
+        "Gentleman",
+        "Seeed",
+        "Alborosie",
+        "Dub Inc",
+        "Patrice",
+        "Tiken Jah Fakoly"
+      ]
+    },
+    "Latin American reggae": {
+      "a": [
+        "Los Pericos",
+        "Los Cafres",
+        "Gondwana",
+        "Cultura Profética",
+        "Fidel Nadal",
+        "Dread Mar I"
+      ]
+    },
+    "Digital roots": {
+      "a": [
+        "Zion Train",
+        "Iration Steppas",
+        "Aba Shanti-I",
+        "The Disciples",
+        "Alpha & Omega",
+        "Bush Chemists"
       ]
     }
   },
