@@ -918,9 +918,9 @@ const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replac
 const mood=l=>l>=8?'Very light':l>=6?'Light':l>=4?'In between':l>=2?'Dark':'Very dark';
 const q=document.getElementById('q'),res=document.getElementById('res'),all=document.getElementById('all');
 const el=(t,c,x)=>{{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}};
-function find(raw){{const w=nm(raw);if(w.length<2)return null;const ws=w.split(' ');const has=t=>{{const n=' '+nm(t)+' ';return ws.every(x=>n.includes(' '+x)||n.includes(x)&&x.length>2)}};
-  const out=[];for(const[g,title,tag,st]of IX){{let score=has(title)?100:0;const hits=[];
-    for(const s of st){{if(has(s[0])){{hits.push({{s,who:null}});score+=10;continue}}const a=s[4].filter(has);if(a.length){{hits.push({{s,who:a}});score+=6}}}}
+function find(raw){{const w=nm(raw);if(w.length<2)return null;const ws=w.split(' ');const has=t=>{{const n=' '+nm(t)+' ';return ws.every(x=>n.includes(' '+x)||n.includes(x)&&x.length>2)}};const hasW=t=>{{const n=' '+nm(t)+' ';return ws.every(x=>n.includes(' '+x))}};
+  const out=[];for(const[g,title,tag,st]of IX){{let score=hasW(title)?100:has(title)?20:0;const hits=[];
+    for(const s of st){{if(has(s[0])){{const w=hasW(s[0]);hits.push({{s,who:null,weak:!w}});score+=w?10:3;continue}}const a=s[4].filter(has);if(a.length){{hits.push({{s,who:a}});score+=6}}}}
     if(score)out.push({{g,title,score,hits}})}}
   return out.sort((a,b)=>b.score-a.score||b.hits.length-a.hits.length)}}
 const tile=(g,s,who,gt)=>{{const a=el('a','hit');a.href=up+g+'/#'+sl(s[0]);a.append(el('b',null,s[0]));
@@ -929,7 +929,7 @@ const tile=(g,s,who,gt)=>{{const a=el('a','hit');a.href=up+g+'/#'+sl(s[0]);a.app
   const ml=el('div','ml');ml.append(el('span',null,'Light'),el('span',null,'Dark'));a.append(ml);
   a.append(el('span','at',[mood(s[2]),'about '+Math.round(s[1])+' BPM',s[3]?(s[3]<1600?'ancient roots':'from '+s[3]):''].filter(Boolean).join(' · ')));return a}};
 // every artist in the guides, for matching Deezer's related artists
-const AM=new Map();IX.forEach(([g,t,,st],gi)=>st.forEach((s,si)=>s[4].forEach(a=>{{const k=nm(a);if(!AM.has(k))AM.set(k,[]);AM.get(k).push([gi,si])}})));
+const AM=new Map();IX.forEach(([g,t,,st],gi)=>g==='christmas'||st.forEach((s,si)=>s[4].forEach(a=>{{const k=nm(a);if(!AM.has(k))AM.set(k,[]);AM.get(k).push([gi,si])}})));
 const jp=u=>new Promise((ok,no)=>{{const cb='dz'+Math.random().toString(36).slice(2),sc=document.createElement('script');
   const end=()=>{{clearTimeout(t);delete window[cb];sc.remove()}},t=setTimeout(()=>{{end();no()}},7000);
   window[cb]=d=>{{end();ok(d)}};sc.onerror=()=>{{end();no()}};sc.src='https://api.deezer.com/'+u+'&output=jsonp&callback='+cb;document.head.append(sc)}});
@@ -976,7 +976,7 @@ function draw(){{tok++;const v=q.value,r=find(v);try{{history.replaceState(null,
   const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v)))),shown=new Set();
   r.forEach(x=>{{const gi=IX.findIndex(e=>e[0]===x.g);x.hits.forEach(h=>shown.add(gi+'|'+IX[gi][3].indexOf(h.s)))}});
   const direct=[];let known='';r.forEach(x=>x.hits.forEach(h=>{{const a=h.who&&h.who.find(a=>nm(a)===nm(v));if(a){{known=known||a;direct.push({{l:h.s[2],n:h.s[0]}})}}}}));
-  const isGenre=r.some(x=>x.score>=100||x.hits.some(h=>!h.who));
+  const isGenre=r.some(x=>x.score>=100||x.hits.some(h=>!h.who&&!h.weak));
   const vd=el('div','vd');vd.hidden=true;res.append(vd);if(direct.length)verdict(vd,known,direct,[]);
   let box=null;if(nm(v).length>=3&&(exact||!isGenre)){{box=el('div','row sim');box.append(el('p','rh','Looking for artists like “'+v.trim()+'”…'));like(v.trim(),box,shown,known,vd,direct)}}
   if(box&&!exact)res.append(box);
