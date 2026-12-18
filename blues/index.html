@@ -1045,7 +1045,7 @@ function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v
 vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
 home();BQ.addEventListener('change',home);
 let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';
-const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts&&v0==='era')document.fonts.ready.then(go);else go();})();
+const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts)document.fonts.ready.then(go);else go();})();
 }
 </script>
 </body>

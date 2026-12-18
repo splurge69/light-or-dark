@@ -396,6 +396,9 @@ body.phone #dusk{display:none}
 '''
 # Per-guide darkness curves (light level -> layer opacity). A guide without one keeps the straight line from 5.
 # deep: below this light level the spotlight tightens and the dark goes near-black (black metal).
+# guides whose light axis is stretched where their styles crowd (the ticks keep their real values)
+LIGHT_WARP = {'pop'}
+
 MOOD_CURVES = {
     'rock': dict(night=[[0, .9], [1, .88], [2, .84], [3, .77], [4, .68], [5, .54], [6, .38], [7, .2], [8, .05], [8.5, 0], [10, 0]],
                  sky=[[0, 0], [8, 0], [8.6, .25], [9.2, .6], [10, 1]], deep=1.6),
@@ -618,7 +621,7 @@ function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v
 vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
 home();BQ.addEventListener('change',home);
 let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';
-const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts&&v0==='era')document.fonts.ready.then(go);else go();})();
+const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts)document.fonts.ready.then(go);else go();})();
 '''
 
 
@@ -679,7 +682,16 @@ def build_page(name, title):
     # light is on one scale across guides (LIGHT_SCALE.md), so each chart zooms its light axis to the guide's own range
     ls = [r[2] for r in read_data(src)[1]]
     lo, hi = max(0, math.floor(min(ls) - .4)), min(10, math.ceil(max(ls) + .4))
-    for x, y in (('Y=v=>Math.round((10-v)/10*H)', f'Y=v=>Math.round(({hi}-v)/{hi - lo}*H)'),
+    yfn = f'Y=v=>Math.round(({hi}-v)/{hi - lo}*H)'
+    if name in LIGHT_WARP:  # crowded guides: each whole point of light gets room by how many styles sit in it
+        ks = list(range(lo, hi))
+        wts = [(sum(k <= v < k + 1 or (k == hi - 1 and v == hi) for v in ls) + 1.5) ** .75 for k in ks]
+        tot, acc, pts = sum(wts), 0, []
+        for k, w in zip(ks, wts):
+            pts.append([k, round(acc / tot, 4)]); acc += w
+        pts.append([hi, 1.0])
+        yfn = f'_LW={json.dumps(pts)},Y=v=>{{let k=1;while(k<_LW.length-1&&v>_LW[k][0])k++;const[a,p]=_LW[k-1],[b,q]=_LW[k];return Math.round((1-(p+(v-a)/(b-a)*(q-p)))*H)}}'
+    for x, y in (('Y=v=>Math.round((10-v)/10*H)', yfn),
                  ('ylab.forEach((l,i)=>{const y=Y(i*2);', f'ylab.forEach((l,i)=>{{if(i*2<{lo}||i*2>{hi})return;const y=Y(i*2);')):
         assert src.count(x) == 1, (name, x)
         src = src.replace(x, y)
