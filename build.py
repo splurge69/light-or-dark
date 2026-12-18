@@ -881,7 +881,7 @@ def menu_page(data, up='../'):
 body{{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}}
 main{{max-width:1180px;margin:0 auto;padding:56px 28px 80px}}
 .kick{{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}}
-.brand{{color:inherit;text-decoration:none;display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:12px 0}}.brand .lg{{width:clamp(56px,9vw,96px);height:auto;flex:none}}
+.brand{{color:inherit;text-decoration:none;display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:20px 0 14px}}.brand .lg{{width:clamp(56px,9vw,96px);height:auto;flex:none}}
 h1{{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(40px,8vw,84px);line-height:.95;text-transform:uppercase}}
 .lede{{margin:0 0 18px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:720px}}
 .jump{{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 16px;background:linear-gradient(#0E0E10 80%,rgba(14,14,16,0))}}
@@ -918,7 +918,7 @@ html.light .arow{{border-color:#D8D4C9}}
 @media (max-width:760px){{.row{{grid-template-columns:1fr}}.srch{{flex-basis:100%;max-width:none}}}}
 @media (max-width:1060px){{.cards .card h2{{font-size:21px}}.cards .t-hiphop h2,.cards .t-jazz h2{{font-size:26px}}}}
 /* light mode: the logo top right is the switch; the guide cards keep their own colours */
-#mode{{position:absolute;top:34px;right:28px;width:84px;padding:0;border:0;background:none;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}}
+#mode{{position:absolute;top:10px;right:28px;width:68px;padding:0;border:0;background:none;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}}
 #mode svg{{display:block;width:100%;height:auto;overflow:visible}}
 #mode .face{{transform-box:view-box;transform-origin:32px 35px;transform:rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.65,-0.35,.3,1.4)}}
 #mode .cans{{transform-box:view-box;transform-origin:32px 35px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}}
@@ -942,7 +942,7 @@ html.light .chip{{border-color:#CFCBBF}}
 html.light #mode path[stroke],html.light .vg path,html.light .vg circle[stroke],html.light #mode circle{{stroke:#141416}}
 html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 @media (max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-@media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px;position:relative}}#mode{{top:24px;right:18px;width:52px}}.kick{{padding-right:64px}}h1{{font-size:clamp(28px,9.4vw,44px)}}main>.lede{{display:none}}.brand{{margin-bottom:18px}}}}
+@media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px;position:relative}}#mode{{top:10px;right:18px;width:46px}}.kick{{padding-right:64px}}h1{{font-size:clamp(28px,9.4vw,44px)}}main>.lede{{display:none}}.brand{{margin-bottom:18px}}}}
 </style></head>
 <body><main>
 <button id="mode" type="button"><svg viewBox="5 9.5 54 46" aria-hidden="true"><g class="cans"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/></g><g class="face"><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></g></svg><span class="tip"></span></button>
@@ -1013,10 +1013,12 @@ async function like(v,box,shown,known,vd,direct){{const my=++tok;
     const h=el('p','rh');h.append(el('b',null,known?'Also near':'Nearest styles'),' · from similar artists');box.append(h);
     const hs=el('div','hits');top.forEach(o=>{{const[g,title,,st]=IX[o.gi];const t=tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title);t.classList.add('hasp');t.append(el('span','pct',Math.min(99,Math.round(o.w/wm*100))+'%'));hs.append(t)}});box.append(hs)}}
   catch(e){{if(my===tok){{if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}}}}
-function draw(){{tok++;const v=q.value,r=find(v);try{{history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname)}}catch(e){{}}
+function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname)}}catch(e){{}}
   document.body.classList.toggle('srch-on',!!r);if(!r){{res.hidden=true;all.hidden=false;res.textContent='';return}}
   all.hidden=true;res.hidden=false;res.textContent='';
   const nh=r.reduce((n,x)=>n+x.hits.length,0),h=el('p','rh');
+  // a partial name that fits only one artist in the guides ("red hot chili") counts as that artist
+  if(nm(v).length>=4&&!r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v))))){{const pre=new Map();r.forEach(x=>x.hits.forEach(h=>h.who&&h.who.forEach(a=>{{if((' '+nm(a)).includes(' '+nm(v)))pre.set(nm(a),a)}})));if(pre.size===1)v=[...pre.values()][0]}}
   const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v)))),shown=new Set();
   r.forEach(x=>{{const gi=IX.findIndex(e=>e[0]===x.g);x.hits.forEach(h=>shown.add(gi+'|'+IX[gi][3].indexOf(h.s)))}});
   const direct=[];let known='';r.forEach(x=>x.hits.forEach(h=>{{const a=h.who&&h.who.find(a=>nm(a)===nm(v));if(a){{known=known||a;direct.push({{l:h.s[2],n:h.s[0]}})}}}}));
