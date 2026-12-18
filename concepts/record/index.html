@@ -40,8 +40,41 @@ h1{right:24px;bottom:max(18px,env(safe-area-inset-bottom));text-align:right}
 <circle cx="320" cy="350" r="64" fill="#000"/><path d="M320 286a64 64 0 0 0 0 128z" fill="#fff"/><circle cx="320" cy="350" r="5" fill="#000"/><circle cx="320" cy="350" r="5" fill="#fff" transform="translate(0 0)" opacity="0"/>
 </g></g></svg>
 <div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1></div><div class="grain"></div>
+<script src="/concepts/sound.js"></script>
+<script>/* record: a two-bar loop pressed in the browser, played at the platter's real speed. Drag to scratch;
+   spin it backwards and the loop runs in reverse, filtered and driven dark like the page. */
+window.REC=(()=>{let K=null,fwd=null,rev=null,len=0,src=null,dir=1,pos=0,rate=1,lastT=0,lp,clean,dirty,tone=1;
+const press=async()=>{const bpm=90,b=60/bpm,S=b/4;len=b*8;const O=K.offline(len),out=O.g(.9);out.connect(O.out);
+ const CH=[[53,57,60,64,67],[55,59,62,64,69]],BS=[41,43];
+ for(let bar=0;bar<2;bar++){const o=bar*b*4,ch=CH[bar];
+  [0,7,10].forEach(s=>O.kick(o+s*S,.85,out,130,45,.4));[4,12].forEach(s=>O.snare(o+s*S,.42,out,.2));
+  for(let s=0;s<16;s+=2)O.hiss(o+s*S+(s%4===2?S*.18:0),s%4===2?.12:.07,out,{dec:.05});
+  [0,6,10].forEach(s=>ch.forEach((n,i)=>{O.tone(o+s*S,{f:O.mtof(n),type:'sine',dur:s===0?1.4:.5,gain:.05,dest:out});O.tone(o+s*S,{f:O.mtof(n+12),type:'triangle',dur:.35,gain:.012,dest:out,cut:3000})}));
+  [[0,0],[3,0],[6,12],[8,0],[11,7],[14,12]].forEach(([s,d])=>O.tone(o+s*S,{f:O.mtof(BS[bar]-12+d),type:'triangle',dur:.3,gain:.22,dest:out,cut:700}));
+  if(bar===1)[12,13,14,15].forEach((s,i)=>O.tone(o+s*S,{f:O.mtof([72,74,76,79][i]),type:'triangle',dur:.25,gain:.04,dest:out}))}
+ fwd=await O.ctx.startRendering();rev=K.A.createBuffer(fwd.numberOfChannels,fwd.length,fwd.sampleRate);
+ for(let c=0;c<fwd.numberOfChannels;c++){const a=fwd.getChannelData(c),r=rev.getChannelData(c);for(let i=0,n=a.length;i<n;i++)r[i]=a[n-1-i]}
+ play(1,0)};
+const play=(d,off)=>{if(src)try{src.stop()}catch(e){}src=K.A.createBufferSource();src.buffer=d>0?fwd:rev;src.loop=true;
+ src.playbackRate.value=Math.max(.001,Math.abs(rate));src.connect(lp);src.start(0,((off%len)+len)%len);dir=d};
+return{start(){K=LODSound.kit();const A=K.A;
+ lp=K.filt('lowpass',16000,1.5);clean=K.g(1);dirty=K.g(0);const sh=K.dist(30),post=K.g(.85);
+ lp.connect(clean);lp.connect(sh);sh.connect(dirty);clean.connect(post);dirty.connect(post);post.connect(K.out);K.send(post,.12);
+ // surface crackle, louder when the needle runs backwards
+ const cb=A.createBuffer(1,A.sampleRate*2,A.sampleRate),cd=cb.getChannelData(0);for(let i=0;i<cd.length;i++)cd[i]=Math.random()<.0007?(Math.random()*2-1):0;
+ const cr=A.createBufferSource();cr.buffer=cb;cr.loop=true;const cf=K.filt('highpass',1500);this.cg=K.g(.25);cr.connect(cf);cf.connect(this.cg);this.cg.connect(K.out);cr.start();
+ lastT=A.currentTime;press()},
+// dAng: how far the platter turned this frame (degrees); tn: the page's light (1) to dark (0)
+set(dAng,tn){tone=tn;if(!fwd)return;const A=K.A,now=A.currentTime;pos+=dir*Math.abs(rate)*(now-lastT);lastT=now;pos=((pos%len)+len)%len;
+ rate+=(dAng/2-rate)*.35;const d=rate>=0?1:-1;if(d!==dir&&Math.abs(rate)>.06)play(d,d>0?pos:len-pos);
+ src.playbackRate.setTargetAtTime(Math.min(4,Math.max(.001,Math.abs(rate))),now,.015);
+ lp.frequency.setTargetAtTime(300+tn*tn*15700,now,.05);clean.gain.setTargetAtTime(tn,now,.05);dirty.gain.setTargetAtTime((1-tn)*.7,now,.05);
+ this.cg&&this.cg.gain.setTargetAtTime(.2+(1-tn)*.6,now,.1)},
+state(){return{rate:+rate.toFixed(2),dir,tone:+tone.toFixed(2),loaded:!!fwd}}}})();
+LODSound.button({start:()=>REC.start()});</script>
+
 <script>(()=>{const S=document.querySelector('.lg'),SP=S.querySelector('.spin'),BG=document.querySelector('.bg');
-let ang=0,vel=2,drag=null,lastA=0,lastT=0,tone=1,moved=0;const base=2;// degrees per frame at 33 rpm-ish
+let pAng=0,ang=0,vel=2,drag=null,lastA=0,lastT=0,tone=1,moved=0;const base=2;// degrees per frame at 33 rpm-ish
 const pa=e=>{const r=S.getBoundingClientRect(),cx=r.left+r.width*(280/560),cy=r.top+r.height*(250/470);const p=e.touches?e.touches[0]:e;return Math.atan2(p.clientY-cy,p.clientX-cx)*180/Math.PI};
 const down=e=>{drag=1;lastA=pa(e);lastT=performance.now();moved=0;S.setPointerCapture?.(e.pointerId)};
 const move=e=>{if(!drag)return;const a=pa(e),t=performance.now();let d=((a-lastA+540)%360)-180;ang+=d;moved+=Math.abs(d);vel=d/Math.max(1,(t-lastT)/16.7);lastA=a;lastT=t};
@@ -51,5 +84,5 @@ S.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='/menu/'});
 const tick=()=>{if(!drag){vel+=(base-vel)*.03;ang+=vel}
 tone+=((vel>=0?1:Math.max(0,1+vel*.12))-tone)*.06;
 const c=Math.round(16+tone*(239-16)),g=Math.round(16+tone*(235-16)),b=Math.round(18+tone*(226-18));BG.style.background=`rgb(${c},${g},${b})`;
-SP.style.transform=`rotate(${ang}deg)`;SP.style.transformOrigin='320px 350px';requestAnimationFrame(tick)};requestAnimationFrame(tick)})()</script>
+REC.set(ang-pAng,tone);pAng=ang;SP.style.transform=`rotate(${ang}deg)`;SP.style.transformOrigin='320px 350px';requestAnimationFrame(tick)};requestAnimationFrame(tick)})()</script>
 </body></html>

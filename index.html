@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Field guides to music: every genre plotted by how light or dark it feels, with real records to hear."><link rel="canonical" href="https://lightordark.co.uk/"><meta property="og:type" content="website"><meta property="og:site_name" content="Light or dark?"><meta property="og:title" content="Light or dark? Field guides to music"><meta property="og:description" content="Every genre plotted by how light or dark it feels, with real records to hear."><meta property="og:url" content="https://lightordark.co.uk/"><meta property="og:image" content="https://lightordark.co.uk/og/home.png"><meta name="twitter:card" content="summary_large_image"><title>Light or dark? Field guides to music</title>
+<script>(()=>{try{const q=new URLSearchParams(location.search).get("home");if(q==="dots"||/bot|crawl|spider|slurp|facebookexternalhit|embedly|preview/i.test(navigator.userAgent))return;if(q==="glitch"||Math.random()<.5)location.replace("/concepts/glitch/#home")}catch(e){}})()</script><meta name="description" content="Field guides to music: every genre plotted by how light or dark it feels, with real records to hear."><link rel="canonical" href="https://lightordark.co.uk/"><meta property="og:type" content="website"><meta property="og:site_name" content="Light or dark?"><meta property="og:title" content="Light or dark? Field guides to music"><meta property="og:description" content="Every genre plotted by how light or dark it feels, with real records to hear."><meta property="og:url" content="https://lightordark.co.uk/"><meta property="og:image" content="https://lightordark.co.uk/og/home.png"><meta name="twitter:card" content="summary_large_image"><title>Light or dark? Field guides to music</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -25,6 +25,7 @@ h1{left:24px;bottom:max(18px,env(safe-area-inset-bottom))}
 <canvas></canvas>
 <div class="ink">
 <div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1></div><div class="grain"></div>
+<script src="/concepts/sound.js"></script>
 <script>window.LOD=(()=>{let A,M,dry,wet,LG,DG,padL=[],padD=[],mix=.5,next=0,step=0,started=0,hp;const BPM=92,SP=60/BPM/4;
 const mtof=n=>440*Math.pow(2,(n-69)/12);const MAJ=[0,2,4,7,9],MIN=[0,3,7,8,10];
 const verb=()=>{const c=A.createConvolver(),len=A.sampleRate*3.2,b=A.createBuffer(2,len,A.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}c.buffer=b;return c};
@@ -46,10 +47,8 @@ if(i===0||(i===8&&D>.6))thump(t,.35*D);
 if(i===0&&Math.random()<.7){const r=[0,-4,-2,-5][Math.floor(step/16)%4];voice(t,mtof(36+r),'sawtooth',3.4,.09*(.15+drone),DG,400)}
 next+=SP;step++}};
 let dark,cur=0,DR=null,drone=.5;
-return{start(){if(started){A&&A.state!=='running'&&A.resume();return}started=1;try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch(e){}
-try{const el=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');el.playsInline=true;el.play().catch(()=>{})}catch(e){}
-A=new(window.AudioContext||window.webkitAudioContext)();A.resume&&A.resume();NB=noise();M=A.createGain();M.gain.value=0;
-const comp=A.createDynamicsCompressor();M.connect(comp);comp.connect(A.destination);
+return{start(){if(started){A&&A.state!=='running'&&A.resume();return}started=1;const K=LODSound.kit();A=K.A;NB=noise();M=A.createGain();M.gain.value=0;
+M.connect(K.out);
 const rv=verb();wet=A.createGain();wet.gain.value=.4;rv.connect(wet);wet.connect(M);
 LG=A.createGain();DG=A.createGain();dark=A.createBiquadFilter();dark.type='lowpass';dark.frequency.value=800;
 LG.connect(M);LG.connect(rv);DG.connect(dark);dark.connect(M);dark.connect(rv);
@@ -71,16 +70,16 @@ LT=1e9;LB=-1e9;for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]
 build();addEventListener('resize',build);document.querySelector('h1 a').addEventListener('click',e=>{if(!LOD.on())return;e.preventDefault();go()});
 const set=e=>{const q=e.touches?e.touches[0]:e;mx=q.clientX;my=q.clientY};
 addEventListener('pointermove',set);addEventListener('touchmove',set,{passive:true});addEventListener('touchstart',set,{passive:true});addEventListener('touchend',()=>{mx=my=-1e4});
-const go=()=>{boom=1;const ms=LOD.on()?900:650;LOD.fadeOut(ms-50);setTimeout(()=>location.href='/menu/',ms)};let startedAt=0;const unlock=()=>{if(!LOD.on())startedAt=performance.now();LOD.start()};['pointerdown','touchstart','keydown'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
-C.addEventListener('click',()=>{if(performance.now()-startedAt<800)return;go()});let mix=.5;
+const go=()=>{boom=1;const ms=LOD.on()?900:650;LOD.fadeOut(ms-50);setTimeout(()=>location.href='/menu/',ms)};LODSound.button({start:()=>LOD.start()});
+C.addEventListener('click',go);let mix=.5;
 const tick=now=>{const s=(now-t0)/1000,ph=LOD.phase(),beat=ph==null?(s*92/60)%1:ph,split=W*(.5+Math.sin(s*.4)*.08);
-if(mx>-1e3){const d=(mx-split)/(W*.16),tm=1/(1+Math.exp(-d*2.4));mix+=(tm-mix)*.08;LOD.setMix(mix)}const pulse=Math.exp(-beat*7)*(LOD.on()?1.4:1);
+if(mx>-1e3){const d=(mx-split)/(W*.16),tm=1/(1+Math.exp(-d*2.4));mix+=(tm-mix)*.08}else mix+=(.5+Math.sin(s*.21)*.32-mix)*.01;LOD.setMix(mix);const pulse=Math.exp(-beat*7)*(LOD.on()?1.4:1);
 X.fillStyle='#EFEBE2';X.fillRect(0,0,split,H);X.fillStyle='#101012';X.fillRect(split,0,W-split,H);
 let near=0,mx2=mx,my2=my;for(const q of P){let ax=(q.hx-q.x)*.06,ay=(q.hy-q.y)*.06;const dx=q.x-mx,dy=q.y-my,d2=dx*dx+dy*dy;
 if(d2<36000)near++;if(d2<16000){const f=(16000-d2)/16000*6;const d=Math.sqrt(d2)||1;ax+=dx/d*f;ay+=dy/d*f}
 if(boom){const dx2=q.x-W/2,dy2=q.y-H/2,d=Math.hypot(dx2,dy2)||1;ax+=dx2/d*4;ay+=dy2/d*4}
 q.vx=(q.vx+ax)*.78;q.vy=(q.vy+ay)*.78;q.x+=q.vx;q.y+=q.vy;
 X.fillStyle=q.x<split?'#101012':'#EFEBE2';X.beginPath();X.arc(q.x,q.y,q.r*(1+pulse*.35),0,7);X.fill()}
-if(LOD.on()){if(near>0){const dv=1-Math.max(0,Math.min(1,(my-LT)/(LB-LT)));dr+=(dv-dr)*.1;LOD.setDrone(dr)}const v=near>0?1:0;if(v!==lastV){LOD.setVol(v);lastV=v}}
+if(LOD.on()){if(near>0){const dv=1-Math.max(0,Math.min(1,(my-LT)/(LB-LT)));dr+=(dv-dr)*.1;LOD.setDrone(dr)}const v=near>0?1:.45;if(v!==lastV){LOD.setVol(v);lastV=v}}
 requestAnimationFrame(tick)};let lastV=-1,dr=.5;requestAnimationFrame(tick)})()</script>
 </body></html>

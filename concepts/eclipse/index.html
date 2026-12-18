@@ -24,7 +24,7 @@ h1{left:50%;translate:-50% 0;bottom:max(22px,env(safe-area-inset-bottom));white-
 .band{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s .2s cubic-bezier(.65,0,.25,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}
 .cup{opacity:0;animation:fade 1.2s 1.2s forwards}@keyframes fade{to{opacity:1}}
 .orbit{fill:none;stroke:#fff;stroke-opacity:.18;stroke-width:1;stroke-dasharray:2 7}
-@media (max-width:600px){.lg{width:92vw;top:42%}}
+@media (max-width:600px){.lg{width:92vw;top:42%}.k{top:max(76px,calc(env(safe-area-inset-top) + 62px))}}
 </style></head><body>
 <div class="bg"></div>
 <div class="ink">
@@ -37,8 +37,34 @@ h1{left:50%;translate:-50% 0;bottom:max(22px,env(safe-area-inset-bottom));white-
 <circle class="dot" r="9" fill="#fff"/>
 </svg>
 <div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1></div><div class="grain"></div>
+<script src="/concepts/sound.js"></script>
+<script>/* eclipse: no drums, a tide. New moon = low detuned minor drone, wind and sub; full moon = high shimmering major pad.
+   The orbiting dot rings a bell at each quarter turn, the pitch set by the phase; reaching full moon (the light flip) sets off a cascade. */
+window.ECL=(()=>{let K=null,p=.5,dG,bG,dF,wG,wF,full=false;
+const DARK=[50,53,55,57,60],BRIGHT=[74,76,78,81,83,86];
+return{start(){K=LODSound.kit();const A=K.A;
+ dG=K.g(0);dG.connect(K.out);K.send(dG,.6);dF=K.filt('lowpass',300,2);dF.connect(dG);
+ K.pad([38,45,53,60,62],'sawtooth',.026,dF,16);K.pad([26],'sine',.12,dG,0);
+ bG=K.g(0);bG.connect(K.out);K.send(bG,.9);const tr=K.g(1);tr.connect(bG);
+ const lfo=A.createOscillator(),ld=K.g(.35);lfo.frequency.value=4.2;lfo.connect(ld);ld.connect(tr.gain);lfo.start();
+ K.pad([62,66,69,73,76,81],'sine',.02,tr,7);K.pad([74,78,81],'triangle',.008,tr,10);
+ const n=A.createBufferSource();n.buffer=K.noise;n.loop=true;wF=K.filt('bandpass',420,1.4);wG=K.g(0);n.connect(wF);wF.connect(wG);wG.connect(K.out);n.start();
+ const wl=A.createOscillator(),wd=K.g(260);wl.frequency.value=.09;wl.connect(wd);wd.connect(wF.frequency);wl.start();
+ // drifting notes, more and higher as the moon fills
+ K.seq(()=>.55,(t,i)=>{if(Math.random()<.18+p*.35){const sc=Math.random()<p?BRIGHT:DARK,f=K.mtof(sc[Math.floor(Math.random()*sc.length)]);
+  K.tone(t,{f,type:'sine',dur:2.5+(1-p)*2,gain:.035,dest:Math.random()<p?bG:dG,att:.08})}});
+ this.set(p)},
+set(np){p=np;if(!K)return;const t=K.A.currentTime;
+ dG.gain.setTargetAtTime(Math.pow(1-p,1.1)*.9,t,.2);bG.gain.setTargetAtTime(Math.pow(p,1.2)*.9,t,.2);
+ dF.frequency.setTargetAtTime(160+p*1100,t,.2);wG.gain.setTargetAtTime((1-p)*.05,t,.3);
+ if(p>.88&&!full){full=true;[0,2,4,5,7].forEach((d,i)=>K.bell(t+i*.11,K.mtof(BRIGHT[d%6]+12),.05,bG,3.5))}
+ if(p<.8&&full){full=false;K.bell(t,K.mtof(38),.12,dG,5);K.kick(t,.3,dG,60,30,2)}},
+ping(q){if(!K)return;const sc=p>.5?BRIGHT:DARK;K.bell(K.A.currentTime+.02,K.mtof(sc[q%4]+(p>.5?0:12)),.06,p>.5?bG:dG,3)},
+state(){return{p:+p.toFixed(2),dark:dG?+dG.gain.value.toFixed(2):null,bright:bG?+bG.gain.value.toFixed(2):null,full}}}})();
+LODSound.button({start:()=>ECL.start()});</script>
+
 <script>(()=>{const S=document.querySelector('.lg'),T=S.querySelector('.term'),BG=document.querySelector('.bg'),M=S.querySelector('.moon'),DOT=S.querySelector('.dot');
-let tp=.5,p=0,touched=-1e9,t0=performance.now();
+let lq=null,tp=.5,p=0,touched=-1e9,t0=performance.now();
 const set=e=>{const q=e.touches?e.touches[0]:e;tp=1-q.clientX/innerWidth;touched=performance.now()};
 addEventListener('pointermove',set);addEventListener('touchmove',set,{passive:true});addEventListener('touchstart',set,{passive:true});
 S.addEventListener('click',()=>location.href='/menu/');S.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='/menu/'});
@@ -46,6 +72,6 @@ const tick=now=>{const s=(now-t0)/1000;if(now-touched>3000)tp=.5-.5*Math.cos(s*.
 p+=(tp-p)*.05;const k=Math.cos(p*Math.PI);// 1 new .. -1 full
 T.setAttribute('rx',(164*Math.abs(k)).toFixed(1));T.setAttribute('fill',k>0?'#000':'#fff');
 const f=Math.max(0,(p-.88)/.12),e=f*f*(3-2*f);BG.style.background=`rgb(${Math.round(12+e*227)},${Math.round(12+e*223)},${Math.round(14+e*212)})`;
-const a=s*.6;DOT.setAttribute('cx',(320+232*Math.cos(a)).toFixed(1));DOT.setAttribute('cy',(350+232*Math.sin(a)).toFixed(1));
+ECL.set(p);const a=s*.6,q=Math.floor(a/(Math.PI/2));if(q!==lq){if(lq!==null)ECL.ping(q);lq=q}DOT.setAttribute('cx',(320+232*Math.cos(a)).toFixed(1));DOT.setAttribute('cy',(350+232*Math.sin(a)).toFixed(1));
 M.style.transform=`rotate(${(-20+p*40).toFixed(1)}deg)`;M.style.transformOrigin='320px 350px';requestAnimationFrame(tick)};requestAnimationFrame(tick)})()</script>
 </body></html>

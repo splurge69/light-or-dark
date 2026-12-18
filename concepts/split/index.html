@@ -38,6 +38,34 @@ h1 a:hover .w{text-decoration:underline;text-decoration-thickness:2px;text-under
 <g class="disc"><circle cx="320" cy="350" r="170" fill="none" stroke="#fff" stroke-width="35"/><path class="half" d="M320 180a170 170 0 0 0 0 340z" fill="#fff"/></g><g class="waves"></g></svg>
 <h1><a href="/menu/"><span class="w" style="animation-delay:1.1s">Light</span> <span class="w" style="animation-delay:1.22s">or</span> <span class="w" style="animation-delay:1.34s">dark?</span></a></h1>
 </div><div class="grain"></div>
+<script src="/concepts/sound.js"></script>
+<script>/* split: the line is the mixer. Light side = fast bright major arpeggios and hats; dark side = slow distorted minor bass, kick and drone.
+   Pointer height opens (top) or muffles (bottom) both. Tempo is the rings' tempo, 70-140 bpm. */
+window.SPLIT=(()=>{let K=null,x=.5,y=.5,LG,DG,lf,df,dfl,lpad,dpad,arp=0;const Q=[];
+const ROOT=[48,44,41,43],LI=[[0,4,7,11,14],[0,4,7,11,14],[0,4,7,11,14],[0,4,7,9,14]],DI=[[0,3,7,10],[0,4,7,10],[0,3,7,10],[0,4,7,10]];
+const dur=()=>60/(70+x*70)/4;
+const step=(t,i)=>{const b=Math.floor(i/16)%4,s=i%16,r=ROOT[b],L=x,D=1-x;Q.push([t,i]);if(Q.length>64)Q.shift();
+ if(s===0){lpad.set(LI[b].map(n=>r+24+n),t,.3);dpad.set([r-12,r-5,r,r+DI[b][1]],t,.5)}
+ // light
+ if(L>.08&&(s%2===0||L>.6)){const ch=LI[b],n=r+24+ch[arp%ch.length]+(arp%10>4?12:0);arp++;K.tone(t,{f:K.mtof(n),type:'triangle',dur:.18+(1-y)*.5,gain:.075,dest:LG,cut:1500+(1-y)*7000})}
+ if(s%4===2)K.hiss(t,.05,LG);if(L>.55&&s%2===1)K.hiss(t,.018,LG,{dec:.03});
+ if(L>.5&&Math.random()<L*.08)K.bell(t,K.mtof(r+48+LI[b][Math.floor(Math.random()*4)]),.03,LG);
+ // dark
+ if(s===0||s===10)K.kick(t,.6,DG,110,38,.55);if(s===8)K.snare(t,.22,DG,.3);
+ if([0,3,6,11,14].includes(s))K.tone(t,{f:K.mtof(r-12+(s===14?7:0)),type:'sawtooth',dur:.22+D*.5,gain:.13,dest:df,cut:900})};
+return{start(){K=LODSound.kit();const A=K.A;
+ LG=K.g(.5);LG.connect(K.out);K.send(LG,.35);
+ DG=K.g(.5);DG.connect(K.out);K.send(DG,.25);
+ df=K.dist(22);dfl=K.filt('lowpass',600,4);df.connect(dfl);dfl.connect(DG);
+ lf=K.filt('lowpass',4000);lf.connect(LG);lpad=K.pad([72,76,79,83,86],'sine',.018,lf,6);
+ const dpf=K.filt('lowpass',380);dpf.connect(DG);dpad=K.pad([36,43,48,51],'sawtooth',.03,dpf,14);
+ K.seq(dur,step)},
+set(nx,ny){x=nx;y=ny;if(!K)return;const t=K.A.currentTime;LG.gain.setTargetAtTime(Math.pow(x,.8)*.9,t,.06);DG.gain.setTargetAtTime(Math.pow(1-x,.8)*.9,t,.06);
+ lf.frequency.setTargetAtTime(600+(1-y)*6000,t,.1);dfl.frequency.setTargetAtTime(220+(1-y)*1800,t,.1)},
+beat(){if(!K||!Q.length)return null;const n=K.A.currentTime;let e=null;for(const q of Q)if(q[0]<=n)e=q;return e?e[1]/4+(n-e[0])/(dur()*4):null},
+state(){return{x:+x.toFixed(2),y:+y.toFixed(2),light:LG?+LG.gain.value.toFixed(2):null,dark:DG?+DG.gain.value.toFixed(2):null}}}})();
+LODSound.button({start:()=>SPLIT.start()});</script>
+
 <script>(()=>{const H=document.documentElement,S=document.querySelector('.lg'),W=S.querySelector('.waves'),L=S.querySelector('.cup.l'),R=S.querySelector('.cup.r'),D=S.querySelector('.disc'),HF=S.querySelector('.half');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let tx=.5,x=.5,ty=.5,y=.5,last=-1,touched=-1e9,t0=performance.now();
 const set=e=>{const p=e.touches?e.touches[0]:e;tx=p.clientX/innerWidth;ty=p.clientY/innerHeight;touched=performance.now()};
@@ -48,7 +76,7 @@ const tick=now=>{const s=(now-t0)/1000;
 if(now-touched>2500){tx=.5+Math.sin(s*.45)*.16+Math.sin(s*.17)*.06;ty=.5+Math.cos(s*.3)*.12}
 x+=(tx-x)*(still?1:.08);y+=(ty-y)*.06;H.style.setProperty('--x',(x*100).toFixed(2)+'%');
 S.style.setProperty('--rx',((x-.5)*14).toFixed(2)+'deg');S.style.setProperty('--ry',((.5-y)*10).toFixed(2)+'deg');
-const beat=s*(70+x*70)/60,ph=beat%1,k=Math.floor(beat);
+SPLIT.set(x,y);const sb=SPLIT.beat(),beat=sb==null?s*(70+x*70)/60:sb,ph=((beat%1)+1)%1,k=Math.floor(beat);
 if(!still&&s>1.7){const p=Math.exp(-ph*6);L.style.scale=R.style.scale=(1+p*.06).toFixed(3);D.style.scale=(1+p*.015).toFixed(3);
 if(k!==last){last=k;ring(107,350,70);ring(533,350,70);if(k%4===0)ring(320,350,187)}}
 const r=S.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.53,a=Math.atan2(y*innerHeight-cy,x*innerWidth-cx)*180/Math.PI;ang+=(((a+180-ang)%360+540)%360-180)*.08;HF.style.transform=`rotate(${ang.toFixed(1)}deg)`;
