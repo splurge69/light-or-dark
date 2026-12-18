@@ -994,7 +994,7 @@ function draw(){{tok++;const v=q.value,r=find(v);try{{history.replaceState(null,
   let box=null;if(nm(v).length>=3&&(exact||!isGenre)){{box=el('div','row sim');box.append(el('p','rh','Looking for artists like “'+v.trim()+'”…'));like(v.trim(),box,shown,known,vd,direct)}}
   if(box&&!exact)res.append(box);
   if(!r.length){{if(nm(v).length<3||!box)res.append(el('p','none','Nothing matches “'+v.trim()+'”. Try an artist, a band, a style or a country.'));return}}
-  h.append(el('b',null,r.length+' guide'+(r.length>1?'s':'')),nh?' · '+nh+' style'+(nh>1?'s':''):'');res.append(h);
+  const ns=new Set(r.flatMap(x=>x.hits.map(h=>h.s[0]))).size;h.append('Appears in ',el('b',null,r.length+' guide'+(r.length>1?'s':'')),ns>1?' · '+ns+' styles':'');res.append(h);
   for(const x of r){{const row=el('div','row'),card=document.querySelector('#all .card.t-'+x.g);if(card)row.append(card.cloneNode(true));
     const hs=el('div','hits');const shown=x.hits.slice(0,8);
     for(const{{s,who}}of shown)hs.append(tile(x.g,s,who&&who.slice(0,3).join(', ')));
