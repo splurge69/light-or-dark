@@ -913,12 +913,12 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 @media (max-width:760px){{.row{{grid-template-columns:1fr}}.srch{{flex-basis:100%;max-width:none}}}}
 @media (max-width:1060px){{.cards .card h2{{font-size:21px}}.cards .t-hiphop h2,.cards .t-jazz h2{{font-size:26px}}}}
 @media (max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-@media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px;position:relative}}.brand .lg{{position:absolute;top:26px;right:18px;width:48px}}.kick{{padding-right:60px}}h1{{font-size:clamp(28px,9.4vw,44px)}}}}
+@media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px;position:relative}}.brand .lg{{position:absolute;top:26px;right:18px;width:48px}}.kick{{padding-right:60px}}h1{{font-size:clamp(28px,9.4vw,44px)}}main>.lede{{display:none}}.brand{{margin-bottom:18px}}}}
 </style></head>
 <body><main>
 <div class="kick">Field guides to music</div>
 <a class="brand" href="{up}">{MARK}<h1>Every artist, every genre, light to dark</h1></a>
-<p class="lede">Every genre plotted by how light or dark it feels. Open a guide to hear each style, where it came from and what it led to.</p>
+<p class="lede">Every artist and genre plotted by how light or dark it feels. Open a guide to hear each style, where it came from and what it led to.</p>
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
 <div id="all">{cards}</div>
