@@ -255,6 +255,14 @@ async function like(v,box,shown,known,vd,direct){const my=++tok;
     const h=el('p','rh');h.append(el('b',null,known?'Also near':'Nearest styles'),' · from similar artists');box.append(h);
     const hs=el('div','hits');top.forEach(o=>{const[g,title,,st]=IX[o.gi];const t=tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title);t.classList.add('hasp');t.append(el('span','pct',Math.min(99,Math.round(o.w/wm*100))+'%'));hs.append(t)});box.append(hs)}
   catch(e){if(my===tok){if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}
+// telemetry: what people search for and what they open from the results (worker/index.js; no cookies, sid is per page view)
+const sid=Math.random().toString(36).slice(2,10),dev=matchMedia('(max-width:600px)').matches?'phone':'desktop';let cur=null,pend,lastQ='';
+const send=o=>{try{const b=JSON.stringify(Object.assign({sid,d:dev},o));if(!(navigator.sendBeacon&&navigator.sendBeacon('/e',b)))fetch('/e',{method:'POST',body:b,keepalive:true})}catch(e){}};
+const logS=()=>{clearTimeout(pend);if(!cur||cur.q.length<2||cur.q.toLowerCase()===lastQ)return;lastQ=cur.q.toLowerCase();send({k:'search',q:cur.q,a:cur.a||null,n:cur.n})};
+addEventListener('pagehide',logS);
+res.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||!cur)return;logS();const u=new URL(a.href,location.href),g=u.pathname.split('/').filter(Boolean)[0]||'';
+  const via=a.classList.contains('card')?'guide':a.classList.contains('hasp')?'similar':'style';const st=a.classList.contains('hit')?(a.querySelector('b')||{}).textContent:null;
+  send({k:'pick',q:cur.q,a:cur.a||null,g,s:st,v:via})});
 function draw(){tok++;let v=q.value;const r=find(v);try{history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname)}catch(e){}
   document.body.classList.toggle('srch-on',!!r);if(!r){res.hidden=true;all.hidden=false;res.textContent='';return}
   all.hidden=true;res.hidden=false;res.textContent='';
@@ -264,6 +272,7 @@ function draw(){tok++;let v=q.value;const r=find(v);try{history.replaceState(nul
   const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v)))),shown=new Set();
   r.forEach(x=>{const gi=IX.findIndex(e=>e[0]===x.g);x.hits.forEach(h=>shown.add(gi+'|'+IX[gi][3].indexOf(h.s)))});
   const direct=[];let known='';r.forEach(x=>x.hits.forEach(h=>{const a=h.who&&h.who.find(a=>nm(a)===nm(v));if(a){known=known||a;direct.push({l:h.s[2],n:h.s[0]})}}));
+  cur={q:q.value.trim(),a:known||(exact?v:''),n:r.length};clearTimeout(pend);pend=setTimeout(logS,1500);
   const isGenre=r.some(x=>x.score>=100||x.hits.some(h=>!h.who&&!h.weak));
   const vd=el('div','vd');vd.hidden=true;res.append(vd);if(direct.length)verdict(vd,known,direct,[]);
   let box=null;if(nm(v).length>=3&&(exact||!isGenre)){box=el('div','row sim');box.append(el('p','rh','Looking for artists like “'+v.trim()+'”…'));like(v.trim(),box,shown,known,vd,direct)}

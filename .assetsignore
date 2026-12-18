@@ -19,3 +19,7 @@ README.md
 wrangler.jsonc
 .gitignore
 .assetsignore
+worker
+tools
+__pycache__
+themes.py

@@ -11,7 +11,11 @@
     { "pattern": "lightordark.co.uk", "custom_domain": true },
     { "pattern": "www.lightordark.co.uk", "custom_domain": true }
   ],
+  "main": "worker/index.js",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  // menu search telemetry, read with tools/searches.sh
+  "d1_databases": [{ "binding": "DB", "database_name": "lod-events", "database_id": "d56b58b7-16ff-4923-8f17-081bf1b6b82b" }]
 }
