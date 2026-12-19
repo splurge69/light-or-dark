@@ -12141,6 +12141,146 @@
     "t": "Says",
     "y": 2013
    }
+  ],
+  "Roman school": [
+   {
+    "dz": 65529009,
+    "a": "Gregorio Allegri",
+    "t": "Miserere mei, Deus",
+    "y": 1638
+   },
+   {
+    "dz": 15613457,
+    "a": "Giovanni Pierluigi da Palestrina",
+    "t": "Missa Papae Marcelli: Kyrie",
+    "y": 1562
+   },
+   {
+    "dz": 3916892,
+    "a": "Tomás Luis de Victoria",
+    "t": "O magnum mysterium",
+    "y": 1572
+   }
+  ],
+  "English virginalists": [
+   {
+    "dz": 1014236,
+    "a": "William Byrd",
+    "t": "The Bells",
+    "y": 1590
+   },
+   {
+    "dz": 3133073751,
+    "a": "John Bull",
+    "t": "The King's Hunt",
+    "y": 1610
+   },
+   {
+    "dz": 106709392,
+    "a": "Orlando Gibbons",
+    "t": "The Lord of Salisbury his Pavin",
+    "y": 1612
+   }
+  ],
+  "Ars subtilior": [
+   {
+    "dz": 3177148361,
+    "a": "Baude Cordier",
+    "t": "Belle, bonne, sage",
+    "y": 1400
+   },
+   {
+    "dz": 3445142,
+    "a": "Solage",
+    "t": "Fumeux fume par fumee",
+    "y": 1390
+   },
+   {
+    "dz": 63711853,
+    "a": "Baude Cordier",
+    "t": "Tout par compas",
+    "y": 1400
+   }
+  ],
+  "Romantic ballet": [
+   {
+    "dz": 953517,
+    "a": "Pyotr Ilyich Tchaikovsky",
+    "t": "Swan Lake: Scene",
+    "y": 1877
+   },
+   {
+    "dz": 6644969,
+    "a": "Pyotr Ilyich Tchaikovsky",
+    "t": "The Sleeping Beauty: Waltz",
+    "y": 1890
+   },
+   {
+    "dz": 2775717471,
+    "a": "Léo Delibes",
+    "t": "Sylvia: Pizzicati",
+    "y": 1876
+   }
+  ],
+  "Operetta": [
+   {
+    "dz": 3108188,
+    "a": "Jacques Offenbach",
+    "t": "Orpheus in the Underworld: Galop infernal",
+    "y": 1858
+   },
+   {
+    "dz": 27070981,
+    "a": "Arthur Sullivan",
+    "t": "The Pirates of Penzance: I Am the Very Model of a Modern Major-General",
+    "y": 1879
+   },
+   {
+    "dz": 68245911,
+    "a": "Johann Strauss II",
+    "t": "Die Fledermaus: Overture",
+    "y": 1874
+   }
+  ],
+  "French Romantic opera": [
+   {
+    "dz": 4509236,
+    "a": "Georges Bizet",
+    "t": "Carmen: Habanera",
+    "y": 1875
+   },
+   {
+    "dz": 67954845,
+    "a": "Léo Delibes",
+    "t": "Lakmé: Flower Duet",
+    "y": 1883
+   },
+   {
+    "dz": 1732717947,
+    "a": "Jacques Offenbach",
+    "t": "The Tales of Hoffmann: Barcarolle",
+    "y": 1881
+   }
+  ],
+  "Sonorism": [
+   {
+    "dz": 3363402,
+    "a": "Krzysztof Penderecki",
+    "t": "Threnody to the Victims of Hiroshima",
+    "y": 1960
+   },
+   {
+    "dz": 65656851,
+    "a": "György Ligeti",
+    "t": "Atmosphères",
+    "y": 1961
+   },
+   {
+    "dz": 1667720972,
+    "a": "György Ligeti",
+    "t": "Lux aeterna",
+    "y": 1966
+   }
   ]
  },
  "electronic": {
@@ -22742,6 +22882,358 @@
     "a": "Bones",
     "t": "HDMI",
     "y": 2014
+   }
+  ],
+  "Alternative metal": [
+   {
+    "dz": 15523335,
+    "a": "Alice in Chains",
+    "t": "Man in the Box",
+    "y": 1990
+   },
+   {
+    "dz": 2445710,
+    "a": "Helmet",
+    "t": "Unsung",
+    "y": 1992
+   },
+   {
+    "dz": 722093132,
+    "a": "Tool",
+    "t": "Sober",
+    "y": 1993
+   },
+   {
+    "dz": 813788,
+    "a": "Faith No More",
+    "t": "Midlife Crisis",
+    "y": 1992
+   },
+   {
+    "dz": 2294415,
+    "a": "White Zombie",
+    "t": "Thunder Kiss '65",
+    "y": 1992
+   },
+   {
+    "dz": 136340402,
+    "a": "Soundgarden",
+    "t": "Outshined",
+    "y": 1991
+   },
+   {
+    "dz": 7597630,
+    "a": "Danzig",
+    "t": "Mother",
+    "y": 1988
+   }
+  ],
+  "Funk metal": [
+   {
+    "dz": 2485821,
+    "a": "Living Colour",
+    "t": "Cult of Personality",
+    "y": 1988
+   },
+   {
+    "dz": 725813,
+    "a": "Red Hot Chili Peppers",
+    "t": "Suck My Kiss",
+    "y": 1991
+   },
+   {
+    "dz": 2125079,
+    "a": "Primus",
+    "t": "My Name Is Mud",
+    "y": 1993
+   },
+   {
+    "dz": 3590155,
+    "a": "Faith No More",
+    "t": "From Out of Nowhere",
+    "y": 1989
+   },
+   {
+    "dz": 1509402892,
+    "a": "Infectious Grooves",
+    "t": "Therapy",
+    "y": 1991
+   },
+   {
+    "dz": 1055410,
+    "a": "Fishbone",
+    "t": "Sunless Saturday",
+    "y": 1991
+   },
+   {
+    "dz": 93059116,
+    "a": "Extreme",
+    "t": "Get the Funk Out",
+    "y": 1990
+   }
+  ],
+  "Rap metal": [
+   {
+    "dz": 62082828,
+    "a": "Rage Against the Machine",
+    "t": "Bombtrack",
+    "y": 1992
+   },
+   {
+    "dz": 77654360,
+    "a": "Body Count",
+    "t": "There Goes the Neighborhood",
+    "y": 1992
+   },
+   {
+    "dz": 3583877,
+    "a": "Biohazard",
+    "t": "Punishment",
+    "y": 1992
+   },
+   {
+    "dz": 24953581,
+    "a": "Anthrax",
+    "t": "I'm the Man",
+    "y": 1987
+   },
+   {
+    "dz": 871768242,
+    "a": "Urban Dance Squad",
+    "t": "Deeper Shade of Soul",
+    "y": 1990
+   },
+   {
+    "dz": 382367841,
+    "a": "Clawfinger",
+    "t": "Rosegrove",
+    "y": 1993
+   },
+   {
+    "dz": 5649643,
+    "a": "Dog Eat Dog",
+    "t": "No Fronts",
+    "y": 1994
+   }
+  ],
+  "Neoclassical metal": [
+   {
+    "dz": 3137612701,
+    "a": "Yngwie Malmsteen",
+    "t": "Black Star",
+    "y": 1984
+   },
+   {
+    "dz": 112601820,
+    "a": "Cacophony",
+    "t": "Speed Metal Symphony",
+    "y": 1987
+   },
+   {
+    "dz": 112579622,
+    "a": "Jason Becker",
+    "t": "Altitudes",
+    "y": 1988
+   },
+   {
+    "dz": 112601200,
+    "a": "Tony MacAlpine",
+    "t": "Edge of Insanity",
+    "y": 1986
+   },
+   {
+    "dz": 112601756,
+    "a": "Vinnie Moore",
+    "t": "Daydream",
+    "y": 1986
+   },
+   {
+    "dz": 112579772,
+    "a": "Marty Friedman",
+    "t": "Dragon Mistress",
+    "y": 1988
+   },
+   {
+    "dz": 5526312,
+    "a": "Alcatrazz",
+    "t": "Island in the Sun",
+    "y": 1983
+   }
+  ],
+  "NWOAHM": [
+   {
+    "dz": 2954720791,
+    "a": "Lamb of God",
+    "t": "Laid to Rest",
+    "y": 2004
+   },
+   {
+    "dz": 10969979,
+    "a": "Mastodon",
+    "t": "Iron Tusk",
+    "y": 2004
+   },
+   {
+    "dz": 2711625,
+    "a": "Machine Head",
+    "t": "Imperium",
+    "y": 2003
+   },
+   {
+    "dz": 847213,
+    "a": "Chimaira",
+    "t": "Pure Hatred",
+    "y": 2003
+   },
+   {
+    "dz": 108606270,
+    "a": "Shadows Fall",
+    "t": "Destroyer of Senses",
+    "y": 2002
+   },
+   {
+    "dz": 847140,
+    "a": "Trivium",
+    "t": "Pull Harder on the Strings of Your Martyr",
+    "y": 2005
+   },
+   {
+    "dz": 3801364622,
+    "a": "DevilDriver",
+    "t": "End of the Line",
+    "y": 2005
+   }
+  ],
+  "Blackened death metal": [
+   {
+    "dz": 1245937542,
+    "a": "Behemoth",
+    "t": "Conquer All",
+    "y": 2004
+   },
+   {
+    "dz": 1804916147,
+    "a": "Dissection",
+    "t": "Where Dead Angels Lie",
+    "y": 1995
+   },
+   {
+    "dz": 1801951617,
+    "a": "Necrophobic",
+    "t": "The Nocturnal Silence",
+    "y": 1993
+   },
+   {
+    "dz": 137681715,
+    "a": "Belphegor",
+    "t": "Lucifer Incestus",
+    "y": 2003
+   },
+   {
+    "dz": 879926582,
+    "a": "Sacramentum",
+    "t": "Far Away from the Sun",
+    "y": 1996
+   },
+   {
+    "dz": 70878458,
+    "a": "God Dethroned",
+    "t": "The Grand Grimoire",
+    "y": 1997
+   },
+   {
+    "dz": 109182778,
+    "a": "Vital Remains",
+    "t": "Dechristianize",
+    "y": 2003
+   }
+  ],
+  "Thrash revival": [
+   {
+    "dz": 40582521,
+    "a": "Municipal Waste",
+    "t": "The Art of Partying",
+    "y": 2007
+   },
+   {
+    "dz": 40582931,
+    "a": "Evile",
+    "t": "Enter the Grave",
+    "y": 2007
+   },
+   {
+    "dz": 2064627517,
+    "a": "Havok",
+    "t": "Time Is Up",
+    "y": 2011
+   },
+   {
+    "dz": 463200562,
+    "a": "Warbringer",
+    "t": "Combat Shock",
+    "y": 2008
+   },
+   {
+    "dz": 11007196,
+    "a": "Toxic Holocaust",
+    "t": "Wild Dogs",
+    "y": 2008
+   },
+   {
+    "dz": 62455841,
+    "a": "Vektor",
+    "t": "Black Future",
+    "y": 2009
+   },
+   {
+    "dz": 70981423,
+    "a": "Gama Bomb",
+    "t": "Zombie Blood Nightmare",
+    "y": 2009
+   }
+  ],
+  "Depressive black metal": [
+   {
+    "dz": 10578731,
+    "a": "Burzum",
+    "t": "Det som en gang var",
+    "y": 1994
+   },
+   {
+    "dz": 1979448247,
+    "a": "Strid",
+    "t": "End of Life",
+    "y": 1994
+   },
+   {
+    "dz": 1978439507,
+    "a": "Bethlehem",
+    "t": "Verschleierte Irreligiosität",
+    "y": 1996
+   },
+   {
+    "dz": 205708,
+    "a": "Shining",
+    "t": "Låt oss ta allt från varandra",
+    "y": 2007
+   },
+   {
+    "dz": 1978666647,
+    "a": "Silencer",
+    "t": "Sterile Nails and Thunderbowels",
+    "y": 2001
+   },
+   {
+    "dz": 3327120641,
+    "a": "Xasthur",
+    "t": "Prison of Mirrors",
+    "y": 2004
+   },
+   {
+    "dz": 3933927,
+    "a": "Lifelover",
+    "t": "Nackskott",
+    "y": 2008
    }
   ]
  },
@@ -39041,6 +39533,358 @@
     "a": "Ben Salisbury & Geoff Barrow",
     "t": "The Alien",
     "y": 2018
+   }
+  ],
+  "Hollywood western": [
+   {
+    "dz": 132199902,
+    "a": "Elmer Bernstein",
+    "t": "The Magnificent Seven",
+    "y": 1960
+   },
+   {
+    "dz": 821740602,
+    "a": "Jerome Moross",
+    "t": "The Big Country",
+    "y": 1958
+   },
+   {
+    "dz": 3321703771,
+    "a": "Max Steiner",
+    "t": "The Searchers",
+    "y": 1956
+   },
+   {
+    "dz": 66620960,
+    "a": "Alfred Newman",
+    "t": "How the West Was Won",
+    "y": 1962
+   },
+   {
+    "dz": 76045074,
+    "a": "Victor Young",
+    "t": "Shane",
+    "y": 1953
+   },
+   {
+    "dz": 495173142,
+    "a": "Frankie Laine",
+    "t": "Rawhide",
+    "y": 1958
+   },
+   {
+    "dz": 2777789741,
+    "a": "Bruce Broughton",
+    "t": "Silverado",
+    "y": 1985
+   }
+  ],
+  "Filmi": [
+   {
+    "dz": 452687012,
+    "a": "Lata Mangeshkar",
+    "t": "Aaja Re Pardesi",
+    "y": 1958
+   },
+   {
+    "dz": 1910277257,
+    "a": "Mohammed Rafi",
+    "t": "Chaudhvin Ka Chand",
+    "y": 1960
+   },
+   {
+    "dz": 3712531822,
+    "a": "Kishore Kumar",
+    "t": "Mere Sapno Ki Rani",
+    "y": 1969
+   },
+   {
+    "dz": 492285872,
+    "a": "Mukesh",
+    "t": "Awara Hoon",
+    "y": 1951
+   },
+   {
+    "dz": 468603902,
+    "a": "Asha Bhosle",
+    "t": "Piya Tu Ab To Aaja",
+    "y": 1971
+   },
+   {
+    "dz": 456892342,
+    "a": "Geeta Dutt",
+    "t": "Waqt Ne Kiya",
+    "y": 1959
+   },
+   {
+    "dz": 451891082,
+    "a": "Talat Mahmood",
+    "t": "Jalte Hain Jiske Liye",
+    "y": 1959
+   }
+  ],
+  "Neo-noir": [
+   {
+    "dz": 106369722,
+    "a": "Jerry Goldsmith",
+    "t": "Love Theme from Chinatown",
+    "y": 1974
+   },
+   {
+    "dz": 1054373,
+    "a": "John Barry",
+    "t": "Body Heat",
+    "y": 1981
+   },
+   {
+    "dz": 401895032,
+    "a": "Angelo Badalamenti",
+    "t": "Audrey's Dance",
+    "y": 1990
+   },
+   {
+    "dz": 6612945,
+    "a": "Ry Cooder",
+    "t": "Paris, Texas",
+    "y": 1984
+   },
+   {
+    "dz": 6635899,
+    "a": "Julee Cruise",
+    "t": "Falling",
+    "y": 1989
+   },
+   {
+    "dz": 929170542,
+    "a": "Carter Burwell",
+    "t": "Miller's Crossing",
+    "y": 1990
+   },
+   {
+    "dz": 863201012,
+    "a": "Howard Shore",
+    "t": "Seven",
+    "y": 1995
+   }
+  ],
+  "War film": [
+   {
+    "dz": 3275450781,
+    "a": "Eric Coates",
+    "t": "The Dam Busters March",
+    "y": 1955
+   },
+   {
+    "dz": 4075123701,
+    "a": "Ron Goodwin",
+    "t": "633 Squadron",
+    "y": 1964
+   },
+   {
+    "dz": 4030966511,
+    "a": "Malcolm Arnold",
+    "t": "The River Kwai March",
+    "y": 1957
+   },
+   {
+    "dz": 3507334811,
+    "a": "Jerry Goldsmith",
+    "t": "Patton",
+    "y": 1970
+   },
+   {
+    "dz": 58772251,
+    "a": "Maurice Jarre",
+    "t": "The Longest Day",
+    "y": 1962
+   },
+   {
+    "dz": 1108040,
+    "a": "John Williams",
+    "t": "Hymn to the Fallen",
+    "y": 1998
+   },
+   {
+    "dz": 958673,
+    "a": "Hans Zimmer",
+    "t": "Journey to the Line",
+    "y": 1998
+   }
+  ],
+  "TV crime themes": [
+   {
+    "dz": 374664291,
+    "a": "Harry South",
+    "t": "The Sweeney",
+    "y": 1975
+   },
+   {
+    "dz": 435569672,
+    "a": "Laurie Johnson",
+    "t": "The Professionals",
+    "y": 1977
+   },
+   {
+    "dz": 3133505,
+    "a": "Barrington Pheloung",
+    "t": "Inspector Morse",
+    "y": 1987
+   },
+   {
+    "dz": 907805,
+    "a": "Jan Hammer",
+    "t": "Crockett's Theme",
+    "y": 1986
+   },
+   {
+    "dz": 876484,
+    "a": "Lalo Schifrin",
+    "t": "Mannix",
+    "y": 1967
+   },
+   {
+    "dz": 62253411,
+    "a": "Mike Post",
+    "t": "Law & Order",
+    "y": 1990
+   },
+   {
+    "dz": 9900964,
+    "a": "Maggie Bell",
+    "t": "No Mean City",
+    "y": 1983
+   }
+  ],
+  "Supernatural horror": [
+   {
+    "dz": 120301884,
+    "a": "Jerry Goldsmith",
+    "t": "Ave Satani",
+    "y": 1976
+   },
+   {
+    "dz": 99930576,
+    "a": "Mike Oldfield",
+    "t": "Tubular Bells",
+    "y": 1973
+   },
+   {
+    "dz": 390333261,
+    "a": "Christopher Young",
+    "t": "Hellraiser",
+    "y": 1987
+   },
+   {
+    "dz": 1068250,
+    "a": "Wojciech Kilar",
+    "t": "Vampire Hunters",
+    "y": 1992
+   },
+   {
+    "dz": 1105410342,
+    "a": "Wendy Carlos",
+    "t": "The Shining",
+    "y": 1980
+   },
+   {
+    "dz": 1231894852,
+    "a": "Lalo Schifrin",
+    "t": "The Amityville Horror",
+    "y": 1979
+   },
+   {
+    "dz": 1631974382,
+    "a": "Pino Donaggio",
+    "t": "Carrie",
+    "y": 1976
+   }
+  ],
+  "Superhero scores": [
+   {
+    "dz": 17840804,
+    "a": "Alan Silvestri",
+    "t": "The Avengers",
+    "y": 2012
+   },
+   {
+    "dz": 647343082,
+    "a": "Hans Zimmer",
+    "t": "Flight",
+    "y": 2013
+   },
+   {
+    "dz": 2006884177,
+    "a": "Ludwig Göransson",
+    "t": "Wakanda",
+    "y": 2018
+   },
+   {
+    "dz": 647432852,
+    "a": "Rupert Gregson-Williams",
+    "t": "Wonder Woman's Wrath",
+    "y": 2017
+   },
+   {
+    "dz": 75840901,
+    "a": "Henry Jackman",
+    "t": "The Winter Soldier",
+    "y": 2014
+   },
+   {
+    "dz": 66608549,
+    "a": "Brian Tyler",
+    "t": "Iron Man 3",
+    "y": 2013
+   },
+   {
+    "dz": 134521702,
+    "a": "Michael Giacchino",
+    "t": "The Master of the Mystic End Credits",
+    "y": 2016
+   }
+  ],
+  "Children’s TV themes": [
+   {
+    "dz": 14457219,
+    "a": "The Muppets",
+    "t": "The Muppet Show Theme",
+    "y": 1976
+   },
+   {
+    "dz": 13551036,
+    "a": "The Wombles",
+    "t": "Remember You're a Womble",
+    "y": 1974
+   },
+   {
+    "dz": 952358072,
+    "a": "Bob the Builder",
+    "t": "Can We Fix It?",
+    "y": 2000
+   },
+   {
+    "dz": 105090542,
+    "a": "Teletubbies",
+    "t": "Teletubbies Say \"Eh-Oh!\"",
+    "y": 1997
+   },
+   {
+    "dz": 2301344995,
+    "a": "Sesame Street",
+    "t": "Sesame Street Theme",
+    "y": 1969
+   },
+   {
+    "dz": 433396562,
+    "a": "Jason Paige",
+    "t": "Pokémon Theme",
+    "y": 1998
+   },
+   {
+    "dz": 3958553,
+    "a": "SpongeBob SquarePants",
+    "t": "SpongeBob SquarePants Theme Song",
+    "y": 1999
    }
   ]
  },

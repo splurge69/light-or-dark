@@ -3540,6 +3540,76 @@
         "Hildur Guðnadóttir",
         "Ludovico Einaudi"
       ]
+    },
+    "Roman school": {
+      "a": [
+        "Giovanni Pierluigi da Palestrina",
+        "Tomás Luis de Victoria",
+        "Gregorio Allegri",
+        "Felice Anerio",
+        "Giovanni Maria Nanino",
+        "Luca Marenzio"
+      ]
+    },
+    "English virginalists": {
+      "a": [
+        "William Byrd",
+        "John Bull",
+        "Orlando Gibbons",
+        "Giles Farnaby",
+        "Peter Philips",
+        "Thomas Tomkins"
+      ]
+    },
+    "Ars subtilior": {
+      "a": [
+        "Baude Cordier",
+        "Solage",
+        "Matteo da Perugia",
+        "Jacob Senleches",
+        "Johannes Ciconia",
+        "Philippus de Caserta"
+      ]
+    },
+    "Romantic ballet": {
+      "a": [
+        "Pyotr Ilyich Tchaikovsky",
+        "Adolphe Adam",
+        "Léo Delibes",
+        "Ludwig Minkus",
+        "Alexander Glazunov",
+        "Riccardo Drigo"
+      ]
+    },
+    "Operetta": {
+      "a": [
+        "Jacques Offenbach",
+        "Arthur Sullivan",
+        "Johann Strauss II",
+        "Franz Lehár",
+        "Franz von Suppé",
+        "Emmerich Kálmán"
+      ]
+    },
+    "French Romantic opera": {
+      "a": [
+        "Georges Bizet",
+        "Charles Gounod",
+        "Jules Massenet",
+        "Léo Delibes",
+        "Jacques Offenbach",
+        "Camille Saint-Saëns"
+      ]
+    },
+    "Sonorism": {
+      "a": [
+        "Krzysztof Penderecki",
+        "György Ligeti",
+        "Witold Lutosławski",
+        "Iannis Xenakis",
+        "Henryk Górecki",
+        "Kazimierz Serocki"
+      ]
     }
   },
   "electronic": {
@@ -6492,6 +6562,86 @@
         "Kim Dracula",
         "Zillakami",
         "Bones"
+      ]
+    },
+    "Alternative metal": {
+      "a": [
+        "Faith No More",
+        "Alice in Chains",
+        "Helmet",
+        "Tool",
+        "Soundgarden",
+        "White Zombie"
+      ]
+    },
+    "Funk metal": {
+      "a": [
+        "Living Colour",
+        "Red Hot Chili Peppers",
+        "Faith No More",
+        "Primus",
+        "Infectious Grooves",
+        "Fishbone"
+      ]
+    },
+    "Rap metal": {
+      "a": [
+        "Rage Against the Machine",
+        "Body Count",
+        "Biohazard",
+        "Anthrax",
+        "Urban Dance Squad",
+        "Clawfinger"
+      ]
+    },
+    "Neoclassical metal": {
+      "a": [
+        "Yngwie Malmsteen",
+        "Jason Becker",
+        "Marty Friedman",
+        "Tony MacAlpine",
+        "Vinnie Moore",
+        "Stratovarius"
+      ]
+    },
+    "NWOAHM": {
+      "a": [
+        "Lamb of God",
+        "Mastodon",
+        "Machine Head",
+        "Chimaira",
+        "Shadows Fall",
+        "Trivium"
+      ]
+    },
+    "Blackened death metal": {
+      "a": [
+        "Dissection",
+        "Behemoth",
+        "Necrophobic",
+        "Belphegor",
+        "Watain",
+        "God Dethroned"
+      ]
+    },
+    "Thrash revival": {
+      "a": [
+        "Municipal Waste",
+        "Evile",
+        "Havok",
+        "Warbringer",
+        "Toxic Holocaust",
+        "Vektor"
+      ]
+    },
+    "Depressive black metal": {
+      "a": [
+        "Burzum",
+        "Strid",
+        "Bethlehem",
+        "Shining",
+        "Xasthur",
+        "Silencer"
       ]
     }
   },
@@ -11555,6 +11705,86 @@
         "Colin Stetson",
         "Ben Salisbury & Geoff Barrow",
         "Disasterpeace"
+      ]
+    },
+    "Hollywood western": {
+      "a": [
+        "Dimitri Tiomkin",
+        "Elmer Bernstein",
+        "Jerome Moross",
+        "Max Steiner",
+        "Alfred Newman",
+        "Victor Young"
+      ]
+    },
+    "Filmi": {
+      "a": [
+        "Lata Mangeshkar",
+        "Mohammed Rafi",
+        "Kishore Kumar",
+        "Asha Bhosle",
+        "Mukesh",
+        "S.D. Burman"
+      ]
+    },
+    "Neo-noir": {
+      "a": [
+        "Jerry Goldsmith",
+        "Angelo Badalamenti",
+        "John Barry",
+        "Ry Cooder",
+        "Carter Burwell",
+        "Howard Shore"
+      ]
+    },
+    "War film": {
+      "a": [
+        "Eric Coates",
+        "Elmer Bernstein",
+        "Ron Goodwin",
+        "Malcolm Arnold",
+        "Jerry Goldsmith",
+        "Hans Zimmer"
+      ]
+    },
+    "TV crime themes": {
+      "a": [
+        "Morton Stevens",
+        "Jan Hammer",
+        "Laurie Johnson",
+        "Barrington Pheloung",
+        "Lalo Schifrin",
+        "Mike Post"
+      ]
+    },
+    "Supernatural horror": {
+      "a": [
+        "Jerry Goldsmith",
+        "Christopher Young",
+        "Wojciech Kilar",
+        "Pino Donaggio",
+        "Lalo Schifrin",
+        "Marco Beltrami"
+      ]
+    },
+    "Superhero scores": {
+      "a": [
+        "Danny Elfman",
+        "Alan Silvestri",
+        "Hans Zimmer",
+        "Ludwig Göransson",
+        "Michael Giacchino",
+        "Ramin Djawadi"
+      ]
+    },
+    "Children’s TV themes": {
+      "a": [
+        "Joe Raposo",
+        "Mike Batt",
+        "Bryan Daly",
+        "Paul K. Joyce",
+        "Mark Mothersbaugh",
+        "Jim Henson"
       ]
     }
   },

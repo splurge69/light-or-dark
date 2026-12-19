@@ -556,5 +556,17 @@
   "light": 8.9,
   "year": 1935,
   "range": "140–200 BPM"
+ },
+ "Alternative metal": {
+  "bpm": 103,
+  "light": 2.8,
+  "year": 1990,
+  "range": "90–130 BPM"
+ },
+ "Filmi": {
+  "bpm": 119,
+  "light": 7.2,
+  "year": 1950,
+  "range": "90–130 BPM"
  }
 }
