@@ -40,7 +40,7 @@ svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulat
 #card p{margin:6px 0 10px;font-size:14px;color:#B9B7AE;line-height:1.35}
 #card .m{font-size:13px;color:#9A988F}#card .go{font-weight:700;font-size:14px}
 .note{font-size:14px;color:#77756E;margin-top:14px;line-height:1.5;max-width:760px}
-@media (max-width:700px){main{padding:28px 16px 48px}.chips{margin-left:0}.g text{font-size:15px}#card{width:210px}}
+@media (max-width:700px){main{padding:28px 16px 48px}.chips{margin-left:0}.g text,.strip .g text{font-size:22px}.ax text{font-size:17px}.g text{stroke-width:6px}#card{width:210px}}
 </style></head>
 <body><main>
 <div class="kick"><a href="/menu/">← All the guides</a>Concept</div>
@@ -58,14 +58,14 @@ svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulat
 const IX=__IX__,GROUPS=__GROUPS__;
 const COL=['#B98CFF','#FF7A52','#FFC233','#2EE6A8','#5CC8FF','#FF5FC8'];
 const gcol={},gname={};GROUPS.forEach(([n,s,gs],i)=>gs.forEach(g=>{gcol[g]=COL[i];gname[g]=i}));
-const W=1200,H=660,L=70,R=1170,T=40,B=600,NS='http://www.w3.org/2000/svg';
-const svg=document.getElementById('ch'),card=document.getElementById('card');
+const PH=innerWidth<700,W=PH?640:1200,H=PH?940:660,L=PH?54:70,R=PH?624:1170,T=40,B=H-60,SL=PH?318:250,FH=PH?26:15,DR=PH?4.5:3,NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('ch'),card=document.getElementById('card');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).append(e);return e};
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 // light 10 sits on the left, dark 0 on the right, as the guides' meters run
 let LL=L;const X=l=>LL+(10-l)/10*(R-LL);
 // time down the side like a family tree: ancient roots squeezed at the top, 1900 onwards given most of the height
-const YS=[[0,T],[1600,T+40],[1900,T+130],[1960,T+330],[2025,B]];
+const YS=[[0,T],[1600,T+(B-T)*.0714],[1900,T+(B-T)*.2321],[1960,T+(B-T)*.5893],[2025,B]];
 const Y=y=>{if(!y)y=1950;for(let k=1;k<YS.length;k++)if(y<=YS[k][0]||k===YS.length-1){const[a,p]=YS[k-1],[c,q]=YS[k];return p+(Math.min(y,c)-a)/(c-a)*(q-p)}};
 const gs=IX.map(([g,title,tag,st])=>({g,title,tag,st,col:gcol[g]||'#999',grp:gname[g],l:med(st.map(s=>s[2])),y:med(st.filter(s=>s[3]).map(s=>s[3])),r:7+Math.sqrt(st.length)*2.4}));
 // axes
@@ -73,12 +73,12 @@ const ax=mk('g',{class:'ax'});
 const axMap=mk('g',{},ax),axStrip=mk('g',{},ax);
 for(const y of [1600,1900,1930,1960,1980,2000,2020]){mk('line',{x1:L,x2:R,y1:Y(y),y2:Y(y)},axMap);mk('text',{x:L-10,y:Y(y)+4,'text-anchor':'end',class:'yr'},axMap).textContent=y===1600?'Roots':y}
 const grad=mk('linearGradient',{id:'lg'},mk('defs',{}));mk('stop',{offset:0,'stop-color':'#EFEBE2'},grad);mk('stop',{offset:.5,'stop-color':'#6E6C66'},grad);mk('stop',{offset:1,'stop-color':'#000'},grad);
-mk('rect',{x:250,y:B+12,width:R-250,height:6,rx:3,fill:'url(#lg)',stroke:'#34343A'},axStrip);
+mk('rect',{x:SL,y:B+12,width:R-SL,height:6,rx:3,fill:'url(#lg)',stroke:'#34343A'},axStrip);
 for(const[t,x,a]of [['Light',L,'start'],['Dark',R,'end']]){mk('text',{x,y:B+40,'text-anchor':a},ax).textContent=t}
 mk('text',{x:(L+R)/2,y:B+40,'text-anchor':'middle'},ax).textContent='← lighter · darker →';
 // style dots and spokes under the bubbles
 const dl=mk('g',{}),bl=mk('g',{});
-gs.forEach(o=>{o.dots=o.st.map(s=>{const sp=mk('line',{class:'spoke',stroke:o.col},dl),d=mk('circle',{class:'dot',r:3,fill:o.col,opacity:.28},dl);d.dataset.g=o.g;sp.dataset.g=o.g;return{s,d,sp}});
+gs.forEach(o=>{o.dots=o.st.map(s=>{const sp=mk('line',{class:'spoke',stroke:o.col},dl),d=mk('circle',{class:'dot',r:DR,fill:o.col,opacity:.28},dl);d.dataset.g=o.g;sp.dataset.g=o.g;return{s,d,sp}});
   const e=mk('g',{class:'g',tabindex:0,role:'link','aria-label':o.title+', '+o.st.length+' styles'},bl);e.dataset.g=o.g;
   mk('rect',{class:'hit',fill:'transparent',width:0,height:0},e);mk('circle',{r:o.r,fill:o.col,'fill-opacity':.22,stroke:o.col,'stroke-width':1.5},e);
   const t=mk('text',{'text-anchor':'middle',y:-o.r-6},e);t.textContent=o.title.replace(/ (worldwide|and alternative|and experimental|scores)$/i,'');o.el=e});
@@ -99,26 +99,26 @@ function relax(key){if(key==='strip'){gs.forEach(o=>{if(!o.w){const bb=o.el.quer
 function labels(){const boxes=gs.map(o=>({x:o.px-o.r,y:o.py-o.r,w:2*o.r,h:2*o.r,o}));const shown=[];
   for(const o of [...gs].sort((a,b)=>b.st.length-a.st.length)){const t=o.el.querySelector('text'),bw=t.getBBox().width+4,r=o.r;
     // try above, below, right, left of the bubble
-    const opts=[[{x:o.px-bw/2,y:o.py-r-19,w:bw,h:15},0,-r-6,'middle'],[{x:o.px-bw/2,y:o.py+r+3,w:bw,h:15},0,r+15,'middle'],
-      [{x:o.px+r+3,y:o.py-8,w:bw,h:15},r+5,4,'start'],[{x:o.px-r-3-bw,y:o.py-8,w:bw,h:15},-r-5,4,'end']];
+    const opts=[[{x:o.px-bw/2,y:o.py-r-FH-4,w:bw,h:FH},0,-r-6,'middle'],[{x:o.px-bw/2,y:o.py+r+3,w:bw,h:FH},0,r+FH,'middle'],
+      [{x:o.px+r+3,y:o.py-FH/2,w:bw,h:FH},r+5,FH*.3,'start'],[{x:o.px-r-3-bw,y:o.py-FH/2,w:bw,h:FH},-r-5,FH*.3,'end']];
     const hit=bx=>r2=>bx.x<r2.x+r2.w&&r2.x<bx.x+bx.w&&bx.y<r2.y+r2.h&&r2.y<bx.y+bx.h;
     const pick=opts.find(([bx])=>!shown.some(hit(bx))&&!boxes.some(b=>b.o!==o&&hit(bx)(b))&&bx.x>=L-40&&bx.x+bx.w<=R+40);
     o.el.classList.toggle('nolab',!pick);o.lab=pick||opts[0];const[bx,x,y,an]=o.lab;t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',an);if(pick)shown.push(bx)}}
 let mode='map';
-const br=p=>mode==='strip'?7:p.r,RH=(B-T)/IX.length;
+const br=p=>mode==='strip'?(PH?10:7):p.r,RH=(B-T)/IX.length;
 function layout(){
-  const strip=mode==='strip';LL=strip?250:L;svg.classList.toggle('strip',strip);axMap.style.opacity=strip?0:1;axStrip.style.opacity=strip?1:0;
+  const strip=mode==='strip';LL=strip?SL:L;svg.classList.toggle('strip',strip);axMap.style.opacity=strip?0:1;axStrip.style.opacity=strip?1:0;
   // light to dark: one row per guide, lightest at the top, its styles spread along the row
   const rank=[...gs].sort((a,b)=>b.l-a.l);
   gs.forEach(o=>{o.tx=X(o.l);o.ty=strip?T+RH*(rank.indexOf(o)+.5):Y(o.y)});if(strip)gs.forEach(o=>{o.px=o.tx;o.py=o.ty});else relax(mode);
   gs.forEach(o=>{o.el.style.transform=`translate(${o.px}px,${o.py}px)`;const c=o.el.querySelector('circle'),t=o.el.querySelector('text');c.setAttribute('r',br(o));const h=o.el.querySelector('.hit');if(strip){h.setAttribute('x',LL-o.px-230);h.setAttribute('width',R-LL+240);h.setAttribute('y',-RH/2);h.setAttribute('height',RH)}else h.setAttribute('width',0);
-    if(strip){t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('text-anchor','end');t.style.transform=`translate(${LL-o.px-18}px,4px)`}else{t.style.transform=''}
+    if(strip){t.setAttribute('x',0);t.setAttribute('y',0);t.setAttribute('text-anchor','end');t.style.transform=`translate(${LL-o.px-18}px,${FH*.3}px)`}else{t.style.transform=''}
     o.dots.forEach(({s,d,sp})=>{const x=X(s[2]),y=strip?o.py+(Math.random()-.5)*6:Y(s[3]);d.style.transform=`translate(${x}px,${y}px)`;
       sp.setAttribute('x1',o.px);sp.setAttribute('y1',o.py);sp.setAttribute('x2',x);sp.setAttribute('y2',y)})})}
 // hover: one guide's styles light up, with spokes from the bubble to where each style really sits
 let cur=null;
 function focus(o,ev){cur=o;svg.classList.toggle('dim',!!o);
-  gs.forEach(p=>{const on=p===o;p.el.classList.toggle('on',on);p.el.querySelector('circle').setAttribute('r',on?br(p)+4:br(p));p.dots.forEach(({d,sp})=>{d.classList.toggle('on',on);sp.classList.toggle('on',on);d.setAttribute('r',on?4.5:3)})});
+  gs.forEach(p=>{const on=p===o;p.el.classList.toggle('on',on);p.el.querySelector('circle').setAttribute('r',on?br(p)+4:br(p));p.dots.forEach(({d,sp})=>{d.classList.toggle('on',on);sp.classList.toggle('on',on);d.setAttribute('r',on?DR*1.5:DR)})});
   if(!o){card.classList.remove('show');return}
   card.innerHTML='';const b=document.createElement('b');b.textContent=o.title;b.style.color=o.col;const p=document.createElement('p');p.textContent=o.tag;
   const m=document.createElement('div');m.className='m';m.textContent=o.st.length+' styles · mostly '+(o.l>=6.5?'light':o.l>=4.5?'in between':'dark')+' · median '+(o.y||'');
