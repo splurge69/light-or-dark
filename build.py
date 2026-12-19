@@ -1483,11 +1483,13 @@ if __name__ == '__main__':
              '<meta property="og:description" content="Every genre plotted by how light or dark it feels, with real records to hear.">'
              '<meta property="og:url" content="https://lightordark.co.uk/"><meta property="og:image" content="https://lightordark.co.uk/og/home.png">'
              '<meta name="twitter:card" content="summary_large_image">')
-    # on rotation: every load of / rolls the dice, 50/50 dots home or glitch home (/concepts/glitch/, which shows / in the
-    # address bar). Crawlers, no-JS visitors and ?home=dots always get dots; ?home=glitch forces glitch.
+    # on rotation: every load of / rolls the dice, a third each for the dots home, glitch and eclipse (/concepts/<name>/,
+    # which shows / in the address bar). Crawlers, no-JS visitors and ?home=dots always get dots; ?home=glitch or
+    # ?home=eclipse forces that one.
     _rot = ('<script>(()=>{try{const q=new URLSearchParams(location.search).get("home");'
             'if(q==="dots"||/bot|crawl|spider|slurp|facebookexternalhit|embedly|preview/i.test(navigator.userAgent))return;'
-            'if(q==="glitch"||Math.random()<.5)location.replace("/concepts/glitch/#home")}catch(e){}})()</script>')
+            'const R=["glitch","eclipse"],r=Math.random()*3,h=R.includes(q)?q:r<1?"":R[r<2?0:1];'
+            'if(h)location.replace("/concepts/"+h+"/#home")}catch(e){}})()</script>')
     _meta = _rot + _meta
     assert '<meta name="robots" content="noindex">' in _home
     (ROOT / 'index.html').write_text(_home.replace('<meta name="robots" content="noindex">', _meta))
