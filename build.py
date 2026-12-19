@@ -93,11 +93,14 @@ GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'am
 # it keeps its guides and menu place but stays out of the style-level charts (map, fusion, light/time chart)
 CHART_GROUPS = [g for g in GROUPS if g[1] != 'Misc']
 CHART_GUIDES = {n for _, _, gs in CHART_GROUPS for n in gs}
+# the cross-guide charts, in the top bar's last menu
+CHARTS = [('chart', 'Every genre on one chart'), ('map', 'Where every style was born'), ('fusion', 'Where styles fuse'), ('scale', 'How light and dark are scored')]
 NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
 const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
 gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
 document.addEventListener('click',e=>{if(!e.target.closest('#site .grp'))gs.forEach(shut)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});})();</script>"""
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});
+addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script>"""
 
 
 def nav(current):
@@ -113,6 +116,9 @@ def nav(current):
             continue
         out += (f'<div class="grp"><a class="gb{" on" if on else ""}" href="../{ps[0]}/" aria-haspopup="true" aria-expanded="false">'
                 f'<span class="lf">{html.escape(full)}</span><span class="ls">{html.escape(short)}</span>{cur}</a><div class="gm">{items}</div></div>')
+    charts = ''.join(f'<a href="../{u}/">{t}</a>' for u, t in CHARTS)
+    out += (f'<div class="grp"><a class="gb" href="../chart/" aria-haspopup="true" aria-expanded="false">'
+            f'<span class="lf">Charts</span><span class="ls">Charts</span></a><div class="gm">{charts}</div></div>')
     return f'''<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides">{MARK}<span>Light or dark?</span></a><div class="tabs">{out}</div></nav>''' + NAV_JS
 
 
@@ -124,7 +130,7 @@ NAV_CSS = '''
 #site{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(14,14,16,.94);border-bottom:1px solid #26262B;backdrop-filter:blur(6px);font-family:'Space Grotesk',system-ui,sans-serif}
 #site a{color:#9A988F;text-decoration:none;font-weight:600;font-size:15px}
 #site a{white-space:nowrap}#site .ls{display:none}
-@media(max-width:960px){#site .lf{display:none}#site .ls{display:inline}}
+@media(max-width:1300px){#site .lf{display:none}#site .ls{display:inline}}
 #site a:hover,#site a.on{color:#F2F0EA}
 #site a.on{box-shadow:inset 0 -2px 0 #E3FF4A;padding-bottom:4px}
 #site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#E3FF4A;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
@@ -141,6 +147,7 @@ NAV_CSS = '''
 #site .gm a:hover{background:rgba(255,255,255,.06)}
 #site .gm a.on{background:rgba(255,255,255,.09)}
 #site .grp.open .gm{display:flex}
+@media(max-width:760px){#site .tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}#site .tabs::-webkit-scrollbar{display:none}#site .home,#site .cog{flex:none}}
 @media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
 @media(max-width:1180px){#site .gb .cur{display:none}}
 @media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
