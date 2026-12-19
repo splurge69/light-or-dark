@@ -397,7 +397,7 @@ body.phone #dusk{display:none}
 # Per-guide darkness curves (light level -> layer opacity). A guide without one keeps the straight line from 5.
 # deep: below this light level the spotlight tightens and the dark goes near-black (black metal).
 # guides whose light axis is stretched where their styles crowd (the ticks keep their real values)
-LIGHT_WARP = {'pop'}
+LIGHT_WARP = {'pop', 'christmas'}
 
 MOOD_CURVES = {
     'rock': dict(night=[[0, .9], [1, .88], [2, .84], [3, .77], [4, .68], [5, .54], [6, .38], [7, .2], [8, .05], [8.5, 0], [10, 0]],
