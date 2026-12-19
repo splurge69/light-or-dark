@@ -326,15 +326,20 @@ function verdict(vd,name,direct,sim){if(direct.length)sim=[];const P=direct.map(
   const c=el('div','vc');[...new Map(direct.map(o=>[o.n,o])).values()].slice(0,4).forEach(o=>{const k=el('span','chip');const d=el('i');d.style.background=grey(o.l);k.append(d,o.n);c.append(k)});
   [...new Set(sim.flatMap(o=>o.via))].slice(0,direct.length?2:4).forEach(n=>{const k=el('span','chip like');k.append('≈ '+n);c.append(k)});
   t.append(c);vd.append(t)}
+// similar artists: from the site's own cache (/api/similar, filled from Deezer once per artist), or straight from Deezer if that fails
+async function similar(v){
+  try{const r=await fetch('/api/similar?q='+encodeURIComponent(v));if(r.ok){const d=await r.json();return{ar:d.id?{id:d.id,name:d.name}:null,rel:d.rel||[],radio:async()=>d.radio||[]}}}catch(e){}
+  const f=await jp('search/artist?limit=1&q='+encodeURIComponent(v)),ar=f&&f.data&&f.data[0];if(!ar)return{ar:null};
+  const rel=await jp('artist/'+ar.id+'/related?limit=30');
+  return{ar,rel:(rel.data||[]).map(x=>x.name),radio:async()=>{const rd=await jp('artist/'+ar.id+'/radio?limit=60'),c=new Map();
+    (rd.data||[]).forEach(t=>{const n=t.artist&&t.artist.name;if(n&&nm(n)!==nm(ar.name))c.set(n,(c.get(n)||0)+1)});
+    return[...c.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0])}}}
 let tok=0;
 async function like(v,box,shown,known,vd,direct){const my=++tok;
-  try{const f=await jp('search/artist?limit=1&q='+encodeURIComponent(v));if(my!==tok)return;const ar=f&&f.data&&f.data[0];if(!ar){if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove();return}
-    const rel=await jp('artist/'+ar.id+'/related?limit=30');if(my!==tok)return;
-    let rl=(rel.data||[]).map(x=>({name:x.name}));
+  try{const S=await similar(v);if(my!==tok)return;const ar=S.ar;if(!ar){if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove();return}
+    let rl=S.rel.map(name=>({name}));
     // brand-new artists often have no related list yet: fall back to the artist's Deezer radio, ranked by how often each artist plays
-    if(rl.filter(x=>AM.has(nm(x.name))).length<3){const rd=await jp('artist/'+ar.id+'/radio?limit=60');if(my!==tok)return;const c=new Map();
-      (rd.data||[]).forEach(t=>{const n=t.artist&&t.artist.name;if(n&&nm(n)!==nm(ar.name))c.set(n,(c.get(n)||0)+1)});
-      rl=rl.concat([...c.entries()].sort((a,b)=>b[1]-a[1]).map(e=>({name:e[0]})))}
+    if(rl.filter(x=>AM.has(nm(x.name))).length<3){const rd=await S.radio();if(my!==tok)return;rl=rl.concat(rd.map(name=>({name})))}
     const sc=new Map();rl.forEach((x,k)=>{(AM.get(nm(x.name))||[]).filter(([gi,si])=>!shown.has(gi+'|'+si)).forEach(([gi,si])=>{const key=gi+'|'+si,o=sc.get(key)||{gi,si,w:0,via:[]};o.w+=Math.max(2,40-k);if(!o.via.includes(x.name))o.via.push(x.name);sc.set(key,o)})});
     const va=new Map();rl.forEach((x,k)=>{(AM.get(nm(x.name))||[]).forEach(([gi,si])=>{const key=gi+'|'+si,o=va.get(key)||{l:IX[gi][3][si][2],w:0,via:[]};o.w+=Math.max(2,40-k);if(!o.via.includes(x.name))o.via.push(x.name);va.set(key,o)})});
     const vs=[...va.values()].sort((a,b)=>b.w-a.w),vtop=vs.filter(o=>o.w>=vs[0].w*.3).slice(0,8);

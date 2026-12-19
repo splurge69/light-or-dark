@@ -1,4 +1,5 @@
-// Light or dark? Static site plus one endpoint: POST /e records a menu search or a pick (see worker/schema.sql).
+// Light or dark? Static site plus two endpoints (see worker/schema.sql):
+//   POST /e records a menu search or a pick; GET /api/similar?q= returns Deezer's similar artists, cached in D1.
 const KINDS = new Set(['search', 'pick']), VIA = new Set(['guide', 'style', 'similar']);
 const cut = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : null) || null;
 
@@ -9,6 +10,7 @@ export default {
     const moved = /^\/concepts\/(map|fusion|chart)\/?$/.exec(url.pathname);
     if (moved) return Response.redirect(url.origin + '/' + moved[1] + '/' + url.search, 301);
     if (/^\/concepts\/spectrum\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/scale/', 301);
+    if (url.pathname === '/api/similar') return similar(url, env);
     if (url.pathname !== '/e') return env.ASSETS.fetch(req);
     if (req.method !== 'POST') return new Response(null, { status: 405 });
     try {
@@ -23,3 +25,42 @@ export default {
     return new Response(null, { status: 204 });
   },
 };
+
+const DAY = 86400, FRESH = 60 * DAY, MISS = 7 * DAY;
+const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: {
+  'content-type': 'application/json', 'cache-control': s === 200 ? 'public, max-age=86400' : 'no-store' } });
+const dz = async path => {
+  const r = await fetch('https://api.deezer.com/' + path, { headers: { 'user-agent': 'lightordark.co.uk' } });
+  const d = await r.json();
+  if (!r.ok || d.error) throw new Error('deezer ' + (d.error?.code ?? r.status));
+  return d;
+};
+
+async function similar(url, env) {
+  const q = (url.searchParams.get('q') || '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 80);
+  if (!q) return json({ error: 'q' }, 400);
+  const now = Math.floor(Date.now() / 1000);
+  const row = await env.DB.prepare('SELECT id,name,rel,radio,ts FROM similar WHERE q=?').bind(q).first().catch(() => null);
+  if (row && now - row.ts < (row.id ? FRESH : MISS)) {
+    await env.DB.prepare('UPDATE similar SET hits=hits+1 WHERE q=?').bind(q).run().catch(() => {});
+    return json({ id: row.id, name: row.name, rel: JSON.parse(row.rel || '[]'), radio: JSON.parse(row.radio || '[]'), cached: true });
+  }
+  let out;
+  try {
+    const ar = (await dz('search/artist?limit=1&q=' + encodeURIComponent(q))).data?.[0];
+    if (!ar) out = { id: null, name: null, rel: [], radio: [] };
+    else {
+      const [rel, rd] = await Promise.all([dz('artist/' + ar.id + '/related?limit=30'), dz('artist/' + ar.id + '/radio?limit=60')]);
+      const self = ar.name.toLowerCase(), c = new Map();
+      (rd.data || []).forEach(t => { const n = t.artist?.name; if (n && n.toLowerCase() !== self) c.set(n, (c.get(n) || 0) + 1); });
+      out = { id: ar.id, name: ar.name, rel: (rel.data || []).map(x => x.name), radio: [...c].sort((a, b) => b[1] - a[1]).map(e => e[0]) };
+    }
+  } catch (e) {
+    // Deezer down or over quota: serve a stale copy if there is one, otherwise let the page ask Deezer itself
+    if (row) return json({ id: row.id, name: row.name, rel: JSON.parse(row.rel || '[]'), radio: JSON.parse(row.radio || '[]'), cached: true, stale: true });
+    return json({ error: 'upstream' }, 502);
+  }
+  await env.DB.prepare('INSERT INTO similar (q,id,name,rel,radio,ts,hits) VALUES (?,?,?,?,?,?,1) ON CONFLICT(q) DO UPDATE SET id=excluded.id,name=excluded.name,rel=excluded.rel,radio=excluded.radio,ts=excluded.ts,hits=hits+1')
+    .bind(q, out.id, out.name, JSON.stringify(out.rel), JSON.stringify(out.radio), now).run().catch(() => {});
+  return json({ ...out, cached: false });
+}
