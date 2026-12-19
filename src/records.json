@@ -66866,5 +66866,6605 @@
     "y": 2021
    }
   ]
+ },
+ "punk": {
+  "Proto-punk": [
+   {
+    "dz": 7230321,
+    "a": "The Stooges",
+    "t": "I Wanna Be Your Dog",
+    "y": 1969
+   },
+   {
+    "dz": 144624094,
+    "a": "MC5",
+    "t": "Kick Out the Jams",
+    "y": 1969
+   },
+   {
+    "dz": 540154072,
+    "a": "The Velvet Underground",
+    "t": "White Light/White Heat",
+    "y": 1968
+   },
+   {
+    "dz": 480546582,
+    "a": "Death",
+    "t": "Politicians in My Eyes",
+    "y": 1975
+   },
+   {
+    "dz": 3783317912,
+    "a": "Suicide",
+    "t": "Ghost Rider",
+    "y": 1977
+   },
+   {
+    "dz": 7230323,
+    "a": "The Stooges",
+    "t": "No Fun",
+    "y": 1969
+   },
+   {
+    "dz": 61292500,
+    "a": "The Velvet Underground",
+    "t": "I'm Waiting for the Man",
+    "y": 1967
+   }
+  ],
+  "Pub rock": [
+   {
+    "dz": 3115618,
+    "a": "Dr. Feelgood",
+    "t": "Roxette",
+    "y": 1975
+   },
+   {
+    "dz": 10595501,
+    "a": "Brinsley Schwarz",
+    "t": "(What's So Funny 'Bout) Peace, Love and Understanding",
+    "y": 1974
+   },
+   {
+    "dz": 16457428,
+    "a": "Kilburn and the High Roads",
+    "t": "Rough Kids",
+    "y": 1974
+   },
+   {
+    "dz": 62294333,
+    "a": "Eddie and the Hot Rods",
+    "t": "Do Anything You Wanna Do",
+    "y": 1977
+   },
+   {
+    "dz": 69295920,
+    "a": "Ducks Deluxe",
+    "t": "Coast to Coast",
+    "y": 1974
+   },
+   {
+    "dz": 3115615,
+    "a": "Dr. Feelgood",
+    "t": "She Does It Right",
+    "y": 1975
+   },
+   {
+    "dz": 3142764,
+    "a": "Dr. Feelgood",
+    "t": "Back in the Night",
+    "y": 1975
+   }
+  ],
+  "Glam punk": [
+   {
+    "dz": 2598226,
+    "a": "New York Dolls",
+    "t": "Personality Crisis",
+    "y": 1973
+   },
+   {
+    "dz": 414610722,
+    "a": "Johnny Thunders & The Heartbreakers",
+    "t": "Chinese Rocks",
+    "y": 1977
+   },
+   {
+    "dz": 638046,
+    "a": "The Dictators",
+    "t": "The Next Big Thing",
+    "y": 1975
+   },
+   {
+    "dz": 62849758,
+    "a": "Wayne County & the Electric Chairs",
+    "t": "Fuck Off",
+    "y": 1977
+   },
+   {
+    "dz": 3786479932,
+    "a": "Hanoi Rocks",
+    "t": "Tragedy",
+    "y": 1981
+   },
+   {
+    "dz": 2125266497,
+    "a": "The Boys",
+    "t": "First Time",
+    "y": 1977
+   },
+   {
+    "dz": 2598231,
+    "a": "New York Dolls",
+    "t": "Trash",
+    "y": 1973
+   }
+  ],
+  "New York punk": [
+   {
+    "dz": 131744724,
+    "a": "Ramones",
+    "t": "Blitzkrieg Bop",
+    "y": 1976
+   },
+   {
+    "dz": 718312,
+    "a": "Television",
+    "t": "Marquee Moon",
+    "y": 1977
+   },
+   {
+    "dz": 107278734,
+    "a": "Patti Smith",
+    "t": "Gloria",
+    "y": 1975
+   },
+   {
+    "dz": 3100644,
+    "a": "Blondie",
+    "t": "X Offender",
+    "y": 1976
+   },
+   {
+    "dz": 459670662,
+    "a": "Richard Hell & The Voidoids",
+    "t": "Blank Generation",
+    "y": 1977
+   },
+   {
+    "dz": 3875552,
+    "a": "Dead Boys",
+    "t": "Sonic Reducer",
+    "y": 1977
+   },
+   {
+    "dz": 14618526,
+    "a": "Ramones",
+    "t": "Judy Is a Punk",
+    "y": 1976
+   }
+  ],
+  "Punk rock": [
+   {
+    "dz": 33255551,
+    "a": "Sex Pistols",
+    "t": "Anarchy in the U.K.",
+    "y": 1976
+   },
+   {
+    "dz": 69984808,
+    "a": "The Clash",
+    "t": "White Riot",
+    "y": 1977
+   },
+   {
+    "dz": 3750638322,
+    "a": "The Damned",
+    "t": "New Rose",
+    "y": 1976
+   },
+   {
+    "dz": 139502593,
+    "a": "Buzzcocks",
+    "t": "Boredom",
+    "y": 1977
+   },
+   {
+    "dz": 2126591057,
+    "a": "The Adverts",
+    "t": "Gary Gilmore's Eyes",
+    "y": 1977
+   },
+   {
+    "dz": 60742395,
+    "a": "Sex Pistols",
+    "t": "God Save the Queen",
+    "y": 1977
+   },
+   {
+    "dz": 69984812,
+    "a": "The Clash",
+    "t": "London's Burning",
+    "y": 1977
+   }
+  ],
+  "Art punk": [
+   {
+    "dz": 28318621,
+    "a": "Pere Ubu",
+    "t": "Final Solution",
+    "y": 1976
+   },
+   {
+    "dz": 490884332,
+    "a": "Wire",
+    "t": "12XU",
+    "y": 1977
+   },
+   {
+    "dz": 4123989201,
+    "a": "Devo",
+    "t": "Mongoloid",
+    "y": 1977
+   },
+   {
+    "dz": 949204,
+    "a": "Mission of Burma",
+    "t": "That's When I Reach for My Revolver",
+    "y": 1981
+   },
+   {
+    "dz": 66292811,
+    "a": "Swell Maps",
+    "t": "Read About Seymour",
+    "y": 1978
+   },
+   {
+    "dz": 2124837437,
+    "a": "Pere Ubu",
+    "t": "30 Seconds Over Tokyo",
+    "y": 1975
+   },
+   {
+    "dz": 472878712,
+    "a": "Wire",
+    "t": "Outdoor Miner",
+    "y": 1979
+   }
+  ],
+  "Horror punk": [
+   {
+    "dz": 3094884,
+    "a": "Misfits",
+    "t": "Last Caress",
+    "y": 1980
+   },
+   {
+    "dz": 3879351,
+    "a": "45 Grave",
+    "t": "Partytime",
+    "y": 1983
+   },
+   {
+    "dz": 120774010,
+    "a": "Calabrese",
+    "t": "Voices of the Dead",
+    "y": 2016
+   },
+   {
+    "dz": 3092988,
+    "a": "Misfits",
+    "t": "Skulls",
+    "y": 1982
+   },
+   {
+    "dz": 3092985,
+    "a": "Misfits",
+    "t": "Where Eagles Dare",
+    "y": 1979
+   },
+   {
+    "dz": 3879339,
+    "a": "45 Grave",
+    "t": "Evil",
+    "y": 1983
+   },
+   {
+    "dz": 722826242,
+    "a": "Calabrese",
+    "t": "He Who Flees the Light",
+    "y": 2019
+   }
+  ],
+  "Belfast punk": [
+   {
+    "dz": 3099966,
+    "a": "Stiff Little Fingers",
+    "t": "Alternative Ulster",
+    "y": 1978
+   },
+   {
+    "dz": 3786091892,
+    "a": "The Undertones",
+    "t": "Teenage Kicks",
+    "y": 1978
+   },
+   {
+    "dz": 905008092,
+    "a": "The Outcasts",
+    "t": "The Cops Are Coming",
+    "y": 1978
+   },
+   {
+    "dz": 68410871,
+    "a": "Protex",
+    "t": "Don't Ring Me Up",
+    "y": 1978
+   },
+   {
+    "dz": 3099955,
+    "a": "Stiff Little Fingers",
+    "t": "Suspect Device",
+    "y": 1978
+   },
+   {
+    "dz": 3803055672,
+    "a": "The Undertones",
+    "t": "Jimmy Jimmy",
+    "y": 1979
+   },
+   {
+    "dz": 3099958,
+    "a": "Stiff Little Fingers",
+    "t": "Wasted Life",
+    "y": 1979
+   }
+  ],
+  "Garage punk": [
+   {
+    "dz": 11762330,
+    "a": "The Gories",
+    "t": "Hey, Hey We're the Gories",
+    "y": 1990
+   },
+   {
+    "dz": 11762580,
+    "a": "Oblivians",
+    "t": "Bad Man",
+    "y": 1997
+   },
+   {
+    "dz": 2434305555,
+    "a": "The Mummies",
+    "t": "Stronger Than Dirt",
+    "y": 1992
+   },
+   {
+    "dz": 9871372,
+    "a": "Thee Headcoats",
+    "t": "Davey Crockett",
+    "y": 1990
+   },
+   {
+    "dz": 11762302,
+    "a": "Teengenerate",
+    "t": "Dressed in Black",
+    "y": 1994
+   },
+   {
+    "dz": 11762332,
+    "a": "The Gories",
+    "t": "Detroit Breakdown",
+    "y": 1990
+   },
+   {
+    "dz": 11762571,
+    "a": "Oblivians",
+    "t": "Christina",
+    "y": 1997
+   }
+  ],
+  "Pub punk": [
+   {
+    "dz": 678334622,
+    "a": "Amyl and The Sniffers",
+    "t": "Some Mutts (Can't Be Muzzled)",
+    "y": 2019
+   },
+   {
+    "dz": 4250709861,
+    "a": "The Chats",
+    "t": "Smoko",
+    "y": 2017
+   },
+   {
+    "dz": 2238715557,
+    "a": "Cosmic Psychos",
+    "t": "Dead Roo",
+    "y": 1991
+   },
+   {
+    "dz": 1073781452,
+    "a": "Stiff Richards",
+    "t": "State of Mind",
+    "y": 2020
+   },
+   {
+    "dz": 1746088857,
+    "a": "Gee Tee",
+    "t": "FBI",
+    "y": 2023
+   },
+   {
+    "dz": 1469259982,
+    "a": "Amyl and The Sniffers",
+    "t": "Guided by Angels",
+    "y": 2021
+   },
+   {
+    "dz": 4251424181,
+    "a": "The Chats",
+    "t": "Pub Feed",
+    "y": 2018
+   }
+  ],
+  "New British punk": [
+   {
+    "dz": 460199222,
+    "a": "IDLES",
+    "t": "Mother",
+    "y": 2017
+   },
+   {
+    "dz": 1640052092,
+    "a": "Bob Vylan",
+    "t": "Wicked & Bad",
+    "y": 2022
+   },
+   {
+    "dz": 3026886191,
+    "a": "Lambrini Girls",
+    "t": "Big Dick Energy",
+    "y": 2025
+   },
+   {
+    "dz": 3761242142,
+    "a": "Soft Play",
+    "t": "Punk's Dead",
+    "y": 2024
+   },
+   {
+    "dz": 2721798732,
+    "a": "Big Special",
+    "t": "Black Dog / White Horse",
+    "y": 2024
+   },
+   {
+    "dz": 1777851797,
+    "a": "High Vis",
+    "t": "Talk for Hours",
+    "y": 2022
+   },
+   {
+    "dz": 508124132,
+    "a": "IDLES",
+    "t": "Danny Nedelko",
+    "y": 2018
+   }
+  ],
+  "Hardcore punk": [
+   {
+    "dz": 1602535,
+    "a": "Black Flag",
+    "t": "Rise Above",
+    "y": 1981
+   },
+   {
+    "dz": 413398132,
+    "a": "Bad Brains",
+    "t": "Pay to Cum",
+    "y": 1980
+   },
+   {
+    "dz": 1360041502,
+    "a": "Dead Kennedys",
+    "t": "Holiday in Cambodia",
+    "y": 1980
+   },
+   {
+    "dz": 92212018,
+    "a": "D.O.A.",
+    "t": "Fucked Up Ronnie",
+    "y": 1981
+   },
+   {
+    "dz": 3491762731,
+    "a": "Hüsker Dü",
+    "t": "In a Free Land",
+    "y": 1982
+   },
+   {
+    "dz": 1717941167,
+    "a": "Minor Threat",
+    "t": "Out of Step",
+    "y": 1983
+   },
+   {
+    "dz": 1602540,
+    "a": "Black Flag",
+    "t": "Six Pack",
+    "y": 1981
+   }
+  ],
+  "Californian hardcore": [
+   {
+    "dz": 1602961,
+    "a": "Black Flag",
+    "t": "Nervous Breakdown",
+    "y": 1979
+   },
+   {
+    "dz": 1534202022,
+    "a": "Circle Jerks",
+    "t": "Wild in the Streets",
+    "y": 1982
+   },
+   {
+    "dz": 6641161,
+    "a": "Germs",
+    "t": "Lexicon Devil",
+    "y": 1978
+   },
+   {
+    "dz": 17150560,
+    "a": "Adolescents",
+    "t": "Amoeba",
+    "y": 1981
+   },
+   {
+    "dz": 2931010581,
+    "a": "Dead Kennedys",
+    "t": "California Über Alles",
+    "y": 1979
+   },
+   {
+    "dz": 3913817251,
+    "a": "Fear",
+    "t": "I Love Living in the City",
+    "y": 1978
+   },
+   {
+    "dz": 1602544,
+    "a": "Black Flag",
+    "t": "TV Party",
+    "y": 1981
+   }
+  ],
+  "DC hardcore": [
+   {
+    "dz": 1717941087,
+    "a": "Minor Threat",
+    "t": "Straight Edge",
+    "y": 1981
+   },
+   {
+    "dz": 413398062,
+    "a": "Bad Brains",
+    "t": "Banned in D.C.",
+    "y": 1982
+   },
+   {
+    "dz": 1717941127,
+    "a": "Minor Threat",
+    "t": "Minor Threat",
+    "y": 1981
+   },
+   {
+    "dz": 413398042,
+    "a": "Bad Brains",
+    "t": "Attitude",
+    "y": 1982
+   },
+   {
+    "dz": 1717941057,
+    "a": "Minor Threat",
+    "t": "Filler",
+    "y": 1981
+   },
+   {
+    "dz": 413398022,
+    "a": "Bad Brains",
+    "t": "Sailin' On",
+    "y": 1982
+   },
+   {
+    "dz": 1717941067,
+    "a": "Minor Threat",
+    "t": "I Don't Wanna Hear It",
+    "y": 1981
+   }
+  ],
+  "Boston hardcore": [
+   {
+    "dz": 6744667,
+    "a": "Negative FX",
+    "t": "Feel Like a Man",
+    "y": 1982
+   },
+   {
+    "dz": 4510666,
+    "a": "Jerry's Kids",
+    "t": "Is This My World?",
+    "y": 1983
+   },
+   {
+    "dz": 2805795872,
+    "a": "SS Decontrol",
+    "t": "Get It Away",
+    "y": 1983
+   },
+   {
+    "dz": 4358075,
+    "a": "Gang Green",
+    "t": "Sold Out",
+    "y": 1984
+   },
+   {
+    "dz": 4510584,
+    "a": "D.Y.S.",
+    "t": "Escape",
+    "y": 1983
+   },
+   {
+    "dz": 1225998,
+    "a": "Negative FX",
+    "t": "VFW",
+    "y": 1982
+   },
+   {
+    "dz": 4510662,
+    "a": "Jerry's Kids",
+    "t": "Build Me a Bomb",
+    "y": 1983
+   }
+  ],
+  "New York hardcore": [
+   {
+    "dz": 1652187722,
+    "a": "Agnostic Front",
+    "t": "Victim in Pain",
+    "y": 1984
+   },
+   {
+    "dz": 4144207642,
+    "a": "Cro-Mags",
+    "t": "We Gotta Know",
+    "y": 1986
+   },
+   {
+    "dz": 1857541157,
+    "a": "Sick of It All",
+    "t": "Scratch the Surface",
+    "y": 1994
+   },
+   {
+    "dz": 131942772,
+    "a": "Warzone",
+    "t": "As One",
+    "y": 1987
+   },
+   {
+    "dz": 1652187762,
+    "a": "Agnostic Front",
+    "t": "United and Strong",
+    "y": 1984
+   },
+   {
+    "dz": 1471153,
+    "a": "Cro-Mags",
+    "t": "Hard Times",
+    "y": 1986
+   },
+   {
+    "dz": 1857541137,
+    "a": "Sick of It All",
+    "t": "Step Down",
+    "y": 1994
+   }
+  ],
+  "Japanese hardcore": [
+   {
+    "dz": 1085285622,
+    "a": "G.I.S.M.",
+    "t": "Endless Blockades for the Pussyfooter",
+    "y": 1984
+   },
+   {
+    "dz": 3608205522,
+    "a": "Lip Cream",
+    "t": "Kill Ugly Pop",
+    "y": 1986
+   },
+   {
+    "dz": 726910622,
+    "a": "The Comes",
+    "t": "No Side",
+    "y": 1984
+   },
+   {
+    "dz": 1085285682,
+    "a": "G.I.S.M.",
+    "t": "Nuclear Armed Hogs",
+    "y": 1984
+   },
+   {
+    "dz": 3607688532,
+    "a": "Lip Cream",
+    "t": "No Rules",
+    "y": 1986
+   },
+   {
+    "dz": 1085285632,
+    "a": "G.I.S.M.",
+    "t": "Death Agonies and Screams",
+    "y": 1984
+   },
+   {
+    "dz": 3607688482,
+    "a": "Lip Cream",
+    "t": "Stop the City",
+    "y": 1986
+   }
+  ],
+  "Brazilian hardcore": [
+   {
+    "dz": 537971702,
+    "a": "Olho Seco",
+    "t": "Isto É Olho Seco",
+    "y": 1983
+   },
+   {
+    "dz": 753080532,
+    "a": "Ratos de Porão",
+    "t": "Crucificados pelo Sistema",
+    "y": 1984
+   },
+   {
+    "dz": 14663684,
+    "a": "Inocentes",
+    "t": "Pânico em S.P.",
+    "y": 1986
+   },
+   {
+    "dz": 3243535231,
+    "a": "Lobotomia",
+    "t": "Desastre Nuclear",
+    "y": 1986
+   },
+   {
+    "dz": 537969002,
+    "a": "Olho Seco",
+    "t": "Haverá Futuro?",
+    "y": 1985
+   },
+   {
+    "dz": 111007776,
+    "a": "Ratos de Porão",
+    "t": "Beber Até Morrer",
+    "y": 1989
+   },
+   {
+    "dz": 537993262,
+    "a": "Olho Seco",
+    "t": "Botas, Fuzis, Capacetes",
+    "y": 1983
+   }
+  ],
+  "Finnish hardcore": [
+   {
+    "dz": 17091211,
+    "a": "Terveet Kädet",
+    "t": "Sota",
+    "y": 1983
+   },
+   {
+    "dz": 35397761,
+    "a": "Riistetyt",
+    "t": "Vapaaehtoiset kuolemaan",
+    "y": 1983
+   },
+   {
+    "dz": 3300241,
+    "a": "Rattus",
+    "t": "Sodan Tragedia",
+    "y": 1982
+   },
+   {
+    "dz": 17091190,
+    "a": "Appendix",
+    "t": "Paniikkia",
+    "y": 1982
+   },
+   {
+    "dz": 17091217,
+    "a": "Terveet Kädet",
+    "t": "Jeesus Perkele",
+    "y": 1983
+   },
+   {
+    "dz": 35397741,
+    "a": "Riistetyt",
+    "t": "Mieletöntä väkivaltaa",
+    "y": 1983
+   },
+   {
+    "dz": 3300210,
+    "a": "Rattus",
+    "t": "Turhaa valitusta",
+    "y": 1984
+   }
+  ],
+  "Youth crew": [
+   {
+    "dz": 12588114,
+    "a": "Youth of Today",
+    "t": "Break Down the Walls",
+    "y": 1986
+   },
+   {
+    "dz": 12516804,
+    "a": "Gorilla Biscuits",
+    "t": "Start Today",
+    "y": 1989
+   },
+   {
+    "dz": 858641422,
+    "a": "Bold",
+    "t": "Talk Is Cheap",
+    "y": 1988
+   },
+   {
+    "dz": 12588093,
+    "a": "Chain of Strength",
+    "t": "True Till Death",
+    "y": 1989
+   },
+   {
+    "dz": 12588108,
+    "a": "Youth of Today",
+    "t": "Make a Change",
+    "y": 1986
+   },
+   {
+    "dz": 12516798,
+    "a": "Gorilla Biscuits",
+    "t": "New Direction",
+    "y": 1989
+   },
+   {
+    "dz": 858641512,
+    "a": "Bold",
+    "t": "Still Strong",
+    "y": 1988
+   }
+  ],
+  "Crossover thrash": [
+   {
+    "dz": 11195308,
+    "a": "D.R.I.",
+    "t": "I Don't Need Society",
+    "y": 1983
+   },
+   {
+    "dz": 17150507,
+    "a": "Suicidal Tendencies",
+    "t": "Institutionalized",
+    "y": 1983
+   },
+   {
+    "dz": 70892707,
+    "a": "Corrosion of Conformity",
+    "t": "Loss for Words",
+    "y": 1985
+   },
+   {
+    "dz": 934038062,
+    "a": "Stormtroopers of Death",
+    "t": "Speak English or Die",
+    "y": 1985
+   },
+   {
+    "dz": 40582651,
+    "a": "Municipal Waste",
+    "t": "Born to Party",
+    "y": 2005
+   },
+   {
+    "dz": 70877106,
+    "a": "D.R.I.",
+    "t": "Thrashard",
+    "y": 1987
+   },
+   {
+    "dz": 123034302,
+    "a": "Stormtroopers of Death",
+    "t": "March of the S.O.D.",
+    "y": 1985
+   }
+  ],
+  "Metalcore": [
+   {
+    "dz": 1286068302,
+    "a": "Earth Crisis",
+    "t": "Firestorm",
+    "y": 1993
+   },
+   {
+    "dz": 16002362,
+    "a": "Converge",
+    "t": "Concubine",
+    "y": 2001
+   },
+   {
+    "dz": 847236,
+    "a": "Killswitch Engage",
+    "t": "My Last Serenade",
+    "y": 2002
+   },
+   {
+    "dz": 3282832271,
+    "a": "Poison the Well",
+    "t": "Nerdy",
+    "y": 2000
+   },
+   {
+    "dz": 1286050952,
+    "a": "Hatebreed",
+    "t": "Before Dishonor",
+    "y": 1997
+   },
+   {
+    "dz": 1286085932,
+    "a": "Integrity",
+    "t": "Darkness",
+    "y": 1991
+   },
+   {
+    "dz": 1288073852,
+    "a": "Earth Crisis",
+    "t": "Destroy the Machines",
+    "y": 1995
+   }
+  ],
+  "Beatdown hardcore": [
+   {
+    "dz": 720142,
+    "a": "Madball",
+    "t": "Set It Off",
+    "y": 1994
+   },
+   {
+    "dz": 108637056,
+    "a": "Merauder",
+    "t": "Master Killer",
+    "y": 1996
+   },
+   {
+    "dz": 3583877,
+    "a": "Biohazard",
+    "t": "Punishment",
+    "y": 1992
+   },
+   {
+    "dz": 15045385,
+    "a": "Hatebreed",
+    "t": "Perseverance",
+    "y": 2002
+   },
+   {
+    "dz": 1937316507,
+    "a": "Terror",
+    "t": "Always the Hard Way",
+    "y": 2006
+   },
+   {
+    "dz": 14609918,
+    "a": "Madball",
+    "t": "Pride (Times Are Changing)",
+    "y": 1994
+   },
+   {
+    "dz": 108637050,
+    "a": "Merauder",
+    "t": "Life Is Pain",
+    "y": 1996
+   }
+  ],
+  "Hardcore revival": [
+   {
+    "dz": 1461867032,
+    "a": "Turnstile",
+    "t": "Mystery",
+    "y": 2021
+   },
+   {
+    "dz": 2148555947,
+    "a": "Militarie Gun",
+    "t": "Do It Faster",
+    "y": 2023
+   },
+   {
+    "dz": 3890587471,
+    "a": "Scowl",
+    "t": "Bloodhound",
+    "y": 2021
+   },
+   {
+    "dz": 904720562,
+    "a": "Drain",
+    "t": "Hyper Vigilance",
+    "y": 2020
+   },
+   {
+    "dz": 3890991781,
+    "a": "Speed",
+    "t": "Not That Nice",
+    "y": 2022
+   },
+   {
+    "dz": 1253113992,
+    "a": "Fiddlehead",
+    "t": "Million Times",
+    "y": 2021
+   },
+   {
+    "dz": 462255792,
+    "a": "Turnstile",
+    "t": "Real Thing",
+    "y": 2018
+   }
+  ],
+  "Anarcho-punk": [
+   {
+    "dz": 2629561872,
+    "a": "Crass",
+    "t": "Do They Owe Us a Living?",
+    "y": 1978
+   },
+   {
+    "dz": 1273278762,
+    "a": "Conflict",
+    "t": "The Ungovernable Force",
+    "y": 1986
+   },
+   {
+    "dz": 613744952,
+    "a": "Flux of Pink Indians",
+    "t": "Tube Disaster",
+    "y": 1981
+   },
+   {
+    "dz": 67477376,
+    "a": "Subhumans",
+    "t": "Religious Wars",
+    "y": 1982
+   },
+   {
+    "dz": 3656875492,
+    "a": "Poison Girls",
+    "t": "Old Tarts Song",
+    "y": 1979
+   },
+   {
+    "dz": 64163143,
+    "a": "Zounds",
+    "t": "Can't Cheat Karma",
+    "y": 1980
+   },
+   {
+    "dz": 2629561402,
+    "a": "Crass",
+    "t": "Big A Little A",
+    "y": 1980
+   }
+  ],
+  "Oi!": [
+   {
+    "dz": 13459862,
+    "a": "Cockney Rejects",
+    "t": "Oi! Oi! Oi!",
+    "y": 1980
+   },
+   {
+    "dz": 5740879,
+    "a": "Sham 69",
+    "t": "If the Kids Are United",
+    "y": 1978
+   },
+   {
+    "dz": 654775712,
+    "a": "Angelic Upstarts",
+    "t": "Teenage Warning",
+    "y": 1979
+   },
+   {
+    "dz": 1346702412,
+    "a": "Cock Sparrer",
+    "t": "England Belongs to Me",
+    "y": 1982
+   },
+   {
+    "dz": 1477485672,
+    "a": "The Business",
+    "t": "Harry May",
+    "y": 1981
+   },
+   {
+    "dz": 616410272,
+    "a": "Cockney Rejects",
+    "t": "East End",
+    "y": 1980
+   },
+   {
+    "dz": 5740889,
+    "a": "Sham 69",
+    "t": "Borstal Breakout",
+    "y": 1978
+   }
+  ],
+  "D-beat": [
+   {
+    "dz": 15418210,
+    "a": "Discharge",
+    "t": "Realities of War",
+    "y": 1980
+   },
+   {
+    "dz": 2210120987,
+    "a": "Anti Cimex",
+    "t": "Scandinavian Jawbreaker",
+    "y": 1990
+   },
+   {
+    "dz": 4471863522,
+    "a": "Skitsystem",
+    "t": "Helvetesmarschen",
+    "y": 2001
+   },
+   {
+    "dz": 143996710,
+    "a": "Wolfbrigade",
+    "t": "Warsaw Speedwolf",
+    "y": 2017
+   },
+   {
+    "dz": 1966163967,
+    "a": "Disclose",
+    "t": "Out of Reality",
+    "y": 2008
+   },
+   {
+    "dz": 3783209362,
+    "a": "Discharge",
+    "t": "State Violence/State Control",
+    "y": 1982
+   },
+   {
+    "dz": 3785948422,
+    "a": "Discharge",
+    "t": "Hear Nothing See Nothing Say Nothing",
+    "y": 1982
+   }
+  ],
+  "Deutschpunk": [
+   {
+    "dz": 61289066,
+    "a": "Slime",
+    "t": "Deutschland",
+    "y": 1981
+   },
+   {
+    "dz": 1749459447,
+    "a": "Die Toten Hosen",
+    "t": "Eisgekühlter Bommerlunder",
+    "y": 1983
+   },
+   {
+    "dz": 1095340722,
+    "a": "Die Ärzte",
+    "t": "Zu spät",
+    "y": 1984
+   },
+   {
+    "dz": 1779813737,
+    "a": "Abwärts",
+    "t": "Computerstaat",
+    "y": 1980
+   },
+   {
+    "dz": 61289057,
+    "a": "Slime",
+    "t": "A.C.A.B.",
+    "y": 1981
+   },
+   {
+    "dz": 142393465,
+    "a": "Die Toten Hosen",
+    "t": "Hier kommt Alex",
+    "y": 1988
+   },
+   {
+    "dz": 61288162,
+    "a": "Slime",
+    "t": "Linke Spießer",
+    "y": 1983
+   }
+  ],
+  "UK82": [
+   {
+    "dz": 1513158162,
+    "a": "The Exploited",
+    "t": "Punk's Not Dead",
+    "y": 1981
+   },
+   {
+    "dz": 3786084352,
+    "a": "G.B.H.",
+    "t": "City Baby Attacked by Rats",
+    "y": 1982
+   },
+   {
+    "dz": 1513171342,
+    "a": "Chaos UK",
+    "t": "No Security",
+    "y": 1982
+   },
+   {
+    "dz": 1606820022,
+    "a": "The Varukers",
+    "t": "Die for Your Government",
+    "y": 1983
+   },
+   {
+    "dz": 1663358432,
+    "a": "Vice Squad",
+    "t": "Last Rockers",
+    "y": 1981
+   },
+   {
+    "dz": 955236762,
+    "a": "The Exploited",
+    "t": "Dead Cities",
+    "y": 1981
+   },
+   {
+    "dz": 3801407852,
+    "a": "G.B.H.",
+    "t": "Give Me Fire",
+    "y": 1982
+   }
+  ],
+  "Polish punk": [
+   {
+    "dz": 3484822891,
+    "a": "Dezerter",
+    "t": "Spytaj milicjanta",
+    "y": 1983
+   },
+   {
+    "dz": 780168842,
+    "a": "Brygada Kryzys",
+    "t": "Centrala",
+    "y": 1982
+   },
+   {
+    "dz": 791899962,
+    "a": "Siekiera",
+    "t": "Ludzie wschodu",
+    "y": 1986
+   },
+   {
+    "dz": 3530061791,
+    "a": "KSU",
+    "t": "Jabol Punk",
+    "y": 1988
+   },
+   {
+    "dz": 780316372,
+    "a": "Moskwa",
+    "t": "Nigdy",
+    "y": 1988
+   },
+   {
+    "dz": 972541622,
+    "a": "Armia",
+    "t": "Opowieść zimowa",
+    "y": 1991
+   },
+   {
+    "dz": 3484822901,
+    "a": "Dezerter",
+    "t": "Szara rzeczywistość",
+    "y": 1983
+   }
+  ],
+  "Argentine punk": [
+   {
+    "dz": 1391284432,
+    "a": "Attaque 77",
+    "t": "Hacelo por Mí",
+    "y": 1990
+   },
+   {
+    "dz": 1972649217,
+    "a": "2 Minutos",
+    "t": "Ya No Sos Igual",
+    "y": 1994
+   },
+   {
+    "dz": 1143043052,
+    "a": "Flema",
+    "t": "Siempre Estoy Dado Vuelta",
+    "y": 1999
+   },
+   {
+    "dz": 1873722,
+    "a": "Expulsados",
+    "t": "Cerrito y Santa Fe",
+    "y": 2000
+   },
+   {
+    "dz": 3240604701,
+    "a": "Los Violadores",
+    "t": "1, 2, Ultraviolento",
+    "y": 1985
+   },
+   {
+    "dz": 6686283,
+    "a": "Attaque 77",
+    "t": "Arrancacorazones",
+    "y": 1997
+   },
+   {
+    "dz": 3240599401,
+    "a": "Los Violadores",
+    "t": "Más Allá del Bien y el Mal",
+    "y": 1985
+   }
+  ],
+  "Rock radical vasco": [
+   {
+    "dz": 532607672,
+    "a": "La Polla Records",
+    "t": "Ellos Dicen Mierda",
+    "y": 1990
+   },
+   {
+    "dz": 4466147,
+    "a": "Kortatu",
+    "t": "Sarri Sarri",
+    "y": 1985
+   },
+   {
+    "dz": 2104644947,
+    "a": "Eskorbuto",
+    "t": "Anti Todo",
+    "y": 1986
+   },
+   {
+    "dz": 1083321,
+    "a": "Barricada",
+    "t": "No Hay Tregua",
+    "y": 1986
+   },
+   {
+    "dz": 532194562,
+    "a": "La Polla Records",
+    "t": "No Somos Nada",
+    "y": 1987
+   },
+   {
+    "dz": 4466142,
+    "a": "Kortatu",
+    "t": "Nicaragua Sandinista",
+    "y": 1985
+   },
+   {
+    "dz": 2104644927,
+    "a": "Eskorbuto",
+    "t": "Es un Crimen",
+    "y": 1986
+   }
+  ],
+  "Folk punk": [
+   {
+    "dz": 1444381022,
+    "a": "Violent Femmes",
+    "t": "Blister in the Sun",
+    "y": 1983
+   },
+   {
+    "dz": 3652908842,
+    "a": "Billy Bragg",
+    "t": "A New England",
+    "y": 1983
+   },
+   {
+    "dz": 3471520781,
+    "a": "Against Me!",
+    "t": "Baby, I'm an Anarchist!",
+    "y": 2002
+   },
+   {
+    "dz": 2768229071,
+    "a": "AJJ",
+    "t": "Brave as a Noun",
+    "y": 2009
+   },
+   {
+    "dz": 1060826412,
+    "a": "Frank Turner",
+    "t": "Photosynthesis",
+    "y": 2008
+   },
+   {
+    "dz": 1372756832,
+    "a": "Violent Femmes",
+    "t": "Add It Up",
+    "y": 1983
+   },
+   {
+    "dz": 3656678212,
+    "a": "Billy Bragg",
+    "t": "To Have and to Have Not",
+    "y": 1983
+   }
+  ],
+  "Crust punk": [
+   {
+    "dz": 88647087,
+    "a": "Amebix",
+    "t": "Arise!",
+    "y": 1985
+   },
+   {
+    "dz": 2780622831,
+    "a": "Antisect",
+    "t": "Yet They Still Ignore",
+    "y": 1984
+   },
+   {
+    "dz": 70978196,
+    "a": "Extreme Noise Terror",
+    "t": "Icon of Guilt",
+    "y": 1997
+   },
+   {
+    "dz": 70989496,
+    "a": "Hellbastard",
+    "t": "Natural Order",
+    "y": 1990
+   },
+   {
+    "dz": 88647081,
+    "a": "Amebix",
+    "t": "Largactyl",
+    "y": 1985
+   },
+   {
+    "dz": 2780622791,
+    "a": "Antisect",
+    "t": "They (The Eternal Myth and Paradox)",
+    "y": 1984
+   },
+   {
+    "dz": 88647077,
+    "a": "Amebix",
+    "t": "Axeman",
+    "y": 1985
+   }
+  ],
+  "Queercore": [
+   {
+    "dz": 124799020,
+    "a": "Pansy Division",
+    "t": "Fem in a Black Leather Jacket",
+    "y": 1993
+   },
+   {
+    "dz": 638501972,
+    "a": "Team Dresch",
+    "t": "Fagetarian and Dyke",
+    "y": 1995
+   },
+   {
+    "dz": 8338874,
+    "a": "Tribe 8",
+    "t": "Lezbophobia",
+    "y": 1995
+   },
+   {
+    "dz": 119172828,
+    "a": "Limp Wrist",
+    "t": "Want Us Dead",
+    "y": 2001
+   },
+   {
+    "dz": 116744432,
+    "a": "Pansy Division",
+    "t": "I'm Gonna Be a Slut",
+    "y": 1993
+   },
+   {
+    "dz": 654518072,
+    "a": "Team Dresch",
+    "t": "Hand Grenade",
+    "y": 1995
+   },
+   {
+    "dz": 8338878,
+    "a": "Tribe 8",
+    "t": "Censor This",
+    "y": 1995
+   }
+  ],
+  "Street punk": [
+   {
+    "dz": 781557602,
+    "a": "The Casualties",
+    "t": "For the Punx",
+    "y": 1997
+   },
+   {
+    "dz": 781555212,
+    "a": "Lower Class Brats",
+    "t": "Ultra Violence",
+    "y": 1998
+   },
+   {
+    "dz": 1635447222,
+    "a": "The Unseen",
+    "t": "So Sick of You",
+    "y": 2003
+   },
+   {
+    "dz": 781559872,
+    "a": "The Casualties",
+    "t": "Underground Army",
+    "y": 2004
+   },
+   {
+    "dz": 1635447162,
+    "a": "The Unseen",
+    "t": "False Hope",
+    "y": 2003
+   },
+   {
+    "dz": 781557782,
+    "a": "The Casualties",
+    "t": "Punk Rock Love",
+    "y": 1997
+   },
+   {
+    "dz": 781557852,
+    "a": "Lower Class Brats",
+    "t": "Just Like Clockwork",
+    "y": 2003
+   }
+  ],
+  "Powerviolence": [
+   {
+    "dz": 72121801,
+    "a": "Man Is the Bastard",
+    "t": "The Arena",
+    "y": 1995
+   },
+   {
+    "dz": 386507961,
+    "a": "Despise You",
+    "t": "09/13/1991",
+    "y": 1999
+   },
+   {
+    "dz": 4300504752,
+    "a": "Crossed Out",
+    "t": "He-Man",
+    "y": 1993
+   },
+   {
+    "dz": 118735170,
+    "a": "Spazz",
+    "t": "And You Thought We Were Kidding",
+    "y": 1999
+   },
+   {
+    "dz": 4381455631,
+    "a": "Charles Bronson",
+    "t": "The Tears of a Clone",
+    "y": 1997
+   },
+   {
+    "dz": 72121816,
+    "a": "Man Is the Bastard",
+    "t": "Koro Treatment",
+    "y": 1995
+   },
+   {
+    "dz": 12366302,
+    "a": "Despise You",
+    "t": "Fear's Song",
+    "y": 2011
+   }
+  ],
+  "Riot grrrl": [
+   {
+    "dz": 109805290,
+    "a": "Bikini Kill",
+    "t": "Rebel Girl",
+    "y": 1993
+   },
+   {
+    "dz": 621768842,
+    "a": "Bratmobile",
+    "t": "Cool Schmool",
+    "y": 1993
+   },
+   {
+    "dz": 30505701,
+    "a": "Heavens to Betsy",
+    "t": "Terrorist",
+    "y": 1994
+   },
+   {
+    "dz": 938405,
+    "a": "Huggy Bear",
+    "t": "Herjazz",
+    "y": 1993
+   },
+   {
+    "dz": 1137094992,
+    "a": "Sleater-Kinney",
+    "t": "Dig Me Out",
+    "y": 1997
+   },
+   {
+    "dz": 30506011,
+    "a": "Excuse 17",
+    "t": "I'd Rather Eat Glass",
+    "y": 1995
+   },
+   {
+    "dz": 550171382,
+    "a": "Bikini Kill",
+    "t": "Double Dare Ya",
+    "y": 1991
+   }
+  ],
+  "Melodic hardcore": [
+   {
+    "dz": 378274011,
+    "a": "Bad Religion",
+    "t": "We're Only Gonna Die",
+    "y": 1982
+   },
+   {
+    "dz": 1603421,
+    "a": "Descendents",
+    "t": "Suburban Home",
+    "y": 1982
+   },
+   {
+    "dz": 1717831797,
+    "a": "Dag Nasty",
+    "t": "Can I Say",
+    "y": 1986
+   },
+   {
+    "dz": 1635955022,
+    "a": "7Seconds",
+    "t": "Young 'Til I Die",
+    "y": 1984
+   },
+   {
+    "dz": 1603200,
+    "a": "ALL",
+    "t": "She's My Ex",
+    "y": 1988
+   },
+   {
+    "dz": 378294511,
+    "a": "Bad Religion",
+    "t": "Do What You Want",
+    "y": 1988
+   },
+   {
+    "dz": 1603429,
+    "a": "Descendents",
+    "t": "Hope",
+    "y": 1982
+   }
+  ],
+  "Post-hardcore": [
+   {
+    "dz": 4028524,
+    "a": "Hüsker Dü",
+    "t": "Pink Turns to Blue",
+    "y": 1984
+   },
+   {
+    "dz": 1717942497,
+    "a": "Fugazi",
+    "t": "Waiting Room",
+    "y": 1988
+   },
+   {
+    "dz": 1601890,
+    "a": "Minutemen",
+    "t": "Corona",
+    "y": 1984
+   },
+   {
+    "dz": 10958927,
+    "a": "Jawbox",
+    "t": "Savory",
+    "y": 1994
+   },
+   {
+    "dz": 10896252,
+    "a": "Drive Like Jehu",
+    "t": "Here Come the Rome Plows",
+    "y": 1994
+   },
+   {
+    "dz": 2202119247,
+    "a": "At the Drive-In",
+    "t": "One Armed Scissor",
+    "y": 2000
+   },
+   {
+    "dz": 4028485,
+    "a": "Hüsker Dü",
+    "t": "Something I Learned Today",
+    "y": 1984
+   }
+  ],
+  "Emo": [
+   {
+    "dz": 1717956527,
+    "a": "Rites of Spring",
+    "t": "For Want Of",
+    "y": 1985
+   },
+   {
+    "dz": 1717972177,
+    "a": "Embrace",
+    "t": "Said Gun",
+    "y": 1987
+   },
+   {
+    "dz": 78689303,
+    "a": "Moss Icon",
+    "t": "Kiss the Girls and Make Them Die",
+    "y": 1991
+   },
+   {
+    "dz": 1137158402,
+    "a": "Sunny Day Real Estate",
+    "t": "Seven",
+    "y": 1994
+   },
+   {
+    "dz": 85583648,
+    "a": "Jawbreaker",
+    "t": "Boxcar",
+    "y": 1994
+   },
+   {
+    "dz": 1717956557,
+    "a": "Rites of Spring",
+    "t": "Drink Deep",
+    "y": 1985
+   },
+   {
+    "dz": 2028337357,
+    "a": "Moss Icon",
+    "t": "Happy (Unbounded Glory)",
+    "y": 1991
+   }
+  ],
+  "East Bay punk": [
+   {
+    "dz": 378300111,
+    "a": "Operation Ivy",
+    "t": "Bankshot",
+    "y": 1989
+   },
+   {
+    "dz": 678040,
+    "a": "Green Day",
+    "t": "Welcome to Paradise",
+    "y": 1991
+   },
+   {
+    "dz": 121255736,
+    "a": "Crimpshrine",
+    "t": "Tomorrow",
+    "y": 1987
+   },
+   {
+    "dz": 378243551,
+    "a": "Rancid",
+    "t": "Salvation",
+    "y": 1994
+   },
+   {
+    "dz": 44354531,
+    "a": "The Mr. T Experience",
+    "t": "Even Hitler Had a Girlfriend",
+    "y": 1993
+   },
+   {
+    "dz": 378130521,
+    "a": "Green Day",
+    "t": "Christie Road",
+    "y": 1992
+   },
+   {
+    "dz": 121255748,
+    "a": "Crimpshrine",
+    "t": "Summertime",
+    "y": 1989
+   }
+  ],
+  "Ska punk": [
+   {
+    "dz": 378300031,
+    "a": "Operation Ivy",
+    "t": "Knowledge",
+    "y": 1989
+   },
+   {
+    "dz": 2485997701,
+    "a": "The Mighty Mighty Bosstones",
+    "t": "The Impression That I Get",
+    "y": 1997
+   },
+   {
+    "dz": 3136977,
+    "a": "Less Than Jake",
+    "t": "All My Best Friends Are Metalheads",
+    "y": 2000
+   },
+   {
+    "dz": 13159683,
+    "a": "Reel Big Fish",
+    "t": "Sell Out",
+    "y": 1996
+   },
+   {
+    "dz": 2502694,
+    "a": "Sublime",
+    "t": "Date Rape",
+    "y": 1991
+   },
+   {
+    "dz": 357708891,
+    "a": "Streetlight Manifesto",
+    "t": "We Will Fall Together",
+    "y": 2007
+   },
+   {
+    "dz": 378300041,
+    "a": "Operation Ivy",
+    "t": "Sound System",
+    "y": 1989
+   }
+  ],
+  "Skate punk": [
+   {
+    "dz": 378243751,
+    "a": "NOFX",
+    "t": "Linoleum",
+    "y": 1994
+   },
+   {
+    "dz": 378296181,
+    "a": "Pennywise",
+    "t": "Bro Hymn",
+    "y": 1991
+   },
+   {
+    "dz": 3471476621,
+    "a": "Lagwagon",
+    "t": "May 16",
+    "y": 1998
+   },
+   {
+    "dz": 3471504961,
+    "a": "No Use for a Name",
+    "t": "Soulmate",
+    "y": 1995
+   },
+   {
+    "dz": 378254041,
+    "a": "Millencolin",
+    "t": "No Cigar",
+    "y": 2000
+   },
+   {
+    "dz": 3471633521,
+    "a": "Strung Out",
+    "t": "Too Close to See",
+    "y": 1996
+   },
+   {
+    "dz": 378243791,
+    "a": "NOFX",
+    "t": "Don't Call Me White",
+    "y": 1994
+   }
+  ],
+  "Screamo": [
+   {
+    "dz": 547172002,
+    "a": "Orchid",
+    "t": "...And the Cat Turned to Smoke",
+    "y": 1999
+   },
+   {
+    "dz": 126647849,
+    "a": "Saetia",
+    "t": "The Sweetness and the Light",
+    "y": 1998
+   },
+   {
+    "dz": 491605392,
+    "a": "Pageninetynine",
+    "t": "My Application to Heaven",
+    "y": 2001
+   },
+   {
+    "dz": 2012697927,
+    "a": "Funeral Diner",
+    "t": "Direct Hit",
+    "y": 2003
+   },
+   {
+    "dz": 2388490395,
+    "a": "Heroin",
+    "t": "Meaning Less",
+    "y": 1993
+   },
+   {
+    "dz": 547167442,
+    "a": "Orchid",
+    "t": "Le Désordre, C'est Moi",
+    "y": 1999
+   },
+   {
+    "dz": 126647875,
+    "a": "Saetia",
+    "t": "Venus and Bacchus",
+    "y": 1998
+   }
+  ],
+  "Pop punk": [
+   {
+    "dz": 678044,
+    "a": "Green Day",
+    "t": "Basket Case",
+    "y": 1994
+   },
+   {
+    "dz": 378299601,
+    "a": "The Offspring",
+    "t": "Self Esteem",
+    "y": 1994
+   },
+   {
+    "dz": 127354207,
+    "a": "blink-182",
+    "t": "All the Small Things",
+    "y": 1999
+   },
+   {
+    "dz": 1125079,
+    "a": "Sum 41",
+    "t": "Fat Lip",
+    "y": 2001
+   },
+   {
+    "dz": 980198,
+    "a": "New Found Glory",
+    "t": "My Friends Over You",
+    "y": 2002
+   },
+   {
+    "dz": 7675611,
+    "a": "Good Charlotte",
+    "t": "The Anthem",
+    "y": 2002
+   },
+   {
+    "dz": 678038,
+    "a": "Green Day",
+    "t": "Longview",
+    "y": 1994
+   }
+  ],
+  "Gainesville punk": [
+   {
+    "dz": 378164351,
+    "a": "Hot Water Music",
+    "t": "Trusty Chords",
+    "y": 2001
+   },
+   {
+    "dz": 2124222867,
+    "a": "Leatherface",
+    "t": "Not Superstitious",
+    "y": 1991
+   },
+   {
+    "dz": 378414391,
+    "a": "Avail",
+    "t": "August",
+    "y": 1998
+   },
+   {
+    "dz": 2666561212,
+    "a": "Small Brown Bike",
+    "t": "Sincerely Yours",
+    "y": 2001
+   },
+   {
+    "dz": 378373291,
+    "a": "The Menzingers",
+    "t": "I Don't Wanna Be an Asshole Anymore",
+    "y": 2012
+   },
+   {
+    "dz": 667998232,
+    "a": "Iron Chic",
+    "t": "Cutesy Monster Man",
+    "y": 2010
+   },
+   {
+    "dz": 378164341,
+    "a": "Hot Water Music",
+    "t": "Remedy",
+    "y": 2002
+   }
+  ],
+  "Melodic post-hardcore": [
+   {
+    "dz": 1377625542,
+    "a": "Thursday",
+    "t": "Understanding in a Car Crash",
+    "y": 2001
+   },
+   {
+    "dz": 6248693,
+    "a": "Thrice",
+    "t": "Deadbolt",
+    "y": 2002
+   },
+   {
+    "dz": 2531836,
+    "a": "Finch",
+    "t": "Letters to You",
+    "y": 2002
+   },
+   {
+    "dz": 63292496,
+    "a": "Saosin",
+    "t": "Seven Years",
+    "y": 2003
+   },
+   {
+    "dz": 3786046392,
+    "a": "Senses Fail",
+    "t": "Buried a Lie",
+    "y": 2004
+   },
+   {
+    "dz": 1377625582,
+    "a": "Thursday",
+    "t": "Cross Out the Eyes",
+    "y": 2001
+   },
+   {
+    "dz": 2508343,
+    "a": "Thrice",
+    "t": "All That's Left",
+    "y": 2003
+   }
+  ],
+  "Easycore": [
+   {
+    "dz": 2606031412,
+    "a": "Four Year Strong",
+    "t": "Heroes Get Remembered, Legends Never Die",
+    "y": 2007
+   },
+   {
+    "dz": 1286058172,
+    "a": "A Day to Remember",
+    "t": "The Downfall of Us All",
+    "y": 2009
+   },
+   {
+    "dz": 6152774,
+    "a": "Set Your Goals",
+    "t": "Mutiny!",
+    "y": 2006
+   },
+   {
+    "dz": 133098462,
+    "a": "Chunk! No, Captain Chunk!",
+    "t": "In Friends We Trust",
+    "y": 2010
+   },
+   {
+    "dz": 3272689661,
+    "a": "The Story So Far",
+    "t": "Quicksand",
+    "y": 2011
+   },
+   {
+    "dz": 5471308,
+    "a": "Four Year Strong",
+    "t": "Wasting Time (Eternal Summer)",
+    "y": 2010
+   },
+   {
+    "dz": 1286025042,
+    "a": "A Day to Remember",
+    "t": "All I Want",
+    "y": 2010
+   }
+  ],
+  "Ramonescore": [
+   {
+    "dz": 145634268,
+    "a": "Screeching Weasel",
+    "t": "My Brain Hurts",
+    "y": 1991
+   },
+   {
+    "dz": 6249095,
+    "a": "The Queers",
+    "t": "Tamara Is a Punk",
+    "y": 1993
+   },
+   {
+    "dz": 3472228781,
+    "a": "Teenage Bottlerocket",
+    "t": "Skate or Die",
+    "y": 2009
+   },
+   {
+    "dz": 435273782,
+    "a": "The Riverdales",
+    "t": "Castle of Fu Manchu",
+    "y": 1995
+   },
+   {
+    "dz": 1503099212,
+    "a": "The Methadones",
+    "t": "Say Goodbye to Your Generation",
+    "y": 2005
+   },
+   {
+    "dz": 3471303211,
+    "a": "Screeching Weasel",
+    "t": "Cool Kids",
+    "y": 1988
+   },
+   {
+    "dz": 6249105,
+    "a": "The Queers",
+    "t": "Like a Parasite",
+    "y": 1993
+   }
+  ]
+ },
+ "goth": {
+  "Industrial": [
+   {
+    "dz": 144245482,
+    "a": "Throbbing Gristle",
+    "t": "Hamburger Lady",
+    "y": 1978
+   },
+   {
+    "dz": 912309232,
+    "a": "Einstürzende Neubauten",
+    "t": "Kollaps",
+    "y": 1981
+   },
+   {
+    "dz": 43791661,
+    "a": "SPK",
+    "t": "Metal Dance",
+    "y": 1983
+   },
+   {
+    "dz": 144245464,
+    "a": "Throbbing Gristle",
+    "t": "United",
+    "y": 1978
+   },
+   {
+    "dz": 370663131,
+    "a": "Test Dept",
+    "t": "Total State Machine",
+    "y": 1984
+   },
+   {
+    "dz": 144245438,
+    "a": "Throbbing Gristle",
+    "t": "Hot on the Heels of Love",
+    "y": 1979
+   },
+   {
+    "dz": 565316872,
+    "a": "Einstürzende Neubauten",
+    "t": "Yü-Gung",
+    "y": 1985
+   }
+  ],
+  "Synth punk": [
+   {
+    "dz": 3783317912,
+    "a": "Suicide",
+    "t": "Ghost Rider",
+    "y": 1977
+   },
+   {
+    "dz": 77942035,
+    "a": "The Normal",
+    "t": "Warm Leatherette",
+    "y": 1978
+   },
+   {
+    "dz": 3783318012,
+    "a": "Suicide",
+    "t": "Frankie Teardrop",
+    "y": 1977
+   },
+   {
+    "dz": 73036339,
+    "a": "Fad Gadget",
+    "t": "Ricky's Hand",
+    "y": 1980
+   },
+   {
+    "dz": 3783317952,
+    "a": "Suicide",
+    "t": "Cheree",
+    "y": 1977
+   },
+   {
+    "dz": 77942036,
+    "a": "The Normal",
+    "t": "T.V.O.D.",
+    "y": 1978
+   },
+   {
+    "dz": 3783317932,
+    "a": "Suicide",
+    "t": "Rocket USA",
+    "y": 1977
+   }
+  ],
+  "Post-punk": [
+   {
+    "dz": 729546,
+    "a": "Joy Division",
+    "t": "She's Lost Control",
+    "y": 1979
+   },
+   {
+    "dz": 527823711,
+    "a": "Siouxsie and the Banshees",
+    "t": "Hong Kong Garden",
+    "y": 1978
+   },
+   {
+    "dz": 3110837,
+    "a": "Magazine",
+    "t": "Shot by Both Sides",
+    "y": 1978
+   },
+   {
+    "dz": 741235352,
+    "a": "Joy Division",
+    "t": "Disorder",
+    "y": 1979
+   },
+   {
+    "dz": 472878712,
+    "a": "Wire",
+    "t": "Outdoor Miner",
+    "y": 1979
+   },
+   {
+    "dz": 2374832935,
+    "a": "Killing Joke",
+    "t": "Requiem",
+    "y": 1980
+   },
+   {
+    "dz": 2498167,
+    "a": "The Cure",
+    "t": "A Forest",
+    "y": 1980
+   }
+  ],
+  "Gothic rock": [
+   {
+    "dz": 559910652,
+    "a": "Bauhaus",
+    "t": "Bela Lugosi's Dead",
+    "y": 1979
+   },
+   {
+    "dz": 1148491,
+    "a": "Siouxsie and the Banshees",
+    "t": "Spellbound",
+    "y": 1981
+   },
+   {
+    "dz": 908888,
+    "a": "The Cure",
+    "t": "Charlotte Sometimes",
+    "y": 1981
+   },
+   {
+    "dz": 620499372,
+    "a": "Bauhaus",
+    "t": "She's in Parties",
+    "y": 1983
+   },
+   {
+    "dz": 931901,
+    "a": "The Cure",
+    "t": "The Hanging Garden",
+    "y": 1982
+   },
+   {
+    "dz": 624844742,
+    "a": "Siouxsie and the Banshees",
+    "t": "Israel",
+    "y": 1980
+   },
+   {
+    "dz": 105291638,
+    "a": "Fields of the Nephilim",
+    "t": "Moonchild",
+    "y": 1988
+   }
+  ],
+  "Coldwave": [
+   {
+    "dz": 1981605497,
+    "a": "Kas Product",
+    "t": "So Young but So Cold",
+    "y": 1980
+   },
+   {
+    "dz": 1224666332,
+    "a": "Marquis de Sade",
+    "t": "Wanda's Loving Boy",
+    "y": 1979
+   },
+   {
+    "dz": 1130751332,
+    "a": "Trisomie 21",
+    "t": "The Last Song",
+    "y": 1986
+   },
+   {
+    "dz": 1224666322,
+    "a": "Marquis de Sade",
+    "t": "Back to Cruelty",
+    "y": 1979
+   },
+   {
+    "dz": 1981605477,
+    "a": "Kas Product",
+    "t": "Never Come Back",
+    "y": 1982
+   },
+   {
+    "dz": 1138497722,
+    "a": "Trisomie 21",
+    "t": "La fête triste",
+    "y": 1984
+   },
+   {
+    "dz": 1224666402,
+    "a": "Marquis de Sade",
+    "t": "Rue de Siam",
+    "y": 1979
+   }
+  ],
+  "Gothabilly": [
+   {
+    "dz": 3105726,
+    "a": "The Cramps",
+    "t": "Human Fly",
+    "y": 1978
+   },
+   {
+    "dz": 1152365892,
+    "a": "The Gun Club",
+    "t": "Sex Beat",
+    "y": 1981
+   },
+   {
+    "dz": 3105075,
+    "a": "The Cramps",
+    "t": "Goo Goo Muck",
+    "y": 1981
+   },
+   {
+    "dz": 1152365932,
+    "a": "The Gun Club",
+    "t": "For the Love of Ivy",
+    "y": 1981
+   },
+   {
+    "dz": 3105746,
+    "a": "The Cramps",
+    "t": "I Was a Teenage Werewolf",
+    "y": 1980
+   },
+   {
+    "dz": 3105731,
+    "a": "The Cramps",
+    "t": "Garbageman",
+    "y": 1980
+   },
+   {
+    "dz": 1152365922,
+    "a": "The Gun Club",
+    "t": "She's Like Heroin to Me",
+    "y": 1981
+   }
+  ],
+  "Deathrock": [
+   {
+    "dz": 16389596,
+    "a": "Christian Death",
+    "t": "Romeo's Distress",
+    "y": 1982
+   },
+   {
+    "dz": 3879339,
+    "a": "45 Grave",
+    "t": "Evil",
+    "y": 1983
+   },
+   {
+    "dz": 16389595,
+    "a": "Christian Death",
+    "t": "Spiritual Cramp",
+    "y": 1982
+   },
+   {
+    "dz": 3879351,
+    "a": "45 Grave",
+    "t": "Partytime",
+    "y": 1983
+   },
+   {
+    "dz": 16389599,
+    "a": "Christian Death",
+    "t": "Deathwish",
+    "y": 1981
+   },
+   {
+    "dz": 3879347,
+    "a": "45 Grave",
+    "t": "Riboflavin",
+    "y": 1983
+   },
+   {
+    "dz": 16389590,
+    "a": "Christian Death",
+    "t": "Figurative Theater",
+    "y": 1982
+   }
+  ],
+  "Industrial funk": [
+   {
+    "dz": 72790405,
+    "a": "Cabaret Voltaire",
+    "t": "Nag Nag Nag",
+    "y": 1979
+   },
+   {
+    "dz": 3820136541,
+    "a": "Clock DVA",
+    "t": "4 Hours",
+    "y": 1981
+   },
+   {
+    "dz": 1998890827,
+    "a": "Cabaret Voltaire",
+    "t": "Yashar",
+    "y": 1982
+   },
+   {
+    "dz": 11534322,
+    "a": "23 Skidoo",
+    "t": "Coup",
+    "y": 1984
+   },
+   {
+    "dz": 71176635,
+    "a": "Cabaret Voltaire",
+    "t": "Sensoria",
+    "y": 1984
+   },
+   {
+    "dz": 78334600,
+    "a": "Cabaret Voltaire",
+    "t": "Just Fascination",
+    "y": 1983
+   },
+   {
+    "dz": 2465114815,
+    "a": "Clock DVA",
+    "t": "Resistance",
+    "y": 1983
+   }
+  ],
+  "Power electronics": [
+   {
+    "dz": 10823950,
+    "a": "Ramleh",
+    "t": "Hole in the Heart",
+    "y": 1985
+   },
+   {
+    "dz": 102558420,
+    "a": "Prurient",
+    "t": "Myth of Building Bridges",
+    "y": 2015
+   },
+   {
+    "dz": 85516026,
+    "a": "Pharmakon",
+    "t": "Body Betrays Itself",
+    "y": 2014
+   },
+   {
+    "dz": 125351454,
+    "a": "Sutcliffe Jügend",
+    "t": "Slice",
+    "y": 1982
+   },
+   {
+    "dz": 10823941,
+    "a": "Ramleh",
+    "t": "Bite the Bolster",
+    "y": 1985
+   },
+   {
+    "dz": 102558450,
+    "a": "Prurient",
+    "t": "Christ Among the Broken Glass",
+    "y": 2015
+   },
+   {
+    "dz": 85516024,
+    "a": "Pharmakon",
+    "t": "Intent or Instinct",
+    "y": 2014
+   }
+  ],
+  "Minimal wave": [
+   {
+    "dz": 63815906,
+    "a": "Oppenheimer Analysis",
+    "t": "The Devil's Dancers",
+    "y": 1982
+   },
+   {
+    "dz": 440358632,
+    "a": "Solid Space",
+    "t": "Destination Moon",
+    "y": 1982
+   },
+   {
+    "dz": 643498432,
+    "a": "Martin Dupont",
+    "t": "Just Because",
+    "y": 1984
+   },
+   {
+    "dz": 63798509,
+    "a": "Linear Movement",
+    "t": "Way Out of Living",
+    "y": 1982
+   },
+   {
+    "dz": 63815907,
+    "a": "Oppenheimer Analysis",
+    "t": "New Mexico",
+    "y": 1982
+   },
+   {
+    "dz": 440358622,
+    "a": "Solid Space",
+    "t": "Spectrum Is Green",
+    "y": 1982
+   },
+   {
+    "dz": 643499992,
+    "a": "Martin Dupont",
+    "t": "Inside Out",
+    "y": 1984
+   }
+  ],
+  "EBM": [
+   {
+    "dz": 3777998,
+    "a": "Front 242",
+    "t": "Headhunter",
+    "y": 1988
+   },
+   {
+    "dz": 652695592,
+    "a": "DAF",
+    "t": "Der Mussolini",
+    "y": 1981
+   },
+   {
+    "dz": 73105829,
+    "a": "Nitzer Ebb",
+    "t": "Join in the Chant",
+    "y": 1987
+   },
+   {
+    "dz": 80534718,
+    "a": "Liaisons Dangereuses",
+    "t": "Los Niños del Parque",
+    "y": 1981
+   },
+   {
+    "dz": 3777997,
+    "a": "Front 242",
+    "t": "Welcome to Paradise",
+    "y": 1988
+   },
+   {
+    "dz": 464174202,
+    "a": "DAF",
+    "t": "Verschwende deine Jugend",
+    "y": 1981
+   },
+   {
+    "dz": 73105831,
+    "a": "Nitzer Ebb",
+    "t": "Let Your Body Learn",
+    "y": 1986
+   }
+  ],
+  "Belgian coldwave": [
+   {
+    "dz": 71150874,
+    "a": "The Neon Judgement",
+    "t": "TV Treated",
+    "y": 1981
+   },
+   {
+    "dz": 619036632,
+    "a": "Siglo XX",
+    "t": "Dreams of Pleasure",
+    "y": 1983
+   },
+   {
+    "dz": 1832101737,
+    "a": "Snowy Red",
+    "t": "Euroshima",
+    "y": 1981
+   },
+   {
+    "dz": 3857324,
+    "a": "The Neon Judgement",
+    "t": "Chinese Black",
+    "y": 1984
+   },
+   {
+    "dz": 619036662,
+    "a": "Siglo XX",
+    "t": "Silent House",
+    "y": 1983
+   },
+   {
+    "dz": 3857326,
+    "a": "The Neon Judgement",
+    "t": "Awful Day",
+    "y": 1984
+   },
+   {
+    "dz": 3276085,
+    "a": "Siglo XX",
+    "t": "Individuality",
+    "y": 1982
+   }
+  ],
+  "Leeds goth": [
+   {
+    "dz": 70212122,
+    "a": "The Sisters of Mercy",
+    "t": "Alice",
+    "y": 1982
+   },
+   {
+    "dz": 10901965,
+    "a": "The March Violets",
+    "t": "Snake Dance",
+    "y": 1984
+   },
+   {
+    "dz": 104094652,
+    "a": "The Sisters of Mercy",
+    "t": "Marian",
+    "y": 1985
+   },
+   {
+    "dz": 1488949962,
+    "a": "Red Lorry Yellow Lorry",
+    "t": "Talk About the Weather",
+    "y": 1985
+   },
+   {
+    "dz": 1520260682,
+    "a": "Skeletal Family",
+    "t": "Promised Land",
+    "y": 1984
+   },
+   {
+    "dz": 104097856,
+    "a": "The Sisters of Mercy",
+    "t": "Walk Away",
+    "y": 1984
+   },
+   {
+    "dz": 2008006977,
+    "a": "The March Violets",
+    "t": "Crow Baby",
+    "y": 1983
+   }
+  ],
+  "Siniestro": [
+   {
+    "dz": 695544,
+    "a": "Paralisis Permanente",
+    "t": "Autosuficiencia",
+    "y": 1982
+   },
+   {
+    "dz": 78163226,
+    "a": "Golpes Bajos",
+    "t": "Malos tiempos para la lírica",
+    "y": 1983
+   },
+   {
+    "dz": 695550,
+    "a": "Paralisis Permanente",
+    "t": "Quiero ser santa",
+    "y": 1982
+   },
+   {
+    "dz": 3370775,
+    "a": "Alaska y los Pegamoides",
+    "t": "Horror en el hipermercado",
+    "y": 1980
+   },
+   {
+    "dz": 78163224,
+    "a": "Golpes Bajos",
+    "t": "No mires a los ojos de la gente",
+    "y": 1983
+   },
+   {
+    "dz": 2067132547,
+    "a": "Paralisis Permanente",
+    "t": "Héroes",
+    "y": 1982
+   },
+   {
+    "dz": 2294427225,
+    "a": "Gabinete Caligari",
+    "t": "Sangre española",
+    "y": 1982
+   }
+  ],
+  "Batcave": [
+   {
+    "dz": 10884426,
+    "a": "Specimen",
+    "t": "Kiss Kiss Bang Bang",
+    "y": 1983
+   },
+   {
+    "dz": 1346646842,
+    "a": "Alien Sex Fiend",
+    "t": "Ignore the Machine",
+    "y": 1983
+   },
+   {
+    "dz": 3782955172,
+    "a": "The Virgin Prunes",
+    "t": "Pagan Lovesong",
+    "y": 1982
+   },
+   {
+    "dz": 10884436,
+    "a": "Specimen",
+    "t": "Sharp Teeth, Pretty Teeth",
+    "y": 1983
+   },
+   {
+    "dz": 862210672,
+    "a": "Alien Sex Fiend",
+    "t": "E.S.T. (Trip to the Moon)",
+    "y": 1984
+   },
+   {
+    "dz": 485237532,
+    "a": "Sex Gang Children",
+    "t": "Sebastiane",
+    "y": 1983
+   },
+   {
+    "dz": 10884435,
+    "a": "Specimen",
+    "t": "Lovers",
+    "y": 1983
+   }
+  ],
+  "Positive punk": [
+   {
+    "dz": 620486562,
+    "a": "The Southern Death Cult",
+    "t": "Moya",
+    "y": 1982
+   },
+   {
+    "dz": 1203434,
+    "a": "Theatre of Hate",
+    "t": "Do You Believe in the Westworld",
+    "y": 1982
+   },
+   {
+    "dz": 1706598697,
+    "a": "The Danse Society",
+    "t": "Somewhere",
+    "y": 1983
+   },
+   {
+    "dz": 620486552,
+    "a": "The Southern Death Cult",
+    "t": "Fatman",
+    "y": 1982
+   },
+   {
+    "dz": 1203436,
+    "a": "Theatre of Hate",
+    "t": "The Hop",
+    "y": 1982
+   },
+   {
+    "dz": 1706598607,
+    "a": "The Danse Society",
+    "t": "We're So Happy",
+    "y": 1982
+   },
+   {
+    "dz": 620486602,
+    "a": "The Southern Death Cult",
+    "t": "False Faces",
+    "y": 1983
+   }
+  ],
+  "Ethereal wave": [
+   {
+    "dz": 105292190,
+    "a": "Cocteau Twins",
+    "t": "Lorelei",
+    "y": 1984
+   },
+   {
+    "dz": 105291616,
+    "a": "Cocteau Twins",
+    "t": "Sugar Hiccup",
+    "y": 1983
+   },
+   {
+    "dz": 948723,
+    "a": "Dead Can Dance",
+    "t": "Frontier",
+    "y": 1984
+   },
+   {
+    "dz": 105098312,
+    "a": "Cocteau Twins",
+    "t": "Pearly-Dewdrops' Drops",
+    "y": 1984
+   },
+   {
+    "dz": 1053873,
+    "a": "Cranes",
+    "t": "Jewel",
+    "y": 1991
+   },
+   {
+    "dz": 936231,
+    "a": "Cocteau Twins",
+    "t": "Aikea-Guinea",
+    "y": 1985
+   },
+   {
+    "dz": 948631,
+    "a": "Cocteau Twins",
+    "t": "Carolyn's Fingers",
+    "y": 1988
+   }
+  ],
+  "Post-industrial": [
+   {
+    "dz": 9889998,
+    "a": "Current 93",
+    "t": "Lucifer Over London",
+    "y": 1994
+   },
+   {
+    "dz": 9843388,
+    "a": "Nurse With Wound",
+    "t": "Two Shaves and a Shine",
+    "y": 1985
+   },
+   {
+    "dz": 373945531,
+    "a": "Psychic TV",
+    "t": "Godstar",
+    "y": 1985
+   },
+   {
+    "dz": 1072785102,
+    "a": "Coil",
+    "t": "Ostia (The Death of Pasolini)",
+    "y": 1986
+   },
+   {
+    "dz": 785945862,
+    "a": "Coil",
+    "t": "Love's Secret Domain",
+    "y": 1991
+   },
+   {
+    "dz": 2723066522,
+    "a": "Current 93",
+    "t": "The Dream of a Shadow of Smoke",
+    "y": 1987
+   },
+   {
+    "dz": 412180602,
+    "a": "Psychic TV",
+    "t": "The Orchids",
+    "y": 1983
+   }
+  ],
+  "Darkwave": [
+   {
+    "dz": 948593,
+    "a": "Clan of Xymox",
+    "t": "A Day",
+    "y": 1985
+   },
+   {
+    "dz": 946021,
+    "a": "Xmal Deutschland",
+    "t": "Incubus Succubus II",
+    "y": 1984
+   },
+   {
+    "dz": 2479775,
+    "a": "Pink Turns Blue",
+    "t": "If Two Worlds Kiss",
+    "y": 1987
+   },
+   {
+    "dz": 948606,
+    "a": "Clan of Xymox",
+    "t": "Stranger",
+    "y": 1985
+   },
+   {
+    "dz": 1910417757,
+    "a": "Deine Lakaien",
+    "t": "Love Me to the End",
+    "y": 1991
+   },
+   {
+    "dz": 951766,
+    "a": "Xmal Deutschland",
+    "t": "Qual",
+    "y": 1985
+   },
+   {
+    "dz": 939277,
+    "a": "Clan of Xymox",
+    "t": "Muscoviet Musquito",
+    "y": 1985
+   }
+  ],
+  "Second-wave goth": [
+   {
+    "dz": 1098965,
+    "a": "The Mission",
+    "t": "Tower of Strength",
+    "y": 1988
+   },
+   {
+    "dz": 105426372,
+    "a": "The Cult",
+    "t": "She Sells Sanctuary",
+    "y": 1985
+   },
+   {
+    "dz": 105426336,
+    "a": "Fields of the Nephilim",
+    "t": "Preacher Man",
+    "y": 1987
+   },
+   {
+    "dz": 107698284,
+    "a": "All About Eve",
+    "t": "Martha's Harbour",
+    "y": 1988
+   },
+   {
+    "dz": 884370,
+    "a": "The Mission",
+    "t": "Severina",
+    "y": 1987
+   },
+   {
+    "dz": 942593,
+    "a": "Gene Loves Jezebel",
+    "t": "Desire",
+    "y": 1986
+   },
+   {
+    "dz": 105426364,
+    "a": "The Cult",
+    "t": "Rain",
+    "y": 1985
+   }
+  ],
+  "Electro-industrial": [
+   {
+    "dz": 1725209217,
+    "a": "Skinny Puppy",
+    "t": "Assimilate",
+    "y": 1985
+   },
+   {
+    "dz": 3583788,
+    "a": "Front Line Assembly",
+    "t": "Mindphaser",
+    "y": 1992
+   },
+   {
+    "dz": 1725209107,
+    "a": "Skinny Puppy",
+    "t": "Smothered Hope",
+    "y": 1984
+   },
+   {
+    "dz": 791429512,
+    "a": "Leæther Strip",
+    "t": "Japanese Bodies",
+    "y": 1990
+   },
+   {
+    "dz": 720447,
+    "a": "Front Line Assembly",
+    "t": "Millennium",
+    "y": 1994
+   },
+   {
+    "dz": 1725208707,
+    "a": "Skinny Puppy",
+    "t": "Worlock",
+    "y": 1989
+   },
+   {
+    "dz": 34960121,
+    "a": "Numb",
+    "t": "Blind",
+    "y": 1994
+   }
+  ],
+  "Industrial hip hop": [
+   {
+    "dz": 101608099,
+    "a": "Tackhead",
+    "t": "Mind at the End of the Tether",
+    "y": 1987
+   },
+   {
+    "dz": 73186664,
+    "a": "Death Grips",
+    "t": "Guillotine",
+    "y": 2011
+   },
+   {
+    "dz": 1137151272,
+    "a": "Clipping.",
+    "t": "Work Work",
+    "y": 2014
+   },
+   {
+    "dz": 2245992417,
+    "a": "Tackhead",
+    "t": "Ticking Time Bomb",
+    "y": 1990
+   },
+   {
+    "dz": 17880814,
+    "a": "Death Grips",
+    "t": "I've Seen Footage",
+    "y": 2012
+   },
+   {
+    "dz": 1137132572,
+    "a": "Clipping.",
+    "t": "Body for the Pile",
+    "y": 2016
+   },
+   {
+    "dz": 73613471,
+    "a": "Mark Stewart",
+    "t": "As the Veneer of Democracy Starts to Fade",
+    "y": 1985
+   }
+  ],
+  "Neofolk": [
+   {
+    "dz": 1975584467,
+    "a": "Sol Invictus",
+    "t": "Somewhere in Europe",
+    "y": 1988
+   },
+   {
+    "dz": 1975595767,
+    "a": "Sol Invictus",
+    "t": "Media",
+    "y": 1989
+   },
+   {
+    "dz": 91857694,
+    "a": "Rome",
+    "t": "Der Brandtaucher",
+    "y": 2008
+   },
+   {
+    "dz": 15945790,
+    "a": "Of the Wand & the Moon",
+    "t": "Sól ek sá",
+    "y": 2003
+   },
+   {
+    "dz": 1975779177,
+    "a": "Sol Invictus",
+    "t": "Thrones",
+    "y": 1997
+   },
+   {
+    "dz": 92065728,
+    "a": "Rome",
+    "t": "Swords to Rust, Hearts to Dust",
+    "y": 2011
+   },
+   {
+    "dz": 1975779147,
+    "a": "Sol Invictus",
+    "t": "Gods",
+    "y": 1997
+   }
+  ],
+  "Industrial dance": [
+   {
+    "dz": 84056497,
+    "a": "Ministry",
+    "t": "Every Day Is Halloween",
+    "y": 1984
+   },
+   {
+    "dz": 74105831,
+    "a": "Revolting Cocks",
+    "t": "Beers, Steers + Queers",
+    "y": 1990
+   },
+   {
+    "dz": 466473362,
+    "a": "My Life with the Thrill Kill Kult",
+    "t": "Sex on Wheelz",
+    "y": 1991
+   },
+   {
+    "dz": 16625765,
+    "a": "Meat Beat Manifesto",
+    "t": "Radio Babylon",
+    "y": 1990
+   },
+   {
+    "dz": 74344490,
+    "a": "Revolting Cocks",
+    "t": "No Devotion",
+    "y": 1986
+   },
+   {
+    "dz": 6635148,
+    "a": "Ministry",
+    "t": "Over the Shoulder",
+    "y": 1985
+   }
+  ],
+  "Dark synth-pop": [
+   {
+    "dz": 1441425662,
+    "a": "Depeche Mode",
+    "t": "Stripped",
+    "y": 1986
+   },
+   {
+    "dz": 62544773,
+    "a": "Wolfsheim",
+    "t": "The Sparrows and the Nightingales",
+    "y": 1992
+   },
+   {
+    "dz": 2536136,
+    "a": "Camouflage",
+    "t": "The Great Commandment",
+    "y": 1987
+   },
+   {
+    "dz": 1441425602,
+    "a": "Depeche Mode",
+    "t": "Black Celebration",
+    "y": 1986
+   },
+   {
+    "dz": 94788610,
+    "a": "De/Vision",
+    "t": "Try to Forget",
+    "y": 1995
+   },
+   {
+    "dz": 3053788781,
+    "a": "Psyche",
+    "t": "Unveiling the Secret",
+    "y": 1985
+   },
+   {
+    "dz": 1441425652,
+    "a": "Depeche Mode",
+    "t": "A Question of Time",
+    "y": 1986
+   }
+  ],
+  "Industrial rock": [
+   {
+    "dz": 384667091,
+    "a": "Nine Inch Nails",
+    "t": "Head Like a Hole",
+    "y": 1989
+   },
+   {
+    "dz": 34972931,
+    "a": "KMFDM",
+    "t": "A Drug Against War",
+    "y": 1993
+   },
+   {
+    "dz": 125965491,
+    "a": "Big Black",
+    "t": "Kerosene",
+    "y": 1986
+   },
+   {
+    "dz": 384667101,
+    "a": "Nine Inch Nails",
+    "t": "Terrible Lie",
+    "y": 1989
+   },
+   {
+    "dz": 1444367122,
+    "a": "Filter",
+    "t": "Hey Man, Nice Shot",
+    "y": 1995
+   },
+   {
+    "dz": 87407075,
+    "a": "Nine Inch Nails",
+    "t": "Wish",
+    "y": 1992
+   },
+   {
+    "dz": 34973531,
+    "a": "KMFDM",
+    "t": "Juke Joint Jezebel",
+    "y": 1995
+   }
+  ],
+  "Neoclassical darkwave": [
+   {
+    "dz": 940430,
+    "a": "Dead Can Dance",
+    "t": "The Host of Seraphim",
+    "y": 1988
+   },
+   {
+    "dz": 940856,
+    "a": "Dead Can Dance",
+    "t": "Cantara",
+    "y": 1987
+   },
+   {
+    "dz": 633298612,
+    "a": "Lisa Gerrard",
+    "t": "Sanvean",
+    "y": 1995
+   },
+   {
+    "dz": 1930029537,
+    "a": "In the Nursery",
+    "t": "Compulsion",
+    "y": 1987
+   },
+   {
+    "dz": 940859,
+    "a": "Dead Can Dance",
+    "t": "Summoning of the Muse",
+    "y": 1987
+   },
+   {
+    "dz": 937782,
+    "a": "Dead Can Dance",
+    "t": "Yulunga (Spirit Dance)",
+    "y": 1993
+   },
+   {
+    "dz": 943873,
+    "a": "Dead Can Dance",
+    "t": "The Ubiquitous Mr Lovegrove",
+    "y": 1994
+   }
+  ],
+  "Industrial metal": [
+   {
+    "dz": 6633925,
+    "a": "Ministry",
+    "t": "Thieves",
+    "y": 1989
+   },
+   {
+    "dz": 70980705,
+    "a": "Godflesh",
+    "t": "Like Rats",
+    "y": 1989
+   },
+   {
+    "dz": 719948,
+    "a": "Fear Factory",
+    "t": "Replica",
+    "y": 1995
+   },
+   {
+    "dz": 87938845,
+    "a": "Marilyn Manson",
+    "t": "The Beautiful People",
+    "y": 1996
+   },
+   {
+    "dz": 2307303,
+    "a": "Rob Zombie",
+    "t": "Dragula",
+    "y": 1998
+   },
+   {
+    "dz": 6631972,
+    "a": "Static-X",
+    "t": "Push It",
+    "y": 1999
+   },
+   {
+    "dz": 724904,
+    "a": "Ministry",
+    "t": "Jesus Built My Hotrod",
+    "y": 1991
+   }
+  ],
+  "Neue Deutsche Todeskunst": [
+   {
+    "dz": 5516560,
+    "a": "Das Ich",
+    "t": "Gottes Tod",
+    "y": 1991
+   },
+   {
+    "dz": 3215824121,
+    "a": "Goethes Erben",
+    "t": "Das Ende ist da",
+    "y": 1997
+   },
+   {
+    "dz": 1958369017,
+    "a": "Lacrimosa",
+    "t": "Alleine zu zweit",
+    "y": 1999
+   },
+   {
+    "dz": 5516557,
+    "a": "Das Ich",
+    "t": "Kain und Abel",
+    "y": 1991
+   },
+   {
+    "dz": 143667644,
+    "a": "Das Ich",
+    "t": "Destillat",
+    "y": 1998
+   },
+   {
+    "dz": 2817145632,
+    "a": "Goethes Erben",
+    "t": "Darwins Jünger",
+    "y": 2001
+   },
+   {
+    "dz": 1957970407,
+    "a": "Lacrimosa",
+    "t": "Stolzes Herz",
+    "y": 1997
+   }
+  ],
+  "Dark electro": [
+   {
+    "dz": 1978899087,
+    "a": "Suicide Commando",
+    "t": "Bind, Torture, Kill",
+    "y": 2006
+   },
+   {
+    "dz": 2565725692,
+    "a": ":wumpscut:",
+    "t": "Soylent Green",
+    "y": 1993
+   },
+   {
+    "dz": 1978763927,
+    "a": "Suicide Commando",
+    "t": "Hellraiser",
+    "y": 2004
+   },
+   {
+    "dz": 2567353282,
+    "a": ":wumpscut:",
+    "t": "Totmacher",
+    "y": 1995
+   },
+   {
+    "dz": 791153052,
+    "a": "Leæther Strip",
+    "t": "Strap Me Down",
+    "y": 1993
+   },
+   {
+    "dz": 1760490537,
+    "a": "Suicide Commando",
+    "t": "Desire",
+    "y": 1998
+   },
+   {
+    "dz": 2563814622,
+    "a": ":wumpscut:",
+    "t": "Embryodead",
+    "y": 1997
+   }
+  ],
+  "Neo-medieval": [
+   {
+    "dz": 97068354,
+    "a": "Qntal",
+    "t": "Ad mortem festinamus",
+    "y": 1992
+   },
+   {
+    "dz": 62197986,
+    "a": "Estampie",
+    "t": "Palästinalied",
+    "y": 2000
+   },
+   {
+    "dz": 942244,
+    "a": "Dead Can Dance",
+    "t": "Saltarello",
+    "y": 1993
+   },
+   {
+    "dz": 97068352,
+    "a": "Qntal",
+    "t": "Palästinalied",
+    "y": 1995
+   },
+   {
+    "dz": 6673590,
+    "a": "Faun",
+    "t": "Tinta",
+    "y": 2002
+   },
+   {
+    "dz": 97068370,
+    "a": "Qntal",
+    "t": "Entre moi et mon ami",
+    "y": 2003
+   },
+   {
+    "dz": 62197983,
+    "a": "Estampie",
+    "t": "Chanterai por mon corage",
+    "y": 2000
+   }
+  ],
+  "Digital hardcore": [
+   {
+    "dz": 9892911,
+    "a": "Atari Teenage Riot",
+    "t": "Speed",
+    "y": 1995
+   },
+   {
+    "dz": 9919148,
+    "a": "Atari Teenage Riot",
+    "t": "Revolution Action",
+    "y": 1999
+   },
+   {
+    "dz": 9883593,
+    "a": "EC8OR",
+    "t": "Spex Is a Fat Bitch",
+    "y": 1995
+   },
+   {
+    "dz": 61458853,
+    "a": "Atari Teenage Riot",
+    "t": "Destroy 2000 Years of Culture",
+    "y": 1997
+   },
+   {
+    "dz": 9854617,
+    "a": "Atari Teenage Riot",
+    "t": "Kids Are United",
+    "y": 1995
+   },
+   {
+    "dz": 9876105,
+    "a": "Alec Empire",
+    "t": "Addicted to You",
+    "y": 2001
+   },
+   {
+    "dz": 9886695,
+    "a": "Atari Teenage Riot",
+    "t": "Into the Death",
+    "y": 1995
+   }
+  ],
+  "Gothic metal": [
+   {
+    "dz": 60822027,
+    "a": "Paradise Lost",
+    "t": "As I Die",
+    "y": 1992
+   },
+   {
+    "dz": 721420,
+    "a": "Type O Negative",
+    "t": "Black No. 1",
+    "y": 1993
+   },
+   {
+    "dz": 145568512,
+    "a": "Theatre of Tragedy",
+    "t": "Der Tanz der Schatten",
+    "y": 1996
+   },
+   {
+    "dz": 464881242,
+    "a": "Tiamat",
+    "t": "Whatever That Hurts",
+    "y": 1994
+   },
+   {
+    "dz": 108655132,
+    "a": "The Gathering",
+    "t": "Strange Machines",
+    "y": 1995
+   },
+   {
+    "dz": 721412,
+    "a": "Type O Negative",
+    "t": "Christian Woman",
+    "y": 1993
+   },
+   {
+    "dz": 8164560,
+    "a": "Paradise Lost",
+    "t": "The Last Time",
+    "y": 1995
+   }
+  ],
+  "Love metal": [
+   {
+    "dz": 15590625,
+    "a": "HIM",
+    "t": "Join Me in Death",
+    "y": 1999
+   },
+   {
+    "dz": 65398627,
+    "a": "The 69 Eyes",
+    "t": "Gothic Girl",
+    "y": 2000
+   },
+   {
+    "dz": 65398629,
+    "a": "The 69 Eyes",
+    "t": "Brandon Lee",
+    "y": 2000
+   },
+   {
+    "dz": 2137291357,
+    "a": "Entwine",
+    "t": "Bitter Sweet",
+    "y": 2001
+   },
+   {
+    "dz": 838126,
+    "a": "HIM",
+    "t": "The Funeral of Hearts",
+    "y": 2003
+   },
+   {
+    "dz": 5293774,
+    "a": "The 69 Eyes",
+    "t": "Lost Boys",
+    "y": 2004
+   },
+   {
+    "dz": 987682,
+    "a": "HIM",
+    "t": "Gone with the Sin",
+    "y": 1999
+   }
+  ],
+  "Martial industrial": [
+   {
+    "dz": 72790652,
+    "a": "Laibach",
+    "t": "Tanz mit Laibach",
+    "y": 2003
+   },
+   {
+    "dz": 1940457427,
+    "a": "Arditi",
+    "t": "Religion of the Blood",
+    "y": 2004
+   },
+   {
+    "dz": 72790896,
+    "a": "Laibach",
+    "t": "F.I.A.T.",
+    "y": 1987
+   },
+   {
+    "dz": 72790901,
+    "a": "Laibach",
+    "t": "Herz-Felde",
+    "y": 1987
+   },
+   {
+    "dz": 72790900,
+    "a": "Laibach",
+    "t": "The Great Seal",
+    "y": 1987
+   },
+   {
+    "dz": 72790658,
+    "a": "Laibach",
+    "t": "Das Spiel ist aus",
+    "y": 2003
+   },
+   {
+    "dz": 1407160162,
+    "a": "Laibach",
+    "t": "Mi kujemo bodočnost",
+    "y": 1985
+   }
+  ],
+  "Neue Deutsche Härte": [
+   {
+    "dz": 630595142,
+    "a": "Rammstein",
+    "t": "Du hast",
+    "y": 1997
+   },
+   {
+    "dz": 567164,
+    "a": "Oomph!",
+    "t": "Augen auf!",
+    "y": 2004
+   },
+   {
+    "dz": 14381638,
+    "a": "Rammstein",
+    "t": "Sonne",
+    "y": 2001
+   },
+   {
+    "dz": 61772016,
+    "a": "Megaherz",
+    "t": "Miststück",
+    "y": 1998
+   },
+   {
+    "dz": 630595112,
+    "a": "Rammstein",
+    "t": "Engel",
+    "y": 1997
+   },
+   {
+    "dz": 567168,
+    "a": "Oomph!",
+    "t": "Gott ist ein Popstar",
+    "y": 2004
+   },
+   {
+    "dz": 60704919,
+    "a": "Eisbrecher",
+    "t": "Verrückt",
+    "y": 2012
+   }
+  ],
+  "Power noise": [
+   {
+    "dz": 64496246,
+    "a": "Converter",
+    "t": "Death Time",
+    "y": 2000
+   },
+   {
+    "dz": 118164760,
+    "a": "Noisex",
+    "t": "Serious Killer",
+    "y": 1997
+   },
+   {
+    "dz": 65420230,
+    "a": "Esplendor Geométrico",
+    "t": "Moscú está helado",
+    "y": 1981
+   },
+   {
+    "dz": 64496243,
+    "a": "Converter",
+    "t": "Blast Furnace",
+    "y": 2000
+   },
+   {
+    "dz": 562413782,
+    "a": "Hypnoskull",
+    "t": "Obfuscate Meanings",
+    "y": 2002
+   },
+   {
+    "dz": 117740032,
+    "a": "Iszoloscope",
+    "t": "Chronophage",
+    "y": 2005
+   },
+   {
+    "dz": 64497233,
+    "a": "Converter",
+    "t": "Shock Front",
+    "y": 2003
+   }
+  ],
+  "Medieval rock": [
+   {
+    "dz": 64734550,
+    "a": "In Extremo",
+    "t": "Vollmond",
+    "y": 2003
+   },
+   {
+    "dz": 901265622,
+    "a": "Subway to Sally",
+    "t": "Julia und die Räuber",
+    "y": 2003
+   },
+   {
+    "dz": 3612921852,
+    "a": "Saltatio Mortis",
+    "t": "Prometheus",
+    "y": 2011
+   },
+   {
+    "dz": 7939113,
+    "a": "Schandmaul",
+    "t": "Walpurgisnacht",
+    "y": 2003
+   },
+   {
+    "dz": 127256171,
+    "a": "In Extremo",
+    "t": "Störtebeker",
+    "y": 2005
+   },
+   {
+    "dz": 65020216,
+    "a": "In Extremo",
+    "t": "Küss mich",
+    "y": 2003
+   },
+   {
+    "dz": 2537877,
+    "a": "In Extremo",
+    "t": "Herr Mannelig",
+    "y": 1999
+   }
+  ],
+  "Gothic country": [
+   {
+    "dz": 2458261,
+    "a": "16 Horsepower",
+    "t": "Black Soul Choir",
+    "y": 1996
+   },
+   {
+    "dz": 134819392,
+    "a": "The Handsome Family",
+    "t": "Far from Any Road",
+    "y": 2003
+   },
+   {
+    "dz": 3782900242,
+    "a": "Nick Cave & The Bad Seeds",
+    "t": "Red Right Hand",
+    "y": 1994
+   },
+   {
+    "dz": 466313182,
+    "a": "16 Horsepower",
+    "t": "Clogger",
+    "y": 2000
+   },
+   {
+    "dz": 3741346172,
+    "a": "Wovenhand",
+    "t": "Whistling Girl",
+    "y": 2004
+   },
+   {
+    "dz": 134812438,
+    "a": "The Handsome Family",
+    "t": "So Much Wine",
+    "y": 1998
+   },
+   {
+    "dz": 2458269,
+    "a": "16 Horsepower",
+    "t": "American Wheeze",
+    "y": 1996
+   }
+  ],
+  "Futurepop": [
+   {
+    "dz": 2367304295,
+    "a": "VNV Nation",
+    "t": "Beloved",
+    "y": 2002
+   },
+   {
+    "dz": 1978764947,
+    "a": "Covenant",
+    "t": "Dead Stars",
+    "y": 2002
+   },
+   {
+    "dz": 2367302845,
+    "a": "VNV Nation",
+    "t": "Illusion",
+    "y": 2002
+   },
+   {
+    "dz": 61706329,
+    "a": "Assemblage 23",
+    "t": "Disappoint",
+    "y": 2001
+   },
+   {
+    "dz": 1758829667,
+    "a": "Icon of Coil",
+    "t": "Shelter",
+    "y": 2000
+   },
+   {
+    "dz": 705162602,
+    "a": "Apoptygma Berzerk",
+    "t": "Eclipse",
+    "y": 2000
+   },
+   {
+    "dz": 2367305025,
+    "a": "VNV Nation",
+    "t": "Chrome",
+    "y": 2002
+   }
+  ],
+  "Aggrotech": [
+   {
+    "dz": 1755621117,
+    "a": "Hocico",
+    "t": "Born to Be (Hated)",
+    "y": 2004
+   },
+   {
+    "dz": 1761911047,
+    "a": "Agonoize",
+    "t": "Staatsfeind",
+    "y": 2007
+   },
+   {
+    "dz": 1755621087,
+    "a": "Hocico",
+    "t": "Tales from the Third World",
+    "y": 2004
+   },
+   {
+    "dz": 1758827777,
+    "a": "Combichrist",
+    "t": "Get Your Body Beat",
+    "y": 2005
+   },
+   {
+    "dz": 1756031147,
+    "a": "Agonoize",
+    "t": "Koprolalie",
+    "y": 2005
+   },
+   {
+    "dz": 1755696657,
+    "a": "Hocico",
+    "t": "Ofensor",
+    "y": 2001
+   },
+   {
+    "dz": 1758850927,
+    "a": "Combichrist",
+    "t": "Blut Royale",
+    "y": 2005
+   }
+  ],
+  "Electro-goth": [
+   {
+    "dz": 96519174,
+    "a": "L'Âme Immortelle",
+    "t": "5 Jahre",
+    "y": 2001
+   },
+   {
+    "dz": 1755997667,
+    "a": "Blutengel",
+    "t": "Weg zu mir",
+    "y": 2003
+   },
+   {
+    "dz": 1758839267,
+    "a": "Blutengel",
+    "t": "Lucifer",
+    "y": 2007
+   },
+   {
+    "dz": 112692902,
+    "a": "L'Âme Immortelle",
+    "t": "Tiefster Winter",
+    "y": 2001
+   },
+   {
+    "dz": 462691732,
+    "a": "Mono Inc.",
+    "t": "Voices of Doom",
+    "y": 2012
+   },
+   {
+    "dz": 1759150287,
+    "a": "Blutengel",
+    "t": "Wir sind was wir sind",
+    "y": 2011
+   },
+   {
+    "dz": 7332685,
+    "a": "Unheilig",
+    "t": "Astronaut",
+    "y": 2006
+   }
+  ],
+  "Dark cabaret": [
+   {
+    "dz": 660940,
+    "a": "The Dresden Dolls",
+    "t": "Coin-Operated Boy",
+    "y": 2003
+   },
+   {
+    "dz": 64274025,
+    "a": "The Tiger Lillies",
+    "t": "Crack of Doom",
+    "y": 2001
+   },
+   {
+    "dz": 660936,
+    "a": "The Dresden Dolls",
+    "t": "Girl Anachronism",
+    "y": 2003
+   },
+   {
+    "dz": 2135899,
+    "a": "Amanda Palmer",
+    "t": "Leeds United",
+    "y": 2008
+   },
+   {
+    "dz": 1015349,
+    "a": "Rasputina",
+    "t": "Transylvanian Concubine",
+    "y": 1996
+   },
+   {
+    "dz": 660801,
+    "a": "The Dresden Dolls",
+    "t": "Backstabber",
+    "y": 2006
+   },
+   {
+    "dz": 75231422,
+    "a": "Emilie Autumn",
+    "t": "Opheliac",
+    "y": 2006
+   }
+  ],
+  "Dark post-punk revival": [
+   {
+    "dz": 944791,
+    "a": "Interpol",
+    "t": "Obstacle 1",
+    "y": 2002
+   },
+   {
+    "dz": 93858274,
+    "a": "Editors",
+    "t": "Munich",
+    "y": 2005
+   },
+   {
+    "dz": 2162326087,
+    "a": "White Lies",
+    "t": "Death",
+    "y": 2008
+   },
+   {
+    "dz": 2506151,
+    "a": "She Wants Revenge",
+    "t": "Tear You Apart",
+    "y": 2006
+   },
+   {
+    "dz": 2996661,
+    "a": "The Horrors",
+    "t": "Sea Within a Sea",
+    "y": 2009
+   },
+   {
+    "dz": 55834111,
+    "a": "Savages",
+    "t": "Husbands",
+    "y": 2012
+   },
+   {
+    "dz": 10291294,
+    "a": "Interpol",
+    "t": "Evil",
+    "y": 2004
+   }
+  ],
+  "Coldwave revival": [
+   {
+    "dz": 768638012,
+    "a": "Cold Cave",
+    "t": "Life Magazine",
+    "y": 2009
+   },
+   {
+    "dz": 2021097887,
+    "a": "The Soft Moon",
+    "t": "Circles",
+    "y": 2010
+   },
+   {
+    "dz": 717166422,
+    "a": "Drab Majesty",
+    "t": "Not Just a Name",
+    "y": 2017
+   },
+   {
+    "dz": 2582951722,
+    "a": "Boy Harsher",
+    "t": "Pain",
+    "y": 2016
+   },
+   {
+    "dz": 1260904972,
+    "a": "Light Asylum",
+    "t": "Dark Allies",
+    "y": 2011
+   },
+   {
+    "dz": 860375322,
+    "a": "Choir Boy",
+    "t": "Complainer",
+    "y": 2018
+   },
+   {
+    "dz": 10247078,
+    "a": "Cold Cave",
+    "t": "The Great Pan Is Dead",
+    "y": 2009
+   }
+  ],
+  "Nordic ritual folk": [
+   {
+    "dz": 2829260192,
+    "a": "Wardruna",
+    "t": "Helvegen",
+    "y": 2013
+   },
+   {
+    "dz": 448592702,
+    "a": "Heilung",
+    "t": "Krigsgaldr",
+    "y": 2015
+   },
+   {
+    "dz": 2344198685,
+    "a": "Wardruna",
+    "t": "Raido",
+    "y": 2016
+   },
+   {
+    "dz": 144495844,
+    "a": "Eivør",
+    "t": "Trøllabundin",
+    "y": 2003
+   },
+   {
+    "dz": 2835642992,
+    "a": "Wardruna",
+    "t": "Heimta Thurs",
+    "y": 2009
+   },
+   {
+    "dz": 448592602,
+    "a": "Heilung",
+    "t": "In Maidjan",
+    "y": 2019
+   },
+   {
+    "dz": 635093912,
+    "a": "Danheim",
+    "t": "Ragnarok",
+    "y": 2018
+   }
+  ],
+  "Witch house": [
+   {
+    "dz": 366060871,
+    "a": "oOoOO",
+    "t": "Burnout Eyess",
+    "y": 2010
+   },
+   {
+    "dz": 2125515857,
+    "a": "Crystal Castles",
+    "t": "Celestica",
+    "y": 2010
+   },
+   {
+    "dz": 2881816242,
+    "a": "Balam Acab",
+    "t": "See Birds (Sun)",
+    "y": 2010
+   },
+   {
+    "dz": 62717483,
+    "a": "Holy Other",
+    "t": "Touch",
+    "y": 2011
+   },
+   {
+    "dz": 13842500,
+    "a": "White Ring",
+    "t": "IxC999",
+    "y": 2010
+   },
+   {
+    "dz": 366060891,
+    "a": "oOoOO",
+    "t": "Hearts",
+    "y": 2011
+   },
+   {
+    "dz": 2888371082,
+    "a": "Balam Acab",
+    "t": "Oh, Why",
+    "y": 2011
+   }
+  ],
+  "Dark folk": [
+   {
+    "dz": 2859292242,
+    "a": "Chelsea Wolfe",
+    "t": "Halfsleeper",
+    "y": 2010
+   },
+   {
+    "dz": 3325257471,
+    "a": "Emma Ruth Rundle",
+    "t": "Marked for Death",
+    "y": 2016
+   },
+   {
+    "dz": 82762300,
+    "a": "King Dude",
+    "t": "Lucifer's the Light of the World",
+    "y": 2012
+   },
+   {
+    "dz": 3535206621,
+    "a": "Anna von Hausswolff",
+    "t": "Come Wander with Me/Deliverance",
+    "y": 2015
+   },
+   {
+    "dz": 74906741,
+    "a": "Marissa Nadler",
+    "t": "Dead City Emily",
+    "y": 2013
+   },
+   {
+    "dz": 4330101202,
+    "a": "Zola Jesus",
+    "t": "Night",
+    "y": 2010
+   },
+   {
+    "dz": 3325191011,
+    "a": "Chelsea Wolfe",
+    "t": "Feral Love",
+    "y": 2013
+   }
+  ],
+  "Darkwave revival": [
+   {
+    "dz": 4316984192,
+    "a": "She Past Away",
+    "t": "Rituel",
+    "y": 2012
+   },
+   {
+    "dz": 143594698,
+    "a": "Lebanon Hanover",
+    "t": "Gallowdance",
+    "y": 2013
+   },
+   {
+    "dz": 470137292,
+    "a": "Selofan",
+    "t": "Give Me a Reason",
+    "y": 2017
+   },
+   {
+    "dz": 2407979455,
+    "a": "Twin Tribes",
+    "t": "Monolith",
+    "y": 2019
+   },
+   {
+    "dz": 4316984682,
+    "a": "She Past Away",
+    "t": "Durdu Dünya",
+    "y": 2015
+   },
+   {
+    "dz": 467125152,
+    "a": "Lebanon Hanover",
+    "t": "Kiss Me Until My Lips Fall Off",
+    "y": 2012
+   },
+   {
+    "dz": 88740255,
+    "a": "Ash Code",
+    "t": "Oblivion",
+    "y": 2014
+   }
+  ],
+  "Doomer post-punk": [
+   {
+    "dz": 836932812,
+    "a": "Molchat Doma",
+    "t": "Судно (Борис Рыжий)",
+    "y": 2018
+   },
+   {
+    "dz": 836932832,
+    "a": "Molchat Doma",
+    "t": "Клетка",
+    "y": 2018
+   },
+   {
+    "dz": 3373995861,
+    "a": "Буерак",
+    "t": "Фетиш",
+    "y": 2017
+   },
+   {
+    "dz": 836932782,
+    "a": "Molchat Doma",
+    "t": "Тоска",
+    "y": 2018
+   },
+   {
+    "dz": 836932722,
+    "a": "Molchat Doma",
+    "t": "Танцевать",
+    "y": 2018
+   },
+   {
+    "dz": 836932762,
+    "a": "Molchat Doma",
+    "t": "Волны",
+    "y": 2018
+   },
+   {
+    "dz": 3367252811,
+    "a": "Буерак",
+    "t": "Среди них ты",
+    "y": 2019
+   }
+  ]
+ },
+ "prog": {
+  "Freakbeat": [
+   {
+    "dz": 12164372,
+    "a": "The Creation",
+    "t": "Making Time",
+    "y": 1966
+   },
+   {
+    "dz": 74213232,
+    "a": "The Birds",
+    "t": "Leaving Here",
+    "y": 1965
+   },
+   {
+    "dz": 67559023,
+    "a": "The Smoke",
+    "t": "My Friend Jack",
+    "y": 1967
+   },
+   {
+    "dz": 1426819582,
+    "a": "John's Children",
+    "t": "Desdemona",
+    "y": 1967
+   },
+   {
+    "dz": 133203640,
+    "a": "The Move",
+    "t": "I Can Hear the Grass Grow",
+    "y": 1967
+   },
+   {
+    "dz": 537430952,
+    "a": "The Eyes",
+    "t": "When the Night Falls",
+    "y": 1965
+   },
+   {
+    "dz": 1298783,
+    "a": "The Pretty Things",
+    "t": "Midnight to Six Man",
+    "y": 1966
+   }
+  ],
+  "Raga rock": [
+   {
+    "dz": 116348254,
+    "a": "The Beatles",
+    "t": "Norwegian Wood (This Bird Has Flown)",
+    "y": 1965
+   },
+   {
+    "dz": 1016525,
+    "a": "The Byrds",
+    "t": "Eight Miles High",
+    "y": 1966
+   },
+   {
+    "dz": 7818900,
+    "a": "The Rolling Stones",
+    "t": "Paint It Black",
+    "y": 1966
+   },
+   {
+    "dz": 3786491332,
+    "a": "The Kinks",
+    "t": "See My Friends",
+    "y": 1965
+   },
+   {
+    "dz": 93354976,
+    "a": "The Yardbirds",
+    "t": "Heart Full of Soul",
+    "y": 1965
+   },
+   {
+    "dz": 1542596972,
+    "a": "Donovan",
+    "t": "Hurdy Gurdy Man",
+    "y": 1968
+   },
+   {
+    "dz": 2441107,
+    "a": "Traffic",
+    "t": "Paper Sun",
+    "y": 1967
+   }
+  ],
+  "Garage psych": [
+   {
+    "dz": 3706107,
+    "a": "The 13th Floor Elevators",
+    "t": "You're Gonna Miss Me",
+    "y": 1966
+   },
+   {
+    "dz": 7822199,
+    "a": "The Seeds",
+    "t": "Pushin' Too Hard",
+    "y": 1965
+   },
+   {
+    "dz": 678027,
+    "a": "The Electric Prunes",
+    "t": "I Had Too Much to Dream (Last Night)",
+    "y": 1966
+   },
+   {
+    "dz": 91634886,
+    "a": "The Music Machine",
+    "t": "Talk Talk",
+    "y": 1966
+   },
+   {
+    "dz": 118846550,
+    "a": "The Blues Magoos",
+    "t": "(We Ain't Got) Nothin' Yet",
+    "y": 1966
+   },
+   {
+    "dz": 3974740,
+    "a": "The Amboy Dukes",
+    "t": "Journey to the Center of the Mind",
+    "y": 1968
+   },
+   {
+    "dz": 412617172,
+    "a": "The Litter",
+    "t": "Action Woman",
+    "y": 1967
+   }
+  ],
+  "Psychedelic pop": [
+   {
+    "dz": 3091992,
+    "a": "The Beach Boys",
+    "t": "Good Vibrations",
+    "y": 1966
+   },
+   {
+    "dz": 116348294,
+    "a": "The Beatles",
+    "t": "Strawberry Fields Forever",
+    "y": 1967
+   },
+   {
+    "dz": 1998313997,
+    "a": "The Zombies",
+    "t": "Time of the Season",
+    "y": 1968
+   },
+   {
+    "dz": 75403297,
+    "a": "Strawberry Alarm Clock",
+    "t": "Incense and Peppermints",
+    "y": 1967
+   },
+   {
+    "dz": 755382132,
+    "a": "The Left Banke",
+    "t": "Walk Away Renée",
+    "y": 1966
+   },
+   {
+    "dz": 1552686822,
+    "a": "Donovan",
+    "t": "Sunshine Superman",
+    "y": 1966
+   },
+   {
+    "dz": 2043943,
+    "a": "The Turtles",
+    "t": "Happy Together",
+    "y": 1967
+   }
+  ],
+  "San Francisco sound": [
+   {
+    "dz": 570650,
+    "a": "Jefferson Airplane",
+    "t": "Somebody to Love",
+    "y": 1967
+   },
+   {
+    "dz": 74933098,
+    "a": "Grateful Dead",
+    "t": "China Cat Sunflower",
+    "y": 1969
+   },
+   {
+    "dz": 3124313,
+    "a": "Quicksilver Messenger Service",
+    "t": "Pride of Man",
+    "y": 1968
+   },
+   {
+    "dz": 2093356057,
+    "a": "Moby Grape",
+    "t": "Omaha",
+    "y": 1967
+   },
+   {
+    "dz": 3128693,
+    "a": "Country Joe & The Fish",
+    "t": "Not So Sweet Martha Lorraine",
+    "y": 1967
+   },
+   {
+    "dz": 15613151,
+    "a": "Big Brother & The Holding Company",
+    "t": "Piece of My Heart",
+    "y": 1968
+   },
+   {
+    "dz": 3471083641,
+    "a": "It's a Beautiful Day",
+    "t": "White Bird",
+    "y": 1969
+   }
+  ],
+  "Psychedelic rock": [
+   {
+    "dz": 4969001,
+    "a": "The Jimi Hendrix Experience",
+    "t": "Purple Haze",
+    "y": 1967
+   },
+   {
+    "dz": 1175615,
+    "a": "Cream",
+    "t": "Sunshine of Your Love",
+    "y": 1967
+   },
+   {
+    "dz": 116348424,
+    "a": "The Beatles",
+    "t": "Tomorrow Never Knows",
+    "y": 1966
+   },
+   {
+    "dz": 7677799,
+    "a": "The Rolling Stones",
+    "t": "She's a Rainbow",
+    "y": 1967
+   },
+   {
+    "dz": 1030721,
+    "a": "The Chambers Brothers",
+    "t": "Time Has Come Today",
+    "y": 1967
+   },
+   {
+    "dz": 140307703,
+    "a": "The Animals",
+    "t": "Sky Pilot",
+    "y": 1968
+   },
+   {
+    "dz": 2441101,
+    "a": "Traffic",
+    "t": "Dear Mr. Fantasy",
+    "y": 1967
+   }
+  ],
+  "Acid rock": [
+   {
+    "dz": 3614129,
+    "a": "The Doors",
+    "t": "Light My Fire",
+    "y": 1967
+   },
+   {
+    "dz": 107473746,
+    "a": "Love",
+    "t": "Alone Again Or",
+    "y": 1967
+   },
+   {
+    "dz": 1027675,
+    "a": "Spirit",
+    "t": "I Got a Line on You",
+    "y": 1968
+   },
+   {
+    "dz": 2680926,
+    "a": "Iron Butterfly",
+    "t": "In-A-Gadda-Da-Vida",
+    "y": 1968
+   },
+   {
+    "dz": 761221,
+    "a": "The West Coast Pop Art Experimental Band",
+    "t": "Transparent Day",
+    "y": 1966
+   },
+   {
+    "dz": 13240306,
+    "a": "The United States of America",
+    "t": "The American Metaphysical Circus",
+    "y": 1968
+   },
+   {
+    "dz": 145423960,
+    "a": "The Doors",
+    "t": "Break On Through (To the Other Side)",
+    "y": 1967
+   }
+  ],
+  "UK psychedelia": [
+   {
+    "dz": 116914256,
+    "a": "Pink Floyd",
+    "t": "Arnold Layne",
+    "y": 1967
+   },
+   {
+    "dz": 3182356,
+    "a": "Tomorrow",
+    "t": "My White Bicycle",
+    "y": 1967
+   },
+   {
+    "dz": 6507245,
+    "a": "The Pretty Things",
+    "t": "S.F. Sorrow Is Born",
+    "y": 1968
+   },
+   {
+    "dz": 1560273,
+    "a": "The Crazy World of Arthur Brown",
+    "t": "Fire",
+    "y": 1968
+   },
+   {
+    "dz": 2947417,
+    "a": "Soft Machine",
+    "t": "Love Makes Sweet Music",
+    "y": 1967
+   },
+   {
+    "dz": 116348290,
+    "a": "The Beatles",
+    "t": "I Am the Walrus",
+    "y": 1967
+   },
+   {
+    "dz": 1584518172,
+    "a": "Nirvana",
+    "t": "Rainbow Chaser",
+    "y": 1968
+   }
+  ],
+  "Toytown psych": [
+   {
+    "dz": 4381839,
+    "a": "Small Faces",
+    "t": "Itchycoo Park",
+    "y": 1967
+   },
+   {
+    "dz": 3803532612,
+    "a": "The Kinks",
+    "t": "Autumn Almanac",
+    "y": 1967
+   },
+   {
+    "dz": 116962452,
+    "a": "The Idle Race",
+    "t": "The Skeleton and the Roundabout",
+    "y": 1968
+   },
+   {
+    "dz": 444048522,
+    "a": "Kaleidoscope",
+    "t": "Flight from Ashiya",
+    "y": 1967
+   },
+   {
+    "dz": 116348624,
+    "a": "The Beatles",
+    "t": "Penny Lane",
+    "y": 1967
+   },
+   {
+    "dz": 110312866,
+    "a": "The Move",
+    "t": "Flowers in the Rain",
+    "y": 1967
+   },
+   {
+    "dz": 124602434,
+    "a": "Syd Barrett",
+    "t": "Terrapin",
+    "y": 1970
+   }
+  ],
+  "Proto-prog": [
+   {
+    "dz": 109300764,
+    "a": "Procol Harum",
+    "t": "A Whiter Shade of Pale",
+    "y": 1967
+   },
+   {
+    "dz": 366450991,
+    "a": "The Moody Blues",
+    "t": "Nights in White Satin",
+    "y": 1967
+   },
+   {
+    "dz": 508294722,
+    "a": "Family",
+    "t": "The Weaver's Answer",
+    "y": 1969
+   },
+   {
+    "dz": 3802996382,
+    "a": "The Nice",
+    "t": "The Thoughts of Emerlist Davjack",
+    "y": 1967
+   },
+   {
+    "dz": 6507248,
+    "a": "The Pretty Things",
+    "t": "Private Sorrow",
+    "y": 1968
+   },
+   {
+    "dz": 3055824511,
+    "a": "Barclay James Harvest",
+    "t": "Early Morning",
+    "y": 1968
+   },
+   {
+    "dz": 2191307807,
+    "a": "The Zombies",
+    "t": "Care of Cell 44",
+    "y": 1968
+   }
+  ],
+  "Heavy psych": [
+   {
+    "dz": 2114431,
+    "a": "Blue Cheer",
+    "t": "Summertime Blues",
+    "y": 1968
+   },
+   {
+    "dz": 1584700402,
+    "a": "Sir Lord Baltimore",
+    "t": "Kingdom Come",
+    "y": 1970
+   },
+   {
+    "dz": 13062034,
+    "a": "Leaf Hound",
+    "t": "Freelance Fiend",
+    "y": 1971
+   },
+   {
+    "dz": 75745808,
+    "a": "Josefus",
+    "t": "Dead Man",
+    "y": 1970
+   },
+   {
+    "dz": 4952899,
+    "a": "The Jimi Hendrix Experience",
+    "t": "Voodoo Child (Slight Return)",
+    "y": 1968
+   },
+   {
+    "dz": 540202122,
+    "a": "Steppenwolf",
+    "t": "Born to Be Wild",
+    "y": 1968
+   },
+   {
+    "dz": 1762852587,
+    "a": "Captain Beyond",
+    "t": "Dancing Madly Backwards (On a Sea of Air)",
+    "y": 1972
+   }
+  ],
+  "Prog rock": [
+   {
+    "dz": 586566222,
+    "a": "King Crimson",
+    "t": "21st Century Schizoid Man",
+    "y": 1969
+   },
+   {
+    "dz": 116914026,
+    "a": "Pink Floyd",
+    "t": "Money",
+    "y": 1973
+   },
+   {
+    "dz": 3105318,
+    "a": "Jethro Tull",
+    "t": "Aqualung",
+    "y": 1971
+   },
+   {
+    "dz": 3783090552,
+    "a": "Emerson, Lake & Palmer",
+    "t": "Lucky Man",
+    "y": 1970
+   },
+   {
+    "dz": 3189584,
+    "a": "Van der Graaf Generator",
+    "t": "Refugees",
+    "y": 1970
+   },
+   {
+    "dz": 92361740,
+    "a": "Gentle Giant",
+    "t": "Proclamation",
+    "y": 1974
+   },
+   {
+    "dz": 737959412,
+    "a": "King Crimson",
+    "t": "In the Court of the Crimson King",
+    "y": 1969
+   }
+  ],
+  "Canterbury scene": [
+   {
+    "dz": 2321367,
+    "a": "Caravan",
+    "t": "Golf Girl",
+    "y": 1971
+   },
+   {
+    "dz": 3125158,
+    "a": "Hatfield and the North",
+    "t": "Share It",
+    "y": 1975
+   },
+   {
+    "dz": 4644840,
+    "a": "Robert Wyatt",
+    "t": "Sea Song",
+    "y": 1974
+   },
+   {
+    "dz": 3521789,
+    "a": "Kevin Ayers",
+    "t": "May I?",
+    "y": 1970
+   },
+   {
+    "dz": 2947406,
+    "a": "Soft Machine",
+    "t": "Hope for Happiness",
+    "y": 1968
+   },
+   {
+    "dz": 16433694,
+    "a": "Matching Mole",
+    "t": "O Caroline",
+    "y": 1972
+   },
+   {
+    "dz": 760467292,
+    "a": "Gong",
+    "t": "I Never Glid Before",
+    "y": 1973
+   }
+  ],
+  "Jazz-rock": [
+   {
+    "dz": 848231,
+    "a": "Mahavishnu Orchestra",
+    "t": "Birds of Fire",
+    "y": 1973
+   },
+   {
+    "dz": 13189098,
+    "a": "Return to Forever",
+    "t": "Romantic Warrior",
+    "y": 1976
+   },
+   {
+    "dz": 30685421,
+    "a": "Weather Report",
+    "t": "Birdland",
+    "y": 1977
+   },
+   {
+    "dz": 2269442,
+    "a": "The Tony Williams Lifetime",
+    "t": "Emergency!",
+    "y": 1969
+   },
+   {
+    "dz": 7011524,
+    "a": "Miles Davis",
+    "t": "Spanish Key",
+    "y": 1970
+   },
+   {
+    "dz": 3403857,
+    "a": "Brand X",
+    "t": "Nuclear Burn",
+    "y": 1976
+   },
+   {
+    "dz": 82314694,
+    "a": "Jeff Beck",
+    "t": "Freeway Jam",
+    "y": 1975
+   }
+  ],
+  "Progressive folk": [
+   {
+    "dz": 3092465,
+    "a": "Jethro Tull",
+    "t": "Songs from the Wood",
+    "y": 1977
+   },
+   {
+    "dz": 3785932302,
+    "a": "Comus",
+    "t": "Diana",
+    "y": 1971
+   },
+   {
+    "dz": 922086,
+    "a": "Strawbs",
+    "t": "Lay Down",
+    "y": 1972
+   },
+   {
+    "dz": 2125680547,
+    "a": "Trees",
+    "t": "The Garden of Jane Delawney",
+    "y": 1970
+   },
+   {
+    "dz": 2101824,
+    "a": "Mellow Candle",
+    "t": "Silver Song",
+    "y": 1972
+   },
+   {
+    "dz": 3786480422,
+    "a": "Pentangle",
+    "t": "Light Flight",
+    "y": 1969
+   },
+   {
+    "dz": 1141648,
+    "a": "Gentle Giant",
+    "t": "Funny Ways",
+    "y": 1970
+   }
+  ],
+  "Space rock": [
+   {
+    "dz": 13277501,
+    "a": "Hawkwind",
+    "t": "Silver Machine",
+    "y": 1972
+   },
+   {
+    "dz": 116913994,
+    "a": "Pink Floyd",
+    "t": "Echoes",
+    "y": 1971
+   },
+   {
+    "dz": 760466432,
+    "a": "Gong",
+    "t": "Master Builder",
+    "y": 1974
+   },
+   {
+    "dz": 84709649,
+    "a": "Nektar",
+    "t": "Remember the Future",
+    "y": 1973
+   },
+   {
+    "dz": 5075494,
+    "a": "Ozric Tentacles",
+    "t": "Sploosh!",
+    "y": 1991
+   },
+   {
+    "dz": 3102100,
+    "a": "Hawkwind",
+    "t": "Master of the Universe",
+    "y": 1971
+   },
+   {
+    "dz": 116914294,
+    "a": "Pink Floyd",
+    "t": "Set the Controls for the Heart of the Sun",
+    "y": 1968
+   }
+  ],
+  "Krautrock": [
+   {
+    "dz": 70880322,
+    "a": "Can",
+    "t": "Vitamin C",
+    "y": 1972
+   },
+   {
+    "dz": 1440986012,
+    "a": "Faust",
+    "t": "J'ai mal aux dents",
+    "y": 1973
+   },
+   {
+    "dz": 105597462,
+    "a": "Harmonia",
+    "t": "Watussi",
+    "y": 1974
+   },
+   {
+    "dz": 127256399,
+    "a": "La Düsseldorf",
+    "t": "Silver Cloud",
+    "y": 1976
+   },
+   {
+    "dz": 1118014002,
+    "a": "Guru Guru",
+    "t": "Electric Junk",
+    "y": 1973
+   },
+   {
+    "dz": 3299489421,
+    "a": "Popol Vuh",
+    "t": "Aguirre I",
+    "y": 1975
+   },
+   {
+    "dz": 70880350,
+    "a": "Can",
+    "t": "Mother Sky",
+    "y": 1970
+   }
+  ],
+  "Heavy prog": [
+   {
+    "dz": 3786076512,
+    "a": "Uriah Heep",
+    "t": "Gypsy",
+    "y": 1970
+   },
+   {
+    "dz": 111925652,
+    "a": "Atomic Rooster",
+    "t": "Tomorrow Night",
+    "y": 1971
+   },
+   {
+    "dz": 586566032,
+    "a": "King Crimson",
+    "t": "Red",
+    "y": 1974
+   },
+   {
+    "dz": 3726721542,
+    "a": "Quatermass",
+    "t": "Black Sheep of the Family",
+    "y": 1970
+   },
+   {
+    "dz": 1554909862,
+    "a": "Lucifer's Friend",
+    "t": "Ride the Sky",
+    "y": 1970
+   },
+   {
+    "dz": 2411218805,
+    "a": "High Tide",
+    "t": "Futilist's Lament",
+    "y": 1969
+   },
+   {
+    "dz": 1581772,
+    "a": "Rush",
+    "t": "Xanadu",
+    "y": 1977
+   }
+  ],
+  "Zeuhl": [
+   {
+    "dz": 2570036132,
+    "a": "Magma",
+    "t": "Kobaïa",
+    "y": 1970
+   },
+   {
+    "dz": 4960214,
+    "a": "Weidorje",
+    "t": "Vilna",
+    "y": 1978
+   },
+   {
+    "dz": 714470372,
+    "a": "Koenjihyakkei",
+    "t": "Rattims Friezz",
+    "y": 1997
+   },
+   {
+    "dz": 1239646362,
+    "a": "Magma",
+    "t": "Mëkanïk Dëstruktïẁ Kömmandöh",
+    "y": 1973
+   },
+   {
+    "dz": 4960215,
+    "a": "Weidorje",
+    "t": "Booldemug",
+    "y": 1978
+   },
+   {
+    "dz": 719712832,
+    "a": "Koenjihyakkei",
+    "t": "Vleztemtraiv",
+    "y": 2005
+   },
+   {
+    "dz": 1099664952,
+    "a": "Magma",
+    "t": "Hortz Fur Dëhn Stëkëhn Wëst",
+    "y": 1973
+   }
+  ],
+  "Swedish progg": [
+   {
+    "dz": 2845486062,
+    "a": "Bo Hansson",
+    "t": "Leaving Shire",
+    "y": 1970
+   },
+   {
+    "dz": 754845,
+    "a": "Pugh Rogefeldt",
+    "t": "Små lätta moln",
+    "y": 1969
+   },
+   {
+    "dz": 2861590152,
+    "a": "Kebnekajse",
+    "t": "Horgalåten",
+    "y": 1973
+   },
+   {
+    "dz": 24947131,
+    "a": "Hansson & Karlsson",
+    "t": "Tax Free",
+    "y": 1968
+   },
+   {
+    "dz": 474110082,
+    "a": "Kaipa",
+    "t": "Musiken är ljuset",
+    "y": 1975
+   },
+   {
+    "dz": 2845561832,
+    "a": "Älgarnas Trädgård",
+    "t": "Almond Raga",
+    "y": 1972
+   },
+   {
+    "dz": 7827598,
+    "a": "Nationalteatern",
+    "t": "Barn av vår tid",
+    "y": 1978
+   }
+  ],
+  "Symphonic prog": [
+   {
+    "dz": 716219,
+    "a": "Yes",
+    "t": "Roundabout",
+    "y": 1971
+   },
+   {
+    "dz": 14638639,
+    "a": "Genesis",
+    "t": "Firth of Fifth",
+    "y": 1973
+   },
+   {
+    "dz": 1156255,
+    "a": "Camel",
+    "t": "Lady Fantasy",
+    "y": 1974
+   },
+   {
+    "dz": 4622040,
+    "a": "Renaissance",
+    "t": "Ashes Are Burning",
+    "y": 1973
+   },
+   {
+    "dz": 3788336352,
+    "a": "Emerson, Lake & Palmer",
+    "t": "Tarkus",
+    "y": 1971
+   },
+   {
+    "dz": 3146292891,
+    "a": "Yes",
+    "t": "Close to the Edge",
+    "y": 1972
+   },
+   {
+    "dz": 14638645,
+    "a": "Genesis",
+    "t": "The Musical Box",
+    "y": 1971
+   }
+  ],
+  "Rock progressivo italiano": [
+   {
+    "dz": 1016960,
+    "a": "Premiata Forneria Marconi",
+    "t": "Impressioni di settembre",
+    "y": 1971
+   },
+   {
+    "dz": 1016944,
+    "a": "Banco del Mutuo Soccorso",
+    "t": "R.I.P. (Requiescant in pace)",
+    "y": 1972
+   },
+   {
+    "dz": 1217621222,
+    "a": "Le Orme",
+    "t": "Collage",
+    "y": 1971
+   },
+   {
+    "dz": 71606965,
+    "a": "Area",
+    "t": "Luglio, agosto, settembre (nero)",
+    "y": 1973
+   },
+   {
+    "dz": 3972068111,
+    "a": "Goblin",
+    "t": "Profondo rosso",
+    "y": 1975
+   },
+   {
+    "dz": 763379,
+    "a": "Osanna",
+    "t": "L'uomo",
+    "y": 1971
+   },
+   {
+    "dz": 996506,
+    "a": "Premiata Forneria Marconi",
+    "t": "La carrozza di Hans",
+    "y": 1971
+   }
+  ],
+  "Dutch prog": [
+   {
+    "dz": 60704074,
+    "a": "Focus",
+    "t": "Hocus Pocus",
+    "y": 1971
+   },
+   {
+    "dz": 613523662,
+    "a": "Earth & Fire",
+    "t": "Seasons",
+    "y": 1970
+   },
+   {
+    "dz": 1175384452,
+    "a": "Kayak",
+    "t": "Ruthless Queen",
+    "y": 1979
+   },
+   {
+    "dz": 1013201652,
+    "a": "Supersister",
+    "t": "She Was Naked",
+    "y": 1970
+   },
+   {
+    "dz": 60702996,
+    "a": "Golden Earring",
+    "t": "Radar Love",
+    "y": 1973
+   },
+   {
+    "dz": 69050275,
+    "a": "Jan Akkerman",
+    "t": "Streetwalker",
+    "y": 1977
+   },
+   {
+    "dz": 60704081,
+    "a": "Focus",
+    "t": "Sylvia",
+    "y": 1972
+   }
+  ],
+  "Art rock": [
+   {
+    "dz": 3134800,
+    "a": "Roxy Music",
+    "t": "Virginia Plain",
+    "y": 1972
+   },
+   {
+    "dz": 3155539,
+    "a": "David Bowie",
+    "t": "Life on Mars?",
+    "y": 1971
+   },
+   {
+    "dz": 3093647,
+    "a": "Brian Eno",
+    "t": "Baby's on Fire",
+    "y": 1973
+   },
+   {
+    "dz": 1581601,
+    "a": "10cc",
+    "t": "I'm Not in Love",
+    "y": 1975
+   },
+   {
+    "dz": 1560806,
+    "a": "Sparks",
+    "t": "This Town Ain't Big Enough for Both of Us",
+    "y": 1974
+   },
+   {
+    "dz": 3006283681,
+    "a": "Be-Bop Deluxe",
+    "t": "Ships in the Night",
+    "y": 1976
+   },
+   {
+    "dz": 540502722,
+    "a": "Peter Gabriel",
+    "t": "Solsbury Hill",
+    "y": 1977
+   }
+  ],
+  "Crossover prog": [
+   {
+    "dz": 2503280,
+    "a": "Supertramp",
+    "t": "Dreamer",
+    "y": 1974
+   },
+   {
+    "dz": 328213571,
+    "a": "The Alan Parsons Project",
+    "t": "Eye in the Sky",
+    "y": 1982
+   },
+   {
+    "dz": 112662184,
+    "a": "Electric Light Orchestra",
+    "t": "Mr. Blue Sky",
+    "y": 1977
+   },
+   {
+    "dz": 1178560,
+    "a": "Barclay James Harvest",
+    "t": "Hymn",
+    "y": 1977
+   },
+   {
+    "dz": 3100130,
+    "a": "Al Stewart",
+    "t": "Year of the Cat",
+    "y": 1976
+   },
+   {
+    "dz": 70093876,
+    "a": "Mike Oldfield",
+    "t": "Moonlight Shadow",
+    "y": 1983
+   },
+   {
+    "dz": 5220655,
+    "a": "Camel",
+    "t": "Ice",
+    "y": 1979
+   }
+  ],
+  "Pomp rock": [
+   {
+    "dz": 4006895,
+    "a": "Kansas",
+    "t": "Carry On Wayward Son",
+    "y": 1976
+   },
+   {
+    "dz": 2289263,
+    "a": "Styx",
+    "t": "Come Sail Away",
+    "y": 1977
+   },
+   {
+    "dz": 84340025,
+    "a": "Boston",
+    "t": "More Than a Feeling",
+    "y": 1976
+   },
+   {
+    "dz": 534463,
+    "a": "Journey",
+    "t": "Wheel in the Sky",
+    "y": 1978
+   },
+   {
+    "dz": 4091937401,
+    "a": "Queen",
+    "t": "Bohemian Rhapsody",
+    "y": 1975
+   },
+   {
+    "dz": 1067059,
+    "a": "Starcastle",
+    "t": "Lady of the Lake",
+    "y": 1976
+   },
+   {
+    "dz": 855863,
+    "a": "Kansas",
+    "t": "Dust in the Wind",
+    "y": 1977
+   }
+  ],
+  "Avant-prog": [
+   {
+    "dz": 1118863392,
+    "a": "Henry Cow",
+    "t": "Ruins",
+    "y": 1974
+   },
+   {
+    "dz": 86016651,
+    "a": "Univers Zero",
+    "t": "Dense",
+    "y": 1981
+   },
+   {
+    "dz": 59552981,
+    "a": "Frank Zappa",
+    "t": "Peaches en Regalia",
+    "y": 1969
+   },
+   {
+    "dz": 1196958312,
+    "a": "Cardiacs",
+    "t": "Is This the Life?",
+    "y": 1988
+   },
+   {
+    "dz": 1041229072,
+    "a": "This Heat",
+    "t": "Horizontal Hold",
+    "y": 1979
+   },
+   {
+    "dz": 3132702,
+    "a": "Slapp Happy",
+    "t": "Casablanca Moon",
+    "y": 1974
+   },
+   {
+    "dz": 1118863082,
+    "a": "Henry Cow",
+    "t": "War",
+    "y": 1975
+   }
+  ],
+  "Brazilian psych": [
+   {
+    "dz": 1560120,
+    "a": "Os Mutantes",
+    "t": "Panis et Circenses",
+    "y": 1968
+   },
+   {
+    "dz": 3880001,
+    "a": "Secos & Molhados",
+    "t": "Sangue Latino",
+    "y": 1973
+   },
+   {
+    "dz": 16558694,
+    "a": "Arnaldo Baptista",
+    "t": "Cê Tá Pensando Que Eu Sou Lóki?",
+    "y": 1974
+   },
+   {
+    "dz": 15709222,
+    "a": "Rita Lee",
+    "t": "Ovelha Negra",
+    "y": 1975
+   },
+   {
+    "dz": 2884750362,
+    "a": "Módulo 1000",
+    "t": "Turpe Est Sine Crine Caput",
+    "y": 1970
+   },
+   {
+    "dz": 3320739,
+    "a": "O Terço",
+    "t": "Hey Amigo",
+    "y": 1975
+   },
+   {
+    "dz": 102971112,
+    "a": "Casa das Máquinas",
+    "t": "Lar de Maravilhas",
+    "y": 1975
+   }
+  ],
+  "Korean psych": [
+   {
+    "dz": 3184950341,
+    "a": "Shin Joong Hyun",
+    "t": "The Sun",
+    "y": 1974
+   },
+   {
+    "dz": 16451117,
+    "a": "Kim Jung Mi",
+    "t": "Haenim",
+    "y": 1973
+   },
+   {
+    "dz": 1603952072,
+    "a": "Pearl Sisters",
+    "t": "Love Only Me",
+    "y": 1969
+   },
+   {
+    "dz": 3100833051,
+    "a": "Sanullim",
+    "t": "What Will Happen To Me",
+    "y": 1977
+   },
+   {
+    "dz": 3184950441,
+    "a": "Shin Joong Hyun",
+    "t": "Beautiful Rivers and Mountains",
+    "y": 1972
+   },
+   {
+    "dz": 16451119,
+    "a": "Kim Jung Mi",
+    "t": "Spring",
+    "y": 1973
+   },
+   {
+    "dz": 1861135477,
+    "a": "Pearl Sisters",
+    "t": "One Cup of Coffee",
+    "y": 1969
+   }
+  ],
+  "Anatolian rock": [
+   {
+    "dz": 66133749,
+    "a": "Barış Manço",
+    "t": "Dağlar Dağlar",
+    "y": 1970
+   },
+   {
+    "dz": 368451801,
+    "a": "Cem Karaca",
+    "t": "Tamirci Çırağı",
+    "y": 1975
+   },
+   {
+    "dz": 3030672711,
+    "a": "Erkin Koray",
+    "t": "Cemalim",
+    "y": 1974
+   },
+   {
+    "dz": 509351862,
+    "a": "Selda Bağcan",
+    "t": "Yaz Gazeteci Yaz",
+    "y": 1976
+   },
+   {
+    "dz": 85050364,
+    "a": "Moğollar",
+    "t": "Ilgaz",
+    "y": 1971
+   },
+   {
+    "dz": 76812275,
+    "a": "Edip Akbayram",
+    "t": "Aldırma Gönül",
+    "y": 1975
+   },
+   {
+    "dz": 74279211,
+    "a": "Barış Manço",
+    "t": "Gönül Dağı",
+    "y": 1971
+   }
+  ],
+  "Argentine prog": [
+   {
+    "dz": 835572022,
+    "a": "Almendra",
+    "t": "Muchacha (Ojos de Papel)",
+    "y": 1969
+   },
+   {
+    "dz": 98222168,
+    "a": "Pescado Rabioso",
+    "t": "Me Gusta Ese Tajo",
+    "y": 1972
+   },
+   {
+    "dz": 13268319,
+    "a": "Invisible",
+    "t": "Durazno Sangrando",
+    "y": 1976
+   },
+   {
+    "dz": 3258496041,
+    "a": "Serú Girán",
+    "t": "Seminare",
+    "y": 1978
+   },
+   {
+    "dz": 6237192,
+    "a": "Sui Generis",
+    "t": "Rasguña las Piedras",
+    "y": 1974
+   },
+   {
+    "dz": 2238018537,
+    "a": "Manal",
+    "t": "Jugo de Tomate Frío",
+    "y": 1970
+   },
+   {
+    "dz": 703219142,
+    "a": "Arco Iris",
+    "t": "Mañana Campestre",
+    "y": 1969
+   }
+  ],
+  "La Onda Chicana": [
+   {
+    "dz": 100065938,
+    "a": "Los Dug Dug's",
+    "t": "Smog",
+    "y": 1972
+   },
+   {
+    "dz": 83673736,
+    "a": "Three Souls in My Mind",
+    "t": "Dejenos Gozar",
+    "y": 1971
+   },
+   {
+    "dz": 4290808302,
+    "a": "La Revolucion de Emiliano Zapata",
+    "t": "Nasty Sex",
+    "y": 1971
+   },
+   {
+    "dz": 101363980,
+    "a": "Los Dug Dug's",
+    "t": "Lost in My World (Perdido en Mi Mundo)",
+    "y": 1971
+   },
+   {
+    "dz": 83673734,
+    "a": "Three Souls in My Mind",
+    "t": "Chavo de Onda",
+    "y": 1973
+   },
+   {
+    "dz": 4290808252,
+    "a": "La Revolucion de Emiliano Zapata",
+    "t": "Ciudad Perdída (Shit City)",
+    "y": 1971
+   },
+   {
+    "dz": 442655792,
+    "a": "Los Dug Dug's",
+    "t": "I Got the Feeling (Tengo el Sentimiento)",
+    "y": 1971
+   }
+  ],
+  "Eastern Bloc prog": [
+   {
+    "dz": 2790060852,
+    "a": "Locomotiv GT",
+    "t": "Ringasd el magad",
+    "y": 1974
+   },
+   {
+    "dz": 1003387202,
+    "a": "Omega",
+    "t": "Gyöngyhajú lány",
+    "y": 1969
+   },
+   {
+    "dz": 110071510,
+    "a": "SBB",
+    "t": "Odlot",
+    "y": 1975
+   },
+   {
+    "dz": 501056712,
+    "a": "The Blue Effect",
+    "t": "Snakes",
+    "y": 1971
+   },
+   {
+    "dz": 631689562,
+    "a": "Czesław Niemen",
+    "t": "Bema pamięci żałobny rapsod",
+    "y": 1969
+   },
+   {
+    "dz": 2772327041,
+    "a": "Locomotiv GT",
+    "t": "Gyere, gyere ki a hegyoldalba",
+    "y": 1973
+   },
+   {
+    "dz": 3217049641,
+    "a": "Omega",
+    "t": "Petróleumlámpa",
+    "y": 1972
+   }
+  ],
+  "Afro-rock": [
+   {
+    "dz": 1668133132,
+    "a": "The Funkees",
+    "t": "Akula Owu Onyeara",
+    "y": 1973
+   },
+   {
+    "dz": 32630431,
+    "a": "Monomono",
+    "t": "Kenimania",
+    "y": 1972
+   },
+   {
+    "dz": 7049428,
+    "a": "Ofege",
+    "t": "It's Not Easy",
+    "y": 1973
+   },
+   {
+    "dz": 1668133112,
+    "a": "The Funkees",
+    "t": "Abraka",
+    "y": 1974
+   },
+   {
+    "dz": 32630371,
+    "a": "Monomono",
+    "t": "Give The Beggar A Chance",
+    "y": 1972
+   },
+   {
+    "dz": 7049424,
+    "a": "Ofege",
+    "t": "Nobody Falls",
+    "y": 1973
+   },
+   {
+    "dz": 102898642,
+    "a": "Osibisa",
+    "t": "Woyaya",
+    "y": 1971
+   }
+  ],
+  "Zamrock": [
+   {
+    "dz": 3980594561,
+    "a": "WITCH",
+    "t": "Lazy Bones",
+    "y": 1975
+   },
+   {
+    "dz": 2322017595,
+    "a": "Amanaz",
+    "t": "Khala My Friend",
+    "y": 1975
+   },
+   {
+    "dz": 1770435667,
+    "a": "Paul Ngozi",
+    "t": "Help Me",
+    "y": 1976
+   },
+   {
+    "dz": 1768206827,
+    "a": "Chrissy Zebby Tembo",
+    "t": "My Ancestors",
+    "y": 1974
+   },
+   {
+    "dz": 82500098,
+    "a": "Ngozi Family",
+    "t": "Day of Judgement",
+    "y": 1977
+   },
+   {
+    "dz": 62571835,
+    "a": "WITCH",
+    "t": "Home Town",
+    "y": 1974
+   },
+   {
+    "dz": 62571856,
+    "a": "WITCH",
+    "t": "Strange Dreams",
+    "y": 1975
+   }
+  ],
+  "Quebec prog": [
+   {
+    "dz": 2677401,
+    "a": "Harmonium",
+    "t": "Dixie",
+    "y": 1975
+   },
+   {
+    "dz": 3393958,
+    "a": "Beau Dommage",
+    "t": "La complainte du phoque en Alaska",
+    "y": 1974
+   },
+   {
+    "dz": 1497923942,
+    "a": "Maneige",
+    "t": "Les aventures de saxinette",
+    "y": 1975
+   },
+   {
+    "dz": 2677402,
+    "a": "Harmonium",
+    "t": "Depuis l'automne",
+    "y": 1975
+   },
+   {
+    "dz": 2677404,
+    "a": "Harmonium",
+    "t": "Histoires sans paroles",
+    "y": 1975
+   },
+   {
+    "dz": 822636492,
+    "a": "Harmonium",
+    "t": "Vieilles courroies",
+    "y": 1974
+   },
+   {
+    "dz": 822636532,
+    "a": "Harmonium",
+    "t": "Un musicien parmi tant d'autres",
+    "y": 1974
+   }
+  ],
+  "Rock andaluz": [
+   {
+    "dz": 98368294,
+    "a": "Triana",
+    "t": "Abre la puerta",
+    "y": 1975
+   },
+   {
+    "dz": 2467525,
+    "a": "Medina Azahara",
+    "t": "Paseando por la Mezquita",
+    "y": 1979
+   },
+   {
+    "dz": 20358331,
+    "a": "Smash",
+    "t": "El garrotín",
+    "y": 1971
+   },
+   {
+    "dz": 3919053,
+    "a": "Lole y Manuel",
+    "t": "Nuevo día",
+    "y": 1975
+   },
+   {
+    "dz": 70537313,
+    "a": "Alameda",
+    "t": "Amanecer en el puerto",
+    "y": 1979
+   },
+   {
+    "dz": 1492961012,
+    "a": "Imán Califato Independiente",
+    "t": "Tarantos del califato",
+    "y": 1978
+   },
+   {
+    "dz": 3287617391,
+    "a": "Triana",
+    "t": "En el lago",
+    "y": 1975
+   }
+  ],
+  "Japanese psych revival": [
+   {
+    "dz": 649150832,
+    "a": "Acid Mothers Temple",
+    "t": "Pink Lady Lemonade",
+    "y": 2001
+   },
+   {
+    "dz": 1365174692,
+    "a": "Kikagaku Moyo",
+    "t": "Smoke and Mirrors",
+    "y": 2018
+   },
+   {
+    "dz": 482430262,
+    "a": "Ghost",
+    "t": "Hazy Paradise",
+    "y": 2004
+   },
+   {
+    "dz": 60748845,
+    "a": "Bo Ningen",
+    "t": "Henkan",
+    "y": 2012
+   },
+   {
+    "dz": 649150782,
+    "a": "Acid Mothers Temple",
+    "t": "Speed Guru",
+    "y": 2000
+   },
+   {
+    "dz": 537787092,
+    "a": "Kikagaku Moyo",
+    "t": "Nana",
+    "y": 2018
+   },
+   {
+    "dz": 686659112,
+    "a": "Minami Deutsch",
+    "t": "Can't Get There",
+    "y": 2016
+   }
+  ],
+  "Neo-psychedelia": [
+   {
+    "dz": 1580242,
+    "a": "The Teardrop Explodes",
+    "t": "Reward",
+    "y": 1981
+   },
+   {
+    "dz": 788974,
+    "a": "Echo & The Bunnymen",
+    "t": "The Killing Moon",
+    "y": 1984
+   },
+   {
+    "dz": 3433220271,
+    "a": "The Soft Boys",
+    "t": "I Wanna Destroy You",
+    "y": 1980
+   },
+   {
+    "dz": 2657834,
+    "a": "The Flaming Lips",
+    "t": "Do You Realize??",
+    "y": 2002
+   },
+   {
+    "dz": 1021507952,
+    "a": "Mercury Rev",
+    "t": "Goddess on a Hiway",
+    "y": 1998
+   },
+   {
+    "dz": 1580252,
+    "a": "Julian Cope",
+    "t": "World Shut Your Mouth",
+    "y": 1986
+   },
+   {
+    "dz": 895652,
+    "a": "Primal Scream",
+    "t": "Higher Than the Sun",
+    "y": 1991
+   }
+  ],
+  "Neo-prog": [
+   {
+    "dz": 3346318,
+    "a": "Marillion",
+    "t": "Kayleigh",
+    "y": 1985
+   },
+   {
+    "dz": 521163362,
+    "a": "IQ",
+    "t": "The Wake",
+    "y": 1985
+   },
+   {
+    "dz": 3315937,
+    "a": "Pallas",
+    "t": "Eyes in the Night (Arrive Alive)",
+    "y": 1984
+   },
+   {
+    "dz": 3497528,
+    "a": "It Bites",
+    "t": "Calling All the Heroes",
+    "y": 1986
+   },
+   {
+    "dz": 655126052,
+    "a": "Twelfth Night",
+    "t": "We Are Sane",
+    "y": 1982
+   },
+   {
+    "dz": 77341736,
+    "a": "Arena",
+    "t": "Crying for Help IV",
+    "y": 1995
+   },
+   {
+    "dz": 379008811,
+    "a": "Marillion",
+    "t": "Lavender",
+    "y": 1985
+   }
+  ],
+  "Space rock revival": [
+   {
+    "dz": 1025014892,
+    "a": "Spacemen 3",
+    "t": "Revolution",
+    "y": 1989
+   },
+   {
+    "dz": 901455242,
+    "a": "Spiritualized",
+    "t": "Ladies and Gentlemen We Are Floating in Space",
+    "y": 1997
+   },
+   {
+    "dz": 3657292292,
+    "a": "Loop",
+    "t": "Collision",
+    "y": 1988
+   },
+   {
+    "dz": 13127187,
+    "a": "The Brian Jonestown Massacre",
+    "t": "Anemone",
+    "y": 1996
+   },
+   {
+    "dz": 61488658,
+    "a": "Spectrum",
+    "t": "How You Satisfy Me",
+    "y": 1992
+   },
+   {
+    "dz": 1677318,
+    "a": "Ozric Tentacles",
+    "t": "Jurassic Shift",
+    "y": 1993
+   },
+   {
+    "dz": 2830951272,
+    "a": "Spacemen 3",
+    "t": "Walkin' with Jesus",
+    "y": 1986
+   }
+  ],
+  "Progressive metal": [
+   {
+    "dz": 2814112,
+    "a": "Dream Theater",
+    "t": "Pull Me Under",
+    "y": 1992
+   },
+   {
+    "dz": 7459741,
+    "a": "Queensrÿche",
+    "t": "Silent Lucidity",
+    "y": 1990
+   },
+   {
+    "dz": 722078532,
+    "a": "Tool",
+    "t": "Schism",
+    "y": 2001
+   },
+   {
+    "dz": 847130,
+    "a": "Opeth",
+    "t": "Ghost of Perdition",
+    "y": 2005
+   },
+   {
+    "dz": 10969975,
+    "a": "Mastodon",
+    "t": "Blood and Thunder",
+    "y": 2004
+   },
+   {
+    "dz": 70877893,
+    "a": "Fates Warning",
+    "t": "Point of View",
+    "y": 1991
+   },
+   {
+    "dz": 140602353,
+    "a": "Symphony X",
+    "t": "Of Sins and Shadows",
+    "y": 1997
+   }
+  ],
+  "Jam band": [
+   {
+    "dz": 29783651,
+    "a": "Phish",
+    "t": "Bouncing Around the Room",
+    "y": 1990
+   },
+   {
+    "dz": 76189787,
+    "a": "Widespread Panic",
+    "t": "Ain't Life Grand",
+    "y": 1994
+   },
+   {
+    "dz": 1168330,
+    "a": "Blues Traveler",
+    "t": "Run-Around",
+    "y": 1994
+   },
+   {
+    "dz": 426743392,
+    "a": "Dave Matthews Band",
+    "t": "Ants Marching",
+    "y": 1994
+   },
+   {
+    "dz": 82152484,
+    "a": "Gov't Mule",
+    "t": "Soulshine",
+    "y": 1995
+   },
+   {
+    "dz": 3600495,
+    "a": "Grateful Dead",
+    "t": "Touch of Grey",
+    "y": 1987
+   },
+   {
+    "dz": 356550721,
+    "a": "Umphrey's McGee",
+    "t": "In the Kitchen",
+    "y": 2004
+   }
+  ],
+  "Stoner rock": [
+   {
+    "dz": 3858775,
+    "a": "Kyuss",
+    "t": "Green Machine",
+    "y": 1992
+   },
+   {
+    "dz": 7179758,
+    "a": "Queens of the Stone Age",
+    "t": "No One Knows",
+    "y": 2002
+   },
+   {
+    "dz": 2514172741,
+    "a": "Monster Magnet",
+    "t": "Space Lord",
+    "y": 1998
+   },
+   {
+    "dz": 1761036517,
+    "a": "Fu Manchu",
+    "t": "King of the Road",
+    "y": 2000
+   },
+   {
+    "dz": 70980273,
+    "a": "Sleep",
+    "t": "Dragonaut",
+    "y": 1992
+   },
+   {
+    "dz": 103062700,
+    "a": "Clutch",
+    "t": "Electric Worry",
+    "y": 2007
+   },
+   {
+    "dz": 3228856631,
+    "a": "Truckfighters",
+    "t": "Desert Cruiser",
+    "y": 2009
+   }
+  ],
+  "Symphonic prog revival": [
+   {
+    "dz": 17509525,
+    "a": "Änglagård",
+    "t": "Jordrök",
+    "y": 1992
+   },
+   {
+    "dz": 108644878,
+    "a": "The Flower Kings",
+    "t": "Stardust We Are",
+    "y": 1997
+   },
+   {
+    "dz": 82304376,
+    "a": "Anekdoten",
+    "t": "Karelia",
+    "y": 1993
+   },
+   {
+    "dz": 747665652,
+    "a": "Transatlantic",
+    "t": "All of the Above",
+    "y": 2001
+   },
+   {
+    "dz": 83412280,
+    "a": "Big Big Train",
+    "t": "East Coast Racer",
+    "y": 2013
+   },
+   {
+    "dz": 270545,
+    "a": "Änglagård",
+    "t": "Höstsejd",
+    "y": 1992
+   },
+   {
+    "dz": 1825600127,
+    "a": "The Flower Kings",
+    "t": "Last Minute on Earth",
+    "y": 1997
+   }
+  ],
+  "Modern prog": [
+   {
+    "dz": 3012281621,
+    "a": "Porcupine Tree",
+    "t": "Trains",
+    "y": 2002
+   },
+   {
+    "dz": 138799807,
+    "a": "Steven Wilson",
+    "t": "Drive Home",
+    "y": 2013
+   },
+   {
+    "dz": 108596830,
+    "a": "Riverside",
+    "t": "Conceiving You",
+    "y": 2005
+   },
+   {
+    "dz": 69139467,
+    "a": "Anathema",
+    "t": "Untouchable, Part 1",
+    "y": 2012
+   },
+   {
+    "dz": 1659610312,
+    "a": "The Pineapple Thief",
+    "t": "Wretched Soul",
+    "y": 2016
+   },
+   {
+    "dz": 119774484,
+    "a": "Gazpacho",
+    "t": "Winter Is Never",
+    "y": 2009
+   },
+   {
+    "dz": 3012274051,
+    "a": "Porcupine Tree",
+    "t": "Lazarus",
+    "y": 2005
+   }
+  ],
+  "Psych pop revival": [
+   {
+    "dz": 536481,
+    "a": "MGMT",
+    "t": "Time to Pretend",
+    "y": 2007
+   },
+   {
+    "dz": 60765507,
+    "a": "Tame Impala",
+    "t": "Feels Like We Only Go Backwards",
+    "y": 2012
+   },
+   {
+    "dz": 99241562,
+    "a": "Unknown Mortal Orchestra",
+    "t": "Multi-Love",
+    "y": 2015
+   },
+   {
+    "dz": 4264166462,
+    "a": "Pond",
+    "t": "Giant Tortoise",
+    "y": 2015
+   },
+   {
+    "dz": 59594371,
+    "a": "Melody's Echo Chamber",
+    "t": "I Follow You",
+    "y": 2012
+   },
+   {
+    "dz": 63302388,
+    "a": "Foxygen",
+    "t": "San Francisco",
+    "y": 2013
+   },
+   {
+    "dz": 74888278,
+    "a": "Temples",
+    "t": "Shelter Song",
+    "y": 2013
+   }
+  ],
+  "Alternative prog": [
+   {
+    "dz": 2252725,
+    "a": "The Mars Volta",
+    "t": "Inertiatic Esp",
+    "y": 2003
+   },
+   {
+    "dz": 15488953,
+    "a": "Coheed and Cambria",
+    "t": "Welcome Home",
+    "y": 2005
+   },
+   {
+    "dz": 3590194,
+    "a": "Muse",
+    "t": "Knights of Cydonia",
+    "y": 2006
+   },
+   {
+    "dz": 7625316,
+    "a": "Mew",
+    "t": "Comforting Sounds",
+    "y": 2003
+   },
+   {
+    "dz": 422014762,
+    "a": "Oceansize",
+    "t": "Catalyst",
+    "y": 2003
+   },
+   {
+    "dz": 15825201,
+    "a": "Pure Reason Revolution",
+    "t": "The Bright Ambassadors of Morning",
+    "y": 2006
+   },
+   {
+    "dz": 2309096,
+    "a": "The Mars Volta",
+    "t": "The Widow",
+    "y": 2005
+   }
+  ],
+  "Heavy psych revival": [
+   {
+    "dz": 651402392,
+    "a": "Graveyard",
+    "t": "Hisingen Blues",
+    "y": 2011
+   },
+   {
+    "dz": 659707312,
+    "a": "Kadavar",
+    "t": "Come Back Life",
+    "y": 2013
+   },
+   {
+    "dz": 688937082,
+    "a": "Witchcraft",
+    "t": "If Crimson Was Your Colour",
+    "y": 2007
+   },
+   {
+    "dz": 688939212,
+    "a": "Uncle Acid & The Deadbeats",
+    "t": "I'll Cut You Down",
+    "y": 2011
+   },
+   {
+    "dz": 1182050,
+    "a": "Wolfmother",
+    "t": "Woman",
+    "y": 2005
+   },
+   {
+    "dz": 920223692,
+    "a": "Rival Sons",
+    "t": "Pressure and Time",
+    "y": 2011
+   },
+   {
+    "dz": 659710072,
+    "a": "Blues Pills",
+    "t": "High Class Woman",
+    "y": 2014
+   }
+  ],
+  "Psych revival": [
+   {
+    "dz": 3184919121,
+    "a": "The Black Angels",
+    "t": "Young Men Dead",
+    "y": 2006
+   },
+   {
+    "dz": 477782202,
+    "a": "Ty Segall",
+    "t": "Feel",
+    "y": 2014
+   },
+   {
+    "dz": 13938815,
+    "a": "Thee Oh Sees",
+    "t": "The Dream",
+    "y": 2011
+   },
+   {
+    "dz": 142699184,
+    "a": "King Gizzard & The Lizard Wizard",
+    "t": "Rattlesnake",
+    "y": 2017
+   },
+   {
+    "dz": 1642106452,
+    "a": "Allah-Las",
+    "t": "Catamaran",
+    "y": 2012
+   },
+   {
+    "dz": 2582955162,
+    "a": "Moon Duo",
+    "t": "Sleepwalker",
+    "y": 2012
+   },
+   {
+    "dz": 491725442,
+    "a": "Wooden Shjips",
+    "t": "Lazy Bones",
+    "y": 2011
+   }
+  ]
  }
 }

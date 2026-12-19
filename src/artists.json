@@ -18022,5 +18022,1485 @@
         "DJ Kawest"
       ]
     }
+  },
+  "punk": {
+    "Proto-punk": {
+      "a": [
+        "The Stooges",
+        "MC5",
+        "The Velvet Underground",
+        "The Modern Lovers",
+        "Death",
+        "Suicide"
+      ]
+    },
+    "Pub rock": {
+      "a": [
+        "Dr. Feelgood",
+        "Brinsley Schwarz",
+        "Kilburn and the High Roads",
+        "Ducks Deluxe",
+        "Eddie and the Hot Rods",
+        "The 101ers"
+      ]
+    },
+    "Glam punk": {
+      "a": [
+        "New York Dolls",
+        "Johnny Thunders & The Heartbreakers",
+        "The Dictators",
+        "Wayne County & the Electric Chairs",
+        "Hanoi Rocks",
+        "The Boys"
+      ]
+    },
+    "New York punk": {
+      "a": [
+        "Ramones",
+        "Television",
+        "Patti Smith",
+        "Blondie",
+        "Richard Hell & The Voidoids",
+        "Dead Boys"
+      ]
+    },
+    "Punk rock": {
+      "a": [
+        "Sex Pistols",
+        "The Clash",
+        "The Damned",
+        "Buzzcocks",
+        "The Adverts",
+        "X-Ray Spex"
+      ]
+    },
+    "Art punk": {
+      "a": [
+        "Pere Ubu",
+        "Wire",
+        "Devo",
+        "Mission of Burma",
+        "Swell Maps",
+        "The Urinals"
+      ]
+    },
+    "Horror punk": {
+      "a": [
+        "Misfits",
+        "Samhain",
+        "45 Grave",
+        "Calabrese",
+        "The Crimson Ghosts",
+        "Balzac"
+      ]
+    },
+    "Belfast punk": {
+      "a": [
+        "Stiff Little Fingers",
+        "The Undertones",
+        "Rudi",
+        "The Outcasts",
+        "Protex",
+        "The Defects"
+      ]
+    },
+    "Garage punk": {
+      "a": [
+        "The Gories",
+        "Oblivians",
+        "Thee Headcoats",
+        "The Mummies",
+        "Teengenerate",
+        "The Dirtbombs"
+      ]
+    },
+    "Pub punk": {
+      "a": [
+        "Amyl and The Sniffers",
+        "The Chats",
+        "Cosmic Psychos",
+        "Stiff Richards",
+        "Gee Tee",
+        "C.O.F.F.I.N"
+      ]
+    },
+    "New British punk": {
+      "a": [
+        "IDLES",
+        "Bob Vylan",
+        "Lambrini Girls",
+        "Soft Play",
+        "Big Special",
+        "High Vis"
+      ]
+    },
+    "Hardcore punk": {
+      "a": [
+        "Black Flag",
+        "Bad Brains",
+        "Minor Threat",
+        "Dead Kennedys",
+        "D.O.A.",
+        "Hüsker Dü"
+      ]
+    },
+    "Californian hardcore": {
+      "a": [
+        "Black Flag",
+        "Circle Jerks",
+        "Germs",
+        "Adolescents",
+        "Dead Kennedys",
+        "Fear"
+      ]
+    },
+    "DC hardcore": {
+      "a": [
+        "Bad Brains",
+        "Minor Threat",
+        "Government Issue",
+        "Void",
+        "Scream",
+        "Faith"
+      ]
+    },
+    "Boston hardcore": {
+      "a": [
+        "SS Decontrol",
+        "Gang Green",
+        "Negative FX",
+        "D.Y.S.",
+        "Jerry’s Kids",
+        "The F.U.’s"
+      ]
+    },
+    "New York hardcore": {
+      "a": [
+        "Agnostic Front",
+        "Cro-Mags",
+        "Sick of It All",
+        "Murphy’s Law",
+        "Warzone",
+        "Underdog"
+      ]
+    },
+    "Japanese hardcore": {
+      "a": [
+        "G.I.S.M.",
+        "Lip Cream",
+        "The Comes",
+        "Gauze",
+        "Death Side",
+        "Systematic Death"
+      ]
+    },
+    "Brazilian hardcore": {
+      "a": [
+        "Ratos de Porão",
+        "Olho Seco",
+        "Cólera",
+        "Inocentes",
+        "Lobotomia",
+        "Garotos Podres"
+      ]
+    },
+    "Finnish hardcore": {
+      "a": [
+        "Terveet Kädet",
+        "Riistetyt",
+        "Rattus",
+        "Kaaos",
+        "Appendix",
+        "Bastards"
+      ]
+    },
+    "Youth crew": {
+      "a": [
+        "Youth of Today",
+        "Gorilla Biscuits",
+        "Judge",
+        "Bold",
+        "Side by Side",
+        "Chain of Strength"
+      ]
+    },
+    "Crossover thrash": {
+      "a": [
+        "D.R.I.",
+        "Suicidal Tendencies",
+        "Corrosion of Conformity",
+        "S.O.D.",
+        "Cryptic Slaughter",
+        "Municipal Waste"
+      ]
+    },
+    "Metalcore": {
+      "a": [
+        "Integrity",
+        "Earth Crisis",
+        "Converge",
+        "Hatebreed",
+        "Killswitch Engage",
+        "Poison the Well"
+      ]
+    },
+    "Beatdown hardcore": {
+      "a": [
+        "Madball",
+        "Bulldoze",
+        "Merauder",
+        "Biohazard",
+        "Hatebreed",
+        "Terror"
+      ]
+    },
+    "Hardcore revival": {
+      "a": [
+        "Turnstile",
+        "Militarie Gun",
+        "Scowl",
+        "Drain",
+        "Speed",
+        "Fiddlehead"
+      ]
+    },
+    "Anarcho-punk": {
+      "a": [
+        "Crass",
+        "Conflict",
+        "Flux of Pink Indians",
+        "Subhumans",
+        "Poison Girls",
+        "Zounds"
+      ]
+    },
+    "Oi!": {
+      "a": [
+        "Cockney Rejects",
+        "Sham 69",
+        "Angelic Upstarts",
+        "Cock Sparrer",
+        "The Business",
+        "The 4-Skins"
+      ]
+    },
+    "D-beat": {
+      "a": [
+        "Discharge",
+        "Anti Cimex",
+        "Skitsystem",
+        "Wolfbrigade",
+        "Disclose",
+        "Totalitär"
+      ]
+    },
+    "Deutschpunk": {
+      "a": [
+        "Slime",
+        "Die Toten Hosen",
+        "Die Ärzte",
+        "Razzia",
+        "Toxoplasma",
+        "Abwärts"
+      ]
+    },
+    "UK82": {
+      "a": [
+        "The Exploited",
+        "G.B.H.",
+        "Chaos UK",
+        "The Varukers",
+        "Vice Squad",
+        "Disorder"
+      ]
+    },
+    "Polish punk": {
+      "a": [
+        "Dezerter",
+        "Siekiera",
+        "Brygada Kryzys",
+        "KSU",
+        "Armia",
+        "Moskwa"
+      ]
+    },
+    "Argentine punk": {
+      "a": [
+        "Los Violadores",
+        "Attaque 77",
+        "2 Minutos",
+        "Flema",
+        "Expulsados",
+        "Los Fabulosos Cadillacs"
+      ]
+    },
+    "Rock radical vasco": {
+      "a": [
+        "La Polla Records",
+        "Kortatu",
+        "Eskorbuto",
+        "Barricada",
+        "Cicatriz",
+        "RIP"
+      ]
+    },
+    "Folk punk": {
+      "a": [
+        "Violent Femmes",
+        "Billy Bragg",
+        "Against Me!",
+        "AJJ",
+        "Defiance, Ohio",
+        "Frank Turner"
+      ]
+    },
+    "Crust punk": {
+      "a": [
+        "Amebix",
+        "Antisect",
+        "Doom",
+        "Extreme Noise Terror",
+        "Hellbastard",
+        "Tragedy"
+      ]
+    },
+    "Queercore": {
+      "a": [
+        "Pansy Division",
+        "Team Dresch",
+        "Tribe 8",
+        "Limp Wrist",
+        "God Is My Co-Pilot",
+        "Fifth Column"
+      ]
+    },
+    "Street punk": {
+      "a": [
+        "The Casualties",
+        "Lower Class Brats",
+        "The Unseen",
+        "Krum Bums",
+        "Defiance",
+        "A Global Threat"
+      ]
+    },
+    "Powerviolence": {
+      "a": [
+        "Man Is the Bastard",
+        "Despise You",
+        "Crossed Out",
+        "Spazz",
+        "Infest",
+        "Charles Bronson"
+      ]
+    },
+    "Riot grrrl": {
+      "a": [
+        "Bikini Kill",
+        "Bratmobile",
+        "Heavens to Betsy",
+        "Huggy Bear",
+        "Sleater-Kinney",
+        "Excuse 17"
+      ]
+    },
+    "Melodic hardcore": {
+      "a": [
+        "Bad Religion",
+        "Descendents",
+        "Dag Nasty",
+        "7 Seconds",
+        "ALL",
+        "Adolescents"
+      ]
+    },
+    "Post-hardcore": {
+      "a": [
+        "Hüsker Dü",
+        "Fugazi",
+        "Minutemen",
+        "Jawbox",
+        "Drive Like Jehu",
+        "At the Drive-In"
+      ]
+    },
+    "Emo": {
+      "a": [
+        "Rites of Spring",
+        "Embrace",
+        "Moss Icon",
+        "Indian Summer",
+        "Sunny Day Real Estate",
+        "Jawbreaker"
+      ]
+    },
+    "East Bay punk": {
+      "a": [
+        "Operation Ivy",
+        "Green Day",
+        "Crimpshrine",
+        "Rancid",
+        "The Mr. T Experience",
+        "Isocracy"
+      ]
+    },
+    "Ska punk": {
+      "a": [
+        "Operation Ivy",
+        "The Mighty Mighty Bosstones",
+        "Less Than Jake",
+        "Reel Big Fish",
+        "Sublime",
+        "Streetlight Manifesto"
+      ]
+    },
+    "Skate punk": {
+      "a": [
+        "NOFX",
+        "Pennywise",
+        "Lagwagon",
+        "No Use for a Name",
+        "Millencolin",
+        "Strung Out"
+      ]
+    },
+    "Screamo": {
+      "a": [
+        "Heroin",
+        "Orchid",
+        "Saetia",
+        "pg.99",
+        "Funeral Diner",
+        "Envy"
+      ]
+    },
+    "Pop punk": {
+      "a": [
+        "Green Day",
+        "The Offspring",
+        "blink-182",
+        "Sum 41",
+        "New Found Glory",
+        "Good Charlotte"
+      ]
+    },
+    "Gainesville punk": {
+      "a": [
+        "Hot Water Music",
+        "Avail",
+        "Leatherface",
+        "Small Brown Bike",
+        "The Menzingers",
+        "Iron Chic"
+      ]
+    },
+    "Ramonescore": {
+      "a": [
+        "Screeching Weasel",
+        "The Queers",
+        "The Riverdales",
+        "Teenage Bottlerocket",
+        "The Methadones",
+        "The Mr. T Experience"
+      ]
+    },
+    "Melodic post-hardcore": {
+      "a": [
+        "Thursday",
+        "Thrice",
+        "Finch",
+        "Glassjaw",
+        "Saosin",
+        "Senses Fail"
+      ]
+    },
+    "Easycore": {
+      "a": [
+        "Four Year Strong",
+        "A Day to Remember",
+        "Set Your Goals",
+        "Chunk! No, Captain Chunk!",
+        "The Story So Far"
+      ]
+    }
+  },
+  "goth": {
+    "Industrial": {
+      "a": [
+        "Throbbing Gristle",
+        "Cabaret Voltaire",
+        "SPK",
+        "Einstürzende Neubauten",
+        "Test Dept",
+        "Clock DVA"
+      ]
+    },
+    "Synth punk": {
+      "a": [
+        "Suicide",
+        "The Normal",
+        "Fad Gadget",
+        "Nervous Gender",
+        "Units"
+      ]
+    },
+    "Post-punk": {
+      "a": [
+        "Joy Division",
+        "Siouxsie and the Banshees",
+        "Magazine",
+        "Wire",
+        "Killing Joke",
+        "The Cure"
+      ]
+    },
+    "Gothic rock": {
+      "a": [
+        "Bauhaus",
+        "Siouxsie and the Banshees",
+        "The Cure",
+        "The Sisters of Mercy",
+        "Fields of the Nephilim",
+        "The Mission"
+      ]
+    },
+    "Coldwave": {
+      "a": [
+        "Marquis de Sade",
+        "Kas Product",
+        "Trisomie 21",
+        "Asylum Party",
+        "Clair Obscur",
+        "Little Nemo"
+      ]
+    },
+    "Gothabilly": {
+      "a": [
+        "The Cramps",
+        "The Gun Club",
+        "Tex and the Horseheads",
+        "The Meteors"
+      ]
+    },
+    "Deathrock": {
+      "a": [
+        "Christian Death",
+        "45 Grave",
+        "Kommunity FK",
+        "Super Heroines",
+        "Voodoo Church"
+      ]
+    },
+    "Industrial funk": {
+      "a": [
+        "Cabaret Voltaire",
+        "Clock DVA",
+        "23 Skidoo",
+        "Chris & Cosey",
+        "Hula"
+      ]
+    },
+    "Power electronics": {
+      "a": [
+        "Whitehouse",
+        "Ramleh",
+        "Sutcliffe Jügend",
+        "Consumer Electronics",
+        "Prurient",
+        "Pharmakon"
+      ]
+    },
+    "Minimal wave": {
+      "a": [
+        "Oppenheimer Analysis",
+        "Solid Space",
+        "Martin Dupont",
+        "Linear Movement",
+        "Deux"
+      ]
+    },
+    "EBM": {
+      "a": [
+        "Front 242",
+        "DAF",
+        "Nitzer Ebb",
+        "Liaisons Dangereuses",
+        "Die Krupps",
+        "The Klinik"
+      ]
+    },
+    "Belgian coldwave": {
+      "a": [
+        "The Neon Judgement",
+        "Siglo XX",
+        "Snowy Red",
+        "Minimal Compact",
+        "The Arch"
+      ]
+    },
+    "Leeds goth": {
+      "a": [
+        "The Sisters of Mercy",
+        "The March Violets",
+        "Red Lorry Yellow Lorry",
+        "Skeletal Family",
+        "Ghost Dance"
+      ]
+    },
+    "Siniestro": {
+      "a": [
+        "Parálisis Permanente",
+        "Gabinete Caligari",
+        "Golpes Bajos",
+        "Alaska y los Pegamoides",
+        "Décima Víctima"
+      ]
+    },
+    "Batcave": {
+      "a": [
+        "Specimen",
+        "Alien Sex Fiend",
+        "Sex Gang Children",
+        "The Virgin Prunes",
+        "Flesh for Lulu"
+      ]
+    },
+    "Positive punk": {
+      "a": [
+        "The Southern Death Cult",
+        "Theatre of Hate",
+        "Sex Gang Children",
+        "The Danse Society",
+        "Blood and Roses"
+      ]
+    },
+    "Ethereal wave": {
+      "a": [
+        "Cocteau Twins",
+        "This Mortal Coil",
+        "Dead Can Dance",
+        "Cranes",
+        "Love Spirals Downwards",
+        "Lycia"
+      ]
+    },
+    "Post-industrial": {
+      "a": [
+        "Coil",
+        "Current 93",
+        "Nurse With Wound",
+        "Psychic TV",
+        "Lustmord",
+        "Zoviet France"
+      ]
+    },
+    "Darkwave": {
+      "a": [
+        "Clan of Xymox",
+        "Xmal Deutschland",
+        "Pink Turns Blue",
+        "Deine Lakaien",
+        "Diary of Dreams"
+      ]
+    },
+    "Second-wave goth": {
+      "a": [
+        "The Mission",
+        "The Cult",
+        "Fields of the Nephilim",
+        "All About Eve",
+        "Gene Loves Jezebel"
+      ]
+    },
+    "Electro-industrial": {
+      "a": [
+        "Skinny Puppy",
+        "Front Line Assembly",
+        "Numb",
+        "Leæther Strip",
+        "Download",
+        "Mentallo & the Fixer"
+      ]
+    },
+    "Industrial hip hop": {
+      "a": [
+        "Tackhead",
+        "Mark Stewart",
+        "Techno Animal",
+        "Dälek",
+        "Clipping.",
+        "Death Grips"
+      ]
+    },
+    "Neofolk": {
+      "a": [
+        "Death in June",
+        "Current 93",
+        "Sol Invictus",
+        "Forseti",
+        "Rome",
+        "Of the Wand & the Moon"
+      ]
+    },
+    "Industrial dance": {
+      "a": [
+        "Ministry",
+        "Revolting Cocks",
+        "My Life with the Thrill Kill Kult",
+        "KMFDM",
+        "Meat Beat Manifesto"
+      ]
+    },
+    "Dark synth-pop": {
+      "a": [
+        "Depeche Mode",
+        "Wolfsheim",
+        "Camouflage",
+        "De/Vision",
+        "Psyche",
+        "Anything Box"
+      ]
+    },
+    "Industrial rock": {
+      "a": [
+        "Nine Inch Nails",
+        "Ministry",
+        "KMFDM",
+        "Big Black",
+        "Killing Joke",
+        "Filter"
+      ]
+    },
+    "Neoclassical darkwave": {
+      "a": [
+        "Dead Can Dance",
+        "Lisa Gerrard",
+        "In the Nursery",
+        "Arcana",
+        "Ataraxia"
+      ]
+    },
+    "Industrial metal": {
+      "a": [
+        "Ministry",
+        "Godflesh",
+        "Fear Factory",
+        "Marilyn Manson",
+        "Rob Zombie",
+        "Static-X"
+      ]
+    },
+    "Neue Deutsche Todeskunst": {
+      "a": [
+        "Das Ich",
+        "Goethes Erben",
+        "Lacrimosa",
+        "Relatives Menschsein",
+        "Sopor Aeternus"
+      ]
+    },
+    "Dark electro": {
+      "a": [
+        "yelworC",
+        "Placebo Effect",
+        ":wumpscut:",
+        "Suicide Commando",
+        "Tactical Sekt",
+        "Evil’s Toy"
+      ]
+    },
+    "Neo-medieval": {
+      "a": [
+        "Qntal",
+        "Estampie",
+        "Dead Can Dance",
+        "Faun",
+        "Corvus Corax"
+      ]
+    },
+    "Digital hardcore": {
+      "a": [
+        "Atari Teenage Riot",
+        "Alec Empire",
+        "EC8OR",
+        "Shizuo",
+        "Christoph de Babalon"
+      ]
+    },
+    "Gothic metal": {
+      "a": [
+        "Paradise Lost",
+        "Type O Negative",
+        "Theatre of Tragedy",
+        "Tiamat",
+        "The Gathering",
+        "Lacuna Coil"
+      ]
+    },
+    "Love metal": {
+      "a": [
+        "HIM",
+        "The 69 Eyes",
+        "Entwine",
+        "Charon",
+        "To/Die/For"
+      ]
+    },
+    "Martial industrial": {
+      "a": [
+        "Laibach",
+        "Puissance",
+        "Arditi",
+        "Der Blutharsch",
+        "Turbund Sturmwerk"
+      ]
+    },
+    "Neue Deutsche Härte": {
+      "a": [
+        "Rammstein",
+        "Oomph!",
+        "Eisbrecher",
+        "Megaherz",
+        "Die Krupps",
+        "Lindemann"
+      ]
+    },
+    "Power noise": {
+      "a": [
+        "Converter",
+        "Noisex",
+        "Hypnoskull",
+        "Esplendor Geométrico",
+        "Imminent",
+        "Iszoloscope"
+      ]
+    },
+    "Medieval rock": {
+      "a": [
+        "In Extremo",
+        "Subway to Sally",
+        "Saltatio Mortis",
+        "Schandmaul",
+        "Tanzwut"
+      ]
+    },
+    "Gothic country": {
+      "a": [
+        "16 Horsepower",
+        "Wovenhand",
+        "The Handsome Family",
+        "Slim Cessna’s Auto Club",
+        "Nick Cave & The Bad Seeds"
+      ]
+    },
+    "Futurepop": {
+      "a": [
+        "VNV Nation",
+        "Apoptygma Berzerk",
+        "Covenant",
+        "Assemblage 23",
+        "Icon of Coil",
+        "Neuroticfish"
+      ]
+    },
+    "Aggrotech": {
+      "a": [
+        "Hocico",
+        "Combichrist",
+        "Agonoize",
+        "Grendel",
+        "Suicide Commando",
+        "Psyclon Nine"
+      ]
+    },
+    "Electro-goth": {
+      "a": [
+        "Blutengel",
+        "L’Âme Immortelle",
+        "Unheilig",
+        "Mono Inc.",
+        "Lord of the Lost"
+      ]
+    },
+    "Dark cabaret": {
+      "a": [
+        "The Dresden Dolls",
+        "The Tiger Lillies",
+        "Amanda Palmer",
+        "Rasputina",
+        "Emilie Autumn",
+        "Jill Tracy"
+      ]
+    },
+    "Dark post-punk revival": {
+      "a": [
+        "Interpol",
+        "Editors",
+        "White Lies",
+        "She Wants Revenge",
+        "The Horrors",
+        "Savages"
+      ]
+    },
+    "Coldwave revival": {
+      "a": [
+        "Cold Cave",
+        "The Soft Moon",
+        "Drab Majesty",
+        "Boy Harsher",
+        "Light Asylum",
+        "Choir Boy"
+      ]
+    },
+    "Nordic ritual folk": {
+      "a": [
+        "Wardruna",
+        "Heilung",
+        "Danheim",
+        "Eivør",
+        "Myrkur",
+        "Skáld"
+      ]
+    },
+    "Witch house": {
+      "a": [
+        "Salem",
+        "oOoOO",
+        "Balam Acab",
+        "Crystal Castles",
+        "White Ring",
+        "Holy Other"
+      ]
+    },
+    "Dark folk": {
+      "a": [
+        "Chelsea Wolfe",
+        "Emma Ruth Rundle",
+        "King Dude",
+        "Anna von Hausswolff",
+        "Marissa Nadler",
+        "Zola Jesus"
+      ]
+    },
+    "Darkwave revival": {
+      "a": [
+        "She Past Away",
+        "Lebanon Hanover",
+        "Selofan",
+        "Kælan Mikla",
+        "Twin Tribes",
+        "Ash Code"
+      ]
+    },
+    "Doomer post-punk": {
+      "a": [
+        "Molchat Doma",
+        "Buerak",
+        "Ploho",
+        "Super Besse"
+      ]
+    }
+  },
+  "prog": {
+    "Freakbeat": {
+      "a": [
+        "The Creation",
+        "The Action",
+        "The Birds",
+        "The Smoke",
+        "John’s Children",
+        "The Move"
+      ]
+    },
+    "Raga rock": {
+      "a": [
+        "The Beatles",
+        "The Byrds",
+        "The Kinks",
+        "The Yardbirds",
+        "Donovan",
+        "Traffic"
+      ]
+    },
+    "Garage psych": {
+      "a": [
+        "The 13th Floor Elevators",
+        "The Seeds",
+        "The Electric Prunes",
+        "The Chocolate Watchband",
+        "Count Five",
+        "The Music Machine"
+      ]
+    },
+    "Psychedelic pop": {
+      "a": [
+        "The Beach Boys",
+        "The Beatles",
+        "The Zombies",
+        "The Left Banke",
+        "Strawberry Alarm Clock",
+        "The Turtles"
+      ]
+    },
+    "San Francisco sound": {
+      "a": [
+        "Grateful Dead",
+        "Jefferson Airplane",
+        "Quicksilver Messenger Service",
+        "Moby Grape",
+        "Country Joe & The Fish",
+        "Big Brother & The Holding Company"
+      ]
+    },
+    "Psychedelic rock": {
+      "a": [
+        "The Jimi Hendrix Experience",
+        "Cream",
+        "The Beatles",
+        "The Rolling Stones",
+        "The Chambers Brothers",
+        "Traffic"
+      ]
+    },
+    "Acid rock": {
+      "a": [
+        "The Doors",
+        "Love",
+        "Iron Butterfly",
+        "Spirit",
+        "The United States of America",
+        "The West Coast Pop Art Experimental Band"
+      ]
+    },
+    "UK psychedelia": {
+      "a": [
+        "Pink Floyd",
+        "Tomorrow",
+        "The Pretty Things",
+        "The Crazy World of Arthur Brown",
+        "Soft Machine",
+        "Nirvana"
+      ]
+    },
+    "Toytown psych": {
+      "a": [
+        "Small Faces",
+        "The Kinks",
+        "The Idle Race",
+        "Kaleidoscope",
+        "The Move",
+        "Syd Barrett"
+      ]
+    },
+    "Proto-prog": {
+      "a": [
+        "Procol Harum",
+        "The Moody Blues",
+        "The Nice",
+        "Family",
+        "The Pretty Things",
+        "Barclay James Harvest"
+      ]
+    },
+    "Heavy psych": {
+      "a": [
+        "Blue Cheer",
+        "Steppenwolf",
+        "Sir Lord Baltimore",
+        "Captain Beyond",
+        "The Groundhogs",
+        "Leaf Hound"
+      ]
+    },
+    "Prog rock": {
+      "a": [
+        "King Crimson",
+        "Pink Floyd",
+        "Jethro Tull",
+        "Emerson, Lake & Palmer",
+        "Van der Graaf Generator",
+        "Gentle Giant"
+      ]
+    },
+    "Canterbury scene": {
+      "a": [
+        "Soft Machine",
+        "Caravan",
+        "Robert Wyatt",
+        "Hatfield and the North",
+        "Gong",
+        "Kevin Ayers"
+      ]
+    },
+    "Jazz-rock": {
+      "a": [
+        "Mahavishnu Orchestra",
+        "The Tony Williams Lifetime",
+        "Return to Forever",
+        "Weather Report",
+        "Billy Cobham",
+        "Brand X"
+      ]
+    },
+    "Progressive folk": {
+      "a": [
+        "Jethro Tull",
+        "Comus",
+        "Strawbs",
+        "Pentangle",
+        "Trees",
+        "Mellow Candle"
+      ]
+    },
+    "Space rock": {
+      "a": [
+        "Hawkwind",
+        "Pink Floyd",
+        "Gong",
+        "Nektar",
+        "Amon Düül II",
+        "Ozric Tentacles"
+      ]
+    },
+    "Krautrock": {
+      "a": [
+        "Can",
+        "Neu!",
+        "Faust",
+        "Harmonia",
+        "La Düsseldorf",
+        "Guru Guru"
+      ]
+    },
+    "Heavy prog": {
+      "a": [
+        "Uriah Heep",
+        "Atomic Rooster",
+        "King Crimson",
+        "Rush",
+        "Quatermass",
+        "Lucifer’s Friend"
+      ]
+    },
+    "Zeuhl": {
+      "a": [
+        "Magma",
+        "Weidorje",
+        "Koenjihyakkei",
+        "Ruins",
+        "Christian Vander",
+        "Univers Zero"
+      ]
+    },
+    "Swedish progg": {
+      "a": [
+        "Bo Hansson",
+        "Träd Gräs Och Stenar",
+        "Pugh Rogefeldt",
+        "Kebnekajse",
+        "Hansson & Karlsson",
+        "Kaipa"
+      ]
+    },
+    "Symphonic prog": {
+      "a": [
+        "Yes",
+        "Genesis",
+        "Camel",
+        "Renaissance",
+        "Emerson, Lake & Palmer",
+        "Gentle Giant"
+      ]
+    },
+    "Rock progressivo italiano": {
+      "a": [
+        "Premiata Forneria Marconi",
+        "Banco del Mutuo Soccorso",
+        "Le Orme",
+        "Area",
+        "Goblin",
+        "Osanna"
+      ]
+    },
+    "Dutch prog": {
+      "a": [
+        "Focus",
+        "Earth & Fire",
+        "Kayak",
+        "Supersister",
+        "Golden Earring",
+        "Jan Akkerman"
+      ]
+    },
+    "Art rock": {
+      "a": [
+        "Roxy Music",
+        "David Bowie",
+        "Brian Eno",
+        "10cc",
+        "Sparks",
+        "Be-Bop Deluxe"
+      ]
+    },
+    "Crossover prog": {
+      "a": [
+        "Supertramp",
+        "The Alan Parsons Project",
+        "Electric Light Orchestra",
+        "Barclay James Harvest",
+        "Al Stewart",
+        "Mike Oldfield"
+      ]
+    },
+    "Pomp rock": {
+      "a": [
+        "Kansas",
+        "Styx",
+        "Boston",
+        "Queen",
+        "Journey",
+        "Starcastle"
+      ]
+    },
+    "Avant-prog": {
+      "a": [
+        "Henry Cow",
+        "Univers Zero",
+        "Art Bears",
+        "Frank Zappa",
+        "Cardiacs",
+        "This Heat"
+      ]
+    },
+    "Brazilian psych": {
+      "a": [
+        "Os Mutantes",
+        "Secos & Molhados",
+        "Arnaldo Baptista",
+        "Rita Lee",
+        "Módulo 1000",
+        "O Terço"
+      ]
+    },
+    "Korean psych": {
+      "a": [
+        "Shin Joong Hyun",
+        "Kim Jung Mi",
+        "Pearl Sisters",
+        "Sanullim",
+        "Kim Choo Ja",
+        "Shin Joong Hyun & Yup Juns"
+      ]
+    },
+    "Anatolian rock": {
+      "a": [
+        "Erkin Koray",
+        "Barış Manço",
+        "Cem Karaca",
+        "Selda Bağcan",
+        "Moğollar",
+        "Mustafa Özkent"
+      ]
+    },
+    "Argentine prog": {
+      "a": [
+        "Almendra",
+        "Pescado Rabioso",
+        "Invisible",
+        "Serú Girán",
+        "Sui Generis",
+        "Manal"
+      ]
+    },
+    "La Onda Chicana": {
+      "a": [
+        "Los Dug Dug’s",
+        "Three Souls in My Mind",
+        "La Revolución de Emiliano Zapata",
+        "El Ritual",
+        "Peace and Love",
+        "Love Army"
+      ]
+    },
+    "Eastern Bloc prog": {
+      "a": [
+        "Locomotiv GT",
+        "Omega",
+        "SBB",
+        "The Blue Effect",
+        "Czesław Niemen",
+        "Skaldowie"
+      ]
+    },
+    "Afro-rock": {
+      "a": [
+        "The Funkees",
+        "Monomono",
+        "Ofege",
+        "Osibisa",
+        "BLO",
+        "The Hygrades"
+      ]
+    },
+    "Zamrock": {
+      "a": [
+        "WITCH",
+        "Amanaz",
+        "Paul Ngozi",
+        "Chrissy Zebby Tembo",
+        "Rikki Ililonga",
+        "Musi-O-Tunya"
+      ]
+    },
+    "Quebec prog": {
+      "a": [
+        "Harmonium",
+        "Beau Dommage",
+        "Maneige",
+        "Octobre",
+        "Offenbach",
+        "Robert Charlebois"
+      ]
+    },
+    "Rock andaluz": {
+      "a": [
+        "Triana",
+        "Medina Azahara",
+        "Smash",
+        "Lole y Manuel",
+        "Alameda",
+        "Imán Califato Independiente"
+      ]
+    },
+    "Japanese psych revival": {
+      "a": [
+        "Acid Mothers Temple",
+        "Kikagaku Moyo",
+        "Ghost",
+        "Bo Ningen",
+        "Minami Deutsch",
+        "Kuunatic"
+      ]
+    },
+    "Neo-psychedelia": {
+      "a": [
+        "The Teardrop Explodes",
+        "Echo & The Bunnymen",
+        "The Soft Boys",
+        "The Flaming Lips",
+        "Mercury Rev",
+        "Julian Cope"
+      ]
+    },
+    "Psych pop revival": {
+      "a": [
+        "MGMT",
+        "Tame Impala",
+        "Unknown Mortal Orchestra",
+        "Pond",
+        "Melody’s Echo Chamber",
+        "Foxygen"
+      ]
+    },
+    "Neo-prog": {
+      "a": [
+        "Marillion",
+        "IQ",
+        "Pallas",
+        "Pendragon",
+        "Twelfth Night",
+        "It Bites"
+      ]
+    },
+    "Space rock revival": {
+      "a": [
+        "Spacemen 3",
+        "Spiritualized",
+        "Loop",
+        "The Brian Jonestown Massacre",
+        "Spectrum",
+        "Ozric Tentacles"
+      ]
+    },
+    "Progressive metal": {
+      "a": [
+        "Dream Theater",
+        "Queensrÿche",
+        "Tool",
+        "Opeth",
+        "Mastodon",
+        "Fates Warning"
+      ]
+    },
+    "Jam band": {
+      "a": [
+        "Phish",
+        "Widespread Panic",
+        "Grateful Dead",
+        "Blues Traveler",
+        "Gov’t Mule",
+        "Dave Matthews Band"
+      ]
+    },
+    "Stoner rock": {
+      "a": [
+        "Kyuss",
+        "Queens of the Stone Age",
+        "Monster Magnet",
+        "Fu Manchu",
+        "Sleep",
+        "Clutch"
+      ]
+    },
+    "Symphonic prog revival": {
+      "a": [
+        "Änglagård",
+        "The Flower Kings",
+        "Spock’s Beard",
+        "Anekdoten",
+        "Transatlantic",
+        "Big Big Train"
+      ]
+    },
+    "Modern prog": {
+      "a": [
+        "Porcupine Tree",
+        "Steven Wilson",
+        "Riverside",
+        "Anathema",
+        "The Pineapple Thief",
+        "Gazpacho"
+      ]
+    },
+    "Alternative prog": {
+      "a": [
+        "The Mars Volta",
+        "Coheed and Cambria",
+        "Muse",
+        "Mew",
+        "Oceansize",
+        "Pure Reason Revolution"
+      ]
+    },
+    "Heavy psych revival": {
+      "a": [
+        "Witchcraft",
+        "Graveyard",
+        "Kadavar",
+        "Uncle Acid & The Deadbeats",
+        "Wolfmother",
+        "Rival Sons"
+      ]
+    },
+    "Psych revival": {
+      "a": [
+        "The Black Angels",
+        "Ty Segall",
+        "Thee Oh Sees",
+        "King Gizzard & The Lizard Wizard",
+        "Temples",
+        "Allah-Las"
+      ]
+    }
   }
 }

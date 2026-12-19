@@ -1270,5 +1270,173 @@
   "light": 6.6,
   "year": 1984,
   "range": "80–100 BPM"
+ },
+ "Punk rock": {
+  "bpm": 176,
+  "light": 4.4,
+  "year": 1976,
+  "range": "160–200 BPM"
+ },
+ "Crossover thrash": {
+  "bpm": 220,
+  "light": 3.4,
+  "year": 1985,
+  "range": "190–240 BPM"
+ },
+ "Folk punk": {
+  "bpm": 156,
+  "light": 5.6,
+  "year": 1983,
+  "range": "120–190 BPM"
+ },
+ "Riot grrrl": {
+  "bpm": 152,
+  "light": 3.2,
+  "year": 1991,
+  "range": "130–170 BPM"
+ },
+ "Emo": {
+  "bpm": 156,
+  "light": 3.6,
+  "year": 1985,
+  "range": "140–180 BPM"
+ },
+ "Ska punk": {
+  "bpm": 194,
+  "light": 8.2,
+  "year": 1987,
+  "range": "160–210 BPM"
+ },
+ "Pop punk": {
+  "bpm": 185,
+  "light": 7.8,
+  "year": 1994,
+  "range": "160–200 BPM"
+ },
+ "Industrial": {
+  "bpm": 120,
+  "light": 1.4,
+  "year": 1976,
+  "range": "100–140 BPM"
+ },
+ "Gothic rock": {
+  "bpm": 120,
+  "light": 1.8,
+  "year": 1979,
+  "range": "105–135 BPM"
+ },
+ "Coldwave": {
+  "bpm": 126,
+  "light": 2.2,
+  "year": 1979,
+  "range": "110–145 BPM"
+ },
+ "Post-industrial": {
+  "bpm": 84,
+  "light": 1.9,
+  "year": 1983,
+  "range": "70–100 BPM"
+ },
+ "Industrial rock": {
+  "bpm": 111,
+  "light": 1.8,
+  "year": 1987,
+  "range": "100–140 BPM"
+ },
+ "Industrial metal": {
+  "bpm": 125,
+  "light": 1.6,
+  "year": 1988,
+  "range": "110–140 BPM"
+ },
+ "Gothic metal": {
+  "bpm": 96,
+  "light": 2.6,
+  "year": 1993,
+  "range": "80–110 BPM"
+ },
+ "Neue Deutsche Härte": {
+  "bpm": 116,
+  "light": 3.2,
+  "year": 1995,
+  "range": "100–130 BPM"
+ },
+ "Witch house": {
+  "bpm": 72,
+  "light": 1.6,
+  "year": 2010,
+  "range": "60–80 BPM"
+ },
+ "Doomer post-punk": {
+  "bpm": 148,
+  "light": 2.2,
+  "year": 2017,
+  "range": "130–160 BPM"
+ },
+ "Raga rock": {
+  "bpm": 108,
+  "light": 6.0,
+  "year": 1965,
+  "range": "95–135 BPM"
+ },
+ "Psychedelic rock": {
+  "bpm": 111,
+  "light": 6.2,
+  "year": 1966,
+  "range": "100–125 BPM"
+ },
+ "Prog rock": {
+  "bpm": 116,
+  "light": 5.4,
+  "year": 1968,
+  "range": "90–140 BPM"
+ },
+ "Canterbury scene": {
+  "bpm": 132,
+  "light": 5.4,
+  "year": 1968,
+  "range": "100–160 BPM"
+ },
+ "Jazz-rock": {
+  "bpm": 120,
+  "light": 4.0,
+  "year": 1969,
+  "range": "100–150 BPM"
+ },
+ "Space rock": {
+  "bpm": 112,
+  "light": 4.4,
+  "year": 1970,
+  "range": "90–135 BPM"
+ },
+ "Anatolian rock": {
+  "bpm": 120,
+  "light": 5.6,
+  "year": 1968,
+  "range": "100–140 BPM"
+ },
+ "Zamrock": {
+  "bpm": 120,
+  "light": 4.8,
+  "year": 1972,
+  "range": "100–140 BPM"
+ },
+ "Neo-psychedelia": {
+  "bpm": 126,
+  "light": 4.3,
+  "year": 1980,
+  "range": "110–140 BPM"
+ },
+ "Progressive metal": {
+  "bpm": 132,
+  "light": 4.6,
+  "year": 1988,
+  "range": "100–170 BPM"
+ },
+ "Stoner rock": {
+  "bpm": 85,
+  "light": 3.2,
+  "year": 1991,
+  "range": "70–100 BPM"
  }
 }
