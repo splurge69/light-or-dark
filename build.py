@@ -908,10 +908,39 @@ def scale_page(data):
                   f'<span class="nm">{html.escape(t)}</span><span class="track"><i class="band"></i><i class="pin"></i></span></a>'
                   for i, (m, n, t, a, b) in enumerate(spec))
     spectrum = ('<h2>Every guide on the scale</h2><div class="spec">'
-                '<div class="sp-scale"><span></span><span><span class="bar"></span><span class="ends"><span>10 · Light</span><span>Dark · 0</span></span></span></div>'
+                '<div class="sp-scale"><span></span><span><span class="sp-bar"></span><span class="ends"><span>10 · Light</span><span>Dark · 0</span></span></span></div>'
                 f'<div class="sp-list">{lis}</div></div>'
                 '<p class="note">The dot is the middle of a guide\'s styles; the band covers the middle half of them. Open a row to go to that guide.</p>')
     body = '\n'.join(out).replace('</h1>', '</h1>' + intro + spectrum, 1)
+    c = (ROOT / 'src' / 'chart_concept.html').read_text()
+    c_css = c[c.index('<style>') + 7:c.index('</style>')]
+    c_html = c[c.index('<div class="bar">'):c.index('<p class="note">')]
+    c_js = c[c.index('<script>') + 8:c.rindex('</script>')].replace('__IX__', menu_page.idx_js).replace(
+        '__GROUPS__', json.dumps([[n, s, g] for n, s, g in GROUPS]))
+    start = "svg.getBoundingClientRect();requestAnimationFrame(()=>{svg.classList.remove('pre');layout()});"
+    assert c_js.count(start) == 1
+    # bloom in when it scrolls into view, after the fonts (labels are measured)
+    c_js = c_js.replace(start, "const go=()=>{svg.getBoundingClientRect();requestAnimationFrame(()=>{svg.classList.remove('pre');layout()})},"
+        "io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();(document.fonts?document.fonts.ready:Promise.resolve()).then(go)}},{threshold:.2});io.observe(svg);")
+    def scope(css):
+        res, i = [], 0
+        while (j := css.find('{', i)) >= 0:
+            sel = css[i:j].strip()
+            if sel.startswith('@media'):
+                d, k = 1, j + 1
+                while d: d += {'{': 1, '}': -1}.get(css[k], 0); k += 1
+                res.append(sel + '{' + scope(css[j + 1:k - 1]) + '}'); i = k; continue
+            k = css.index('}', j)
+            sels = [x.strip() for x in sel.split(',') if not re.match(r'(:root|\*|body|main|h1|\.kick|\.lede|\.note)\b', x.strip())]
+            if sels: res.append(','.join('#charts ' + x for x in sels) + '{' + css[j + 1:k] + '}')
+            i = k + 1
+        return '\n'.join(res)
+    charts = ('<section id="charts"><h2>Every guide, style by style</h2>'
+              '<p>Each bubble is a guide, sitting at the middle of its styles. Point at one to see where each of its styles sits, then click to open it. '
+              '<b>Light and time</b> runs when styles took shape down the side, roots at the top; <b>Light to dark</b> lines the guides up in one column.</p>'
+              + c_html + '</section>')
+    assert body.count('<h2>Rules</h2>') == 1
+    body = body.replace('<h2>Rules</h2>', charts + '<h2>Rules</h2>')
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
@@ -928,7 +957,7 @@ table{{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}}th{{te
 td{{padding:10px 10px 10px 0;border-top:1px solid #26262B;vertical-align:top;color:#C9C6BD}}td:first-child{{white-space:nowrap;font-weight:600;color:#F2F0EA;padding-left:14px;position:relative}}
 td:first-child::before{{content:'';position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--sw)}}
 .spec{{margin-top:6px}}.sp-scale,.sp-list a{{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}}
-.sp-scale{{padding:4px 0 8px}}.bar{{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);box-shadow:inset 0 0 0 1px #34343A}}
+.sp-scale{{padding:4px 0 8px}}.sp-bar{{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);box-shadow:inset 0 0 0 1px #34343A}}
 .ends{{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#77756E;font-weight:600;margin-top:6px}}
 .sp-list a{{padding:5px 0;color:inherit;text-decoration:none;border-top:1px solid #1E1E22;opacity:0;transform:translateY(8px);animation:in .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*28ms)}}
 @keyframes in{{to{{opacity:1;transform:none}}}}
@@ -943,12 +972,18 @@ td:first-child::before{{content:'';position:absolute;left:0;top:12px;bottom:12px
 .note{{font-size:14px;color:#77756E;margin-top:14px}}
 @media (max-width:700px){{.sp-scale,.sp-list a{{grid-template-columns:1fr;gap:2px}}.sp-scale>span:first-child{{display:none}}.sp-list a{{padding:6px 0}}}}
 @media (prefers-reduced-motion:reduce){{.sp-list a,.band,.pin{{animation-duration:1ms;animation-delay:0s}}}}
-html.light .sp-list a{{border-color:#DDD9CE}}html.light .track::before{{background:#D3CFC4}}html.light .pin{{border-color:#F3F1EA}}html.light .bar{{box-shadow:inset 0 0 0 1px #C9C5BA}}html.light .band{{opacity:.4}}
+html.light .sp-list a{{border-color:#DDD9CE}}html.light .track::before{{background:#D3CFC4}}html.light .pin{{border-color:#F3F1EA}}html.light .sp-bar{{box-shadow:inset 0 0 0 1px #C9C5BA}}html.light .band{{opacity:.4}}
 html.light{{color-scheme:light}}html.light body{{background:#F3F1EA;color:#141416}}html.light p,html.light li,html.light td{{color:#3A3934}}html.light b,html.light td:first-child{{color:#141416}}html.light td{{border-color:#D8D4C9}}
+{scope(c_css)}
+#charts{{width:min(1180px,calc(100vw - 32px));margin-left:calc(50% - min(1180px,calc(100vw - 32px))/2)}}#charts>h2,#charts>p{{max-width:772px;margin-left:auto;margin-right:auto}}#charts .bar{{margin-top:14px}}
+html.light #charts .ax text{{fill:#8A877E}}html.light #charts .ax line{{stroke:#DDD9CE}}html.light #charts .g text{{fill:#4A4943;stroke:#F3F1EA}}html.light #charts .g.on text,html.light #charts .strip .g text{{fill:#141416}}
+html.light #charts .seg,html.light #charts .chips button{{border-color:#C9C5BA}}html.light #charts .seg button{{color:#6A6860}}html.light #charts .seg button[aria-pressed=true]{{background:#141416;color:#F3F1EA}}html.light #charts .chips button{{color:#141416}}
+html.light #charts #card{{background:#FFFDF7;border-color:#D8D4C9;box-shadow:0 12px 40px rgba(0,0,0,.12)}}html.light #charts #card p{{color:#4A4943}}html.light #charts #card .m{{color:#6A6860}}
 </style></head><body><main>
 <div class="kick"><a href="/menu/">← All the guides</a></div>
 {body}
 </main>
+<script>{c_js}</script>
 <script>document.querySelectorAll('tr').forEach((r,i)=>{{if(!i)return;const v=10-i+.5,g=Math.round(239-(239-10)*(1-v/10));r.firstElementChild.style.setProperty('--sw',`rgb(${{g}},${{g-2}},${{g-8}})`)}})</script>
 </body></html>"""
     (ROOT / 'scale').mkdir(exist_ok=True)
