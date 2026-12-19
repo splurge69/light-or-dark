@@ -1,0 +1,3566 @@
+{
+"1619 Broadway": [
+40.76,
+-73.98
+],
+"Aberdeenshire": [
+57.15,
+-2.09
+],
+"Abidjan and Johannesburg": [
+5.36,
+-4.01
+],
+"Accra": [
+5.6,
+-0.19
+],
+"Accra and Lagos": [
+5.6,
+-0.19
+],
+"Addis Ababa": [
+9.03,
+38.74
+],
+"Adelaide and Sydney": [
+-34.93,
+138.6
+],
+"Aleppo": [
+36.2,
+37.16
+],
+"America": [
+39,
+-98
+],
+"American TV and radio": [
+39,
+-98
+],
+"American bedrooms": [
+39,
+-98
+],
+"American dance halls": [
+39,
+-98
+],
+"American garages": [
+39,
+-98
+],
+"Amritsar": [
+31.63,
+74.87
+],
+"Amsterdam": [
+52.37,
+4.9
+],
+"Amsterdam and Istanbul": [
+52.37,
+4.9
+],
+"Amsterdam and Seattle": [
+52.37,
+4.9
+],
+"Anatolian villages": [
+39.0,
+35.0
+],
+"Anjuna beach, Goa": [
+15.57,
+73.74
+],
+"Aomori’s cold north coast": [
+40.82,
+140.74
+],
+"Aotearoa": [
+-40.9,
+174.9
+],
+"Aotearoa, before contact, haka": [
+-40.9,
+174.9
+],
+"Appalachian homes, old ballads from the British Isles sung unaccompanied or over a droning banjo, often about murder and drowning": [
+37.5,
+-81.5
+],
+"Armenia and Anatolia": [
+40.18,
+44.51
+],
+"Arnhem Land, older than any record, Yolŋu manikay song cycles over clapsticks and the yidaki, the instrument the world calls the didgeridoo": [
+-12.5,
+134.5
+],
+"Aswan and Cairo": [
+24.09,
+32.9
+],
+"Athens": [
+37.98,
+23.73
+],
+"Athens, Georgia": [
+33.96,
+-83.38
+],
+"Atlanta": [
+33.75,
+-84.39
+],
+"Atlanta and Memphis SoundCloud": [
+33.75,
+-84.39
+],
+"Atlanta, Houston and New Orleans": [
+33.75,
+-84.39
+],
+"Atlanta, Virginia and New York": [
+33.75,
+-84.39
+],
+"Auckland": [
+-36.85,
+174.76
+],
+"Auckland and Christchurch": [
+-36.85,
+174.76
+],
+"Auckland and Los Angeles": [
+-36.85,
+174.76
+],
+"Austin": [
+30.27,
+-97.74
+],
+"Austin and Montreal": [
+30.27,
+-97.74
+],
+"Austin and Nashville": [
+30.27,
+-97.74
+],
+"Avignon and the courts of Aragon and Foix": [
+43.95,
+4.81
+],
+"Baghdad": [
+33.31,
+44.36
+],
+"Bahia": [
+-12.97,
+-38.5
+],
+"Bahia and Rio": [
+-12.97,
+-38.51
+],
+"Bakersfield and Sacramento": [
+35.37,
+-119.02
+],
+"Bakersfield, California": [
+35.37,
+-119.02
+],
+"Baku": [
+40.41,
+49.87
+],
+"Baltimore": [
+39.29,
+-76.61
+],
+"Bandung": [
+-6.92,
+107.61
+],
+"Bangkok": [
+13.76,
+100.5
+],
+"Batavia": [
+-6.18,
+106.83
+],
+"Baton Rouge and Crowley, Louisiana": [
+30.45,
+-91.15
+],
+"Bayreuth, Wagner’s endless melody and leitmotifs": [
+49.94,
+11.58
+],
+"Beale Street, Memphis": [
+35.14,
+-90.05
+],
+"Begunje, Slovenia": [
+46.37,
+14.2
+],
+"Beirut": [
+33.89,
+35.5
+],
+"Beirut and Baalbek": [
+33.89,
+35.5
+],
+"Beirut, Amman and Cairo": [
+33.89,
+35.5
+],
+"Belgium": [
+50.85,
+4.35
+],
+"Belgrade": [
+44.79,
+20.45
+],
+"Belgrade, Zagreb and Ljubljana": [
+44.79,
+20.45
+],
+"Belgrade, Zagreb and Vienna": [
+44.79,
+20.45
+],
+"Belleville and Detroit": [
+42.21,
+-83.48
+],
+"Belleville, Illinois": [
+38.52,
+-89.98
+],
+"Belo Horizonte": [
+-19.92,
+-43.94
+],
+"Belém": [
+-1.46,
+-48.5
+],
+"Belém and Porto Seguro": [
+-1.46,
+-48.5
+],
+"Bengal": [
+23.0,
+88.5
+],
+"Berghain, Berlin": [
+52.51,
+13.44
+],
+"Berlin": [
+52.52,
+13.4
+],
+"Berlin and Istanbul": [
+52.52,
+13.4
+],
+"Berlin and Reykjavík": [
+52.52,
+13.4
+],
+"Berlin and Tokyo": [
+52.52,
+13.4
+],
+"Berlin and Vienna": [
+52.52,
+13.4
+],
+"Berlin, Los Angeles and Athens": [
+52.52,
+13.4
+],
+"Białystok and village dance halls": [
+53.13,
+23.16
+],
+"Bill Monroe’s Blue Grass Boys": [
+36.16,
+-86.78
+],
+"Birmingham": [
+52.49,
+-1.89
+],
+"Birmingham and London": [
+52.48,
+-1.9
+],
+"Birmingham and Southall": [
+52.49,
+-1.89
+],
+"Birmingham around 1970": [
+52.49,
+-1.89
+],
+"Blue Note and Prestige studios": [
+40.73,
+-74.0
+],
+"Bombay": [
+19.08,
+72.88
+],
+"Bombay and Bangalore": [
+19.08,
+72.88
+],
+"Bombay and Calcutta": [
+19.08,
+72.88
+],
+"Bombay and London": [
+19.08,
+72.88
+],
+"Bombay film studios": [
+19.08,
+72.88
+],
+"Bombay, Delhi and Pune": [
+19.08,
+72.88
+],
+"Boston and Manchester": [
+42.36,
+-71.06
+],
+"Boston and Minneapolis": [
+42.36,
+-71.06
+],
+"Boston and Vancouver": [
+42.36,
+-71.06
+],
+"Brasília and Rio": [
+-15.79,
+-47.88
+],
+"Brazil": [
+-23.55,
+-46.63
+],
+"Brighton and London": [
+50.82,
+-0.14
+],
+"Brisbane": [
+-27.47,
+153.03
+],
+"Bristol": [
+51.45,
+-2.59
+],
+"Bristol and Olympia": [
+51.45,
+-2.59
+],
+"Bristol, Tennessee": [
+36.6,
+-82.19
+],
+"Britain": [
+52.5,
+-1.5
+],
+"Britain and Europe": [
+52.5,
+-1.5
+],
+"British and American sailing ships": [
+50.0,
+-30.0
+],
+"Brittany": [
+48.2,
+-2.9
+],
+"Brixton": [
+51.46,
+-0.11
+],
+"Broadway, New York": [
+40.76,
+-73.99
+],
+"Brooklyn": [
+40.65,
+-73.95
+],
+"Brooklyn and Norway": [
+40.65,
+-73.95
+],
+"Bucharest": [
+44.43,
+26.1
+],
+"Bucharest and Chișinău": [
+44.43,
+26.1
+],
+"Budapest": [
+47.5,
+19.04
+],
+"Budapest cafés": [
+47.5,
+19.04
+],
+"Buenos Aires": [
+-34.6,
+-58.38
+],
+"Buenos Aires and Bogotá": [
+-34.6,
+-58.38
+],
+"Buenos Aires and Mexico City": [
+-34.6,
+-58.38
+],
+"Buenos Aires and Montevideo": [
+-34.6,
+-58.38
+],
+"Buenos Aires and Paris": [
+-34.6,
+-58.38
+],
+"Buenos Aires and Santiago": [
+-34.6,
+-58.38
+],
+"Buffalo": [
+42.89,
+-78.88
+],
+"Bulgaria": [
+42.73,
+25.49
+],
+"Burbank": [
+34.18,
+-118.31
+],
+"Byron Bay": [
+-28.64,
+153.61
+],
+"Byron Bay and Fremantle": [
+-28.64,
+153.61
+],
+"Cairo": [
+30.04,
+31.24
+],
+"Cairo nightclubs": [
+30.04,
+31.24
+],
+"Cairo’s back streets": [
+30.04,
+31.24
+],
+"Cairo’s film studios": [
+30.04,
+31.24
+],
+"Cairo’s informal suburbs": [
+30.04,
+31.24
+],
+"Cairo’s working streets": [
+30.04,
+31.24
+],
+"Calcutta": [
+22.57,
+88.36
+],
+"Calcutta and Dhaka": [
+22.57,
+88.36
+],
+"California": [
+36.78,
+-119.42
+],
+"California and London": [
+37.77,
+-122.42
+],
+"California and Tennessee": [
+36.8,
+-119.4
+],
+"California and the UK": [
+34.05,
+-118.24
+],
+"California desert and Dorset": [
+33.72,
+-116.37
+],
+"Cambridge": [
+52.21,
+0.12
+],
+"Canterbury and London": [
+51.28,
+1.08
+],
+"Cape Verde": [
+16.0,
+-24.0
+],
+"Central Australia": [
+-23.7,
+133.88
+],
+"Central Brittany": [
+48.2,
+-3.0
+],
+"Channel One studio": [
+17.99,
+-76.79
+],
+"Chicago": [
+41.88,
+-87.63
+],
+"Chicago and Birmingham": [
+41.88,
+-87.63
+],
+"Chicago and Champaign": [
+41.88,
+-87.63
+],
+"Chicago and Detroit": [
+41.88,
+-87.63
+],
+"Chicago and Glasgow": [
+41.88,
+-87.63
+],
+"Chicago and New Jersey": [
+41.88,
+-87.63
+],
+"Chicago and New York": [
+41.88,
+-87.63
+],
+"Chicago and the US festival circuit": [
+41.88,
+-87.63
+],
+"Chicago house records landing in the UK": [
+41.88,
+-87.63
+],
+"Chicago rent parties": [
+41.88,
+-87.63
+],
+"Chicago, Cleveland and Kansas City": [
+41.88,
+-87.63
+],
+"Chicago, LA and beyond": [
+41.88,
+-87.63
+],
+"Chicago, Maryland and Stockholm": [
+41.88,
+-87.63
+],
+"Chicago’s South Side": [
+41.76,
+-87.63
+],
+"Chicago’s West Side": [
+41.88,
+-87.74
+],
+"Chile and Argentina": [
+-33.45,
+-70.67
+],
+"Cincinnati and Nashville": [
+39.1,
+-84.51
+],
+"Cologne": [
+50.94,
+6.96
+],
+"Cologne and Düsseldorf": [
+50.94,
+6.96
+],
+"Cologne and Montreal": [
+50.94,
+6.96
+],
+"Colombia’s Caribbean coast": [
+10.4,
+-75.0
+],
+"Colombo": [
+6.93,
+79.86
+],
+"Conakry and Bamako": [
+9.64,
+-13.58
+],
+"Connemara": [
+53.5,
+-9.7
+],
+"Constantinople and Mount Athos": [
+41.01,
+28.98
+],
+"Copacabana": [
+-22.97,
+-43.19
+],
+"Copenhagen and Malmö": [
+55.68,
+12.57
+],
+"Cornwall and London": [
+50.27,
+-5.05
+],
+"Cornwall, Norway and Frankfurt": [
+50.27,
+-5.05
+],
+"Coventry": [
+52.41,
+-1.51
+],
+"Crete, centuries old": [
+35.24,
+24.81
+],
+"Croydon and South London": [
+51.38,
+-0.1
+],
+"Dakar": [
+14.72,
+-17.47
+],
+"Dallas": [
+32.78,
+-96.8
+],
+"Dar es Salaam": [
+-6.79,
+39.21
+],
+"Darmstadt summer school": [
+49.87,
+8.65
+],
+"Dayton and New York": [
+39.76,
+-84.19
+],
+"Delhi and Bangalore": [
+28.61,
+77.21
+],
+"Delhi, Bombay and Jaipur": [
+28.61,
+77.21
+],
+"Delhi’s Sufi shrines": [
+28.61,
+77.21
+],
+"Denmark and Sweden": [
+56.0,
+12.0
+],
+"Denver, Iceland and the festival fields": [
+39.74,
+-104.99
+],
+"Detroit": [
+42.33,
+-83.05
+],
+"Detroit and Houston": [
+42.33,
+-83.05
+],
+"Detroit and New Jersey": [
+42.33,
+-83.05
+],
+"Detroit, Windsor and Cologne": [
+42.33,
+-83.05
+],
+"Donegal": [
+54.95,
+-8.11
+],
+"Douala, Cameroon": [
+4.05,
+9.7
+],
+"Dublin": [
+53.35,
+-6.26
+],
+"Dublin and London": [
+53.35,
+-6.26
+],
+"Dublin pubs": [
+53.35,
+-6.26
+],
+"Duluth and Detroit": [
+46.79,
+-92.1
+],
+"Duluth and San Francisco": [
+46.79,
+-92.1
+],
+"Dunedin": [
+-45.87,
+170.5
+],
+"Durban townships": [
+-29.86,
+31.02
+],
+"Düsseldorf": [
+51.23,
+6.78
+],
+"Düsseldorf and Brussels": [
+51.23,
+6.78
+],
+"Düsseldorf and Tokyo": [
+51.23,
+6.78
+],
+"East Java": [
+-7.54,
+112.24
+],
+"East Kilbride": [
+55.76,
+-4.18
+],
+"East London": [
+51.54,
+0.03
+],
+"Edinburgh": [
+55.95,
+-3.19
+],
+"Edinburgh and London": [
+55.95,
+-3.19
+],
+"Edmonton": [
+53.55,
+-113.49
+],
+"Edo Japan": [
+35.68,
+139.69
+],
+"Elizabethan England": [
+51.51,
+-0.13
+],
+"Emeryville": [
+37.83,
+-122.29
+],
+"England": [
+52.5,
+-1.5
+],
+"England and New York": [
+52.5,
+-1.5
+],
+"England and the Scottish borders": [
+54.8,
+-2.5
+],
+"English cathedrals and chapels royal, through the Reformation and back, Tallis and Byrd setting Latin and English": [
+52.5,
+-1.5
+],
+"Epirus and southern Albania, centuries old, a crying clarinet and songs where everyone else holds the drone": [
+39.7,
+20.6
+],
+"Esterháza and Vienna, Haydn shaping the four-movement symphony, then Mozart and Beethoven": [
+47.64,
+16.66
+],
+"Estonia, Poland and England": [
+59.44,
+24.75
+],
+"Europe": [
+50.0,
+10.0
+],
+"Europe and America": [
+50.0,
+10.0
+],
+"Europe and California": [
+50.0,
+10.0
+],
+"European import that UK superclubs made huge in the late 1990s": [
+50.0,
+10.0
+],
+"Fife": [
+56.2,
+-3.15
+],
+"Fiji": [
+-17.71,
+178.07
+],
+"Finland": [
+62.0,
+26.0
+],
+"Finland and Scandinavia": [
+62.0,
+25.0
+],
+"Finland and the Netherlands": [
+60.17,
+24.94
+],
+"Florida": [
+28.0,
+-82.0
+],
+"Florida and Quebec": [
+27.99,
+-81.76
+],
+"Florida and the internet": [
+27.99,
+-81.76
+],
+"Florida’s House of God churches": [
+28.0,
+-82.0
+],
+"Fortaleza": [
+-3.73,
+-38.53
+],
+"Fortaleza and Rio": [
+-3.73,
+-38.53
+],
+"Fortaleza, Recife and Paraíba": [
+-3.73,
+-38.53
+],
+"France": [
+46.6,
+2.4
+],
+"France and San Francisco": [
+46.6,
+2.2
+],
+"France and Sweden": [
+48.86,
+2.35
+],
+"France and the US": [
+46.6,
+2.4
+],
+"Frankfurt": [
+50.11,
+8.68
+],
+"Frankfurt and Belgium": [
+50.11,
+8.68
+],
+"Freetown and the Gold Coast ports": [
+8.48,
+-13.23
+],
+"Fukuoka and Kyoto": [
+33.59,
+130.4
+],
+"Galicia and Asturias": [
+42.9,
+-8.0
+],
+"Georgia’s villages and supra feasts": [
+42.3,
+43.4
+],
+"Germany": [
+51.0,
+10.0
+],
+"Germany and England": [
+51.0,
+10.0
+],
+"Germany and Europe": [
+51.0,
+10.0
+],
+"Germany, Canada and London": [
+51.0,
+10.0
+],
+"Germany, France and Italy": [
+51.0,
+10.0
+],
+"Germany, Italy and Belgium": [
+51.0,
+10.0
+],
+"Glasgow and Edinburgh": [
+55.86,
+-4.25
+],
+"Glasgow and London": [
+55.86,
+-4.25
+],
+"Goa beach parties": [
+15.57,
+73.74
+],
+"Goiás and São Paulo": [
+-16.68,
+-49.25
+],
+"Goiânia": [
+-16.69,
+-49.26
+],
+"Gold Star Studios, Los Angeles": [
+34.09,
+-118.33
+],
+"Gothenburg": [
+57.71,
+11.97
+],
+"Grangemouth": [
+56.01,
+-3.72
+],
+"Greenwich Village": [
+40.73,
+-74.0
+],
+"Gujarat": [
+22.26,
+71.19
+],
+"Gunung Kidul, Central Java": [
+-8.03,
+110.6
+],
+"Guča, Serbia": [
+43.77,
+20.23
+],
+"Gwalior and the Mughal court": [
+26.22,
+78.18
+],
+"HBO and Netflix": [
+40.75,
+-73.99
+],
+"Halifax and Bradford": [
+53.72,
+-1.86
+],
+"Hamburg": [
+53.55,
+9.99
+],
+"Hamburg and Düsseldorf": [
+53.55,
+9.99
+],
+"Hanoi": [
+21.03,
+105.85
+],
+"Hanoi and Saigon": [
+21.03,
+105.85
+],
+"Hanoi and the Red River delta": [
+21.03,
+105.85
+],
+"Harlem": [
+40.81,
+-73.95
+],
+"Harlem and Los Angeles": [
+40.81,
+-73.95
+],
+"Harlem, Los Angeles and Cincinnati": [
+40.81,
+-73.95
+],
+"Harlem’s balls": [
+40.81,
+-73.95
+],
+"Hastings Street, Detroit": [
+42.34,
+-83.04
+],
+"Havana": [
+23.11,
+-82.37
+],
+"Havana and Mexico City": [
+23.11,
+-82.37
+],
+"Hawaii and Aotearoa": [
+21.31,
+-157.86
+],
+"Hawaiʻi": [
+21.31,
+-157.86
+],
+"Hawaiʻi, before contact, chanted mele with the ipu gourd and pahu drum, banned by missionaries and danced again at the Merrie Monarch festival": [
+21.3,
+-157.86
+],
+"Haydn’s minor-key storms of the late 1760s": [
+47.84,
+16.52
+],
+"Headington Quarry, Oxford": [
+51.76,
+-1.2
+],
+"Ho Chi Minh City": [
+10.78,
+106.7
+],
+"Hollywood": [
+34.09,
+-118.33
+],
+"Hollywood and Harlem": [
+34.1,
+-118.33
+],
+"Hollywood and London": [
+34.1,
+-118.33
+],
+"Hollywood and Nashville": [
+34.09,
+-118.33
+],
+"Hollywood and Paris": [
+34.1,
+-118.33
+],
+"Hollywood and Reykjavík": [
+34.1,
+-118.33
+],
+"Hong Kong": [
+22.32,
+114.17
+],
+"Honolulu": [
+21.31,
+-157.86
+],
+"Honolulu and Tin Pan Alley": [
+21.31,
+-157.86
+],
+"Houston": [
+29.76,
+-95.37
+],
+"Hull": [
+53.74,
+-0.33
+],
+"Hull and Sheffield": [
+53.74,
+-0.34
+],
+"Huế and Saigon": [
+16.46,
+107.59
+],
+"Hyderabad and Chennai": [
+17.39,
+78.49
+],
+"Ibiza and then London": [
+38.91,
+1.43
+],
+"Ireland": [
+53.4,
+-8.0
+],
+"Isan": [
+16.4,
+103.0
+],
+"Isan and Laos": [
+16.4,
+102.8
+],
+"Istanbul": [
+41.01,
+28.98
+],
+"Istanbul’s shanty towns": [
+41.01,
+28.98
+],
+"Italian courts, poems set for a handful of voices that paint every word": [
+45.16,
+10.79
+],
+"Italy": [
+42.5,
+12.5
+],
+"Ivorian clubs in Paris and Abidjan": [
+48.86,
+2.35
+],
+"Jackson, Mississippi": [
+32.3,
+-90.18
+],
+"Jakarta": [
+-6.21,
+106.85
+],
+"Jakarta and Bali": [
+-6.21,
+106.85
+],
+"Jakarta and Bandung": [
+-6.21,
+106.85
+],
+"Jakarta and Surabaya": [
+-6.21,
+106.85
+],
+"Jalisco and Mexico City": [
+20.67,
+-103.35
+],
+"Jamaica": [
+18.1,
+-77.3
+],
+"Japan": [
+36.0,
+138.0
+],
+"Japan and Britain": [
+35.68,
+139.69
+],
+"Japanese and American arcades": [
+35.68,
+139.69
+],
+"Japanese home computers": [
+35.68,
+139.69
+],
+"Jewish weddings in the Pale of Settlement": [
+51.0,
+27.0
+],
+"Johannesburg": [
+-26.2,
+28.05
+],
+"Johannesburg and Lisbon": [
+-26.2,
+28.05
+],
+"Johannesburg and Mahikeng": [
+-26.2,
+28.05
+],
+"Johannesburg townships": [
+-26.2,
+28.05
+],
+"Kabul": [
+34.53,
+69.17
+],
+"Kansas City": [
+39.1,
+-94.58
+],
+"Karachi": [
+24.86,
+67.01
+],
+"Katowice and Warsaw": [
+50.26,
+19.02
+],
+"Kentucky": [
+37.8,
+-85.5
+],
+"King Jammy’s studio": [
+17.99,
+-76.8
+],
+"King Tubby’s and Lee Perry’s studios": [
+18.0,
+-76.79
+],
+"Kingston": [
+17.99,
+-76.79
+],
+"Kingston and London": [
+17.97,
+-76.79
+],
+"Kingston dances": [
+18.0,
+-76.79
+],
+"Kingston sound systems": [
+17.99,
+-76.79
+],
+"Kinshasa": [
+-4.44,
+15.27
+],
+"Konami": [
+35.68,
+139.69
+],
+"Konya": [
+37.87,
+32.49
+],
+"Kraków": [
+50.06,
+19.94
+],
+"Kuala Lumpur": [
+3.14,
+101.69
+],
+"Kuala Lumpur and Chennai": [
+3.14,
+101.69
+],
+"Kurdistan": [
+36.5,
+43.5
+],
+"Kuwait and Bahrain": [
+29.38,
+47.99
+],
+"Kuwait, Saudi Arabia and the Emirates": [
+29.38,
+47.99
+],
+"Kyiv": [
+50.45,
+30.52
+],
+"Kyiv, Athens and Belgrade": [
+50.45,
+30.52
+],
+"Kyoto": [
+35.01,
+135.77
+],
+"Kyoto and Tokyo": [
+35.01,
+135.77
+],
+"Kyoto and Twycross": [
+35.01,
+135.77
+],
+"LA": [
+34.05,
+-118.24
+],
+"La Scala, Milan": [
+45.47,
+9.19
+],
+"Ladbroke Grove": [
+51.52,
+-0.21
+],
+"Lagos": [
+6.52,
+3.38
+],
+"Lagos and Accra": [
+6.52,
+3.38
+],
+"Lagos and the Igbo east": [
+6.52,
+3.38
+],
+"Lahore": [
+31.55,
+74.34
+],
+"Lake Garda, Italy": [
+45.6,
+10.7
+],
+"Lake Victoria’s Luo country, Kenya": [
+-0.09,
+34.77
+],
+"Las Vegas and Stockholm": [
+36.17,
+-115.14
+],
+"Las Vegas, Ibiza and festival main stages": [
+36.17,
+-115.14
+],
+"Laurel Canyon and Texas": [
+34.12,
+-118.38
+],
+"Lebanon, Syria and Palestine": [
+33.9,
+35.8
+],
+"Leipzig and Dublin": [
+51.34,
+12.37
+],
+"Leipzig, Bach’s Well-Tempered Clavier and Art of Fugue, the peak of interlocking voices": [
+51.34,
+12.37
+],
+"Leningrad and Odessa": [
+59.93,
+30.34
+],
+"Lima": [
+-12.05,
+-77.04
+],
+"Liverpool": [
+53.41,
+-2.99
+],
+"Lod and Ramallah": [
+31.95,
+34.9
+],
+"London": [
+51.51,
+-0.13
+],
+"London and Birmingham": [
+51.51,
+-0.13
+],
+"London and Bristol": [
+51.51,
+-0.13
+],
+"London and Chicago": [
+51.51,
+-0.13
+],
+"London and Helsinki": [
+51.51,
+-0.13
+],
+"London and Hollywood": [
+51.51,
+-0.13
+],
+"London and Ibiza": [
+51.51,
+-0.13
+],
+"London and Kingston": [
+51.51,
+-0.13
+],
+"London and Los Angeles": [
+51.51,
+-0.13
+],
+"London and Manchester": [
+51.51,
+-0.13
+],
+"London and New York": [
+51.51,
+-0.13
+],
+"London and Reykjavík": [
+51.51,
+-0.13
+],
+"London and Rome": [
+51.51,
+-0.13
+],
+"London and Southampton": [
+51.51,
+-0.13
+],
+"London and Sweden": [
+51.51,
+-0.13
+],
+"London and beyond": [
+51.51,
+-0.13
+],
+"London and the internet": [
+51.51,
+-0.13
+],
+"London and the south-east": [
+51.51,
+-0.13
+],
+"London chill-out rooms": [
+51.51,
+-0.13
+],
+"London club nights": [
+51.51,
+-0.13
+],
+"London coffee bars": [
+51.51,
+-0.13
+],
+"London drum and bass": [
+51.51,
+-0.13
+],
+"London folk clubs": [
+51.51,
+-0.13
+],
+"London pubs": [
+51.51,
+-0.13
+],
+"London sound systems": [
+51.51,
+-0.13
+],
+"London, Berlin and Caracas": [
+51.51,
+-0.13
+],
+"London, Berlin and Reykjavík": [
+51.51,
+-0.13
+],
+"London’s club chill-out rooms": [
+51.51,
+-0.13
+],
+"Long Beach and LA": [
+33.77,
+-118.19
+],
+"Long Beach and San Diego": [
+33.77,
+-118.19
+],
+"Long Island": [
+40.79,
+-73.13
+],
+"Los Angeles": [
+34.05,
+-118.24
+],
+"Los Angeles and Compton": [
+34.05,
+-118.24
+],
+"Los Angeles and Detroit": [
+34.05,
+-118.24
+],
+"Los Angeles and London": [
+34.05,
+-118.24
+],
+"Los Angeles and Nashville": [
+34.05,
+-118.24
+],
+"Los Angeles and New York": [
+34.05,
+-118.24
+],
+"Los Angeles and Oakland": [
+34.05,
+-118.24
+],
+"Los Angeles and Texas": [
+34.05,
+-118.24
+],
+"Los Angeles and Washington DC": [
+34.05,
+-118.24
+],
+"Los Angeles, New York and London": [
+34.05,
+-118.24
+],
+"Louisville and Pittsburgh": [
+38.25,
+-85.76
+],
+"Louisville and Toronto": [
+38.25,
+-85.76
+],
+"Lourenço Marques, Mozambique": [
+-25.97,
+32.57
+],
+"Lower Manhattan": [
+40.72,
+-73.99
+],
+"Luanda": [
+-8.84,
+13.23
+],
+"Lucknow and Benares": [
+26.85,
+80.95
+],
+"Lucknow and Lahore": [
+26.85,
+80.95
+],
+"Lusaka and the Copperbelt, Zambia": [
+-15.39,
+28.32
+],
+"Léopoldville and Brazzaville": [
+-4.32,
+15.31
+],
+"Lāʻie, Oʻahu": [
+21.65,
+-157.92
+],
+"Macon and Jacksonville": [
+32.84,
+-83.63
+],
+"Madras": [
+13.08,
+80.27
+],
+"Madrid and Mexico City": [
+40.42,
+-3.7
+],
+"Madrid, Miami and Mexico City": [
+40.42,
+-3.7
+],
+"Maharashtra": [
+19.75,
+75.71
+],
+"Maihar and Bombay": [
+24.27,
+80.76
+],
+"Malaita, Solomon Islands": [
+-9.0,
+160.9
+],
+"Manchester": [
+53.48,
+-2.24
+],
+"Manchester and London": [
+53.48,
+-2.24
+],
+"Manila": [
+14.6,
+120.98
+],
+"Manila and La Union": [
+14.6,
+120.98
+],
+"Manila’s campus bars": [
+14.6,
+120.98
+],
+"Mantua and Venice": [
+45.16,
+10.79
+],
+"Matanzas, Cuba": [
+23.05,
+-81.58
+],
+"Melbourne": [
+-37.81,
+144.96
+],
+"Melbourne and Sydney": [
+-37.81,
+144.96
+],
+"Memphis": [
+35.15,
+-90.05
+],
+"Memphis and Atlanta": [
+35.15,
+-90.05
+],
+"Memphis and Chicago": [
+35.15,
+-90.05
+],
+"Memphis and Louisville": [
+35.15,
+-90.05
+],
+"Memphis and Muscle Shoals": [
+35.15,
+-90.05
+],
+"Memphis and Nashville": [
+35.15,
+-90.05
+],
+"Memphis, Chicago and New Orleans": [
+35.15,
+-90.05
+],
+"Meshuggah’s Sweden and online bedroom producers": [
+63.83,
+20.26
+],
+"Mexico City, Bogotá and Buenos Aires": [
+19.43,
+-99.13
+],
+"Miami": [
+25.76,
+-80.19
+],
+"Michigan and New York": [
+42.28,
+-83.74
+],
+"Michoacán, Monterrey and Mexico City": [
+19.57,
+-101.7
+],
+"Milan": [
+45.46,
+9.19
+],
+"Milan and Turin": [
+45.46,
+9.19
+],
+"Milwaukee": [
+43.04,
+-87.91
+],
+"Mindanao and Sulu": [
+7.5,
+124.5
+],
+"Minneapolis": [
+44.98,
+-93.27
+],
+"Minsk and Moscow": [
+53.9,
+27.57
+],
+"Mississippi and Austin": [
+32.35,
+-89.4
+],
+"Mississippi and Georgia": [
+32.5,
+-90.0
+],
+"Montreal, Portland and the US": [
+45.5,
+-73.57
+],
+"Morocco": [
+31.79,
+-7.09
+],
+"Moscow": [
+55.76,
+37.62
+],
+"Moscow and Kyiv": [
+55.76,
+37.62
+],
+"Moscow and Leningrad": [
+55.76,
+37.62
+],
+"Moscow and St Petersburg": [
+55.76,
+37.62
+],
+"Moscow kitchens": [
+55.76,
+37.62
+],
+"Mumbai’s Dharavi and Kurla": [
+19.07,
+72.88
+],
+"Munich and Oslo": [
+48.14,
+11.58
+],
+"Munich and Paris": [
+48.14,
+11.58
+],
+"Muscle Shoals and Nashville": [
+34.74,
+-87.67
+],
+"Nagano": [
+36.65,
+138.19
+],
+"Nairobi’s estates and matatu routes": [
+-1.29,
+36.82
+],
+"Namco": [
+35.68,
+139.69
+],
+"Naples": [
+40.85,
+14.27
+],
+"Nashville": [
+36.16,
+-86.78
+],
+"Nashville and Austin": [
+36.16,
+-86.78
+],
+"Nashville and Los Angeles": [
+36.16,
+-86.78
+],
+"Nashville and rural Georgia": [
+36.16,
+-86.78
+],
+"Nashville and the interstates": [
+36.16,
+-86.78
+],
+"New Jersey and Seattle": [
+40.84,
+-74.48
+],
+"New Jersey and the American Midwest": [
+40.06,
+-74.4
+],
+"New Orleans": [
+29.95,
+-90.07
+],
+"New Orleans and Washington state": [
+29.95,
+-90.07
+],
+"New Orleans and the Pacific Northwest": [
+29.95,
+-90.07
+],
+"New South Wales missions": [
+-32.0,
+147.0
+],
+"New York": [
+40.71,
+-74.01
+],
+"New York and Berlin": [
+40.71,
+-74.01
+],
+"New York and Chicago": [
+40.71,
+-74.01
+],
+"New York and Detroit": [
+40.71,
+-74.01
+],
+"New York and Dublin": [
+40.71,
+-74.01
+],
+"New York and Glasgow": [
+40.71,
+-74.01
+],
+"New York and Hollywood": [
+40.71,
+-74.01
+],
+"New York and Kingston": [
+40.71,
+-74.01
+],
+"New York and LA": [
+40.71,
+-74.01
+],
+"New York and London": [
+40.71,
+-74.01
+],
+"New York and Los Angeles": [
+40.71,
+-74.01
+],
+"New York and Miami": [
+40.71,
+-74.01
+],
+"New York and Munich": [
+40.71,
+-74.01
+],
+"New York and New Jersey": [
+40.71,
+-74.01
+],
+"New York and Philadelphia clubs": [
+40.71,
+-74.01
+],
+"New York and San Francisco": [
+40.71,
+-74.01
+],
+"New York and Texas": [
+40.71,
+-74.01
+],
+"New York and beyond": [
+40.71,
+-74.01
+],
+"New York and the UK": [
+40.71,
+-74.01
+],
+"New York ballrooms": [
+40.71,
+-74.01
+],
+"New York lofts": [
+40.72,
+-74.0
+],
+"New York, Detroit and Stockholm": [
+40.71,
+-74.01
+],
+"New York, Philadelphia and Chicago street corners": [
+40.71,
+-74.01
+],
+"New York’s East Village": [
+40.73,
+-73.98
+],
+"Newark": [
+40.74,
+-74.17
+],
+"Newcastle and Brisbane": [
+-32.93,
+151.78
+],
+"Newcastle, Sweden and Zürich": [
+54.98,
+-1.62
+],
+"Newport and Greenwich Village": [
+41.49,
+-71.31
+],
+"Niafunké on the Niger river, Mali": [
+15.93,
+-3.99
+],
+"Northampton and London": [
+52.24,
+-0.9
+],
+"Northumberland": [
+55.2,
+-2.0
+],
+"Norway": [
+60.47,
+8.47
+],
+"Norway and Austria": [
+60.5,
+8.5
+],
+"Norway and Germany": [
+60.39,
+5.32
+],
+"Norway and Suffolk": [
+59.91,
+10.75
+],
+"Norway, London and the music blogs": [
+60.5,
+8.5
+],
+"Nova Scotia": [
+45.0,
+-63.0
+],
+"Oakland": [
+37.8,
+-122.27
+],
+"Oakland and Boston": [
+37.8,
+-122.27
+],
+"Oban": [
+56.41,
+-5.47
+],
+"Oberndorf, Austria": [
+47.94,
+12.95
+],
+"Occupied Tokyo": [
+35.68,
+139.69
+],
+"Olympia and Seattle": [
+47.04,
+-122.9
+],
+"Olympia and Washington DC": [
+47.04,
+-122.9
+],
+"Olympia, Washington": [
+47.04,
+-122.9
+],
+"Omsk": [
+54.99,
+73.37
+],
+"Oran, Algeria": [
+35.7,
+-0.63
+],
+"Osaka": [
+34.69,
+135.5
+],
+"Osaka and Tokyo": [
+34.69,
+135.5
+],
+"Oslo": [
+59.91,
+10.75
+],
+"Oslo and Bergen": [
+59.91,
+10.75
+],
+"Oxford": [
+51.75,
+-1.26
+],
+"Panama City": [
+8.98,
+-79.52
+],
+"Papeete": [
+-17.54,
+-149.57
+],
+"Paris": [
+48.86,
+2.35
+],
+"Paris and Kinshasa": [
+48.86,
+2.35
+],
+"Paris and Lille": [
+48.86,
+2.35
+],
+"Paris and Los Angeles": [
+48.86,
+2.35
+],
+"Paris and Marseille": [
+48.86,
+2.35
+],
+"Paris and St Petersburg": [
+48.86,
+2.35
+],
+"Paris radio studios": [
+48.86,
+2.35
+],
+"Paris salons, Chopin’s nocturnes and Liszt’s showpieces on the new iron-framed piano": [
+48.86,
+2.35
+],
+"Paris suburbs": [
+48.9,
+2.4
+],
+"Paris, London and Vienna": [
+48.86,
+2.35
+],
+"Paris, as the cathedral was built, Léonin and Pérotin adding long voices above the chant": [
+48.85,
+2.35
+],
+"Pará in the Amazon": [
+-3.0,
+-52.0
+],
+"Pernambuco and Rio": [
+-8.05,
+-34.88
+],
+"Perth": [
+-31.95,
+115.86
+],
+"Perth and Christchurch": [
+-31.95,
+115.86
+],
+"Perthshire": [
+56.4,
+-3.9
+],
+"Philadelphia": [
+39.95,
+-75.17
+],
+"Philadelphia and New York": [
+39.95,
+-75.17
+],
+"Philadelphia and Newark": [
+39.95,
+-75.17
+],
+"Philadelphia and the American Northeast": [
+39.95,
+-75.17
+],
+"Phnom Penh": [
+11.56,
+104.92
+],
+"Piraeus and Athens": [
+37.94,
+23.65
+],
+"Ponce, Puerto Rico": [
+18.01,
+-66.61
+],
+"Port of Spain, Trinidad": [
+10.66,
+-61.51
+],
+"Prague": [
+50.08,
+14.44
+],
+"Prague, Bergen and St Petersburg, folk songs and landscapes in Smetana, Grieg and Mussorgsky": [
+50.08,
+14.44
+],
+"Prague, Warsaw and Budapest": [
+50.08,
+14.44
+],
+"Pretoria and Johannesburg": [
+-25.75,
+28.19
+],
+"Pretoria and Johannesburg townships": [
+-25.75,
+28.19
+],
+"Puerto Rico": [
+18.22,
+-66.59
+],
+"Puerto Rico and Medellín": [
+18.2,
+-66.5
+],
+"Puerto Rico and New York": [
+18.22,
+-66.59
+],
+"Punjab": [
+31.0,
+75.5
+],
+"Punjab and Sindh": [
+30.9,
+73.0
+],
+"Punjab and the diaspora": [
+31.1,
+75.3
+],
+"Punjab, Canada and the UK": [
+31.0,
+75.5
+],
+"Queensland": [
+-22.0,
+145.0
+],
+"RCA’s Studio B": [
+36.15,
+-86.79
+],
+"Rabaul and Port Moresby": [
+-4.2,
+152.17
+],
+"Recife": [
+-8.05,
+-34.88
+],
+"Redwood City and Tokyo": [
+37.49,
+-122.24
+],
+"Rennes, Paris and Lyon": [
+48.12,
+-1.68
+],
+"Richmond, Huddersfield and California": [
+37.54,
+-77.44
+],
+"Richmond, Oakland and Atlanta": [
+37.54,
+-77.44
+],
+"Rio": [
+-22.91,
+-43.17
+],
+"Rio and São Paulo": [
+-22.91,
+-43.17
+],
+"Rio de Janeiro": [
+-22.91,
+-43.17
+],
+"Rio de Janeiro backyards": [
+-22.91,
+-43.17
+],
+"Rio de Janeiro favelas": [
+-22.91,
+-43.17
+],
+"Rio’s Praça Onze": [
+-22.91,
+-43.19
+],
+"Rio’s favela baile funk parties": [
+-22.91,
+-43.17
+],
+"Rio’s favela balls": [
+-22.91,
+-43.17
+],
+"Rio’s hillside backyards": [
+-22.91,
+-43.17
+],
+"Rio’s nightclubs": [
+-22.91,
+-43.17
+],
+"Rio’s samba schools": [
+-22.91,
+-43.17
+],
+"Romanian Roma lăutari bands": [
+45.9,
+25.0
+],
+"Romanian villages": [
+46.0,
+25.0
+],
+"Rome": [
+41.9,
+12.5
+],
+"Rome and Almería": [
+41.9,
+12.5
+],
+"Rome and Venice, Corelli then Vivaldi pitting soloists against a string band": [
+41.9,
+12.5
+],
+"Rome and later London, sacred stories sung in concert, ending with Handel’s Messiah": [
+41.9,
+12.5
+],
+"Rostov-on-Don and Moscow": [
+47.23,
+39.72
+],
+"Rotorua": [
+-38.14,
+176.25
+],
+"Rotterdam": [
+51.92,
+4.48
+],
+"Rottingdean, Sussex": [
+50.81,
+-0.06
+],
+"Sacramento and Los Angeles": [
+38.58,
+-121.49
+],
+"Saigon": [
+10.78,
+106.7
+],
+"Saigon’s GI clubs": [
+10.78,
+106.7
+],
+"Salonica, Sarajevo and Istanbul, Ottoman centuries on": [
+40.64,
+22.94
+],
+"Salvador": [
+-12.97,
+-38.51
+],
+"Salvador and São Paulo": [
+-12.97,
+-38.5
+],
+"Salvador, Bahia": [
+-12.97,
+-38.5
+],
+"San Francisco": [
+37.77,
+-122.42
+],
+"San Francisco and Detroit": [
+37.77,
+-122.42
+],
+"San Francisco and Florida": [
+37.77,
+-122.42
+],
+"San Francisco and London": [
+37.77,
+-122.42
+],
+"San Francisco and New York": [
+37.77,
+-122.42
+],
+"San Francisco, New York and London": [
+37.77,
+-122.42
+],
+"San Francisco, Seattle and New York": [
+37.77,
+-122.42
+],
+"San Francisco’s Mission District": [
+37.76,
+-122.42
+],
+"San Juan": [
+18.47,
+-66.11
+],
+"San Juan, Puerto Rico": [
+18.47,
+-66.11
+],
+"San Rafael": [
+37.97,
+-122.53
+],
+"Sana’a and Aden": [
+15.37,
+44.19
+],
+"Sanremo festival": [
+43.82,
+7.78
+],
+"Santa Cruz and Omaha": [
+36.97,
+-122.03
+],
+"Santa Monica": [
+34.02,
+-118.5
+],
+"Santiago de Cuba and Mexico City": [
+20.02,
+-75.83
+],
+"Santo Domingo": [
+18.49,
+-69.93
+],
+"Sapporo and Niconico": [
+43.06,
+141.35
+],
+"Sarajevo": [
+43.86,
+18.41
+],
+"Sarajevo and Bosnia, Ottoman centuries on, slow songs of longing on saz and accordion": [
+43.86,
+18.41
+],
+"Scotland": [
+56.8,
+-4.2
+],
+"Seattle": [
+47.61,
+-122.33
+],
+"Seattle and Boston": [
+47.61,
+-122.33
+],
+"Seattle and Wisconsin": [
+47.61,
+-122.33
+],
+"Sedalia and St. Louis": [
+38.7,
+-93.23
+],
+"Sega": [
+35.66,
+139.72
+],
+"Sega arcades": [
+35.68,
+139.69
+],
+"Semarang": [
+-6.97,
+110.42
+],
+"Seoul": [
+37.57,
+126.98
+],
+"Serbia": [
+44.0,
+21.0
+],
+"Shanghai": [
+31.23,
+121.47
+],
+"Sheffield": [
+53.38,
+-1.47
+],
+"Sheffield and Bradford": [
+53.38,
+-1.47
+],
+"Sheffield and Cornwall": [
+53.38,
+-1.47
+],
+"Sheffield and Leeds": [
+53.38,
+-1.47
+],
+"Sheffield, Basildon and London": [
+53.38,
+-1.47
+],
+"Sheffield’s Niche club": [
+53.38,
+-1.47
+],
+"Shibuya, Tokyo": [
+35.66,
+139.7
+],
+"Shibuya’s record shops": [
+35.66,
+139.7
+],
+"Shusha and Baku": [
+39.76,
+46.75
+],
+"Sinaloa and Los Angeles": [
+24.8,
+-107.39
+],
+"Singapore and Kuala Lumpur": [
+1.35,
+103.82
+],
+"Singapore’s Malay film studios": [
+1.35,
+103.82
+],
+"Skopje and Kočani": [
+42.0,
+21.43
+],
+"Skye": [
+57.3,
+-6.2
+],
+"Slavonia and Vojvodina": [
+45.2,
+19.0
+],
+"Sofia": [
+42.7,
+23.32
+],
+"SoundCloud": "online",
+"SoundCloud and Tokyo": [
+35.68,
+139.69
+],
+"South Auckland": [
+-36.99,
+174.88
+],
+"South Carolina and Georgia": [
+33.84,
+-81.16
+],
+"Southern California": [
+33.8,
+-117.9
+],
+"Soweto": [
+-26.27,
+27.86
+],
+"Spanish Harlem": [
+40.8,
+-73.94
+],
+"Spokane": [
+47.66,
+-117.43
+],
+"St Mark’s, Venice, Giovanni Gabrieli placing choirs and brass in different galleries": [
+45.43,
+12.34
+],
+"St Petersburg": [
+59.93,
+30.34
+],
+"Stillwater, Oklahoma": [
+36.12,
+-97.06
+],
+"Stockholm": [
+59.33,
+18.07
+],
+"Stockholm and Los Angeles": [
+59.33,
+18.07
+],
+"Stockholm and New York": [
+59.33,
+18.07
+],
+"Stockholm and Oslo": [
+59.33,
+18.07
+],
+"Stockholm’s Cheiron studio and Orlando": [
+59.33,
+18.07
+],
+"Stockton and Dayton": [
+37.96,
+-121.29
+],
+"Stourbridge": [
+52.46,
+-2.15
+],
+"Strabane and Waterford": [
+54.83,
+-7.47
+],
+"Stratford, Ontario and Gweedore": [
+43.37,
+-80.98
+],
+"Strömstad, Stockholm and Gdańsk": [
+58.94,
+11.17
+],
+"Stuttgart, Frankfurt and Berlin": [
+48.78,
+9.18
+],
+"Sun Studio, Memphis": [
+35.14,
+-90.04
+],
+"Sweden": [
+60.1,
+15.0
+],
+"Sweden and France": [
+59.33,
+18.07
+],
+"Sweden and Germany": [
+60.0,
+15.0
+],
+"Sydney": [
+-33.87,
+151.21
+],
+"Sydney and Hollywood": [
+-33.87,
+151.21
+],
+"Sydney and Los Angeles": [
+-33.87,
+151.21
+],
+"Sydney and Melbourne": [
+-33.87,
+151.21
+],
+"Sydney’s beaches": [
+-33.89,
+151.27
+],
+"Syracuse and Massachusetts": [
+43.05,
+-76.15
+],
+"São Luís and Salvador": [
+-2.53,
+-44.3
+],
+"São Paulo": [
+-23.55,
+-46.63
+],
+"São Paulo and Almaty": [
+-23.55,
+-46.63
+],
+"São Paulo and Bahia": [
+-23.55,
+-46.63
+],
+"São Paulo and Rio": [
+-23.55,
+-46.63
+],
+"São Paulo state": [
+-23.55,
+-46.63
+],
+"São Paulo, London and New York": [
+-23.55,
+-46.63
+],
+"São Paulo’s Lira Paulistana theatre": [
+-23.55,
+-46.63
+],
+"São Paulo’s periferia and Brasília": [
+-23.55,
+-46.63
+],
+"Tacoma and Texas": [
+47.25,
+-122.44
+],
+"Tahiti and Rarotonga": [
+-17.65,
+-149.43
+],
+"Tahiti, Tonga and Samoa": [
+-17.65,
+-149.42
+],
+"Taipei and Hong Kong": [
+25.03,
+121.57
+],
+"Takoma Park, Maryland": [
+38.98,
+-77.0
+],
+"Tallinn and Kraków": [
+59.44,
+24.75
+],
+"Tamworth": [
+-31.09,
+150.93
+],
+"Tehran": [
+35.69,
+51.39
+],
+"Tehran’s basements": [
+35.69,
+51.39
+],
+"Tel Aviv and the Goa diaspora": [
+32.09,
+34.78
+],
+"Tel Aviv’s cassette stalls": [
+32.08,
+34.78
+],
+"Texas": [
+32.78,
+-96.8
+],
+"Texas and Brazil": [
+31.0,
+-99.0
+],
+"Texas and Chicago": [
+31.0,
+-97.0
+],
+"Texas and Oklahoma": [
+32.5,
+-97.5
+],
+"Texas and Oklahoma dance halls": [
+32.0,
+-97.5
+],
+"Texas and the Carolinas": [
+31.0,
+-97.0
+],
+"Texas bars": [
+31.0,
+-99.0
+],
+"Thailand": [
+15.87,
+100.99
+],
+"Thames Valley and London": [
+51.45,
+-0.97
+],
+"Thanjavur": [
+10.79,
+79.14
+],
+"The Cacique de Ramos backyard in Rio": [
+-22.87,
+-43.25
+],
+"The Highlands and Hebrides": [
+57.3,
+-6.0
+],
+"The Irish midlands": [
+53.4,
+-7.8
+],
+"The Outer Hebrides": [
+57.76,
+-7.02
+],
+"The Ryukyu Islands": [
+26.21,
+127.68
+],
+"The South Wales valleys": [
+51.65,
+-3.4
+],
+"The São Paulo countryside": [
+-22.5,
+-48.5
+],
+"The TV song festivals": [
+-23.55,
+-46.63
+],
+"The bars of Ginza": [
+35.67,
+139.76
+],
+"The imperial court in Nara and Kyoto, 701, orchestras of shō mouth organs, hichiriki reeds and drums brought from Tang China and still played at the palace": [
+34.69,
+135.8
+],
+"The internet": "online",
+"The north and northeast": [
+-7.0,
+-38.0
+],
+"The northeast": [
+-8.0,
+-38.0
+],
+"Thrace": [
+41.9,
+25.5
+],
+"Thrace and Istanbul": [
+41.3,
+26.5
+],
+"Tijuana and Los Angeles": [
+32.51,
+-117.04
+],
+"TikTok": "online",
+"Tokyo": [
+35.68,
+139.69
+],
+"Tokyo TV studios": [
+35.68,
+139.69
+],
+"Tokyo and Hong Kong": [
+35.68,
+139.69
+],
+"Tokyo and Kyoto": [
+35.68,
+139.69
+],
+"Tokyo and Leipzig": [
+35.68,
+139.69
+],
+"Toronto": [
+43.65,
+-79.38
+],
+"Trabzon and the Black Sea coast": [
+41.0,
+39.72
+],
+"Trinidad": [
+10.69,
+-61.22
+],
+"Tuareg camps of northern Mali and Niger": [
+18.0,
+3.0
+],
+"Tuareg rebel camps across the Sahara": [
+20.0,
+2.0
+],
+"Tulum, Berlin and the Middle East": [
+20.21,
+-87.47
+],
+"Twycross and Tokyo": [
+52.6,
+-1.4
+],
+"UK and US": [
+52.5,
+-1.5
+],
+"UK free parties and squat raves": [
+52.5,
+-1.5
+],
+"UK raves": [
+52.5,
+-1.5
+],
+"US black radio": [
+39,
+-98
+],
+"US clubs and radio": [
+39,
+-98
+],
+"US conservatories": [
+39,
+-98
+],
+"US film soundtracks": [
+39,
+-98
+],
+"US jazz players going electric": [
+39,
+-98
+],
+"US radio": [
+39,
+-98
+],
+"Valledupar, Colombia": [
+10.48,
+-73.25
+],
+"Vancouver": [
+49.28,
+-123.12
+],
+"Vancouver and Los Angeles": [
+49.28,
+-123.12
+],
+"Versailles, Lully’s operas and dances for Louis XIV, then Couperin and Rameau": [
+48.8,
+2.12
+],
+"Vienna": [
+48.21,
+16.37
+],
+"Vienna and Paris": [
+48.21,
+16.37
+],
+"Vienna dance halls, the Strauss family’s waltzes and operettas": [
+48.21,
+16.37
+],
+"Vienna, Mahler and Bruckner stretching the symphony to huge length and orchestras": [
+48.21,
+16.37
+],
+"Villages and harbours all over Japan, work and festival songs like Sōran Bushi": [
+36.0,
+138.0
+],
+"Virginia and Alabama": [
+37.5,
+-78.5
+],
+"Wales": [
+52.3,
+-3.7
+],
+"Warner Bros.": [
+34.15,
+-118.33
+],
+"Warsaw": [
+52.23,
+21.01
+],
+"Warsaw Autumn": [
+52.23,
+21.01
+],
+"Warsaw, Gdańsk and Kraków": [
+52.23,
+21.01
+],
+"Washington DC": [
+38.91,
+-77.04
+],
+"Washington, DC": [
+38.91,
+-77.04
+],
+"Weilheim and Seattle": [
+47.84,
+11.14
+],
+"Wellington": [
+-41.29,
+174.78
+],
+"Wellington and London": [
+-41.29,
+174.78
+],
+"West 28th Street, New York": [
+40.75,
+-73.99
+],
+"West Berlin": [
+52.52,
+13.4
+],
+"West Germany": [
+51.0,
+9.0
+],
+"West London": [
+51.51,
+-0.22
+],
+"West and East Germany": [
+51.0,
+10.0
+],
+"Western Sydney": [
+-33.82,
+150.87
+],
+"Winnipeg and Rotterdam": [
+49.9,
+-97.14
+],
+"Wittenberg and Wolfenbüttel": [
+51.87,
+12.65
+],
+"Yaoundé, Cameroon": [
+3.85,
+11.5
+],
+"Yogyakarta and Jakarta": [
+-7.8,
+110.36
+],
+"Yoruba Nigeria": [
+7.5,
+4.0
+],
+"YouTube": "online",
+"YouTube and Melbourne": [
+-37.81,
+144.96
+],
+"Yugoslavia": [
+44.0,
+19.5
+],
+"Zanzibar": [
+-6.16,
+39.19
+],
+"Zimbabwe": [
+-19.0,
+29.8
+],
+"Zulu hostels of Durban and Johannesburg": [
+-29.86,
+31.02
+],
+"a cistern in Washington State": [
+48.14,
+-122.77
+],
+"a first wave in the 1980s": [
+59.91,
+10.75
+],
+"clubs around Lake Garda, Italy": [
+45.6,
+10.7
+],
+"college campuses and Greenwich Village": [
+40.73,
+-74.0
+],
+"courts and salons": [
+48.21,
+16.37
+],
+"downtown New York": [
+40.72,
+-74.0
+],
+"drum and bass": [
+52.5,
+-1.5
+],
+"drum and bass producers in the 2010s slowing the groove": [
+51.5,
+-0.1
+],
+"dubstep in the late 2000s turning the wobble up to maximum": [
+51.51,
+-0.13
+],
+"early 2000s": [
+52.5,
+-1.5
+],
+"east Texas and Dallas": [
+32.78,
+-96.8
+],
+"eastern Cuba": [
+20.02,
+-75.83
+],
+"enslaved communities of the American South": [
+33.0,
+-85.0
+],
+"fields, levees and prison farms of the Deep South": [
+33.0,
+-90.5
+],
+"from Spain": [
+39.47,
+-0.38
+],
+"garage dropping the four-to-the-floor kick": [
+52.5,
+-1.5
+],
+"gay clubs in London and beyond": [
+51.51,
+-0.13
+],
+"gay clubs in San Francisco, London and New York": [
+37.77,
+-122.42
+],
+"hardcore turning dark": [
+52.5,
+-1.5
+],
+"independent labels in the UK and US through the 1980s": [
+52.5,
+-1.5
+],
+"laptops and SoundCloud": "online",
+"lumber and turpentine camps of Texas and Louisiana": [
+31.5,
+-94.0
+],
+"monasteries across Europe, around 900, the O Antiphons sung in the dark weeks before Christmas, later O Come, O Come, Emmanuel": [
+47.0,
+8.0
+],
+"monasteries across Europe, one line of Latin melody sung in unison for the church services": [
+47.0,
+8.0
+],
+"nightclubs of the 1930s": [
+39,
+-98
+],
+"north Bali": [
+-8.12,
+115.09
+],
+"north Chennai": [
+13.12,
+80.29
+],
+"north India": [
+27.0,
+79.0
+],
+"north Mississippi": [
+34.4,
+-89.5
+],
+"north-east Brazil": [
+-8.0,
+-38.0
+],
+"northern England": [
+53.6,
+-1.8
+],
+"northern Mexico and Texas": [
+25.69,
+-100.32
+],
+"online": "online",
+"online mixtapes": "online",
+"picture palaces": [
+40.75,
+-73.99
+],
+"pubs across Britain": [
+52.5,
+-1.5
+],
+"radio barn dances": [
+36.16,
+-86.78
+],
+"rooted in Black Sabbath’s slowest riffs": [
+52.48,
+-1.9
+],
+"rural Bengal": [
+23.0,
+88.5
+],
+"rural Jamaica": [
+18.1,
+-77.3
+],
+"south London": [
+51.46,
+-0.1
+],
+"south Louisiana and east Texas": [
+30.2,
+-92.0
+],
+"south Texas": [
+28.5,
+-98.5
+],
+"south-west Louisiana": [
+30.22,
+-92.02
+],
+"southern Mali": [
+11.5,
+-8.0
+],
+"the American South": [
+34.0,
+-86.0
+],
+"the Angkor temples of Cambodia": [
+13.41,
+103.87
+],
+"the Appalachian and Piedmont hills": [
+36.5,
+-81.5
+],
+"the Australian outback and Arizona desert": [
+-25.0,
+134.0
+],
+"the Bangkok court": [
+13.75,
+100.5
+],
+"the Bay Area": [
+37.8,
+-122.27
+],
+"the Bay Area and New York": [
+37.77,
+-122.42
+],
+"the Brazilian interior": [
+-16.68,
+-49.25
+],
+"the British blues boom": [
+51.51,
+-0.13
+],
+"the Bronx": [
+40.84,
+-73.87
+],
+"the Bronx and Detroit": [
+40.84,
+-73.87
+],
+"the Bronx and Miami": [
+40.84,
+-73.87
+],
+"the Burgundian court and Low Countries churches, four to six voices woven around a borrowed tune": [
+50.6,
+3.5
+],
+"the California desert": [
+34.0,
+-116.0
+],
+"the Carolina coast": [
+33.69,
+-78.89
+],
+"the Carolinas and Georgia": [
+34.5,
+-81.5
+],
+"the Casbah of Algiers": [
+36.78,
+3.06
+],
+"the Cibao valley, Dominican Republic": [
+19.45,
+-70.69
+],
+"the Dalmatian coast": [
+43.51,
+16.44
+],
+"the Depression road": [
+36.0,
+-99.0
+],
+"the Leningrad Rock Club": [
+59.93,
+30.34
+],
+"the Mande lands of Mali, Guinea and Senegal": [
+12.65,
+-8.0
+],
+"the Mekong delta": [
+10.04,
+105.78
+],
+"the Mississippi Delta": [
+33.6,
+-90.7
+],
+"the Mughal court": [
+28.65,
+77.23
+],
+"the Netherlands": [
+52.2,
+5.3
+],
+"the Netherlands and France": [
+52.2,
+5.3
+],
+"the North West": [
+53.48,
+-2.24
+],
+"the Paradise Garage": [
+40.73,
+-74.01
+],
+"the Rastafarian camps of west Kingston": [
+17.98,
+-76.82
+],
+"the Ruhr, Germany": [
+51.51,
+7.47
+],
+"the San Francisco Bay Area": [
+37.77,
+-122.27
+],
+"the South Side of Chicago": [
+41.76,
+-87.62
+],
+"the Sunset Strip, Los Angeles": [
+34.09,
+-118.39
+],
+"the Surakarta and Yogyakarta courts": [
+-7.57,
+110.82
+],
+"the Tatra mountains and Mazovia": [
+49.3,
+19.95
+],
+"the Thames Valley and London": [
+51.45,
+-0.97
+],
+"the Thar desert": [
+27.0,
+71.0
+],
+"the UK": [
+52.5,
+-1.5
+],
+"the UK and Ireland": [
+53.5,
+-4.0
+],
+"the UK and US": [
+52.5,
+-1.5
+],
+"the UK charts": [
+52.5,
+-1.5
+],
+"the UK from 1978": [
+52.5,
+-1.5
+],
+"the UK, Ireland and the US": [
+52.5,
+-1.5
+],
+"the US": [
+39,
+-98
+],
+"the US South and Chicago": [
+33.5,
+-88.0
+],
+"the US and UK": [
+39,
+-98
+],
+"the US and UK from 1965": [
+39,
+-98
+],
+"the US around 1980": [
+39,
+-98
+],
+"the US from the late 1980s": [
+39,
+-98
+],
+"the US underground": [
+39,
+-98
+],
+"the Warehouse, Chicago": [
+41.88,
+-87.65
+],
+"the barrios of Santo Domingo": [
+18.49,
+-69.93
+],
+"the big rock records of the late 1960s and 1970s": [
+51.51,
+-0.13
+],
+"the chill-out tents of psytrance festivals": [
+51.51,
+-0.13
+],
+"the civil rights movement": [
+32.38,
+-86.3
+],
+"the courts of southern France, poet-musicians singing about courtly love": [
+43.6,
+2.5
+],
+"the docks and backyards of Havana and Matanzas": [
+23.11,
+-82.37
+],
+"the hills of Rio de Janeiro": [
+-22.91,
+-43.17
+],
+"the internet": "online",
+"the internet and US festivals": [
+39,
+-98
+],
+"the pop charts": [
+34.05,
+-118.24
+],
+"the rave’s hardcore scene": [
+52.5,
+-1.5
+],
+"the rural American South": [
+33.0,
+-86.0
+],
+"the rural South": [
+33.0,
+-90.0
+],
+"the student halls of Abidjan": [
+5.36,
+-4.01
+],
+"vaudeville stages": [
+40.76,
+-73.99
+],
+"west London": [
+51.51,
+-0.22
+],
+"Łódź and Warsaw": [
+51.76,
+19.46
+]
+}

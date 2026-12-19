@@ -990,6 +990,74 @@ html.light #charts #card{{background:#FFFDF7;border-color:#D8D4C9;box-shadow:0 1
     (ROOT / 'scale' / 'index.html').write_text(page)
 
 
+_YR = re.compile(r"\b(1[0-9]{3}|20[0-9]{2}|[0-9]{1,2}(st|nd|rd|th) century|[0-9]{3,4}s|BC|AD|antiquity|ancient|medieval)\b", re.I)
+def origin_place(o):
+    """The place at the start of a style's origin line: everything before the first part that dates it."""
+    parts = [x.strip() for x in o.split(',')]
+    out = []
+    for x in parts:
+        if _YR.search(x): break
+        out.append(x)
+    return ', '.join(out) if out else parts[0]
+
+
+def natural_earth(lon, lat):
+    """Natural Earth projection (Šavrič et al.), in radians-scaled units."""
+    l, f = math.radians(lon), math.radians(lat)
+    f2 = f * f; f4 = f2 * f2
+    x = l * (0.8707 - 0.131979 * f2 + f4 * (-0.013791 + f4 * (0.003971 * f2 - 0.001529 * f4)))
+    y = f * (1.007226 + f2 * (0.015085 + f4 * (-0.044475 + 0.028874 * f2 - 0.005916 * f4)))
+    return x, y
+
+
+def map_concept(data):
+    """/concepts/map/: every style on the spot it was born, from src/places.json (origin place → lat, lon or "online")."""
+    places = json.loads((ROOT / 'src' / 'places.json').read_text())
+    land = json.loads((ROOT / 'src' / 'land.json').read_text())
+    W = 1200
+    x0, _ = natural_earth(-180, 0); x1, _ = natural_earth(180, 0)
+    _, ytop = natural_earth(0, 84); _, ybot = natural_earth(0, -57)
+    k = W / (x1 - x0); H = round((ytop - ybot) * k)
+    def pr(lon, lat):
+        x, y = natural_earth(lon, lat)
+        return round((x - x0) * k, 1), round((ytop - y) * k, 1)
+    path = ''.join('M' + 'L'.join('%g %g' % pr(lo, la) for lo, la in r) + 'Z' for r in land)
+    ONLINE = (-150, -38)
+    dots, seen, missing, online, spots = [], set(), [], 0, {}
+    for (name, title, _), (_, rows, _, _) in zip(PAGES, data):
+        for r in rows:
+            if r[0] in seen: continue
+            seen.add(r[0])
+            key = origin_place(r[6]); ll = places.get(key, 'missing')
+            if ll == 'missing' or ll is None: missing.append((name, r[0], key)); continue
+            if ll == 'online': online += 1; lon, lat = ONLINE
+            else: lat, lon = ll
+            x, y = pr(lon, lat)
+            dots.append([r[0], name, r[2], YEARS.get(name, {}).get(r[0]), x, y, r[6]])
+            if ll != 'online':
+                sp = spots.setdefault((round(lat), round(lon)), {}); sp[key] = sp.get(key, 0) + 1
+    if missing: print('map: no place for', len(missing), missing[:8])
+    labels = []
+    for (la, lo), keys in sorted(spots.items(), key=lambda kv: -sum(kv[1].values())):
+        if sum(keys.values()) < 9 or len(labels) >= 18: break
+        best = [kk for kk in sorted(keys, key=lambda kk: -keys[kk]) if ' and ' not in kk and not kk.lower().startswith('the ') and len(kk) < 18]
+        best = [kk for kk in best if kk not in ('Britain', 'Italy', 'England', 'Japan', 'Brazil', 'India', 'France', 'America', 'Europe', 'Africa') and 'radio' not in kk and all(w[0].isupper() for w in kk.split())]
+        if not best: continue
+        x, y = pr(lo, la)
+        if any(abs(x - lx) < (len(best[0]) + len(t)) * 3.6 + 8 and abs(y - ly) < 24 for t, lx, ly in labels): continue
+        labels.append([best[0], x, y])
+    labels.append(['Online', *pr(*ONLINE)])
+    guides = {n: [t, next(i for i, (_, _, gs) in enumerate(GROUPS) if n in gs)] for n, t, _ in PAGES}
+    note = (f'{len(dots)} styles, each pinned to the first place its origin line names; where that is a country or region, its middle. '
+            f'{online} styles born online sit in the Online circle in the Pacific. Land outline from Natural Earth.')
+    js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    page = ((ROOT / 'src' / 'map_concept.html').read_text().replace('__LAND__', path).replace('__DOTS__', js(dots))
+            .replace('__GUIDES__', js(guides)).replace('__LABELS__', js(labels)).replace('__W__', str(W)).replace('__H__', str(H))
+            .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in GROUPS])).replace('__NOTE__', html.escape(note)))
+    (ROOT / 'concepts' / 'map').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'concepts' / 'map' / 'index.html').write_text(page)
+
+
 def menu_page(data, up='../'):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
     total = sum(len(r) for _, _, r in info.values())
@@ -1290,6 +1358,7 @@ if __name__ == '__main__':
     (ROOT / 'menu' / 'index.html').write_text(menu_page(data))
     # concept: every guide on one chart, as a way into the guides (not linked from the site yet)
     scale_page(data)
+    map_concept(data)
     for slug, src in (('chart', 'chart_concept.html'), ('spectrum', 'spectrum_concept.html')):
         (ROOT / 'concepts' / slug).mkdir(parents=True, exist_ok=True)
         (ROOT / 'concepts' / slug / 'index.html').write_text((ROOT / 'src' / src).read_text()
