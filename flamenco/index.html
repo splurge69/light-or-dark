@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://lightordark.co.uk/flamenco/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#150709">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Light or dark?">
+<meta property="og:title" content="Light or dark? Flamenco and Iberia">
+<meta property="og:description" content="An interactive infographic of flamenco and the music of Spain and Portugal, from tonás, seguiriya, soleá and saeta to alegrías, bulerías, sevillanas, Paco de Lucía’s guitar, Camarón, rumba, rock andaluz, the Movida, jota, sardana, trikitixa, fado de Coimbra and Rosalía’s flamenco urbano, plotted by tempo and light or dark, with real records from Deezer.">
+<meta property="og:url" content="https://lightordark.co.uk/flamenco/">
+<meta property="og:image" content="https://lightordark.co.uk/og/flamenco.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Light or dark? Flamenco and Iberia: genres plotted by tempo against how light or dark they feel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Light or dark? Flamenco and Iberia">
+<meta name="twitter:description" content="An interactive infographic of flamenco and the music of Spain and Portugal, from tonás, seguiriya, soleá and saeta to alegrías, bulerías, sevillanas, Paco de Lucía’s guitar, Camarón, rumba, rock andaluz, the Movida, jota, sardana, trikitixa, fado de Coimbra and Rosalía’s flamenco urbano, plotted by tempo and light or dark, with real records from Deezer.">
+<meta name="twitter:image" content="https://lightordark.co.uk/og/flamenco.png">
+<title>Light or dark? Flamenco and Iberia</title>
+<meta name="description" content="An interactive infographic of flamenco and the music of Spain and Portugal, from tonás, seguiriya, soleá and saeta to alegrías, bulerías, sevillanas, Paco de Lucía’s guitar, Camarón, rumba, rock andaluz, the Movida, jota, sardana, trikitixa, fado de Coimbra and Rosalía’s flamenco urbano, plotted by tempo and light or dark, with real records from Deezer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night-out field guide, playful but accurate
+   IDEA: a feria poster that doubles as a family tree
+   PICTURE: the BPM x light/dark chart itself, with lineage lines
+   COLOUR and TYPE: club black, four family neons; Archivo Black + Space Grotesk
+   LAYOUT: one fixed 1600x1200 poster, scaled to the window */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#150709;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
+body{overflow-x:auto}
+#wrap{position:relative;margin:0 auto}
+#poster{width:1600px;height:1200px;padding:56px 56px 40px;display:flex;flex-direction:column;gap:28px;transform-origin:0 0;position:absolute;left:0;top:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.kick{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#F0464E;font-weight:600}
+h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-height:.95;text-transform:uppercase}
+.roots{margin:8px 0 0;max-width:900px;font-size:14px;line-height:1.45;color:#DCC6B4}.roots b{color:#F2F0EA;font-weight:600;margin-right:6px}
+.lede{margin:0;font-size:18px;line-height:1.45;color:#B9B7AE;max-width:900px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;font-size:15px;font-weight:500;flex-shrink:0}
+.legend div{display:flex;align-items:center;gap:10px}
+.sw{width:14px;height:14px;border-radius:50%}
+.chart{position:relative;height:840px}
+#plot{position:absolute;left:230px;top:30px;width:1300px;height:740px;border-left:2px solid #F2F0EA;border-bottom:2px solid #F2F0EA}
+.ab{position:absolute}
+.axt{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.g{position:absolute;width:0;height:0;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.g:focus{outline:none}
+.g:focus-visible .lab{outline:2px solid #F0464E;outline-offset:4px;border-radius:4px}
+.g:hover .nm{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.dot{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.lab{position:absolute;top:0;white-space:nowrap;line-height:1.15;display:block;padding:4px 0;text-shadow:0 0 4px #150709,0 0 4px #150709,0 0 8px #150709}
+.nm{display:block;font-size:15px;font-weight:600;color:#F2F0EA}
+.rg{display:block;font-size:12px}
+#panel{position:absolute;left:24px;top:20px;width:340px;padding:18px 20px;border:1px solid #46201F;border-radius:12px;background:#1E0B0E;display:flex;flex-direction:column;gap:10px;z-index:2}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#snd{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #F0464E;background:transparent;color:#F0464E;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#snd.on{background:#F0464E;color:#150709}
+#snd:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.foot{display:flex;justify-content:space-between;gap:40px;font-size:13px;color:#DCC6B4;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#site .key{margin-left:auto;display:flex;align-items:center;gap:9px;color:#DCC6B4;font-size:13px;white-space:nowrap}
+#site .key i{width:9px;height:9px;border-radius:50%;background:#55534D;outline:1.5px dashed #DCC6B4;outline-offset:3px}
+#site .key+.jump{margin-left:0}
+@media(max-width:820px){#site .key{display:none}#site .key+.jump{margin-left:auto}}
+#site{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(14,14,16,.94);border-bottom:1px solid #26262B;backdrop-filter:blur(6px);font-family:'Space Grotesk',system-ui,sans-serif}
+#site a{color:#DCC6B4;text-decoration:none;font-weight:600;font-size:15px}
+#site a{white-space:nowrap}#site .ls{display:none}
+@media(max-width:1300px){#site .lf{display:none}#site .ls{display:inline}}
+#site a:hover,#site a.on{color:#F2F0EA}
+#site a.on{box-shadow:inset 0 -2px 0 #F0464E;padding-bottom:4px}
+#site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#F0464E;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
+#site .lg{width:30px;height:auto;flex:none;display:block}
+#site .tabs{display:flex;gap:22px}
+#site .grp{position:relative}
+#site .gb{display:inline-flex;align-items:center;gap:7px}
+#site .gb .cur{font-weight:500;opacity:.75}
+#site .gb .cur::before{content:'· ';opacity:.6}
+#site .gb::after{content:'';width:5px;height:5px;margin-left:1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6}
+#site .gm{position:absolute;top:calc(100% + 16px);left:-12px;min-width:210px;display:none;flex-direction:column;gap:2px;padding:8px;background:#17171A;border:1px solid #303036;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:60}
+#site .gm::before{content:'';position:absolute;left:0;right:0;top:-18px;height:18px}
+#site .gm a{padding:9px 12px;border-radius:6px;box-shadow:none!important;font-size:15px}
+#site .gm a:hover{background:rgba(255,255,255,.06)}
+#site .gm a.on{background:rgba(255,255,255,.09)}
+#site .grp.open .gm{display:flex}
+@media(max-width:760px){#site .tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}#site .tabs::-webkit-scrollbar{display:none}#site .home,#site .cog{flex:none}}
+@media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
+@media(max-width:1180px){#site .gb .cur{display:none}}
+@media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
+@media(max-width:340px){#site{gap:7px!important;padding:0 8px!important}#site .tabs{gap:8px!important}#site .lg{width:24px!important}#site a{font-size:13px!important}}
+@media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
+#site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#DCC6B4;font-size:14px}
+#panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#150709;font-weight:700;font-size:14px;text-decoration:none}
+#panel a.sp:hover{background:#3BE477}
+#panel a.sp svg{flex:none}
+#panel a.ar{color:#F2F0EA;text-decoration:underline;text-decoration-color:#55555C;text-underline-offset:3px}
+#panel a.ar:hover{text-decoration-color:#1DB954}
+#panel .pin{margin-top:10px;font-size:12px;color:#77756E}
+#site select{background:#18181B;color:#F2F0EA;border:1px solid #34343A;border-radius:6px;padding:6px 8px;font:inherit;font-size:14px}
+body{padding-top:52px}
+
+@property --nx{syntax:'<length>';inherits:false;initial-value:800px}
+@property --ny{syntax:'<length>';inherits:false;initial-value:600px}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease;
+ background:radial-gradient(ellipse 110% 75% at 50% -8%,rgba(255,246,222,.62),rgba(255,236,200,.22) 50%,transparent 80%),linear-gradient(#8a857b,#66625a)}
+#wrap{z-index:1}
+body.lift #poster .lede,body.lift #poster .foot,body.lift #poster .axt,body.lift #poster .kick,body.lift #poster :not(#panel *)[style*="color:#DCC6B4"],body.lift #grid div{text-shadow:0 0 2px rgba(14,14,16,.85),0 0 7px rgba(14,14,16,.75)}
+body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)[style*="color:#DCC6B4"]{color:#EDEAE1!important}
+#dusk{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
+ background:radial-gradient(circle calc(1100px*var(--k,1)) at calc(var(--px,0px) + var(--nx)*var(--k,1)) calc(var(--py,0px) + var(--ny)*var(--k,1)),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc((80px - 30px*var(--deep,0))*var(--k,1)),rgba(3,2,7,calc(.6 + .15*var(--deep,0))) calc((330px - 60px*var(--deep,0))*var(--k,1)),rgba(3,2,7,.9) calc((1100px - 200px*var(--deep,0))*var(--k,1)))}
+body.phone #dusk{display:none}
+#night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
+ background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc(80px - 30px*var(--deep,0)),rgba(3,2,7,calc(.6 + .15*var(--deep,0))) calc(330px - 60px*var(--deep,0)),rgba(3,2,7,.9) calc(1100px - 200px*var(--deep,0)))}
+
+#panel.tag{width:auto;max-width:260px;padding:8px 12px;gap:0;pointer-events:none;border-radius:8px}
+#panel.tag .ph,#panel.tag #pb>:nth-child(n+3){display:none}
+#panel.tag #pb>:first-child{font-size:16px!important;margin:0!important;line-height:1.2!important}
+#panel.tag #pb>:nth-child(2){margin-top:2px!important}
+
+#m{display:none;position:relative;z-index:1;padding:76px 16px 46vh}
+body.phone #m{display:block}body.phone #wrap{display:none}
+#m .top{display:block}
+#m h1{font-size:clamp(44px,14vw,64px)!important;line-height:1!important;margin:10px 0 14px!important}
+#m .lede{font-size:17px;max-width:none}
+#m .legend{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:13px}
+.mband{position:sticky;top:52px;z-index:3;display:flex;align-items:center;gap:10px;margin:14px -16px 0;padding:9px 16px;font-size:12px;font-weight:700;color:#DCC6B4;background:#150709;border-bottom:1px solid #46201F}
+#mplot{position:relative;margin-top:18px}
+.mband i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#050506,#3A3A40 30%,#8A877E 62%,#FFF6D8);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.mt{position:absolute;left:0;right:0;border-top:1px dashed #260E11}
+.mt span{position:absolute;left:0;top:-9px;font-size:12px;line-height:18px;color:#DCC6B4;background:#150709;padding-right:6px}
+.ml{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#mplot .g{position:absolute}
+#mplot .lab{top:0}
+#m .foot{display:block;margin-top:28px;font-size:13px}
+#m .foot>*{margin-bottom:8px}
+.mx{display:none}
+body.phone #panel{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-width:none!important;max-height:62vh;overflow:auto;z-index:60;
+ transform:translateY(calc(100% + 24px));transition:transform .25s ease!important;pointer-events:auto!important}
+body.phone.sheet #panel{transform:none}
+body.phone .mx{display:block;min-height:44px;padding:0 14px;border:1px solid #46201F;border-radius:22px;background:none;color:#F2F0EA;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
+@media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home{font-size:15px!important;background:none!important;padding:0!important}#site .home span{display:none}#site .lg{width:34px}}
+@media (prefers-reduced-motion:reduce){body.phone #panel{transition:none!important}}
+
+.vw{display:flex;border:1px solid #34343A;border-radius:18px;overflow:hidden;flex-shrink:0}
+#site .vw button,.ctl .vw button,.bar .vw button{background:none;border:0;color:#DCC6B4;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
+#site .vw button[aria-pressed=true],.ctl .vw button[aria-pressed=true],.bar .vw button[aria-pressed=true]{background:#F0464E;color:#150709}
+.opts{display:flex;align-items:center;border:1px solid #34343A;border-radius:18px;min-height:34px;flex-shrink:0;margin-left:10px}
+.opts .fx{border-left:1px solid #34343A}
+.fam{display:flex;align-items:center;gap:6px;padding:0 12px;align-self:stretch;color:#DCC6B4;font:600 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.fam input{accent-color:#F0464E;width:15px;height:15px;margin:0;cursor:pointer}
+.ctl{display:none!important;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:flex;gap:8px;transition:opacity .2s}
+.axw{display:flex;justify-content:center;margin:14px 0 6px;width:100%;box-sizing:border-box;align-self:stretch;position:relative;z-index:5}.axw.float{width:auto}.axw.float{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);margin:0;z-index:55;transition:opacity .2s}.axw.float .vw{box-shadow:0 6px 20px rgba(0,0,0,.45)}body.sheet>.axw{opacity:0;pointer-events:none}
+@media(max-width:760px){#site .cog{width:30px;height:30px;margin-left:auto}#site .cog svg{width:17px;height:17px}}@media(max-width:440px){#site{gap:7px!important;padding:0 7px!important}#site .tabs{gap:8px!important}#site .cog{width:28px;height:28px}}
+.axw .vw{background:#18181B;border-radius:22px}.axw .vw button{background:none;border:0;color:#DCC6B4;font:600 14px 'Space Grotesk',system-ui,sans-serif;padding:8px 16px;min-height:36px;cursor:pointer}
+.axw .vw button[aria-pressed=true]{background:#F0464E;color:#150709}
+#site .cog{margin-left:auto;flex:none;background:none;border:1px solid #34343A;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:#C9C7BF;cursor:pointer;padding:0}
+#site .cog:hover,#site .cog[aria-expanded=true]{color:#150709;background:#F0464E;border-color:#F0464E}
+#site .setp,#site .setp *{color:#E9E7E0!important}#site .setp .opts,#site .setp .fam{background:none!important}
+#site .setp{position:absolute;top:50px;right:12px;background:#18181B!important;border:1px solid #34343A!important;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:60}
+#site .setp .opts{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;border:0;border-radius:0;min-height:0;align-items:flex-start;max-width:none}#site .setp .fx{border:0}#site .setp .fam{padding:0;align-self:auto;font:600 14px 'Space Grotesk',system-ui,sans-serif}#site .setp .fam input{width:16px;height:16px;margin:0}#site .setp .fam{font-size:14px;color:#E9E7E0;display:flex;gap:8px;align-items:center;white-space:nowrap;cursor:pointer}
+.ctl>*{background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.ctl{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px)}
+.ctl .opts{margin:0;min-height:38px}.ctl .fam{font-size:13px}
+body.sheet>.ctl{opacity:0;pointer-events:none}
+.ctl .vw button{padding:8px 14px;font-size:14px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:22px;flex-shrink:0}
+.bar{display:flex;gap:10px;align-items:center}
+.bar .vw{border-radius:22px}.bar .vw button{padding:9px 18px;font-size:15px;min-height:42px}
+.bar .opts{margin:0;min-height:42px;border-radius:22px}.bar .fam{font-size:15px;padding:0 16px;gap:8px}.bar .fam input{width:17px;height:17px}
+.vw .vl{color:#77756E;font:600 12px 'Space Grotesk',system-ui,sans-serif;padding:0 4px 0 12px;align-self:center}
+body>.vw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .2s}
+body.sheet>.vw{opacity:0;pointer-events:none}
+body>.vw button{padding:8px 14px;font-size:14px}
+#pts .g{transition:left .7s cubic-bezier(.4,0,.2,1)}
+#pts .lab{transition:left .35s ease,top .35s ease,transform .35s ease}
+#pts .lead{position:absolute;left:0;top:0;height:0;border-top:1.5px solid currentColor;opacity:.85;transform-origin:0 0;pointer-events:none;transition:opacity .35s ease}
+.lk{transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+#grid{transition:opacity .25s ease}
+body.era #pts .rg{display:none}
+.mgold{position:absolute;left:40px;right:0;background:rgba(194,120,0,.07);border-top:1px solid rgba(194,120,0,.22);border-bottom:1px solid rgba(194,120,0,.22);pointer-events:none}
+.mzone{background:none;border-bottom:0;border-top:1px solid rgba(46,46,51,.45)}.mzone span{color:#DCC6B4!important}
+.mgold span{position:absolute;left:0;top:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;line-height:10px;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700;white-space:nowrap}
+#mplot .g{transition:left .5s ease,top .5s ease}
+/* phones held sideways and small tablets: keep the top bar on one line */
+@media(min-width:761px) and (max-width:1000px){#site{gap:10px!important;padding:0 10px!important}#site .tabs{gap:10px!important}#site a,#site .home{white-space:nowrap}#site .tabs a{font-size:14px}#site .home{font-size:15px!important}#site .vw button{padding:6px 9px;font-size:12px}.opts{margin-left:6px}.fam{padding:0 8px;font-size:12px;gap:5px}}
+@media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}
+
+#panel .rec[hidden]{display:none}
+#panel .rec{position:relative}
+#panel .rec.box{margin-top:10px;padding-top:9px;border-top:1px dashed #3A3355}
+#panel .rec .rn{font-size:12px;color:#DCC6B4;margin-top:6px}
+#panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#F0464E;color:#150709;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#panel .rec iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:0;bottom:0}
+#panel .ph .rnx{flex:none;min-height:32px;padding:0 12px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:700 12px 'Space Grotesk',sans-serif;cursor:pointer;white-space:nowrap}
+#panel .ph .rnx[hidden],#panel .ph.hasrec #snd{display:none!important}
+#panel #pk.rpk{display:flex!important;flex-direction:column;gap:2px;min-width:0;text-transform:none!important;letter-spacing:0!important}
+#panel #pk.rpk .rk{display:block;font-size:9px!important;letter-spacing:.18em!important;text-transform:uppercase!important;opacity:.7}
+#panel #pk.rpk .rt{display:block;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;font-size:13px!important;line-height:1.25;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:440px){.ctl .opts{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}.ctl .fam{padding:0 7px;font-size:12px;gap:4px}}
+#snd,.foot{display:none!important}
+html,body{background:radial-gradient(circle,rgba(240,70,78,.07) 2.5px,transparent 3.2px) 0 0/28px 28px,radial-gradient(ellipse at 50% -20%,rgba(240,70,78,.16),transparent 55%),#150709 fixed}
+h1,#site .home{font-family:'Alegreya SC',serif;font-weight:800;letter-spacing:.02em}
+h1{margin:8px 0 14px;font-size:58px;line-height:1.02;color:#FBF0DC;text-shadow:0 3px 0 #000,4px 4px 0 #9E1622}
+.kick{display:table;color:#FBF0DC;background:#B8141F;padding:5px 11px;letter-spacing:.16em;font-weight:700}
+.legend{font-size:13px;font-weight:600}
+#site{background:rgba(18,6,8,.96);border-bottom:7px solid transparent;border-image:repeating-linear-gradient(90deg,#B8141F 0 14px,#150709 14px 17px,#F2B544 17px 21px,#150709 21px 24px) 7}
+#site .home{font-size:19px;color:#FBF0DC;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #F0464E}
+#panel{border:2px solid #B8141F;border-radius:6px;background:#FBF0DC;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:0 0 0 4px #150709,0 0 0 6px #F2B544}
+#panel .ph{background:#150709;padding:9px 12px 9px 16px;margin:0;border-bottom:6px solid transparent;border-image:repeating-linear-gradient(90deg,#F0464E 0 8px,#150709 8px 11px,#F2B544 11px 14px,#150709 14px 17px) 6}
+#panel #pk{color:#F2B544!important;font-weight:700!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#1E0B0E!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Alegreya SC',serif!important;font-weight:800;font-size:29px!important;line-height:1.08!important;color:#9E1622!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#FBF0DC!important;background:#9E1622;font-weight:700;font-size:12px!important;padding:3px 9px;margin:0 0 6px!important}
+#pb>div{color:#1E0B0E!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid #E8D3B6;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#B8141F!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#1E0B0E;text-decoration-color:#F0464E;text-underline-offset:3px}
+#panel a.ar:hover{color:#9E1622}
+#panel a.sp{border-radius:3px;background:#150709;color:#FBF0DC;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#9E1622}
+#panel .pin{color:#7E6655!important;font-size:12px!important}
+#panel .rec .rp{background:#9E1622;color:#FBF0DC}
+#panel .rec .rn{color:#6B5546}
+#panel .rec.box{border-top-color:#E8D3B6}
+#panel.tag{padding:0;box-shadow:0 0 0 3px #B8141F}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:4px solid #F2B544}
+#panel.tag #pb>:first-child{font-size:18px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+</style>
+</head>
+<body>
+<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides"><svg class="lg" viewBox="5 9.5 54 46" aria-hidden="true"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></svg><span>Light or dark?</span></a><div class="tabs"><div class="grp"><a class="gb" href="../dance/" aria-haspopup="true" aria-expanded="false"><span class="lf">Dance and electronic</span><span class="ls">Dance</span></a><div class="gm"><a href="../dance/">UK dance</a><a href="../electronic/">Electronic</a><a href="../house/">House worldwide</a><a href="../ambient/">Ambient and experimental</a><a href="../trance/">Trance and hard dance</a><a href="../techno/">Techno</a></div></div><div class="grp"><a class="gb" href="../rock/" aria-haspopup="true" aria-expanded="false"><span class="lf">Rock and roots</span><span class="ls">Roots</span></a><div class="gm"><a href="../rock/">Rock</a><a href="../indie/">Indie and alternative</a><a href="../metal/">Metal</a><a href="../country/">Country and folk</a><a href="../celtic/">Celtic and British folk</a><a href="../blues/">Blues and gospel</a><a href="../punk/">Punk and hardcore</a><a href="../goth/">Goth, darkwave and industrial</a><a href="../prog/">Prog and psychedelia</a></div></div><div class="grp"><a class="gb" href="../soul/" aria-haspopup="true" aria-expanded="false"><span class="lf">Groove</span><span class="ls">Groove</span></a><div class="gm"><a href="../soul/">Soul, funk and disco</a><a href="../hiphop/">Hip hop</a><a href="../reggae/">Reggae</a><a href="../rnb/">Modern R&amp;B</a><a href="../funk/">Funk</a><a href="../caribbean/">Caribbean</a></div></div><div class="grp"><a class="gb on" href="../latin/" aria-haspopup="true" aria-expanded="false"><span class="lf">World</span><span class="ls">World</span><span class="cur">Flamenco and Iberia</span></a><div class="gm"><a href="../latin/">Latin</a><a href="../african/">African music</a><a href="../indian/">Indian and South Asian</a><a href="../seasia/">South East Asian</a><a href="../mideast/">Middle Eastern</a><a href="../japan/">Japanese music</a><a href="../brazil/">Brazilian music</a><a href="../pacific/">Pacific and Oceania</a><a href="../balkans/">Balkans and Eastern Europe</a><a href="../eastasia/">China and Korea</a><a href="../andes/">Andes and Southern Cone</a><a href="../flamenco/" class=on>Flamenco and Iberia</a></div></div><div class="grp"><a class="gb" href="../jazz/" aria-haspopup="true" aria-expanded="false"><span class="lf">Concert hall</span><span class="ls">Concert</span></a><div class="gm"><a href="../jazz/">Jazz</a><a href="../classical/">Classical</a><a href="../opera/">Opera and musical theatre</a></div></div><div class="grp"><a class="gb" href="../pop/" aria-haspopup="true" aria-expanded="false"><span class="lf">Pop</span><span class="ls">Pop</span></a><div class="gm"><a href="../pop/">Pop</a><a href="../lounge/">Easy listening and lounge</a><a href="../eurosong/">European song</a></div></div><div class="grp"><a class="gb" href="../film/" aria-haspopup="true" aria-expanded="false"><span class="lf">Miscellaneous</span><span class="ls">Misc</span></a><div class="gm"><a href="../film/">Film and TV scores</a><a href="../videogame/">Video game music</a><a href="../christmas/">Christmas music</a></div></div><div class="grp"><a class="gb" href="../chart/" aria-haspopup="true" aria-expanded="false"><span class="lf">Charts</span><span class="ls">Charts</span></a><div class="gm"><a href="../chart/">Every genre on one chart</a><a href="../map/">Where every style was born</a><a href="../fusion/">Where styles fuse</a><a href="../scale/">How light and dark are scored</a></div></div></div></nav><script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
+const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
+gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('#site .grp'))gs.forEach(shut)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});
+addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script>
+<div id="sky"></div>
+<div id="dusk"></div>
+<div id="wrap">
+<div id="poster">
+<div id="night"></div>
+  <div class="top">
+    <div>
+      <div class="kick">A field guide to flamenco and the music of Iberia</div>
+      <h1>Light or dark?</h1>
+      <p class="roots"><b>Roots</b> Andalusian village song and dance, Gitano families arriving from the 1400s, the Moorish and Sephardic past, Castilian ballads and church chant.</p>
+    </div>
+    <div class="legend">
+      <div><span class="sw" style="background:#E5484D"></span>Cante jondo and the old palos</div>
+      <div><span class="sw" style="background:#F2B544"></span>Festive palos, dance and song</div>
+      <div><span class="sw" style="background:#B58CFF"></span>Flamenco now and fusion</div>
+      <div><span class="sw" style="background:#3FC1A5"></span>Iberian folk and rock</div>
+    </div>
+  </div>
+  <div class="chart">
+    <div class="ab axt" style="left:0;top:0">Dark to light</div>
+    <div id="plot">
+      <div id="grid"></div>
+      <div id="links"></div>
+      <div id="panel">
+        <div class="ph"><div id="pk" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#DCC6B4;font-weight:600">Listen</div><button type="button" id="snd">Sound on</button></div>
+        <div id="pb" style="font-size:15px;line-height:1.45;color:#B9B7AE">Click any genre to hear 30-second previews of real records from Deezer. After that first click, hovering plays them too. On a touch screen, tap a genre.</div>
+      </div>
+      <div id="pts"></div>
+    </div>
+    <div class="ab axt" style="left:230px;width:1300px;top:806px;text-align:center">Tempo (BPM): slow to fast</div>
+  </div>
+  <div class="foot">
+    <div>Dots sit at a typical tempo; small print shows the usual range. Lines show which genre grew out of which; hover one to light up its family. Fado, copla and nova cançó also sit in the European song guide; tango, bolero and the Cuban rumba live in the Latin guide.</div>
+    <div style="white-space:nowrap">Real records: 30-second previews from Deezer.</div>
+  </div>
+</div>
+</div>
+<script>
+{
+let PIN=null;const EX={"Tonás and martinetes": {"a": ["Antonio Mairena", "Manolo Caracol", "Manuel Agujetas", "Camarón de la Isla", "Enrique Morente", "José Menese"]}, "Seguiriya": {"a": ["Manuel Torre", "Tomás Pavón", "Antonio Mairena", "Manuel Agujetas", "Enrique Morente", "José Menese"]}, "Soleá": {"a": ["Antonio Mairena", "Fernanda de Utrera", "Juan Talega", "Camarón de la Isla", "Enrique Morente", "José Menese"]}, "Malagueña": {"a": ["Antonio Chacón", "Enrique Morente", "Fosforito", "Camarón de la Isla", "Carmen Linares", "Miguel Poveda"]}, "Cantes mineros": {"a": ["Antonio Chacón", "Antonio Piñana", "Encarnación Fernández", "Pencho Cros", "Enrique Morente", "Carmen Linares"]}, "Tientos": {"a": ["La Niña de los Peines", "Antonio Mairena", "Camarón de la Isla", "Enrique Morente", "Carmen Linares", "Arcángel"]}, "Granaína": {"a": ["Antonio Chacón", "Pepe Marchena", "Enrique Morente", "Estrella Morente", "Juan Valderrama", "Marina Heredia"]}, "Saeta": {"a": ["Manuel Centeno", "Manuel Torre", "La Niña de los Peines", "Antonio Mairena", "Manolo Caracol", "Pastora Soler"]}, "Cante jondo": {"a": ["Manolo Caracol", "Tomás Pavón", "Antonio Mairena", "Fernanda de Utrera", "Terremoto de Jerez", "Tía Anica la Piriñaca"]}, "Concert flamenco guitar": {"a": ["Ramón Montoya", "Sabicas", "Niño Ricardo", "Mario Escudero", "Manolo Sanlúcar", "Esteban de Sanlúcar"]}, "Jota": {"a": ["José Oto", "Pilar de las Heras", "Raimundo Lanas", "Cecilio Navarro", "Nuevo Mester de Juglaría"]}, "Sevillanas": {"a": ["Los del Río", "Amigos de Gines", "Los Romeros de la Puebla", "Cantores de Híspalis", "María del Monte", "Isabel Pantoja"]}, "Alegrías": {"a": ["Pericón de Cádiz", "Aurelio Sellés", "Chano Lobato", "La Perla de Cádiz", "Camarón de la Isla", "Rancapino"]}, "Fandango de Huelva": {"a": ["Paco Toronjo", "Paco Isidro", "Manuel Vallejo", "Rocío Márquez", "Arcángel"]}, "Zarzuela": {"a": ["Francisco Asenjo Barbieri", "Ruperto Chapí", "Federico Chueca", "Pablo Sorozábal", "Plácido Domingo", "Teresa Berganza"]}, "Sardana": {"a": ["Cobla Sant Jordi", "Cobla Barcelona", "Cobla La Principal de la Bisbal", "Pep Ventura", "Juli Garreta", "Cobla Mediterrània"]}, "Tangos flamencos": {"a": ["La Niña de los Peines", "Camarón de la Isla", "Enrique Morente", "Remedios Amaya", "Diego el Cigala", "Estrella Morente"]}, "Bulería": {"a": ["La Niña de los Peines", "La Paquera de Jerez", "Terremoto de Jerez", "Lola Flores", "Camarón de la Isla", "José Mercé"]}, "Trikitixa": {"a": ["Kepa Junkera", "Joseba Tapia", "Tapia eta Leturia", "Alaitz eta Maider", "Laja eta Landakanda"]}, "Farruca": {"a": ["Ramón Montoya", "Sabicas", "Paco de Lucía", "Manolo Sanlúcar", "Vicente Amigo"]}, "Cuplé": {"a": ["Raquel Meller", "Sara Montiel", "Olga Ramos", "Concha Piquer", "Lilian de Celis"]}, "Pasodoble": {"a": ["Pascual Marquina", "Manuel Penella", "Banda de Música del Maestro Tejera", "Concha Piquer", "Manolo Escobar"]}, "Flamenco Christmas": {"a": ["Tía Juana la del Pipa", "Moraíto Chico", "La Macanita", "José Mercé", "Diego Carrasco", "Niña Pastori"]}, "Cante alentejano": {"a": ["Grupo Coral do Sindicato Mineiro de Aljustrel", "Grupo Coral de Ourique", "Cantadores do Redondo", "Pedro Mestre", "Buba Espinho"]}, "Ópera flamenca": {"a": ["Pepe Marchena", "Juanito Valderrama", "Pepe Pinto", "La Niña de la Puebla", "Manuel Vallejo", "Antonio Molina"]}, "Fado de Coimbra": {"a": ["António Menano", "Edmundo Bettencourt", "Luiz Goes", "José Afonso", "Fernando Machado Soares", "Adriano Correia de Oliveira"]}, "Copla": {"a": ["Concha Piquer", "Estrellita Castro", "Lola Flores", "Juanita Reina", "Rocío Jurado", "Isabel Pantoja"]}, "Nova cançó": {"a": ["Raimon", "Lluís Llach", "Joan Manuel Serrat", "Maria del Mar Bonet", "Ovidi Montllor", "Marina Rossell"]}, "Rumba flamenca": {"a": ["Bambino", "Lola Flores", "Paco de Lucía", "El Pescaílla", "Rosario", "Ketama"]}, "Rumba catalana": {"a": ["Peret", "El Pescaílla", "Los Amaya", "Gato Pérez", "Gipsy Kings", "Estopa"]}, "Portuguese guitar": {"a": ["Carlos Paredes", "Armandinho", "Pedro Caldeira Cabral", "António Chainho", "Ricardo Rocha", "Custódio Castelo"]}, "Basque new song": {"a": ["Mikel Laboa", "Benito Lertxundi", "Xabier Lete", "Lourdes Iriondo", "Oskorri", "Ruper Ordorika"]}, "Flamenco jazz": {"a": ["Pedro Iturralde", "Jorge Pardo", "Chano Domínguez", "Carles Benavent", "Jerry González", "Dorantes"]}, "Modern flamenco guitar": {"a": ["Paco de Lucía", "Tomatito", "Vicente Amigo", "Gerardo Núñez", "Diego del Morao", "Paco Peña"]}, "Rumba quinqui": {"a": ["Los Chichos", "Los Chunguitos", "Las Grecas", "Los Calis", "Bordón 4"]}, "Rock andaluz": {"a": ["Triana", "Smash", "Medina Azahara", "Alameda", "Imán Califato Independiente", "Cai"]}, "Portuguese folk revival": {"a": ["Brigada Victor Jara", "Gaiteiros de Lisboa", "Galandum Galundaina", "Vai de Roda", "Né Ladeiras"]}, "Galician and Asturian": {"a": ["Milladoiro", "Carlos Núñez", "Hevia", "Luar na Lubre", "Susana Seivane", "Tanxugueiras"]}, "Rock urbano": {"a": ["Leño", "Rosendo", "Barricada", "Extremoduro", "Burning", "Platero y Tú"]}, "Nuevo flamenco": {"a": ["Camarón de la Isla", "Ketama", "Pata Negra", "Ray Heredia", "Raimundo Amador", "Kiko Veneno"]}, "Movida madrileña": {"a": ["Alaska y los Pegamoides", "Radio Futura", "Nacha Pop", "Mecano", "Gabinete Caligari", "Los Secretos"]}, "Andalusí fusion": {"a": ["El Lebrijano", "Orquesta Andalusí de Tánger", "Radio Tarifa", "Eduardo Paniagua", "Amina Alaoui"]}, "Flamenco pop": {"a": ["Rosario", "Niña Pastori", "Antonio Carmona", "Alejandro Sanz", "Diana Navarro", "Pastora Soler"]}, "Experimental flamenco": {"a": ["Enrique Morente", "Lagartija Nick", "Niño de Elche", "Rocío Márquez", "Raúl Cantizano"]}, "Flamenco rap": {"a": ["La Mala Rodríguez", "Ojos de Brujo", "La Excepción", "Haze", "El Langui"]}, "Flamenco chill": {"a": ["Chambao", "Ojos de Brujo", "Bebe", "Buika"]}, "Flamenquito": {"a": ["Andy & Lucas", "Siempre Así", "Junco", "Maka", "Lérica", "Demarco Flamenco"]}, "Flamenco urbano": {"a": ["Rosalía", "C. Tangana", "Dellafuente", "María José Llergo", "Califato ¾", "Maka"]}, "Sephardic song": {"a": ["Yasmin Levy", "Savina Yannatou", "Françoise Atlan", "Jordi Savall", "Montserrat Figueras", "Mor Karbasi"]}, "Fado": {"a": ["Amália Rodrigues", "Carlos do Carmo", "Alfredo Marceneiro", "Maria Teresa de Noronha", "Mariza", "Camané"]}};
+const C={jondo:'#E5484D',fest:'#F2B544',nuevo:'#B58CFF',iberia:'#3FC1A5'};
+// name, plotBpm, light, family, side, range, origin, ledTo, drums, bass, lead, playBpm
+const D=[
+['Saeta',50,2.8,'jondo','L','40–70 BPM','Seville, 1910s, Holy Week prayers sung from balconies to passing statues, in the style of the seguiriya, by Manuel Torre and Centeno','the saetas of every Andalusian Easter','rock16','funkbass','organ',54],
+['Cante alentejano',58,3.8,'iberia','L','45–70 BPM','Alentejo, 1900s, slow polyphonic songs of farmworkers and miners, sung by men’s and women’s choirs','the choirs of Serpa and Aljustrel and UNESCO listing in 2014','rock16','funkbass','organ',56],
+['Tonás and martinetes',61,2.2,'jondo','L','40–80 BPM','Triana, Seville, 1840s, unaccompanied Gitano songs of the forge and the prison, kept in time by a hammer on an anvil','the seguiriya and the cante jondo canon','rock16','funkbass','organ',58],
+['Cantes mineros',63,2.8,'jondo','L','50–80 BPM','La Unión, Murcia, 1880s, tarantas and cartageneras of the lead and silver miners, sung in the cafés of the mining towns','the Festival del Cante de las Minas, from 1961','rock16','funkbass','organ',60],
+['Granaína',59,4.4,'jondo','L','50–80 BPM','Granada, 1900s, Antonio Chacón shapes the Granada fandango into a free, ornate song for the concert stage','Enrique Morente and the cante of Granada','rock16','funkbass','organ',62],
+['Malagueña',61,4.0,'jondo','R','50–80 BPM','Málaga, 1870s, the local fandango slowed down and set free of rhythm by Juan Breva and Antonio Chacón','the granaína and the cantes de Levante','rock16','funkbass','organ',64],
+['Seguiriya',66,1.9,'jondo','R','55–80 BPM','Jerez and Cádiz, 1850s, the Gitano song of grief, in a limping 12-beat rhythm, from Silverio and Manuel Molina','the saeta and the cante of Manuel Torre','rock16','funkbass','organ',66],
+['Cante jondo',68,2.5,'jondo','R','55–90 BPM','Granada, 1922, Falla and Lorca’s Concurso de Cante Jondo, then Antonio Mairena’s return to the old Gitano songs in the 1950s','the festivals and peñas of the 1960s','rock16','funkbass','organ',68],
+['Fado de Coimbra',71,4.8,'iberia','L','55–90 BPM','Coimbra, 1920s, university students in black capes serenade at night, led by António Menano and Edmundo Bettencourt','the Portuguese guitar of Carlos Paredes and Zeca Afonso’s songs','rock16','funkbass','organ',70],
+['Soleá',75,3.1,'jondo','R','60–90 BPM','Triana, Seville, 1860s, the slow, proud mother song of flamenco, sung in the patios and the first cafés cantantes','bulerías, the concert guitar and every later palo','rock16','funkbass','organ',74],
+['Fado',74,3.8,'iberia','R','60–100 BPM','Lisbon, 1840s, songs of longing from Alfama and Mouraria, first sung by Maria Severa','fado de Coimbra and the Portuguese guitar','rock16','funkbass','organ',74],
+['Tientos',74,3.4,'jondo','L','65–90 BPM','Cádiz, 1880s, Enrique el Mellizo slows the tango down into a heavy, swaying song','the tientos-tangos of the concert stage','rock16','funkbass','organ',76],
+['Experimental flamenco',82,3.0,'nuevo','R','50–120 BPM','Granada, 1996, Enrique Morente and Lagartija Nick’s Omega sets Lorca and Leonard Cohen to noise rock','Niño de Elche and the flamenco avant-garde','rock16','funkbass','organ',80],
+['Basque new song',83,4.3,'iberia','L','70–110 BPM','San Sebastián, 1966, the Ez Dok Amairu group sing in Basque under Franco: Mikel Laboa, Benito Lertxundi, Lourdes Iriondo','Basque folk rock and Oskorri','rock16','funkbass','organ',86],
+['Sephardic song',86,4.8,'iberia','L','65–110 BPM','Toledo and Salonica, 1500s, Judeo-Spanish romances and wedding songs carried from Spain to the Ottoman lands after 1492','Andalusí fusion and early-music revivals','rock16','funkbass','organ',86],
+['Ópera flamenca',92,5.8,'fest','L','70–120 BPM','Madrid, 1920s, flamenco moves into theatres and bullrings with fandangos, cuplés por bulerías and star tenors like Pepe Marchena','copla and the flamenco records of the 1950s','rock16','funkbass','organ',92],
+['Flamenco rap',93,4.0,'nuevo','R','80–100 BPM','Seville, 2000, La Mala Rodríguez raps over bulería claps on Lujo ibérico; Ojos de Brujo bring rumba to Barcelona’s squats','flamenco urbano','rock16','funkbass','organ',92],
+['Flamenco chill',91,6.6,'nuevo','L','80–110 BPM','Málaga, 2002, Chambao’s Flamenco chill sets tangos and bulerías over soft electronic beats','flamenco pop and beach bars from Tarifa to Ibiza','rock16','funkbass','organ',92],
+['Farruca',97,4.6,'fest','L','85–110 BPM','Andalusia, 1900s, a northern tune in the minor key, made over as a stern solo dance for men by the dancer Faíco','Paco de Lucía’s farrucas and Spanish dance-theatre','rock16','funkbass','organ',96],
+['Portuguese guitar',92,5.2,'iberia','L','70–130 BPM','Lisbon, 1960s, Carlos Paredes turns the twelve-string fado guitar into a solo concert voice with Verdes anos','fado’s guitar virtuosos and the folk revival','rock16','funkbass','organ',96],
+['Andalusí fusion',98,5.4,'nuevo','R','80–120 BPM','Lebrija and Tangier, 1985, El Lebrijano records Encuentros with the Andalusian Orchestra of Tangier','Radio Tarifa and Mediterranean roots music','rock16','funkbass','organ',96],
+['Nova cançó',98,5.2,'iberia','L','75–120 BPM','Barcelona, 1961, Els Setze Jutges sing in Catalan under Franco, then Raimon, Lluís Llach and Serrat','Catalan rock and the songwriters of the Transition','rock16','funkbass','organ',98],
+['Flamenco urbano',97,4.4,'nuevo','L','85–120 BPM','Barcelona, 2018, Rosalía’s El mal querer sets palmas and cante to trap and R&B; C. Tangana’s El Madrileño follows','Spanish pop of the 2020s','rock16','funkbass','organ',98],
+['Concert flamenco guitar',104,4.4,'jondo','R','80–130 BPM','Madrid, 1920s, Ramón Montoya takes the accompanist’s guitar to the concert stage, then Sabicas in New York','Paco de Lucía and flamenco jazz','rock16','funkbass','organ',100],
+['Cuplé',98,6.6,'fest','L','80–120 BPM','Madrid, 1900s, saucy songs for women soloists in the music halls, made famous by Raquel Meller and La Fornarina','copla and the cuplé revival of Sara Montiel','rock16','funkbass','organ',100],
+['Rock andaluz',100,4.8,'iberia','R','85–130 BPM','Seville, 1975, Triana’s El patio mixes flamenco cante with Mellotron and progressive rock','nuevo flamenco and Andalusian rock of the 1980s','rock16','funkbass','organ',100],
+['Alegrías',104,8.2,'fest','L','90–120 BPM','Cádiz, 1850s, jotas left by Aragonese soldiers in the Napoleonic wars turn into the port’s bright song of the sea','the cantiñas and the bulería','rock16','funkbass','organ',104],
+['Sardana',104,7.1,'iberia','L','90–120 BPM','Figueres, 1850s, Pep Ventura rebuilds the cobla band and the ring dance becomes Catalonia’s own','the nova cançó and Catalan folk bands','rock16','funkbass','organ',104],
+['Copla',105,4.0,'fest','R','85–125 BPM','Seville and Madrid, 1930s, Quintero, León and Quiroga write dramatic songs for Concha Piquer, Estrellita Castro and Lola Flores','canción española and flamenco pop','rock16','funkbass','organ',105],
+['Nuevo flamenco',112,6.2,'nuevo','R','90–130 BPM','Madrid, 1979, Camarón’s La leyenda del tiempo, then Ketama, Pata Negra and the Nuevos Medios label','flamenco pop, flamenco chill and flamenco rap','rock16','funkbass','organ',108],
+['Flamenco pop',105,7.6,'nuevo','L','95–125 BPM','Madrid, 1990s, Ketama, Rosario and Niña Pastori put flamenco rhythm and melisma under radio pop','flamenquito and flamenco urbano','rock16','funkbass','organ',108],
+['Flamenquito',112,8.6,'nuevo','R','100–125 BPM','Seville and Cádiz, 2000s, rumba-pop for weddings and summer radio from Andy & Lucas, Siempre Así and Junco','rumba urbana and reggaeton with palmas','rock16','funkbass','organ',110],
+['Tangos flamencos',113,6.6,'fest','L','100–130 BPM','Cádiz and Triana, 1880s, the Gitano tango of the barrios, a four-beat song for clapping and dancing','tientos, farruca and the rumba flamenca','rock16','funkbass','organ',112],
+['Rumba catalana',112,8.8,'fest','L','100–130 BPM','Barcelona, 1960s, Gitanos of Gràcia and Hostafrancs mix rumba with rock and roll: El Pescaílla, Peret and Los Amaya','the Gipsy Kings, Estopa and flamenco pop','rock16','funkbass','organ',112],
+['Modern flamenco guitar',112,5.6,'nuevo','R','90–140 BPM','Algeciras and Madrid, 1973, Paco de Lucía’s Fuente y caudal opens the guitar to jazz, Brazil and the charts','Tomatito, Vicente Amigo and nuevo flamenco','rock16','funkbass','organ',112],
+['Rumba quinqui',111,5.0,'nuevo','R','100–125 BPM','Madrid, 1973, Los Chichos sing of jail, drugs and the edge of the city, later the soundtrack of quinqui films','flamenquito and rock urbano','rock16','funkbass','organ',112],
+['Portuguese folk revival',111,6.0,'iberia','L','95–135 BPM','Coimbra, 1975, after the Carnation Revolution Brigada Victor Jara collect village songs from Trás-os-Montes to the Algarve','Gaiteiros de Lisboa and the Mirandese bagpipe revival','rock16','funkbass','organ',112],
+['Zarzuela',113,7.2,'fest','L','90–130 BPM','Madrid, 1851, Barbieri and friends revive Spanish sung plays with spoken scenes, jotas and seguidillas on a grand scale','cuplé, pasodoble and Spanish song','rock16','funkbass','organ',113],
+['Pasodoble',119,8.0,'fest','R','110–125 BPM','Spain, 1900s, the two-four march becomes the bullring’s anthem with El gato montés and España cañí','copla and the brass bands of every fiesta','rock16','funkbass','organ',116],
+['Rumba flamenca',118,8.0,'fest','L','105–130 BPM','Madrid, 1960s, Gitano singers in the tablaos take up the Cuban rumba, then Paco de Lucía’s Entre dos aguas','rumba catalana, rumba quinqui and flamenco pop','rock16','funkbass','organ',118],
+['Galician and Asturian',118,7.2,'iberia','R','100–140 BPM','Galicia and Asturias, 1970s, Milladoiro bring gaita, harp and bouzouki to Galician dance tunes; Carlos Núñez and Hevia follow','Celtic festivals and Tanxugueiras','rock16','funkbass','organ',118],
+['Flamenco Christmas',123,8.6,'fest','R','100–140 BPM','Jerez de la Frontera, 1900s, zambombas: neighbours gather round a friction drum to sing carols por bulerías','the Navidad flamenca records of Jerez and Seville','rock16','funkbass','organ',120],
+['Flamenco jazz',124,5.0,'nuevo','R','90–160 BPM','Madrid, 1967, Pedro Iturralde’s Jazz flamenco with a young Paco de Lucía, then Jorge Pardo and Chano Domínguez','the Paco de Lucía Sextet and Latin jazz crossovers','rock16','funkbass','organ',120],
+['Bulería',125,6.6,'fest','R','110–150 BPM','Jerez de la Frontera, 1890s, El Loco Mateo speeds up the end of the soleá into a fast, joking song for dancing','the fiestas of Jerez, nuevo flamenco and rock andaluz','rock16','funkbass','organ',126],
+['Movida madrileña',132,6.7,'iberia','R','110–150 BPM','Madrid, 1980, after Franco, Alaska y los Pegamoides, Radio Futura and Nacha Pop light up the city’s nights','Spanish pop of the 1980s','rock16','funkbass','organ',128],
+['Fandango de Huelva',132,6.1,'fest','R','120–150 BPM','Huelva, 1850s, village fandangos from Alosno and the mining towns, sung fast in three-time with guitar','the malagueña, the cantes mineros and ópera flamenca','rock16','funkbass','organ',132],
+['Trikitixa',132,8.0,'iberia','R','115–150 BPM','Basque Country, 1890s, the diatonic accordion and tambourine take over the fiestas of Gipuzkoa','Basque folk and Kepa Junkera’s crossovers','rock16','funkbass','organ',132],
+['Rock urbano',132,3.4,'iberia','R','110–160 BPM','Madrid, 1978, Leño and Asfalto play hard rock about the barrio; Rosendo, Barricada and Extremoduro follow','Spanish hard rock of the 1990s','rock16','funkbass','organ',132],
+['Jota',140,8.0,'iberia','R','120–170 BPM','Aragon, 1700s, a fast three-time song and leaping dance with bandurrias and castanets, sung by joteros','the alegrías, the zarzuela and jotas from Navarra to Galicia','rock16','funkbass','organ',140],
+['Sevillanas',150,8.6,'fest','L','135–170 BPM','Seville, 1800s, the seguidilla of La Mancha becomes Seville’s four-part couple dance for the April Fair','the sevillanas boom of the 1970s and rumba-pop','rock16','funkbass','organ',150]
+];
+const TREE=[['Tonás and martinetes','Seguiriya'],['Tonás and martinetes','Soleá'],['Seguiriya','Saeta'],['Seguiriya','Cante jondo'],['Soleá','Cante jondo'],['Fandango de Huelva','Malagueña'],['Fandango de Huelva','Cantes mineros'],['Malagueña','Cantes mineros'],['Malagueña','Granaína'],['Soleá','Tangos flamencos'],['Tangos flamencos','Tientos'],['Tangos flamencos','Farruca'],['Soleá','Bulería'],['Alegrías','Bulería'],['Jota','Alegrías'],['Jota','Trikitixa'],['Soleá','Concert flamenco guitar'],['Farruca','Concert flamenco guitar'],['Zarzuela','Cuplé'],['Zarzuela','Pasodoble'],['Bulería','Flamenco Christmas'],['Fandango de Huelva','Ópera flamenca'],['Pasodoble','Copla'],['Cuplé','Copla'],['Ópera flamenca','Copla'],['Tangos flamencos','Rumba flamenca'],['Rumba flamenca','Rumba catalana'],['Rumba flamenca','Rumba quinqui'],['Concert flamenco guitar','Flamenco jazz'],['Concert flamenco guitar','Modern flamenco guitar'],['Bulería','Rock andaluz'],['Bulería','Nuevo flamenco'],['Modern flamenco guitar','Nuevo flamenco'],['Rock andaluz','Nuevo flamenco'],['Rumba quinqui','Rock urbano'],['Rock urbano','Movida madrileña'],['Cante jondo','Andalusí fusion'],['Sephardic song','Andalusí fusion'],['Nuevo flamenco','Flamenco pop'],['Copla','Flamenco pop'],['Flamenco pop','Flamenquito'],['Sevillanas','Flamenquito'],['Nuevo flamenco','Flamenco chill'],['Nuevo flamenco','Flamenco rap'],['Rumba catalana','Flamenco rap'],['Cante jondo','Experimental flamenco'],['Nuevo flamenco','Experimental flamenco'],['Flamenco rap','Flamenco urbano'],['Experimental flamenco','Flamenco urbano'],['Sardana','Nova cançó'],['Nova cançó','Basque new song'],['Trikitixa','Basque new song'],['Trikitixa','Galician and Asturian'],['Fado','Fado de Coimbra'],['Fado de Coimbra','Portuguese guitar'],['Fado de Coimbra','Portuguese folk revival'],['Cante alentejano','Portuguese folk revival'],['Galician and Asturian','Portuguese folk revival']];
+const W=1300,H=740,X=b=>Math.round((b-45)/118*W),Y=v=>Math.round((10-v)/9*H);
+const $=id=>document.getElementById(id);
+const idx={};D.forEach((d,i)=>idx[d[0]]=i);
+
+// grid
+const ylab=['A seguiriya at four in the morning', 'Holy Week from a balcony', 'Duende in a smoky peña', 'Sherry in the patio', 'Rumba at the wedding', 'Polka dots at the Feria'];
+let g='';
+ylab.forEach((l,i)=>{if(i*2<1||i*2>10)return;const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #46201F"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#DCC6B4">${i*2} / 10</div></div>`});
+for(let b=60;b<=160;b+=20){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #260E11"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#DCC6B4;font-weight:500">${b}</div>`}
+// tempo zones: named bands across the top, split by faint lines (the shaded zone above has its own label)
+const TZ=[[45,90,'Free and slow cante'],[90,125,'Compás for clapping'],[125,163,'Fiesta and fast dance']];window.TEMPO_ZONES=TZ;
+TZ.forEach(([a,b,n],k)=>{if(k)g+=`<div class="ab" style="top:-30px;bottom:0;left:${X(a)}px;border-left:1px solid #46201F;opacity:.6"></div>`;g+=`<div class="ab" style="top:-26px;left:${Math.round((X(a)+X(b))/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#DCC6B4;white-space:nowrap;font-weight:600">${n}</div>`});
+$('grid').innerHTML=g;
+
+// points
+$('pts').innerHTML=D.map((d,i)=>{const L=d[4]==='L',c=C[d[3]];return `<button type="button" class="g" data-i="${i}" aria-label="${d[0]}, ${d[5]}. Play a loop and show its origin." style="left:${X(d[1])}px;top:${Y(d[2])}px"><span class="dot" style="background:${c};box-shadow:0 0 0 4px #150709"></span><span class="lab" style="left:${L?-16:16}px;transform:${L?'translate(-100%,-50%)':'translateY(-50%)'};text-align:${L?'right':'left'}"><span class="nm">${d[0]}</span><span class="rg" style="color:${c}">${d[5]}</span></span></button>`}).join('');
+
+// links
+const LK=TREE.map(e=>{const a=idx[e[0]],b=idx[e[1]];return{a,b}});
+$('links').innerHTML=LK.map(l=>{const A=D[l.a],B=D[l.b],ax=X(A[1]),ay=Y(A[2]),dx=X(B[1])-ax,dy=Y(B[2])-ay;return `<div class="ab lk" style="left:${ax}px;top:${ay}px;width:${Math.round(Math.hypot(dx,dy))}px;height:0;transform-origin:0 0;transform:rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)"></div>`}).join('');
+const lkEls=[...document.querySelectorAll('.lk')],dots=[...document.querySelectorAll('.dot')];
+
+let cur=null,sound=false;
+function paint(){
+  lkEls.forEach((el,k)=>{const l=LK[k],lit=cur===l.a||cur===l.b;el.style.borderTop=lit?'2px solid '+C[D[cur===l.a?l.b:l.a][3]]:'1px dashed #5A5A62';el.style.opacity=lit?1:(cur==null?.55:.18)});
+  dots.forEach((el,i)=>el.style.boxShadow=i===cur?`0 0 0 4px #150709,0 0 0 7px ${C[D[i][3]]}`:'0 0 0 4px #150709');
+  const snd=$('snd');snd.textContent=sound?'Sound off':'Sound on';snd.classList.toggle('on',sound);
+  if(cur==null){$('pk').textContent='Listen';return}
+  const d=D[cur];$('pk').textContent=sound?'Now playing':'Sound is off';
+  const pb=$('pb');pb.style.color='#F2F0EA';pb.innerHTML='';
+  const t=document.createElement('div');t.style.cssText=`font-family:'Archivo Black',sans-serif;font-size:26px;line-height:1.05;color:${C[d[3]]};margin-bottom:8px`;t.textContent=d[0];pb.append(t);
+  [['',d[5]],['From ',d[6]],['Led to ',d[7]]].forEach(([k,v],j)=>{const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.4;margin-top:6px;color:'+(j?'#F2F0EA':'#DCC6B4');if(k){const s=document.createElement('span');s.style.color='#DCC6B4';s.textContent=k;r.append(s)}r.append(v);pb.append(r)});
+}
+
+// audio engine: breakbeats, 808s, trap hats, dusty samples, 4-bar harmony
+let ctx=null,OUT=null,REV=null,DLY=null,noise=null,loop=null,timer=null;const CURVES={};
+// per-genre character: kick and snare type, swing, room, echo, vinyl, scratches, drunk timing, dusty filter
+const FX={
+'Tonás and martinetes':{kick:'soft',snare:'soft',rev:.3},
+'Seguiriya':{kick:'soft',snare:'soft',rev:.3},
+'Soleá':{kick:'soft',snare:'soft',rev:.3},
+'Malagueña':{kick:'soft',snare:'soft',rev:.3},
+'Cantes mineros':{kick:'soft',snare:'soft',rev:.3},
+'Tientos':{kick:'soft',snare:'soft',rev:.3},
+'Granaína':{kick:'soft',snare:'soft',rev:.3},
+'Saeta':{kick:'soft',snare:'soft',rev:.3},
+'Cante jondo':{kick:'soft',snare:'soft',rev:.3},
+'Concert flamenco guitar':{kick:'soft',snare:'soft',rev:.3},
+'Jota':{kick:'soft',snare:'soft',rev:.3},
+'Sevillanas':{kick:'soft',snare:'soft',rev:.3},
+'Alegrías':{kick:'soft',snare:'soft',rev:.3},
+'Fandango de Huelva':{kick:'soft',snare:'soft',rev:.3},
+'Zarzuela':{kick:'soft',snare:'soft',rev:.3},
+'Sardana':{kick:'soft',snare:'soft',rev:.3},
+'Tangos flamencos':{kick:'soft',snare:'soft',rev:.3},
+'Bulería':{kick:'soft',snare:'soft',rev:.3},
+'Trikitixa':{kick:'soft',snare:'soft',rev:.3},
+'Farruca':{kick:'soft',snare:'soft',rev:.3},
+'Cuplé':{kick:'soft',snare:'soft',rev:.3},
+'Pasodoble':{kick:'soft',snare:'soft',rev:.3},
+'Flamenco Christmas':{kick:'soft',snare:'soft',rev:.3},
+'Cante alentejano':{kick:'soft',snare:'soft',rev:.3},
+'Ópera flamenca':{kick:'soft',snare:'soft',rev:.3},
+'Fado de Coimbra':{kick:'soft',snare:'soft',rev:.3},
+'Copla':{kick:'soft',snare:'soft',rev:.3},
+'Nova cançó':{kick:'soft',snare:'soft',rev:.3},
+'Rumba flamenca':{kick:'soft',snare:'soft',rev:.3},
+'Rumba catalana':{kick:'soft',snare:'soft',rev:.3},
+'Portuguese guitar':{kick:'soft',snare:'soft',rev:.3},
+'Basque new song':{kick:'soft',snare:'soft',rev:.3},
+'Flamenco jazz':{kick:'soft',snare:'soft',rev:.3},
+'Modern flamenco guitar':{kick:'soft',snare:'soft',rev:.3},
+'Rumba quinqui':{kick:'soft',snare:'soft',rev:.3},
+'Rock andaluz':{kick:'soft',snare:'soft',rev:.3},
+'Portuguese folk revival':{kick:'soft',snare:'soft',rev:.3},
+'Galician and Asturian':{kick:'soft',snare:'soft',rev:.3},
+'Rock urbano':{kick:'soft',snare:'soft',rev:.3},
+'Nuevo flamenco':{kick:'soft',snare:'soft',rev:.3},
+'Movida madrileña':{kick:'soft',snare:'soft',rev:.3},
+'Andalusí fusion':{kick:'soft',snare:'soft',rev:.3},
+'Flamenco pop':{kick:'soft',snare:'soft',rev:.3},
+'Experimental flamenco':{kick:'soft',snare:'soft',rev:.3},
+'Flamenco rap':{kick:'soft',snare:'soft',rev:.3},
+'Flamenco chill':{kick:'soft',snare:'soft',rev:.3},
+'Flamenquito':{kick:'soft',snare:'soft',rev:.3},
+'Flamenco urbano':{kick:'soft',snare:'soft',rev:.3},
+'Sephardic song':{kick:'soft',snare:'soft',rev:.3},
+'Fado':{kick:'soft',snare:'soft',rev:.3}
+};
+// drums: one character per 16th; digit = velocity; hats can roll: t = triplet, f = two 32nds, q = four 64ths
+// k kick, s snare, c clap, h hat, o open hat, ri ride, rm rim, cb cowbell, sh shaker
+const DR={
+none:{k:'................'},
+twobeat:{k:'9.......8.......',s:'....7.......7...',ri:'7...7...7...7...'},
+shuffle:{k:'7...6...7...6...',s:'....8.......8...',h:'8.6.8.6.8.6.8.6.'},
+swing:{k:'4...4...4...4...',h:'....8.......8...',ri:'9...9.79...9.7.',s:'..........4.....'},
+bigswing:{k:'7...6...7...6...',h:'....8.......8...',ri:'9...9.79...9.7.',s:'....5.......5...'},
+brushes:{k:'4.......4.......',sh:'7.5.7.5.7.5.7.5.',h:'....6.......6...'},
+bop:{k:'.......5.....6..',h:'....8.......8...',ri:'9...9.79...9.7.',s:'..4...5....4..5.'},
+afro:{k:'9.....8.9.......',cb:'9..9...9..9.9...',rm:'....9.......9...',sh:'7777777777777777'},
+bossa:{k:'9..79..79..79..7',rm:'9..9..9...9..9..',sh:'6464646464646464'},
+free:{k:'9..6.....7..5...',s:'.6..7.5...8.6.79',ri:'9.7..8.69..7.8.6',cb:'......5.........'},
+spirit:{k:'9.....7...8.....',ri:'9.7.9.7.9.7.9.7.',sh:'6.6.6.6.6.6.6.6.',h:'....7.......7...'},
+ethio:{k:'9.....9...9.....',s:'....9.......9...',h:'7.7.7.7.7.7.7.7.',cb:'9...9..9..9.9...'},
+dark:{k:'9...............',s:'........6.......',sh:'5.......5.......'},
+rock16:{k:'9.....9.9.....7.',s:'....9.......9...',h:'7676767676767676'},
+ecm:{k:'6...........5...',ri:'7.......6...5...',sh:'4...4...4...4...'},
+smooth:{k:'9.....8...9.....',s:'....9.......9...',h:'6.5.6.5.6.5.6.5.'},
+break:{k:'9.8.......89....',s:'....9..6.6..9..6',h:'7.6.7.6.7.6.7.6.',o:'..........7.....'},
+afrobeat:{k:'9.....8...9..7..',s:'....9..5....9...',h:'7.7.7.7.7.7.7.7.',o:'..6.......6.....',cb:'9..9..9...9.9...'}
+};
+// basses that follow the kick, and their note moves
+const FOLLOW={sub:1,'808':1,slide808:1,dist808:1,boom808:1};
+const BN={'808':[0,0,0,0,0,0,0,0,0,0,7,7,7,7,5,5],slide808:[0,0,0,0,0,0,12,12,12,10,10,10,10,10,7,7],dist808:[0,0,0,0,0,0,0,0,0,0,-2,-2,-2,3,3,3]};
+// basses with their own line
+const BL={
+funkbass:{p:'9..7.79...9.7.9.',len:1.2,n:[0,0,0,12,0,12,0,0,0,0,0,0,12,0,10,0]},
+synth:{p:'9.79.79.9.79.79.',len:.9,n:[0,0,12,0,0,12,0,0,0,0,12,0,0,12,0,0]},
+upright:{p:'9...8...9...8...',len:3.6},
+moog:{p:'9.....7.9...7.9.',len:2.4,n:[0,0,0,0,0,0,-2,0,0,0,0,0,3,0,5,0]},
+slap:{p:'9..9..9...9..9..',len:1.5,n:[0,0,0,0,0,0,12,0,0,0,0,0,0,0,10,0]},
+oompah:{p:'9...7...9...7...',len:2,n:[0,0,0,0,7,0,0,0,12,0,0,0,7,0,0,0]},
+boogie:{p:'9.9.9.9.9.9.9.9.',len:1.6,n:[0,0,4,0,7,0,9,0,10,0,9,0,7,0,4,0]},
+octave:{p:'9.9.9.9.9.9.9.9.',len:.9,n:[0,0,12,0,0,0,12,0,0,0,12,0,0,0,12,0]},
+motown:{p:'9..7.7..9.7..7..',len:1.5,n:[0,0,0,7,0,12,0,0,0,0,10,0,0,7,0,0]}
+};
+// leads: rhythm and melody (semitones above the chord root; 'c' plays the chord)
+const LD={
+funkgtr:{p:'..9.7.9...9.7.9.',m:'c'},
+robot:{p:'9797979797979797',m:[12,24,19,24,15,24,19,24,12,24,19,24,15,22,19,22]},
+horns:{p:'9.....9.......7.',m:'c'},
+piano:{p:'9..7..9.7..9..7.',m:'c'},
+vibes:{p:'9...7...9..7....',m:'c'},
+soul:{p:'..9.......9.7...',m:[24,24,24,24,24,24,24,24,24,24,22,22,19,19,19,19]},
+strings:{p:'9.......9.......',m:'c'},
+grimpiano:{p:'9...9...9...9..7',m:[24,24,24,24,25,25,25,25,24,24,24,24,20,20,19,19]},
+rhodes:{p:'9.........7.....',m:'c'},
+tapekeys:{p:'9.......7.......',m:'c'},
+stab:{p:'9.......9..9....',m:'c'},
+whine:{p:'9.......7...9...',m:[24,24,24,24,24,24,24,24,22,22,22,22,19,19,19,19]},
+musicbox:{p:'9.7.9.7.9.7.9.7.',m:[24,24,27,27,31,31,30,30,24,24,27,27,25,25,24,24]},
+squeal:{p:'..9...9...9.7.9.',m:[24,24,24,24,24,24,27,27,27,27,24,24,22,22,24,24]},
+zap:{p:'..9.......9.9...',m:[24,24,24,24,24,24,24,24,24,24,24,24,19,19,19,19]},
+chant:{p:'....9.......9.9.',m:[12,12,12,12,12,12,12,12,12,12,12,12,12,12,15,15]},
+triangle:{p:'9.......9...9...',m:[12,12,12,12,12,12,12,12,15,15,15,15,13,13,13,13]},
+screw:{p:'9...............',m:'c'},
+synthstab:{p:'9..9..9...9..9..',m:'c'},
+cowbell:{p:'9797979797979797',m:[12,15,19,15,12,15,19,22,12,15,19,15,24,22,19,15]},
+flute:{p:'9...7.9...9.7...',m:[24,24,24,24,27,27,29,29,27,27,24,24,22,22,24,24]},
+bells:{p:'9.7.9.7.9.7.9.7.',m:[24,27,31,27,24,27,32,27,24,27,31,27,26,27,24,22]},
+darkstr:{p:'9..9..9.9..9..9.',m:'c'},
+choir:{p:'9...............',m:'c'},
+dreampad:{p:'9.7.9.7.9.7.9.7.',m:[24,28,31,35,24,28,31,35,24,28,31,35,26,28,31,33]},
+guitar:{p:'9.7.9.7.9.7.9.7.',m:[12,19,24,27,12,19,24,27,12,19,24,27,12,19,22,27]},
+pluggbell:{p:'9.7..7.9..7.9.7.',m:[24,24,26,26,28,28,31,31,28,28,26,26,24,24,21,21]},
+organ:{p:'9.....7.9.......',m:'c'},
+ragpiano:{p:'9.79..9.7.9..7.9',m:[24,24,28,28,31,31,28,28,26,26,29,29,31,31,28,28]},
+comp:{p:'...7.....9......',m:'c'},
+sax:{p:'9..7..9.7...9.7.',m:[24,27,29,31,34,31,29,27,24,22,24,27,29,27,24,22]},
+riff:{p:'9.....9.....9...',m:'c'},
+pompe:{p:'9...9...9...9...',m:'c'},
+modal:{p:'9.........7.....',m:'c'},
+italo:{p:'9.7.9.7.9.7.9.7.',m:[24,31,36,31,24,31,36,31,24,31,36,31,22,29,34,29]},
+ragesaw:{p:'9..9..9.9..9..9.',m:[24,24,24,24,24,24,27,27,24,24,24,24,22,22,19,19]}
+};
+// 4-bar progressions (semitones from A): light I vi ii V, dark i i VI v
+const PROG={light:{r:[0,9,2,7],q:['M','m','m','M']},dark:{r:[0,0,-4,-5],q:['m','m','M','m']}};
+const TONES={M:[0,4,7,11],m:[0,3,7,10]};
+function curve(k){if(CURVES[k])return CURVES[k];const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=(1+k)*x/(1+k*Math.abs(x))}return CURVES[k]=c}
+function shaper(k){const s=ctx.createWaveShaper();s.curve=curve(k);s.oversample='2x';return s}
+function osc(type,f,t){const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);return o}
+function filt(type,f,q){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b}
+function gain(v){const g=ctx.createGain();g.gain.value=v;return g}
+function env(g,t,peak,att,dec){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec)}
+function hold(g,t,peak,att,len,rel){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setValueAtTime(peak,t+Math.max(att,len));g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(att,len)+rel)}
+function nsrc(t,len){const n=ctx.createBufferSource();n.buffer=noise;n.start(t,Math.random()*1.5);n.stop(t+len+.05);return n}
+function run(o,t,len){o.start(t);o.stop(t+len+.1)}
+function rim(t,v,L){const o=osc('triangle',1700,t),g=gain(0);env(g,t,v*.3,.001,.025);o.connect(g);g.connect(L.drums);run(o,t,.04);
+  const n=nsrc(t,.03),bp=filt('bandpass',2600,2),ng=gain(0);env(ng,t,v*.3,.001,.02);n.connect(bp);bp.connect(ng);ng.connect(L.drums)}
+function shaker(t,v,L){const n=nsrc(t,.1),bp=filt('bandpass',7000,1.5),g=gain(0);env(g,t,v*.22,.008,.05);n.connect(bp);bp.connect(g);
+  if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=-.3;g.connect(pn);pn.connect(L.drums)}else g.connect(L.drums)}
+function conga(t,v,f,L){const o=osc('sine',f*1.35,t);o.frequency.exponentialRampToValueAtTime(f,t+.025);const g=gain(0);env(g,t,v*.45,.002,.22);o.connect(g);g.connect(L.drums);run(o,t,.26)}
+function crackle(t,L){const n=nsrc(t,.004),hp=filt('highpass',2000),g=gain(0);env(g,t,.04+Math.random()*.18,.0005,.003);n.connect(hp);hp.connect(g);g.connect(L.bus)}
+
+// hard house hoover: detuned saws swooping up into the note
+function hoover(t,f,len,v,L){const lp=filt('lowpass',3800,1),g=gain(0);hold(g,t,v*.05,.01,len,.15);
+  [-25,-9,0,9,25].forEach(c=>{const o=osc('sawtooth',f/2,t);o.detune.setValueAtTime(c-1200,t);o.detune.linearRampToValueAtTime(c,t+.14);o.connect(lp);run(o,t,len+.2)});
+  const pw=osc('square',f,t);pw.detune.setValueAtTime(-1200,t);pw.detune.linearRampToValueAtTime(0,t+.14);const pg=gain(.5);pw.connect(pg);pg.connect(lp);run(pw,t,len+.2);
+  lp.connect(g);toMusic(g,L)}
+// makina lead: bright square riff with a little glide
+function sqlead(t,f,len,v,L){const o=osc('square',f,t),o2=osc('square',f*2.004,t),lp=filt('lowpass',4500,2),g=gain(0),g2=gain(.25);o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);hold(g,t,v*.05,.003,len,.04);toMusic(g,L);run(o,t,len+.05);run(o2,t,len+.05)}
+// 2-step vocal chop: a sung 'ah' made from formant filters, cut short
+function vox(t,f,len,v,L){const o=osc('sawtooth',f,t),vib=osc('sine',5.5,t),vg=gain(f*.012);vib.connect(vg);vg.connect(o.frequency);o.frequency.setValueAtTime(f*.97,t);o.frequency.linearRampToValueAtTime(f,t+.04);
+  const g=gain(0);hold(g,t,v*.11,.01,len,.06);[[800,1,6],[1150,.6,8],[2900,.25,10]].forEach(([fq,a,q])=>{const bp=filt('bandpass',fq,q),ag=gain(a);o.connect(bp);bp.connect(ag);ag.connect(g)});
+  toMusic(g,L);run(o,t,len+.1);run(vib,t,len+.1)}
+
+// chords and leads
+function toMusic(g,L,send){g.connect(L.music);if(send!==false){g.connect(L.rs);g.connect(L.ds)}}
+function organ(t,f,len,v,L){const g=gain(0);hold(g,t,v*.06,.003,len,.08);[[1,1],[2,.5],[3,.28],[4,.12]].forEach(([m,a])=>{const o=osc('sine',f*m,t),ag=gain(a);o.connect(ag);ag.connect(g);run(o,t,len+.1)});toMusic(g,L)}
+function saws(t,f,len,v,L,thin){
+  const lp=filt('lowpass',6000,.7),hp=filt('highpass',180),g=gain(0);lp.frequency.setValueAtTime(6500,t);lp.frequency.exponentialRampToValueAtTime(2400,t+len+.1);
+  (thin?[-9,0,9]:[-16,-8,0,8,16]).forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.15)});
+  lp.connect(hp);hp.connect(g);hold(g,t,v*(thin?.06:.04),.004,len,.12);toMusic(g,L)}
+function eski(t,f,v,L){const o=osc('square',f,t),o2=osc('square',f*2,t),lp=filt('lowpass',3200),g=gain(0),g2=gain(.3);o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);env(g,t,v*.08,.002,.14);toMusic(g,L);run(o,t,.2);run(o2,t,.2)}
+function piano(t,f,v,L){
+  const g=gain(0);env(g,t,v*.11,.002,1.3);
+  [[f,1],[f*2.002,.35]].forEach(([fc,a])=>{const c=osc('sine',fc,t),m=osc('sine',fc,t),mg=gain(0);mg.gain.setValueAtTime(fc*4,t);mg.gain.exponentialRampToValueAtTime(fc*.3,t+.5);m.connect(mg);mg.connect(c.frequency);const ag=gain(a);c.connect(ag);ag.connect(g);run(c,t,1.4);run(m,t,1.4)});
+  toMusic(g,L)}
+function rhodes(t,f,len,v,L){
+  const L2=Math.min(2.6,len+.6),g=gain(0);env(g,t,v*.09,.004,L2);
+  const c=osc('sine',f,t),m=osc('sine',f,t),mg=gain(0);mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.15,t+.8);m.connect(mg);mg.connect(c.frequency);c.connect(g);
+  const tine=osc('sine',f*4,t),tm=osc('sine',f*14,t),tmg=gain(0),tg=gain(0);tmg.gain.setValueAtTime(f*3,t);tmg.gain.exponentialRampToValueAtTime(1,t+.06);tm.connect(tmg);tmg.connect(tine.frequency);env(tg,t,v*.025,.001,.18);tine.connect(tg);tg.connect(L.music);
+  const trem=osc('sine',4.5,t),trg=gain(.012);trem.connect(trg);trg.connect(g.gain);
+  [c,m,tine,tm,trem].forEach(o=>run(o,t,L2));toMusic(g,L)}
+function pad(t,f,len,L){
+  const lp=filt('lowpass',800,.8),g=gain(0);lp.frequency.setValueAtTime(700,t);lp.frequency.linearRampToValueAtTime(1700,t+len*.6);lp.frequency.linearRampToValueAtTime(900,t+len);
+  [-8,7].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.8)});
+  lp.connect(g);hold(g,t,.035,len*.35,len,.6);toMusic(g,L)}
+
+function panTo(g,p,dest){if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=p;g.connect(pn);pn.connect(dest)}else g.connect(dest)}
+function ensure(){
+  if(ctx)return ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.2;
+  const sat=shaper(1.3),master=gain(.5);
+  OUT=gain(1);OUT.connect(sat);sat.connect(comp);comp.connect(master);master.connect(ctx.destination);
+  noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  REV=ctx.createConvolver();const len=Math.floor(ctx.sampleRate*2.2),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++){const tt=i/ctx.sampleRate;d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)*Math.min(1,tt/.01)}}
+  REV.buffer=ir;const rlp=filt('lowpass',5500),rhp=filt('highpass',250);REV.connect(rlp);rlp.connect(rhp);rhp.connect(OUT);
+  DLY=ctx.createDelay(2);const fb=gain(.38),dlp=filt('lowpass',2800),dhp=filt('highpass',300);DLY.connect(dlp);dlp.connect(dhp);dhp.connect(fb);fb.connect(DLY);dhp.connect(OUT);
+  return ctx}
+
+function start(i){
+  if(!ensure())return;stop();
+  const row=D[i],fx=FX[row[0]]||{},t0=ctx.currentTime;
+  const bus=gain(1);
+  if(fx.lp){const lp=filt('lowpass',fx.lp,.5);bus.connect(lp);lp.connect(OUT)}else bus.connect(OUT);
+  const drums=gain(.9);drums.connect(bus);const music=gain(1);music.connect(bus);
+  const rs=gain(fx.rev||.15);rs.connect(REV);const ds=gain(fx.dly||0);ds.connect(DLY);
+  DLY.delayTime.setValueAtTime(60/row[11]*.75,t0);
+  loop={row,fx,bus,drums,music,rs,ds,step:0,next:t0+.06,mode:row[2]>=5?'light':'dark',hiss:null,lastF:0,leadF:0};
+  if(fx.crackle){const h=ctx.createBufferSource();h.buffer=noise;h.loop=true;const hp=filt('highpass',3500),g=gain(.012);h.connect(hp);hp.connect(g);g.connect(bus);h.start(t0);loop.hiss=h}
+  timer=setInterval(tick,25);tick()}
+
+function stop(){
+  if(timer){clearInterval(timer);timer=null}
+  if(loop&&ctx){const L=loop,t=ctx.currentTime;[L.bus,L.rs,L.ds].forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.12)});
+    setTimeout(()=>{if(L.hiss){try{L.hiss.stop()}catch(e){}}[L.bus,L.rs,L.ds].forEach(g=>{try{g.disconnect()}catch(e){}})},400)}
+  loop=null}
+
+function tick(){
+  if(!loop)return;const L=loop,dur=60/L.row[11]/4,sw=(L.fx.swing||0)*dur*.66;
+  while(L.next<ctx.currentTime+.15){const t=L.next+(L.step%2?sw:0)+(L.fx.trip&&L.step%4===2?dur*.67:0);step(L,L.step,t,dur);L.next+=dur;L.step=(L.step+1)%64}}
+
+function gap(str,s){for(let k=1;k<16;k++){const c=str[(s+k)%16];if(c&&c!=='.')return k}return 16}
+
+function step(L,st,t,dur){
+  const row=L.row,fx=L.fx,s=st%16,bar=Math.floor(st/16),p=DR[row[8]];
+  const at=str=>{const c=str&&str[s];return c&&c>='1'&&c<='9'?(+c)/9:0};
+  const dr=fx.drunk?.022:0;
+  const hum=()=>t+(Math.random()-.5)*.008,vj=v=>v*(.85+Math.random()*.25);
+  let v;
+  if((v=at(p.k)))kick(t-Math.random()*dr*.5,v,fx.kick||'boom',L);
+  if((v=at(p.s)))snare(hum(),vj(v),fx.snare||'fat',L);
+  if((v=at(p.c)))clap(hum(),vj(v),L);
+  const hc=p.h&&p.h[s];
+  if(hc&&hc!=='.'){
+    if(hc>='1'&&hc<='9')hat(hum()+Math.random()*dr,vj(+hc/9),false,L);
+    else{const n={t:3,f:2,q:4}[hc]||1;for(let k=0;k<n;k++)hat(t+k*dur/n,.55+.1*k,false,L)}}
+  if((v=at(p.o)))hat(hum(),vj(v),true,L);
+  if((v=at(p.ri)))ride(hum(),vj(v),L);
+  if((v=at(p.rm)))rim(hum(),vj(v),L);
+  if((v=at(p.sh)))shaker(hum(),vj(v),L);
+  if((v=at(p.cb)))cowbell(hum(),vj(v),540,L);
+  if(fx.scratch&&bar===3&&s>=8&&s%4===0)scratch(t,dur*3.5,L);
+  if(fx.crackle&&Math.random()<.5)crackle(t+Math.random()*dur,L);
+
+  const pr=PROG[L.mode],r0=pr.r[bar],r=r0>6?r0-12:r0,tones=TONES[pr.q[bar]];
+  const bassHz=55*Math.pow(2,r/12),root=220*Math.pow(2,r/12);
+  const chord=tones.map(x=>{let n=r0+x;while(n<-3)n+=12;while(n>=10)n-=12;return 220*Math.pow(2,n/12)}).sort((a,b)=>a-b);
+  const bk=row[9];
+  if(FOLLOW[bk]&&(v=at(p.k))){
+    const n=BN[bk]?BN[bk][s]:0,len=Math.min(gap(p.k,s),bk==='sub'?3:8)*dur;
+    b808(bk,t,bassHz*Math.pow(2,n/12),len,v,L)}
+  else if(BL[bk]&&(v=at(BL[bk].p))){
+    const B=BL[bk];let n=B.n?B.n[s]:0;
+    if(bk==='upright'){const w=L.mode==='light'?[0,4,7,9]:[0,3,7,10];n=w[Math.floor(s/4)]}
+    bassLine(bk,t,bassHz*Math.pow(2,n/12),B.len*dur,v,L)}
+  const ld=row[10],Q=LD[ld];
+  if(Q&&(v=at(Q.p))){
+    const f=Q.m==='c'?0:root*Math.pow(2,(Q.m[s]-12)/12);
+    lead(ld,t,f,chord,v,dur,s,L)}
+}
+
+// drums
+function kick(t,v,kind,L){
+  const K={boom:[140,46,.1,.42,1.8],k808:[120,44,.09,1.1,0],trap:[190,50,.035,.26,2.4],soft:[110,46,.08,.3,0]}[kind];
+  const o=osc('sine',K[0],t);o.frequency.exponentialRampToValueAtTime(K[1],t+K[2]);
+  const g=gain(0);env(g,t,v*.95,.002,K[3]);
+  if(K[4]){const sh=shaper(K[4]);o.connect(sh);sh.connect(g)}else o.connect(g);
+  g.connect(L.drums);run(o,t,K[3]+.05);
+  const n=nsrc(t,.015),lp=filt(kind==='trap'?'highpass':'bandpass',kind==='trap'?3000:1800),cg=gain(0);env(cg,t,v*(kind==='soft'?.15:.4),.001,.012);n.connect(lp);lp.connect(cg);cg.connect(L.drums)}
+function snare(t,v,kind,L){
+  const S={fat:[180,1000,.24,.5,1.6],tight:[220,1800,.15,.35,0],trap:[240,2200,.12,.3,0],soft:[170,1400,.16,.18,0]}[kind];
+  const o=osc('triangle',S[0],t),og=gain(0);o.frequency.exponentialRampToValueAtTime(S[0]*.8,t+.05);env(og,t,v*S[3],.001,.1);o.connect(og);og.connect(L.drums);run(o,t,.14);
+  const n=nsrc(t,.35),hp=filt('highpass',S[1]),lp=filt('lowpass',kind==='soft'?4500:9000),g=gain(0);env(g,t,v*(kind==='soft'?.4:.75),kind==='soft'?.006:.001,S[2]);
+  n.connect(hp);hp.connect(lp);
+  if(S[4]){const sh=shaper(S[4]);lp.connect(sh);sh.connect(g)}else lp.connect(g);
+  g.connect(L.drums);const sg=gain(.55);g.connect(sg);sg.connect(L.rs)}
+function clap(t,v,L){
+  const n=nsrc(t,.3),bp=filt('bandpass',1150,.9),g=gain(0);
+  g.gain.setValueAtTime(.0001,t);[0,.011,.022].forEach(d=>{g.gain.setValueAtTime(v*.8,t+d);g.gain.exponentialRampToValueAtTime(v*.15,t+d+.009)});
+  g.gain.setValueAtTime(v*.7,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+  n.connect(bp);bp.connect(g);g.connect(L.drums);const sg=gain(.6);g.connect(sg);sg.connect(L.rs)}
+function hat(t,v,open,L){
+  const bp=filt('bandpass',10000,.8),hp=filt('highpass',7000),g=gain(0);env(g,t,v*.3,.001,open?.3:.04);
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=osc('square',40*r,t);o.connect(bp);run(o,t,open?.32:.05)});
+  bp.connect(hp);hp.connect(g);panTo(g,.25,L.drums)}
+function ride(t,v,L){
+  const bp=filt('bandpass',6000,.6),hp=filt('highpass',3000),g=gain(0);env(g,t,v*.12,.001,.8);
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=osc('square',68*r,t);o.connect(bp);run(o,t,.85)});
+  bp.connect(hp);hp.connect(g);panTo(g,.3,L.drums)}
+function cowbell(t,v,f,L){
+  const bp=filt('bandpass',f*1.5,1.2),g=gain(0);env(g,t,v*.16,.001,.22);
+  [f,f*1.48].forEach(fr=>{const o=osc('square',fr,t);o.connect(bp);run(o,t,.28)});bp.connect(g);panTo(g,-.2,L.drums);const sg=gain(.3);g.connect(sg);sg.connect(L.rs)}
+function scratch(t,len,L){
+  const o=osc('sawtooth',300,t),bp=filt('bandpass',1400,2),g=gain(0);
+  [[0,300],[.3,950],[.45,250],[.7,900],[1,280]].forEach(([k,f])=>o.frequency.linearRampToValueAtTime(f,t+k*len));
+  g.gain.setValueAtTime(.0001,t);[0,.3,.45,.7].forEach((k,j)=>{g.gain.linearRampToValueAtTime(.09,t+k*len+.01);g.gain.linearRampToValueAtTime(j===1?.0001:.03,t+k*len+.12*len)});
+  g.gain.linearRampToValueAtTime(.0001,t+len);
+  const n=nsrc(t,len),nb=filt('bandpass',2500,1.5),ng=gain(.25);n.connect(nb);nb.connect(ng);ng.connect(bp);
+  o.connect(bp);bp.connect(g);panTo(g,-.15,L.music);run(o,t,len)}
+
+// bass
+function b808(kind,t,f,len,v,L){
+  const o=osc('sine',kind==='sub'?f:f*1.3,t);
+  if(kind==='slide808'&&L.lastF&&L.lastF!==f){o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(L.lastF,t);o.frequency.exponentialRampToValueAtTime(f,t+.09)}
+  else o.frequency.exponentialRampToValueAtTime(f,t+.04);
+  L.lastF=f;
+  const D2={sub:[1.5,260,.55,.05],'808':[3,900,.5,.12],slide808:[4,1100,.5,.12],dist808:[14,1800,.35,.08],boom808:[2,500,.6,.25]}[kind];
+  const sh=shaper(D2[0]),lp=filt('lowpass',D2[1]),g=gain(0);hold(g,t,v*D2[2],.004,len,D2[3]);
+  o.connect(sh);sh.connect(lp);lp.connect(g);g.connect(L.music);run(o,t,len+D2[3]+.05)}
+function bassLine(kind,t,f,len,v,L){
+  const g=gain(0);
+  if(kind==='upright'||kind==='oompah'||kind==='boogie'){const a=osc('sine',f,t),b=osc('triangle',f*2,t),bg=gain(.25),lp=filt('lowpass',700);a.connect(lp);b.connect(bg);bg.connect(lp);lp.connect(g);env(g,t,v*.55,.008,Math.max(.4,len));run(a,t,len+.5);run(b,t,len+.5)}
+  else if(kind==='moog'){const a=osc('sawtooth',f,t),lp=filt('lowpass',500,6),sub=osc('sine',f,t),sg=gain(.6);
+    if(L.lastF){a.frequency.setValueAtTime(L.lastF,t);a.frequency.exponentialRampToValueAtTime(f,t+.08);sub.frequency.setValueAtTime(L.lastF,t);sub.frequency.exponentialRampToValueAtTime(f,t+.08)}L.lastF=f;
+    lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(320,t+.25);a.connect(lp);lp.connect(g);sub.connect(sg);sg.connect(g);hold(g,t,v*.3,.005,len,.06);run(a,t,len+.1);run(sub,t,len+.1)}
+  else{const ty=kind==='synth'?'square':'sawtooth',a=osc(ty,f*2,t),lp=filt('lowpass',1300,kind==='synth'?6:2);lp.frequency.setValueAtTime(kind==='slap'?2400:1500,t);lp.frequency.exponentialRampToValueAtTime(280,t+.14);
+    const sub=osc('sine',f,t),sg=gain(.5);a.connect(lp);lp.connect(g);sub.connect(sg);sg.connect(g);hold(g,t,v*.3,.003,len,.04);run(a,t,len+.1);run(sub,t,len+.1)}
+  g.connect(L.music)}
+
+// leads
+function send(g,L,r,d){g.connect(L.music);if(r!==0){const rg=gain(r==null?1:r);g.connect(rg);rg.connect(L.rs)}if(d){const dg=gain(d);g.connect(dg);dg.connect(L.ds)}}
+function pluck(t,f,len,v,L,bright,p){const a=osc('sawtooth',f,t),b=osc('triangle',f*1.003,t),lp=filt('lowpass',bright?4500:3000,1),g=gain(0),ag=gain(.35);
+  lp.frequency.setValueAtTime(bright?4500:3000,t);lp.frequency.exponentialRampToValueAtTime(900,t+.3);a.connect(ag);ag.connect(lp);b.connect(lp);lp.connect(g);env(g,t,v*.1,.002,len);panTo(g,p||0,L.music);const rg=gain(.6);g.connect(rg);rg.connect(L.rs);g.connect(L.ds);run(a,t,len+.1);run(b,t,len+.1)}
+function brass(t,f,len,v,L){const lp=filt('lowpass',600,2),g=gain(0);lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2600,t+.04);lp.frequency.exponentialRampToValueAtTime(1100,t+len);
+  [-7,0,7].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.1)});lp.connect(g);hold(g,t,v*.05,.02,len,.08);send(g,L,.6)}
+function strs(t,f,len,v,L,att){const lp=filt('lowpass',2200,.7),g=gain(0);[-11,0,10].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.4)});
+  const vib=osc('sine',5,t),vg=gain(6);vib.connect(vg);run(vib,t,len+.4);lp.connect(g);hold(g,t,v*.035,att,len,att>.05?.35:.05);send(g,L,.8)}
+function bell(t,f,v,L,ratio,dec,amp){const c=osc('sine',f,t),m=osc('sine',f*ratio,t),mg=gain(0),g=gain(0);mg.gain.setValueAtTime(f*2.5,t);mg.gain.exponentialRampToValueAtTime(f*.1,t+dec*.6);
+  m.connect(mg);mg.connect(c.frequency);c.connect(g);env(g,t,v*(amp||.09),.002,dec);send(g,L,.7,.4);run(c,t,dec+.1);run(m,t,dec+.1)}
+function choirNote(t,f,len,v,L,att,fm){const o=osc('sawtooth',f,t),vib=osc('sine',5,t),vg=gain(f*.01);vib.connect(vg);vg.connect(o.frequency);const g=gain(0);hold(g,t,v*.06,att,len,.3);
+  (fm||[[700,1,7],[1100,.5,9],[2600,.2,10]]).forEach(([fq,a,q])=>{const bp=filt('bandpass',fq,q),ag=gain(a);o.connect(bp);bp.connect(ag);ag.connect(g)});send(g,L,.9);run(o,t,len+.4);run(vib,t,len+.4)}
+
+function lead(kind,t,f,chord,v,dur,s,L){
+  const c3=chord.slice(0,3);
+  switch(kind){
+  case 'funkgtr':c3.forEach((fr,k)=>pluck(t+k*.004,fr*2,dur*.9,v*.8,L,true,.35));break;
+  case 'robot':{const o=osc('square',f,t),lp=filt('lowpass',2500,4),g=gain(0);o.connect(lp);lp.connect(g);env(g,t,v*.05,.002,dur*.9);send(g,L,.4,.3);run(o,t,dur+.1);break}
+  case 'horns':c3.forEach(fr=>brass(t,fr*2,dur*(s?1.5:3),v,L));break;
+  case 'piano':c3.forEach(fr=>piano(t,fr*2,v*.8,L));break;
+  case 'vibes':c3.forEach(fr=>{const o=osc('sine',fr*2,t),o4=osc('sine',fr*8,t),g=gain(0),g4=gain(0),tr=osc('sine',5.5,t),tg=gain(.025);env(g,t,v*.07,.002,1.6);env(g4,t,v*.02,.001,.2);tr.connect(tg);tg.connect(g.gain);o.connect(g);o4.connect(g4);g4.connect(g);send(g,L,.7);[o,o4,tr].forEach(x=>run(x,t,1.7))});break;
+  case 'soul':vox(t,f,dur*(s===2?6:2),v,L);if(s===2)chord.forEach((fr,k)=>rhodes(t+k*.012,fr,dur*12,v*.6,L));break;
+  case 'strings':c3.forEach(fr=>strs(t,fr*2,dur*7.5,v,L,.15));break;
+  case 'grimpiano':piano(t,f,v,L);piano(t,f/2,v*.5,L);break;
+  case 'rhodes':chord.forEach((fr,k)=>rhodes(t+k*.015,fr,dur*(s?5:9),v*.9,L));break;
+  case 'tapekeys':chord.forEach((fr,k)=>rhodes(t+k*.02,fr*(1+(Math.random()-.5)*.006),dur*7,v*.85,L));if(s===0)c3.forEach(fr=>pad(t,fr,dur*16,L));break;
+  case 'stab':{c3.concat([c3[0]/2]).forEach(fr=>{[-12,0,12].forEach(cd=>{const o=osc('sawtooth',fr*2,t);o.detune.value=cd;const lp=filt('lowpass',3000),g=gain(0);env(g,t,v*.04,.003,.35);o.connect(lp);lp.connect(g);send(g,L,1);run(o,t,.4)})});
+    const n=nsrc(t,.2),bp=filt('bandpass',3000,.8),ng=gain(0);env(ng,t,v*.08,.001,.12);n.connect(bp);bp.connect(ng);send(ng,L,1);break}
+  case 'whine':{const len=dur*(s===0?8:4),o=osc('sine',L.leadF||f,t),o2=osc('sawtooth',L.leadF||f,t),lp=filt('lowpass',1800),g=gain(0),g2=gain(.12);
+    o.frequency.exponentialRampToValueAtTime(f,t+.12);o2.frequency.exponentialRampToValueAtTime(f,t+.12);L.leadF=f;
+    const vib=osc('sine',6,t),vg=gain(0);vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.02,t+.35);vib.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
+    o.connect(g);o2.connect(g2);g2.connect(lp);lp.connect(g);hold(g,t,v*.08,.03,len,.1);send(g,L,.7,.3);[o,o2,vib].forEach(x=>run(x,t,len+.15));break}
+  case 'musicbox':{const g=gain(0),o=osc('sine',f*2,t),o2=osc('sine',f*8.02,t),g2=gain(.2);o2.connect(g2);g2.connect(g);o.connect(g);env(g,t,v*.06,.001,.9);send(g,L,1,.5);run(o,t,1);run(o2,t,1);break}
+  case 'squeal':{const o=osc('square',f*2*.8,t),lp=filt('lowpass',4000),g=gain(0);o.frequency.exponentialRampToValueAtTime(f*2,t+.06);o.connect(lp);lp.connect(g);env(g,t,v*.045,.003,dur*1.5);send(g,L,.4,.3);run(o,t,dur*1.6);break}
+  case 'zap':{const o=osc('sine',f*4,t),g=gain(0);o.frequency.exponentialRampToValueAtTime(f/2,t+.18);o.connect(g);env(g,t,v*.12,.001,.2);send(g,L,.4,.4);run(o,t,.25);break}
+  case 'chant':choirNote(t,f,dur*1.3,v*1.4,L,.01,[[750,1,6],[1800,.5,8],[2700,.2,10]]);break;
+  case 'triangle':{const len=dur*(s===0?7:3.5),o=osc('triangle',f,t),w=osc('sine',.6,t),wg=gain(14),lp=filt('lowpass',1500),g=gain(0);w.connect(wg);wg.connect(o.detune);o.connect(lp);lp.connect(g);hold(g,t,v*.12,.04,len,.2);send(g,L,.8,.2);run(o,t,len+.3);run(w,t,len+.3);break}
+  case 'screw':chord.forEach((fr,k)=>{const len=dur*15,c=osc('sine',fr*.94,t),m=osc('sine',fr*.94,t),mg=gain(0),g=gain(0);c.detune.setValueAtTime(0,t);c.detune.linearRampToValueAtTime(-40,t+len);mg.gain.setValueAtTime(fr*1.5,t);mg.gain.exponentialRampToValueAtTime(fr*.1,t+1);m.connect(mg);mg.connect(c.frequency);c.connect(g);hold(g,t+k*.03,v*.07,.02,len*.7,len*.3);send(g,L,1,.8);run(c,t,len+.1);run(m,t,len+.1)});break;
+  case 'synthstab':c3.forEach(fr=>{const g=gain(0),lp=filt('lowpass',3500,1);[-10,10].forEach(cd=>{const o=osc('sawtooth',fr*2,t);o.detune.value=cd;o.connect(lp);run(o,t,.25)});const sh=shaper(3);lp.connect(sh);sh.connect(g);env(g,t,v*.035,.002,.18);send(g,L,.5)});break;
+  case 'cowbell':cowbell(t,v*1.3,f*2,L);break;
+  case 'flute':{const len=dur*(s%8===0?3.5:1.8),o=osc('sine',f*2,t),o2=osc('triangle',f*4,t),g2=gain(.06),vib=osc('sine',5,t),vg=gain(f*.012),g=gain(0);vib.connect(vg);vg.connect(o.frequency);o2.connect(g2);g2.connect(g);o.connect(g);
+    const n=nsrc(t,len),bp=filt('bandpass',f*4,3),ng=gain(.15);n.connect(bp);bp.connect(ng);ng.connect(g);hold(g,t,v*.09,.04,len,.08);send(g,L,.7,.3);[o,o2,vib].forEach(x=>run(x,t,len+.1));break}
+  case 'ragpiano':piano(t,f*2,v*.8,L);break;
+  case 'comp':c3.forEach(fr=>piano(t,fr*2,v*.6,L));break;
+  case 'sax':brass(t,f*2,dur*1.8,v*.8,L);break;
+  case 'riff':c3.forEach(fr=>brass(t,fr*2,dur*1.5,v,L));break;
+  case 'pompe':c3.forEach((fr,k)=>pluck(t+k*.006,fr*2,dur*.8,v*(s%8===4?.9:.6),L,true,.3));break;
+  case 'modal':[0,5,10,15].forEach(x=>piano(t,c3[0]*2*Math.pow(2,x/12),v*.6,L));break;
+  case 'organ':c3.forEach(fr=>organ(t,fr,dur*(s?2:5),v,L));break;
+  case 'italo':sqlead(t,f,dur*1.2,v,L);break;
+  case 'bells':bell(t,f*2,v,L,3.5,1.1);break;
+  case 'darkstr':c3.forEach(fr=>strs(t,fr,dur*1.6,v*1.3,L,.01));if(s===0)piano(t,c3[0],v*.8,L);break;
+  case 'choir':c3.forEach(fr=>choirNote(t,fr,dur*15,v*.9,L,.4));break;
+  case 'dreampad':{if(s===0)c3.forEach(fr=>pad(t,fr,dur*16,L));const o=osc('sine',f*2,t),g=gain(0);o.connect(g);env(g,t,v*.05,.004,.6);send(g,L,1,.8);run(o,t,.7);break}
+  case 'guitar':pluck(t,f,dur*6,v,L,false,.2);break;
+  case 'pluggbell':{bell(t,f*2,v,L,2,.9,.07);const o=osc('sine',f*4,t),g=gain(0);o.connect(g);env(g,t,v*.025,.001,.25);send(g,L,.5,.4);run(o,t,.3);break}
+  case 'ragesaw':{const g=gain(0),lp=filt('lowpass',5200,.7),sh=shaper(6);[-22,-11,0,11,22].forEach(cd=>{const o=osc('sawtooth',f*2,t);o.detune.value=cd;o.connect(sh);run(o,t,dur*2.4)});sh.connect(lp);lp.connect(g);hold(g,t,v*.028,.004,dur*2,.08);send(g,L,.5,.3);break}
+  }
+}
+
+function soundOn(){const c=ensure();if(c&&c.state==='suspended')c.resume().catch(()=>{});sound=true}
+$('snd').addEventListener('click',()=>{if(sound){stop();sound=false}else{soundOn();if(cur!=null)start(cur)}paint()});
+const pts=$('pts');
+const pick=(e,clicked)=>{const b=e.target.closest('.g');if(!b)return;const i=+b.dataset.i;if(!clicked&&PIN!=null)return;if(clicked){if(PIN===i){PIN=null;paint();return}PIN=i}if(clicked&&!sound)soundOn();if(cur===i&&loop&&!clicked)return;cur=i;if(sound)start(i);paint()};
+pts.addEventListener('mouseover',e=>pick(e,false));
+pts.addEventListener('focusin',e=>pick(e,false));
+pts.addEventListener('click',e=>pick(e,true));
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false);else if(loop&&PIN==null&&!e.target.closest('#panel'))stop()});
+document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false)});
+pts.addEventListener('focusout',e=>{if(PIN==null&&!pts.contains(e.relatedTarget))stop()});
+paint();
+
+// fit the poster to the window
+const wrap=$('wrap'),poster=$('poster');
+function fit(){const k=Math.min(1.25,window.innerWidth/1600,Math.max(.55,(window.innerHeight-52)/1200));poster.style.transform=`scale(${k})`;wrap.style.width=1600*k+'px';wrap.style.height=1200*k+'px'}
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
+
+// site: jump list and #genre links
+(()=>{const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const jump=document.createElement('select');
+D.map((r,i)=>[r[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,i])=>{const o=document.createElement('option');o.value=sl(n);o.textContent=n;jump.appendChild(o)});
+const show=h=>{const i=D.findIndex(r=>sl(r[0])===h);if(i<0)return;cur=i;PIN=i;if(sound)start(i);paint();jump.value=h;const el=document.querySelectorAll('.g')[i];if(el)el.focus({preventScroll:true})};
+jump.addEventListener('change',()=>{if(jump.value){history.replaceState(null,'','#'+jump.value);show(jump.value)}});
+document.getElementById('pts').addEventListener('click',e=>{const b=e.target.closest('.g');if(b){const h=sl(D[+b.dataset.i][0]);history.replaceState(null,'','#'+h);jump.value=h}});
+// panel extras: notable artists and Spotify
+const sp=(q,kind)=>'https://open.spotify.com/search/'+encodeURIComponent(q)+'/'+kind;
+const base=paint;paint=function(){base();if(cur==null)return;const d=D[cur],x=EX[d[0]]||{},pb=$('pb');
+  if(PIN!==cur){const h=document.createElement('div');h.className='pin';h.textContent='Click the dot for key artists and Spotify playlists.';pb.append(h);return}
+  if(x.a&&x.a.length){const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.5;margin-top:6px';const k=document.createElement('span');k.style.color='#DCC6B4';k.textContent='Key artists ';r.append(k);
+    x.a.forEach((n,j)=>{if(j)r.append(', ');const a=document.createElement('a');a.className='ar';a.href=sp(n,'artists');a.target='_blank';a.rel='noopener';a.textContent=n;r.append(a)});pb.append(r)}
+  const b=document.createElement('a');b.className='sp';b.href=x.pl||sp(x.q||d[0],'playlists');b.target='_blank';b.rel='noopener';b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';b.append(x.pl?'Play the playlist on Spotify':'Find '+d[0]+' playlists on Spotify');pb.append(b);
+};
+$('plot').addEventListener('click',e=>{if(PIN!=null&&!e.target.closest('.g')&&!e.target.closest('#panel')){PIN=null;paint()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PIN!=null){PIN=null;paint()}});
+jump.addEventListener('change',()=>{if(jump.value)PIN=cur});
+paint();
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+if(location.hash.length>1)show(location.hash.slice(1));})();
+
+const AUD=new Set([]),ABUF={},_start=start,_stop=stop;
+document.querySelectorAll('#pts .g').forEach(b=>b.classList.toggle('todo',!AUD.has(D[+b.dataset.i][0])));
+const slugOf=n=>n.toLowerCase().replace(/\u2019/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function getBuf(n){return ABUF[n]||(ABUF[n]=fetch('/audio/'+slugOf(n)+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).catch(e=>{delete ABUF[n];throw e}))}
+stop=function(){const L=loop;_stop();if(L&&L.src&&ctx){try{L.src.stop(ctx.currentTime+.15)}catch(e){}}};
+start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
+  if(!ensure())return;stop();
+  const bus=ctx.createGain();bus.gain.value=0;bus.connect(ctx.destination);
+  const L={row,fx:{},bus,rs:bus,ds:bus,file:1,src:null};loop=L;
+  getBuf(row[0]).then(b=>{if(loop!==L)return;
+    const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(b.duration,32*60/row[row.length-1]);
+    s.connect(bus);const t=ctx.currentTime+.02;s.start(t);bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(.9,t+.04);L.src=s})
+  .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
+window.REC_ONLY=1;
+
+const REC={"Tonás and martinetes": [{"dz": 1741666317, "a": "Antonio Mairena", "t": "Martinete y Toná de Triana", "y": 1959}, {"dz": 64429372, "a": "Manolo Caracol", "t": "Mis Ducas No Eran Na (Martinetes)", "y": 1958}, {"dz": 17766821, "a": "Agujetas", "t": "Ronda de Tonás y Martinetes", "y": 1978}, {"dz": 593685402, "a": "Camarón De La Isla", "t": "Las Doce Acaban De Dar (Martinete)", "y": 1973}, {"dz": 13020319, "a": "Jose Menese", "t": "Fue Sentenciao Juan Garcia (Tona y Martinete)", "y": 1970}, {"dz": 114026922, "a": "Enrique Morente", "t": "Hechizo del cíngulo (Martinete)", "y": 2015}, {"dz": 74556483, "a": "Chocolate", "t": "Esto Que Me Está Pasando (Martinete)", "y": 1975}], "Seguiriya": [{"dz": 78262684, "a": "Tomas Pavon", "t": "Yo Reniego Di Mi Sino (Siguiriya)", "y": 1950}, {"dz": 423988942, "a": "Antonio Mairena", "t": "Sin poderte hablar (Siguiriyas de miguel torres)", "y": 1965}, {"dz": 100619132, "a": "El Agujetas", "t": "Siguiriyas de las Grandes Penas", "y": 1972}, {"dz": 2229372, "a": "Camarón De La Isla", "t": "Hermanito Mío", "y": 1975}, {"dz": 1173149362, "a": "Jose Menese", "t": "Siguiriyas de Joaquin la Cherna y Cabales del Fillo", "y": 1970}, {"dz": 106585750, "a": "Enrique Morente", "t": "Mi hora mala llegó (Siguiriya)", "y": 2015}, {"dz": 106583482, "a": "Agujetas El Viejo", "t": "Compañera de mi alma (Siguiriyas de Manuel Torres)", "y": 1978}], "Soleá": [{"dz": 62793911, "a": "Antonio Mairena", "t": "Soleá: Aquel Que la Culpa Tenga", "y": 1965}, {"dz": 524884842, "a": "Fernanda De Utrera", "t": "Soleares de la Sarneta de Utrera", "y": 1970}, {"dz": 593726072, "a": "Camarón De La Isla", "t": "Soleá Del Chaqueta", "y": 1975}, {"dz": 3911723, "a": "Jose Menese", "t": "Gitana como aquella (Soleá)", "y": 1970}, {"dz": 3453124, "a": "Enrique Morente", "t": "Soleá de la ciencia", "y": 2005}, {"dz": 66638979, "a": "Nina De Los Peines", "t": "Soleares: Un Día Era Yo la Alegría", "y": 1930}, {"dz": 3783877372, "a": "Paco de Lucía", "t": "Soleá Niño Ricardo", "y": 1972}], "Malagueña": [{"dz": 68721219, "a": "Antonio Chacón", "t": "Malagueña No. 5: De Aquella Campana Triste", "y": 1909}, {"dz": 4232434, "a": "Enrique Morente", "t": "Malagueña De La Campana", "y": 2008}, {"dz": 2487176, "a": "Camarón De La Isla", "t": "La Mujer Con Ser Mujer (Malagueña De Chacón)", "y": 1971}, {"dz": 17324039, "a": "Carmen Linares", "t": "Malagueñas Y Rondeña (Ni A Tiros)", "y": 2012}, {"dz": 3020002391, "a": "Pepe Marchena", "t": "Te fuiste de mi lao (Malagueña)", "y": 1945}, {"dz": 16935073, "a": "Miguel Poveda", "t": "De La Peñarnanda (Malagueña)", "y": 2012}, {"dz": 5241366, "a": "Fosforito, Vargas Araceli", "t": "Enfermo De Amores (Malagueña Con Verdiales)", "y": 1956}], "Cantes mineros": [{"dz": 68721214, "a": "Antonio Chacón", "t": "Tarantas No. 3: Con San Antonio", "y": 1909}, {"dz": 371852281, "a": "Antonio Pinana", "t": "Dale compañero (Tarantas)", "y": 1975}, {"dz": 2270754, "a": "Camarón De La Isla", "t": "Caminito De Totana (Taranta Almeriense)", "y": 1973}, {"dz": 1082669, "a": "Enrique Morente", "t": "Galeria (Taranta)", "y": 1993}, {"dz": 64429381, "a": "Manolo Caracol", "t": "Soy Como Aquel Jilguerillo (Taranta y Malagueña)", "y": 1958}, {"dz": 447584482, "a": "Antonio Pinana", "t": "En Cartagena nací", "y": 1975}, {"dz": 17324045, "a": "Carmen Linares", "t": "Cartagenera Y Taranta (Adonde Vamos Dios Mío)", "y": 2012}], "Tientos": [{"dz": 2966366161, "a": "La Niña de los Peines", "t": "Pregunto En Una Ocasion", "y": 1930}, {"dz": 65360411, "a": "Antonio Mairena", "t": "Aborrecí Tu Querer (Tientos)", "y": 1965}, {"dz": 593719732, "a": "Camarón De La Isla", "t": "Las Campanas También Lloran (Tientos)", "y": 1972}, {"dz": 4232430, "a": "Enrique Morente", "t": "Tientos Griegos (Llamadas Anónimas)", "y": 2008}, {"dz": 17324044, "a": "Carmen Linares", "t": "Tientos (Acordándome De Ti)", "y": 2012}, {"dz": 114682988, "a": "Manolo Caracol", "t": "Tientos de la Rosa: Canción por Tientos", "y": 1958}, {"dz": 3384981, "a": "Antonio Mairena", "t": "Aunque Venga De Rodillas", "y": 1965}], "Granaína": [{"dz": 66637837, "a": "Antonio Chacón", "t": "Media Granadina: Rosa Si No Te Cogí", "y": 1928}, {"dz": 675179192, "a": "Pepe Marchena", "t": "Cármenes Granaínas", "y": 1945}, {"dz": 124989438, "a": "Enrique Morente", "t": "El Jardin de Venus (Malagueña en Tono de Granaina)", "y": 1996}, {"dz": 99268622, "a": "Estrella Morente", "t": "Alcazaba (Media Granaína)", "y": 2001}, {"dz": 2175908, "a": "Camarón De La Isla", "t": "Solo Vivo Pa' Quererte (Granaína)", "y": 1975}, {"dz": 604443, "a": "Juanito Valderrama", "t": "Rosa Si No Te Cogi (Granaina)", "y": 1955}, {"dz": 138206149, "a": "Fosforito", "t": "Tiempo Que No Sé de Ti (Granaínas)", "y": 1970}], "Saeta": [{"dz": 66584465, "a": "Manuel Centeno", "t": "En el Patrocinio Está: Saeta", "y": 1930}, {"dz": 13421193, "a": "Manuel Torre", "t": "Al son de trompeta ronca", "y": 1929}, {"dz": 3020264061, "a": "La Niña de los Peines", "t": "Ay, Pilatos (Saeta)", "y": 1930}, {"dz": 66415774, "a": "Manolo Caracol", "t": "La Esperanza Macarena (Saeta)", "y": 1958}, {"dz": 3020002361, "a": "Pepe Marchena", "t": "Treinta monedas te damos (Saeta)", "y": 1945}, {"dz": 1425368082, "a": "Manuel Centeno", "t": "Silencio pueblo cristiano (Saeta)", "y": 1930}, {"dz": 10484892, "a": "Manuel Torre", "t": "La voz del pregonero", "y": 1929}], "Cante jondo": [{"dz": 136385778, "a": "Terremoto de Jerez", "t": "Morirme quisiera (Siguiriyas)", "y": 1968}, {"dz": 1173149342, "a": "Tia Anica la Piriñaca", "t": "Siguiriyas de Diego el Marrurro y del Loco Mateo", "y": 1974}, {"dz": 64429375, "a": "Manolo Caracol", "t": "De Santiago a Santa Ana (Siguiriyas de Manuel Torres)", "y": 1958}, {"dz": 15860697, "a": "Antonio Mairena", "t": "Serrana Con Liviana, El Macho Y Siguiriya de María Borrico", "y": 1959}, {"dz": 524884872, "a": "Bernarda de Utrera", "t": "Por Alli Viene Mi Bata (Solea por Bulerias)", "y": 1970}, {"dz": 136385784, "a": "Terremoto de Jerez", "t": "Con qué grandes fatigas (Siguiriyas)", "y": 1968}, {"dz": 1103326142, "a": "Manolo Caracol", "t": "Siguiriyas", "y": 1958}], "Concert flamenco guitar": [{"dz": 61078082, "a": "Ramon Montoya", "t": "Rondeña", "y": 1936}, {"dz": 682584, "a": "Sabicas", "t": "Farruca", "y": 1960}, {"dz": 62794199, "a": "Nino Ricardo", "t": "Por Soleares (En Mi)", "y": 1960}, {"dz": 2636116892, "a": "Mario Escudero", "t": "Ecos de la Union (Tarantas)", "y": 1965}, {"dz": 1892212277, "a": "Manolo Sanlucar", "t": "El Cañaveral (Guajira)", "y": 1975}, {"dz": 138390437, "a": "Esteban De Sanlucar", "t": "Castillo de Xauen (Danza Mora)", "y": 1955}, {"dz": 61078079, "a": "Ramon Montoya", "t": "Siguiriya Gitana", "y": 1936}], "Alegrías": [{"dz": 55613781, "a": "Pericon de Cadiz", "t": "A treinta barcos de guerra. Alegrías", "y": 1970}, {"dz": 3412783, "a": "Chano Lobato", "t": "Alegrías de Cádiz", "y": 1975}, {"dz": 75064460, "a": "La Perla De Cadiz", "t": "Alegrías Salineras", "y": 1970}, {"dz": 593627062, "a": "Camarón De La Isla", "t": "Pueblos De La Tierra Mía (Alegrías)", "y": 1981}, {"dz": 1010178, "a": "Enrique Morente", "t": "Esa Rosa (Alegrias)", "y": 2002}, {"dz": 15931367, "a": "Juanito Villar", "t": "Salinera de mi vida (Alegrías)", "y": 1977}, {"dz": 64563271, "a": "Pericon de Cadiz", "t": "Alegrías", "y": 1970}], "Bulería": [{"dz": 143836410, "a": "La Niña de los Peines", "t": "Bulerías 1", "y": 1930}, {"dz": 13516482, "a": "La Paquera De Jerez", "t": "Bulerías de la Paquera de Jerez", "y": 1970}, {"dz": 76444946, "a": "Terremoto de Jerez", "t": "Bulerías de Jerez", "y": 1968}, {"dz": 2229433, "a": "Camarón De La Isla", "t": "Bulerías De La Perla", "y": 1983}, {"dz": 61105420, "a": "José Mercé", "t": "Bulería del pañuelo (con Tomatito)", "y": 2012}, {"dz": 78243816, "a": "Moraíto", "t": "Sor Bulería", "y": 2008}, {"dz": 66638983, "a": "Nina De Los Peines", "t": "Bulerías: Que Te Quería No Lo Niego", "y": 1930}], "Tangos flamencos": [{"dz": 1712396057, "a": "La Niña de los Peines", "t": "No Te He Dado Motivo (Tango)", "y": 1930}, {"dz": 78162012, "a": "Enrique Morente", "t": "Tangos de la Plaza", "y": 1992}, {"dz": 1008926, "a": "Remedios Amaya", "t": "Tangos De La Frontera", "y": 2001}, {"dz": 403823272, "a": "Estrella Morente", "t": "Tangos del Chavico", "y": 2009}, {"dz": 593627392, "a": "Miguel Poveda", "t": "Tangos De Las Biznagas", "y": 2018}, {"dz": 97288786, "a": "La Niña de los Peines", "t": "Tango", "y": 1930}, {"dz": 119541056, "a": "Remedios Amaya", "t": "Tangos de la repompa", "y": 2016}], "Farruca": [{"dz": 122974766, "a": "Ramon Montoya", "t": "Farruca", "y": 1936}, {"dz": 3757811392, "a": "Sabicas", "t": "Farruca / Con Salero Y Garbo", "y": 1960}, {"dz": 3558273641, "a": "Paco de Lucía", "t": "Farruca De Lucía", "y": 1972}, {"dz": 102967796, "a": "Manolo Sanlucar", "t": "Mi Farruca", "y": 1975}, {"dz": 560422, "a": "Vicente Amigo", "t": "Silia y el Tiempo (Farruca)", "y": 2005}, {"dz": 112343198, "a": "Paco Peña", "t": "Farrucas", "y": 1975}, {"dz": 65736179, "a": "Mario Escudero", "t": "Almoradi", "y": 1955}], "Sevillanas": [{"dz": 1008892, "a": "Los Del Río", "t": "Sevilla Tiene un Color Especial", "y": 1990}, {"dz": 3376788, "a": "Amigos de Gines", "t": "El adiós", "y": 1980}, {"dz": 80357212, "a": "Los Romeros de la Puebla", "t": "Vente Con Mi Simpecado", "y": 1993}, {"dz": 3407966, "a": "Cantores de Hispalis", "t": "A bailar, a bailar", "y": 1992}, {"dz": 5709146, "a": "Maria Del Monte", "t": "Cántame", "y": 1989}, {"dz": 13609917, "a": "Requiebros", "t": "Mírala Cara a Cara (Sevillanas)", "y": 1988}, {"dz": 2602058272, "a": "Ecos Del Rocio", "t": "Sevillanas", "y": 1985}], "Fandango de Huelva": [{"dz": 66556856, "a": "Paco Toronjo", "t": "Fandangos de Acero", "y": 1975}, {"dz": 66583187, "a": "Paco Isidro", "t": "Tengo una Pena Tan Fuerte (Fandango de Huelva)", "y": 1975}, {"dz": 93856194, "a": "Manuel Vallejo", "t": "Fandangos de Huelva: Y Que Tienes Más Salero", "y": 1930}, {"dz": 74180784, "a": "Hermanos Toronjo", "t": "Fandangos de Almonaster", "y": 1975}, {"dz": 37782891, "a": "Rocío Márquez", "t": "Infancia (Jotilla De Aroche Y Fandangos)", "y": 2012}, {"dz": 118725716, "a": "Francisco José Arcángel", "t": "Cuando Tenía 14 Años, Alosno a Su Aire", "y": 2016}, {"dz": 2773598311, "a": "El Cabrero", "t": "Deja el Fandango Volar", "y": 1988}], "Ópera flamenca": [{"dz": 66447304, "a": "Pepe Marchena", "t": "Mi Camino Es Pasajero: Soleá", "y": 1945}, {"dz": 113989254, "a": "Juanito Valderrama", "t": "El Emigrante", "y": 1949}, {"dz": 66448891, "a": "Pepe Pinto", "t": "Cuando en Matanzas (Guajiras N. 2)", "y": 1950}, {"dz": 3046733501, "a": "La Niña de la Puebla", "t": "Doblan las Campanas", "y": 1950}, {"dz": 1853354, "a": "Manuel Vallejo", "t": "La Catalina", "y": 1930}, {"dz": 3384173, "a": "Antonio Molina", "t": "Soy minero", "y": 1955}, {"dz": 1425718762, "a": "Rafael Farina", "t": "Vino amargo", "y": 1960}], "Cuplé": [{"dz": 2971772181, "a": "Raquel Meller", "t": "El Relicario", "y": 1925}, {"dz": 636168372, "a": "Raquel Meller", "t": "La Violetera", "y": 1925}, {"dz": 1008739, "a": "Sara Montiel", "t": "Fumando Espero", "y": 1957}, {"dz": 13552609, "a": "Olga Ramos", "t": "La regadera", "y": 1975}, {"dz": 66585579, "a": "Lilian De Celis", "t": "Las Tardes del Ritz", "y": 1965}, {"dz": 351076461, "a": "Raquel Meller", "t": "Flor de Te", "y": 1925}, {"dz": 67877394, "a": "Sara Montiel", "t": "La Violetera", "y": 1957}], "Pasodoble": [{"dz": 4774865, "a": "Gran Banda Taurina", "t": "España Cañí (Pasodoble Torero)", "y": 1960}, {"dz": 4774873, "a": "Gran Banda Taurina", "t": "El Gato Montes (Pasodoble Torero)", "y": 1960}, {"dz": 1348075, "a": "Unidad de Música de la Guardia Real", "t": "Amparito Roca", "y": 2010}, {"dz": 2584255152, "a": "Banda de Musica del Maestro Tejera", "t": "Paquito el Chocolatero", "y": 1980}, {"dz": 137258634, "a": "Lucero Tena", "t": "España cañí (Pasodoble)", "y": 1965}, {"dz": 2602146412, "a": "Banda de Musica del Maestro Tejera", "t": "Amparito Roca", "y": 1980}, {"dz": 64450864, "a": "Concha Piquer", "t": "Dolores Vargas (Canción Pasodoble)", "y": 1945}], "Flamenco Christmas": [{"dz": 91238566, "a": "Tomasa Guerrero \"La Macanita\"", "t": "En un Sitio Llamado Judea", "y": 2014}, {"dz": 91238542, "a": "José Mercé", "t": "Villancico de el Gloria", "y": 2014}, {"dz": 1536749782, "a": "Coro de la Cátedra de Flamencología de Jérez", "t": "La Virgen Se Está Peinando", "y": 2021}, {"dz": 96616990, "a": "Coro Flamenco Jerezano", "t": "Tin, Tin, Catalina", "y": 2021}, {"dz": 91238574, "a": "Ángel Vargas", "t": "Ande la Marimorena", "y": 2021}, {"dz": 1536749712, "a": "Esperanza Fernádez", "t": "Poropo Poropopon", "y": 2021}, {"dz": 2575670492, "a": "La Paquera De Jerez", "t": "Villancicos Por Bulerías", "y": 1970}], "Rumba flamenca": [{"dz": 1641483652, "a": "Bambino", "t": "Quiero (Rumba Flamenca)", "y": 1968}, {"dz": 5389028, "a": "Lola Flores", "t": "María Belén", "y": 1958}, {"dz": 90270219, "a": "Paco de Lucía", "t": "Entre Dos Aguas", "y": 1973}, {"dz": 548099, "a": "Rosario", "t": "Rumba Del Bongo", "y": 2006}, {"dz": 922510, "a": "Ketama", "t": "Agustito", "y": 1995}, {"dz": 1641483512, "a": "Bambino", "t": "No Me Dés Guerra (Rumba)", "y": 1968}, {"dz": 96994874, "a": "Lola Flores", "t": "Espinita", "y": 1958}], "Zarzuela": [{"dz": 3233884, "a": "Plácido Domingo", "t": "Guerrero: Los gavilanes, Act 1: Salida", "y": 1987}, {"dz": 73412690, "a": "Alfredo Kraus", "t": "Adiós, Sueños de Gloria", "y": 1960}, {"dz": 2799298582, "a": "Teresa Berganza", "t": "El barberillo de Lavapies, Act I: Cancion de Paloma", "y": 1976}, {"dz": 67010864, "a": "Ana Maria Iriarte", "t": "La Revoltosa", "y": 1955}, {"dz": 2799298612, "a": "Teresa Berganza", "t": "La patria chica: Cancion de Pastora", "y": 1976}, {"dz": 95429782, "a": "Alfredo Kraus", "t": "El Húesped del Sevillano \"Mujer de los Ojos Negros\"", "y": 1960}, {"dz": 3233888, "a": "Placido Domingo", "t": "Sorozábal: La tabernera del puerto, Act 2: Romanza", "y": 1987}], "Copla": [{"dz": 3423860, "a": "Concha Piquer", "t": "Tatuaje", "y": 1941}, {"dz": 3423866, "a": "Concha Piquer", "t": "Ojos verdes", "y": 1937}, {"dz": 3423862, "a": "Concha Piquer", "t": "La Parrala", "y": 1940}, {"dz": 1684693437, "a": "Juanita Reina", "t": "Y sin embargo te quiero", "y": 1950}, {"dz": 621361242, "a": "Lola Flores", "t": "La zarzamora", "y": 1946}, {"dz": 3297139131, "a": "Lola Flores", "t": "Pena, penita, pena", "y": 1954}, {"dz": 62373650, "a": "Estrellita Castro", "t": "La Rosa", "y": 1945}], "Rumba catalana": [{"dz": 13248749, "a": "Peret", "t": "Borriquito", "y": 1971}, {"dz": 65402086, "a": "Los Amaya", "t": "Caramelos", "y": 1971}, {"dz": 3624365, "a": "Gato Perez", "t": "Rumba De Barcelona", "y": 1981}, {"dz": 958647812, "a": "Gipsy Kings", "t": "Bamboléo", "y": 1987}, {"dz": 9943121, "a": "Estopa", "t": "Como Camarón", "y": 1999}, {"dz": 3235809001, "a": "Peret", "t": "Gitana Hechicera", "y": 1970}, {"dz": 3543749901, "a": "Rumba Tres", "t": "No Sé No Sé", "y": 1973}], "Modern flamenco guitar": [{"dz": 2020118687, "a": "Paco de Lucía", "t": "Zorongo Gitano", "y": 1973}, {"dz": 2020118737, "a": "Paco de Lucía", "t": "Almoraima", "y": 1976}, {"dz": 78161617, "a": "Tomatito", "t": "Al Tío Juan Habichuela", "y": 2008}, {"dz": 1037351, "a": "Vicente Amigo", "t": "Reino de Silia", "y": 1991}, {"dz": 12127061, "a": "Gerardo Nuñez", "t": "Jucal", "y": 1997}, {"dz": 10202074, "a": "Diego del Morao", "t": "Orate", "y": 2010}, {"dz": 1006606, "a": "Niño Josele", "t": "Estirpe", "y": 2003}], "Flamenco jazz": [{"dz": 113514028, "a": "Pedro Iturralde", "t": "¡Anda jaleo!", "y": 1967}, {"dz": 113514022, "a": "Pedro Iturralde", "t": "Soleares", "y": 1967}, {"dz": 78249915, "a": "Jorge Pardo", "t": "Sólo Quiero Caminar", "y": 2009}, {"dz": 16836702, "a": "Chano Dominguez", "t": "La Tarara", "y": 2005}, {"dz": 17264555, "a": "Carles Benavent", "t": "Tirititrán Catalán", "y": 2011}, {"dz": 4615071, "a": "Dorantes", "t": "Orobroy", "y": 1998}, {"dz": 2944617931, "a": "Diego Amador", "t": "La Sandunguita", "y": 2017}], "Nuevo flamenco": [{"dz": 593691112, "a": "Camarón De La Isla", "t": "La Leyenda Del Tiempo", "y": 1979}, {"dz": 78281710, "a": "Pata Negra", "t": "Pasa la Vida", "y": 1987}, {"dz": 919476, "a": "Ketama", "t": "No Estamos Lokos", "y": 1995}, {"dz": 78243722, "a": "Ray Heredia", "t": "Súmamela Bien", "y": 1988}, {"dz": 2327857, "a": "Raimundo Amador", "t": "Tangos De Los Gitanos", "y": 2003}, {"dz": 1081971, "a": "Kiko Veneno", "t": "Echo de Menos", "y": 1992}, {"dz": 143778438, "a": "Lole y Manuel", "t": "Todo es de color", "y": 1975}], "Rumba quinqui": [{"dz": 100747260, "a": "Los Chichos", "t": "Quiero Ser Libre", "y": 1974}, {"dz": 100747286, "a": "Los Chichos", "t": "Amor De Compra Y Venta", "y": 1975}, {"dz": 78631732, "a": "Los Chunguitos", "t": "Me Quedo Contigo", "y": 1980}, {"dz": 110953136, "a": "Las Grecas", "t": "Te Estoy Amando Locamente", "y": 1974}, {"dz": 1752583027, "a": "Los Calis", "t": "Heroína", "y": 1986}, {"dz": 6209165, "a": "Bordon-4", "t": "Me muero por ella", "y": 1984}, {"dz": 3544357121, "a": "Los Chichos", "t": "Ni Más Ni Menos", "y": 1976}], "Andalusí fusion": [{"dz": 1132170, "a": "El Lebrijano", "t": "El Anillo (Chibuli)", "y": 1985}, {"dz": 64784036, "a": "Radio Tarifa", "t": "Rumba Argelina", "y": 1993}, {"dz": 71766077, "a": "Eduardo Paniagua", "t": "Muwal Al Burda", "y": 2007}, {"dz": 140568199, "a": "Amina Alaoui", "t": "Ya Man Lahou", "y": 2011}, {"dz": 3448561, "a": "El Lebrijano", "t": "La profecía", "y": 1985}, {"dz": 64784077, "a": "Radio Tarifa", "t": "Patas Negras", "y": 1993}, {"dz": 140568205, "a": "Amina Alaoui", "t": "Ya 'Adili Billah", "y": 2011}], "Flamenco pop": [{"dz": 2244353, "a": "Rosario", "t": "Muchas Flores", "y": 2001}, {"dz": 994426, "a": "Niña Pastori", "t": "De Boca en Boca", "y": 2002}, {"dz": 344980281, "a": "Antonio Carmona", "t": "Mencanta", "y": 2017}, {"dz": 14496771, "a": "Alejandro Sanz", "t": "Corazón Partío", "y": 1997}, {"dz": 3861545, "a": "Diana Navarro", "t": "Sola", "y": 2005}, {"dz": 90823091, "a": "Pastora Soler", "t": "Dámelo Ya", "y": 1999}, {"dz": 2455212, "a": "Azúcar Moreno", "t": "Bandido", "y": 1990}], "Flamenquito": [{"dz": 632101, "a": "Andy & Lucas", "t": "Son de Amores", "y": 2003}, {"dz": 629049, "a": "Andy & Lucas", "t": "Tanto La Quería", "y": 2003}, {"dz": 599395762, "a": "Siempre Asi", "t": "A Mi Manera", "y": 1994}, {"dz": 1766462477, "a": "Junco", "t": "Y Dime Cómo Es Él", "y": 2022}, {"dz": 1006414812, "a": "Maka", "t": "La Vida Es Hermosa", "y": 2018}, {"dz": 709922732, "a": "Lerica", "t": "Solito Solo", "y": 2019}, {"dz": 143171432, "a": "Demarco Flamenco", "t": "Como Te Imaginé", "y": 2017}], "Flamenco chill": [{"dz": 2245621, "a": "Chambao", "t": "Ahí Estás Tú", "y": 2002}, {"dz": 2245625, "a": "Chambao", "t": "Pokito a Poko", "y": 2005}, {"dz": 525440, "a": "Chambao", "t": "Papeles Mojados", "y": 2007}, {"dz": 5413531, "a": "Ojos de Brujo", "t": "Ventilaor R-80", "y": 2002}, {"dz": 70331179, "a": "Chambao", "t": "Duende del Sur", "y": 2002}, {"dz": 5413530, "a": "Ojos de Brujo", "t": "Tiempo de Soleá", "y": 2002}, {"dz": 3588900, "a": "Buika", "t": "Mi niña Lola", "y": 2006}], "Flamenco rap": [{"dz": 110148860, "a": "Mala Rodríguez", "t": "Tengo Un Trato", "y": 2000}, {"dz": 110148874, "a": "Mala Rodríguez", "t": "Yo Marco El Minuto", "y": 2000}, {"dz": 10324344, "a": "Ojos de Brujo", "t": "Na en la nevera", "y": 2002}, {"dz": 84985001, "a": "La Excepcion", "t": "Oye Compai", "y": 2003}, {"dz": 1721542497, "a": "Mala Rodríguez", "t": "La Niña", "y": 2003}, {"dz": 120393230, "a": "El Langui", "t": "Se Salen", "y": 2009}, {"dz": 5413533, "a": "Ojos de Brujo", "t": "Quien Engaña No Gana", "y": 2002}], "Flamenco urbano": [{"dz": 501851822, "a": "ROSALÍA", "t": "Malamente", "y": 2018}, {"dz": 555188252, "a": "ROSALÍA", "t": "Pienso En Tu Mirá", "y": 2018}, {"dz": 1112702042, "a": "C. Tangana", "t": "Tú Me Dejaste De Querer", "y": 2020}, {"dz": 1236513632, "a": "C. Tangana", "t": "Un Veneno", "y": 2021}, {"dz": 2543522491, "a": "DELLAFUENTE", "t": "Manos Rotas", "y": 2023}, {"dz": 2320664615, "a": "Maria José Llergo", "t": "RUEDA, RUEDA", "y": 2023}, {"dz": 1261852412, "a": "Califato ¾", "t": "Çambra der Huebê Çanto", "y": 2020}], "Experimental flamenco": [{"dz": 136800902, "a": "Enrique Morente", "t": "Omega (Poema Para Los Muertos)", "y": 1996}, {"dz": 136800904, "a": "Enrique Morente", "t": "Pequeño Vals Vienés", "y": 1996}, {"dz": 136800922, "a": "Enrique Morente", "t": "Aleluya", "y": 1996}, {"dz": 2858095022, "a": "Niño de Elche", "t": "Guajirillas", "y": 2024}, {"dz": 3319020861, "a": "Rocío Márquez", "t": "Destino", "y": 2025}, {"dz": 1010166, "a": "Enrique Morente", "t": "Pedro el Morato (Taranto en Tono de Rondeña)", "y": 2002}, {"dz": 810546272, "a": "Rocío Márquez", "t": "Me Quedo Contigo", "y": 2019}], "Jota": [{"dz": 2430439295, "a": "José Oto", "t": "Cuando oigo cantar la jota (Jota)", "y": 1930}, {"dz": 4328117, "a": "Raimundo Lanas", "t": "Spain: Jota Navarra", "y": 1952}, {"dz": 2270722, "a": "Nuevo Mester de Juglaría", "t": "Jota Del Vino Riojano", "y": 1990}, {"dz": 2658586362, "a": "Jesús Gracia y Rondalla", "t": "Tiene la Jota Más Aire / Al Oír Nuestro Cantar", "y": 1975}, {"dz": 465552192, "a": "Pilarin Bueno", "t": "Tierra Bravía (pasodoble-jota)", "y": 1968}, {"dz": 10995458, "a": "Jotas de Aragón", "t": "Jota De Los Labradores", "y": 2008}, {"dz": 62967620, "a": "José Oto", "t": "Eso Es un Aragonés / La Ansotana", "y": 1935}], "Galician and Asturian": [{"dz": 3106063, "a": "Hevia", "t": "Busindre Reel", "y": 1998}, {"dz": 3891608, "a": "Luar na Lubre", "t": "O Son do Ar", "y": 1996}, {"dz": 70793780, "a": "Milladoiro", "t": "Muiñeira de Chantada", "y": 2014}, {"dz": 71242462, "a": "Carlos Núñez", "t": "Negra Sombra", "y": 2002}, {"dz": 3237593741, "a": "Susana Seivane", "t": "Xota De Vilabol", "y": 2004}, {"dz": 1701020477, "a": "Berrogüetto", "t": "Fusco", "y": 2022}, {"dz": 70793775, "a": "Milladoiro", "t": "Negra Sombra", "y": 1980}], "Sardana": [{"dz": 414824512, "a": "Cobla Barcelona", "t": "Llevantina", "y": 2008}, {"dz": 414824482, "a": "Cobla Barcelona", "t": "Per tu ploro", "y": 2014}, {"dz": 3544066611, "a": "Cobla La Principal De La Bisbal", "t": "A En Pau Casals", "y": 1995}, {"dz": 3856942951, "a": "Pep Ventura", "t": "Sardana La Embustera", "y": 2017}, {"dz": 3266798241, "a": "Cobla Mediterrània", "t": "Vilassar de Dalt 2005", "y": 2006}, {"dz": 3266742421, "a": "Cobla Ciutat de Girona", "t": "Al Mestre Puigferrer", "y": 2009}, {"dz": 142654172, "a": "Cobla Bohemia", "t": "La sardana dels joglars", "y": 2010}], "Trikitixa": [{"dz": 6335682, "a": "Kepa Junkera", "t": "Piti & Iturrigorri", "y": 1999}, {"dz": 4894325, "a": "Tapia eta Leturia", "t": "Trikitixaren Sua", "y": 1990}, {"dz": 123013366, "a": "Laja eta Landakanda", "t": "Trikitilarien alkartasuna", "y": 1975}, {"dz": 6791652, "a": "Joseba Tapia", "t": "Albiztur (Fandangoa)", "y": 1995}, {"dz": 1877623, "a": "Alaitz Eta Maider", "t": "Txanpon Baten Truke", "y": 2000}, {"dz": 3521626, "a": "Kepa Junkera", "t": "Bok-Espok", "y": 1999}, {"dz": 4894326, "a": "Tapia eta Leturia", "t": "Fandango Tristea", "y": 1990}], "Basque new song": [{"dz": 84773059, "a": "Mikel Laboa", "t": "Txoria txori", "y": 1974}, {"dz": 4810859, "a": "Benito Lertxundi", "t": "Bizkaia Maite", "y": 1977}, {"dz": 1352254, "a": "Xabier Lete", "t": "Xalbadorren Heriotzean", "y": 1977}, {"dz": 1301566, "a": "Oskorri", "t": "Aita Semeak", "y": 1976}, {"dz": 1541730942, "a": "Ruper Ordorika", "t": "Haizea garizumakoa", "y": 2021}, {"dz": 84773057, "a": "Mikel Laboa", "t": "Haika mutil", "y": 1974}, {"dz": 84814797, "a": "Benito Lertxundi", "t": "Joan zinen", "y": 1992}], "Nova cançó": [{"dz": 972973, "a": "Joan Manuel Serrat", "t": "Paraules d'amor", "y": 1968}, {"dz": 88448207, "a": "Joan Manuel Serrat", "t": "Cançó de matinada", "y": 1967}, {"dz": 3238712461, "a": "Raimon", "t": "Al vent", "y": 1963}, {"dz": 4421828, "a": "Raimon", "t": "Diguem no", "y": 1966}, {"dz": 3220192771, "a": "Lluís Llach", "t": "L'estaca", "y": 1968}, {"dz": 5867994, "a": "Lluís Llach", "t": "Viatge a Itaca", "y": 1975}, {"dz": 78909659, "a": "Maria del Mar Bonet", "t": "Què volen aquesta gent?", "y": 1968}], "Fado": [{"dz": 1296869742, "a": "Amália Rodrigues", "t": "Fado português", "y": 1965}, {"dz": 1296890012, "a": "Alfredo Marceneiro", "t": "A minha freguesia", "y": 1961}, {"dz": 1296738502, "a": "Maria Teresa De Noronha", "t": "Mouraria antiga", "y": 1960}, {"dz": 15441221, "a": "Mariza", "t": "Ó gente da minha terra", "y": 2001}, {"dz": 3140082, "a": "Camané", "t": "Sei de um rio", "y": 2008}, {"dz": 1296861512, "a": "Amália Rodrigues", "t": "Alfama", "y": 1970}, {"dz": 62263917, "a": "Ana Moura", "t": "Desfado", "y": 2012}], "Fado de Coimbra": [{"dz": 1296751822, "a": "Luiz Goes", "t": "É preciso acreditar", "y": 1970}, {"dz": 1524798112, "a": "José Afonso", "t": "Senhor Poeta", "y": 1971}, {"dz": 13809573, "a": "Fernando Machado Soares", "t": "Balada da Despedida", "y": 1965}, {"dz": 3811433422, "a": "Edmundo Bettencourt", "t": "Canção do Alentejo", "y": 1930}, {"dz": 347251341, "a": "Fernando Machado Soares", "t": "A Ilha e o Sonho", "y": 1965}, {"dz": 1296751862, "a": "Luiz Goes", "t": "Balada da distância", "y": 1970}, {"dz": 3218678561, "a": "Lucas Rodrigues Junot", "t": "Fado de Coimbra", "y": 1928}], "Portuguese guitar": [{"dz": 1296755942, "a": "Carlos Paredes", "t": "Canção verdes anos", "y": 1963}, {"dz": 1296815552, "a": "Carlos Paredes", "t": "António Marinheiro", "y": 1967}, {"dz": 17323862, "a": "Pedro Caldeira Cabral", "t": "Entrada", "y": 2012}, {"dz": 2768994741, "a": "Custódio Castelo", "t": "O Encantador de Tristezas", "y": 2012}, {"dz": 1296821302, "a": "Carlos Paredes", "t": "Divertimento", "y": 1967}, {"dz": 119399220, "a": "Custódio Castelo", "t": "Sol do Monte", "y": 2015}, {"dz": 1296816332, "a": "Carlos Paredes", "t": "Movimento perpétuo", "y": 1971}], "Portuguese folk revival": [{"dz": 3225415101, "a": "Brigada Victor Jara", "t": "Se Fores ao São João", "y": 1984}, {"dz": 3225415111, "a": "Brigada Victor Jara", "t": "Alvíssaras: Beira-Baixa", "y": 1984}, {"dz": 119890264, "a": "Brigada Victor Jara", "t": "Jota Carvalhesa", "y": 1989}, {"dz": 1279532682, "a": "Gaiteiros De Lisboa", "t": "Chula Gaiteira", "y": 1995}, {"dz": 1279532552, "a": "Gaiteiros De Lisboa", "t": "Trângulo-Mângulo", "y": 1995}, {"dz": 115478748, "a": "Galandum Galundaina", "t": "Riu Piu Piu", "y": 1998}, {"dz": 89370185, "a": "Galandum Galundaina", "t": "Nun Quiero Casa Caída", "y": 2002}], "Cante alentejano": [{"dz": 3020581001, "a": "Grupo Coral do Sindicato Mineiro de Aljustrel", "t": "Alentejo dos Trigais", "y": 2003}, {"dz": 3478147201, "a": "Grupo Coral de Ourique", "t": "Alentejo É Esperança", "y": 2000}, {"dz": 3225424711, "a": "Cantadores do Redondo", "t": "Lindo Amor", "y": 1939}, {"dz": 3027620171, "a": "Grupo Coral do Sindicato Mineiro de Aljustrel", "t": "Hino dos Mineiros", "y": 2003}, {"dz": 3484302771, "a": "Grupo Coral de Ourique", "t": "Ao Romper da Aurora", "y": 2000}, {"dz": 3225424721, "a": "Cantadores do Redondo", "t": "Cavaleiro Real", "y": 1939}, {"dz": 3020581061, "a": "Grupo Coral do Sindicato Mineiro de Aljustrel", "t": "Almocreve Cantando", "y": 2003}], "Sephardic song": [{"dz": 61787860, "a": "Flory Jagoda", "t": "Ocho Kandelikas", "y": 1983}, {"dz": 477971722, "a": "Savina Yannatou", "t": "Primavera en Salonico", "y": 1996}, {"dz": 3321584491, "a": "Yasmin Levy", "t": "La Alegría", "y": 2004}, {"dz": 2866188582, "a": "Ana Alcaide", "t": "Tres Hermanicas", "y": 2012}, {"dz": 136097450, "a": "Mor Karbasi", "t": "Bismillah", "y": 2016}, {"dz": 71842885, "a": "Yasmin Levy", "t": "Una Noche Mas", "y": 2007}, {"dz": 937815172, "a": "Mor Karbasi", "t": "Shecharhoret", "y": 2008}], "Rock andaluz": [{"dz": 98368294, "a": "Triana", "t": "Abre la puerta", "y": 1975}, {"dz": 98368300, "a": "Triana", "t": "Sé de un lugar", "y": 1975}, {"dz": 20358331, "a": "Smash", "t": "El Garrotin", "y": 1970}, {"dz": 2467525, "a": "Medina Azahara", "t": "Paseando por la Mezquita", "y": 1979}, {"dz": 70537311, "a": "Alameda", "t": "Misterioso Manantial", "y": 1979}, {"dz": 1492961012, "a": "Imán Califato Independiente", "t": "Tarantos Del Califato Independiente", "y": 1978}, {"dz": 14644992, "a": "Triana", "t": "Un nido en mi ventana", "y": 1979}], "Rock urbano": [{"dz": 2455865, "a": "Leno", "t": "Maneras de Vivir", "y": 1981}, {"dz": 1022660, "a": "Leno", "t": "La Noche De Que Te Hablé", "y": 1979}, {"dz": 3880678, "a": "Rosendo", "t": "Masculino singular", "y": 1988}, {"dz": 917142, "a": "Barricada", "t": "Oveja Negra", "y": 1987}, {"dz": 11746766, "a": "Extremoduro", "t": "Si te vas...", "y": 1993}, {"dz": 3540558541, "a": "Burning", "t": "Qué Hace una Chica Como Tú en un Sitio Como Este", "y": 1978}, {"dz": 3891163, "a": "Platero y tú", "t": "Al cantar", "y": 1992}], "Movida madrileña": [{"dz": 3370761, "a": "Alaska Y Los Pegamoides", "t": "Bailando", "y": 1982}, {"dz": 3123478, "a": "Radio Futura", "t": "Enamorado de la moda juvenil", "y": 1980}, {"dz": 3232164, "a": "Nacha Pop", "t": "Chica de ayer", "y": 1980}, {"dz": 879785962, "a": "Los Secretos", "t": "Déjame", "y": 1981}, {"dz": 3786028052, "a": "Mecano", "t": "Me Colé En Una Fiesta", "y": 1982}, {"dz": 695550, "a": "Paralisis Permanente", "t": "Quiero ser santa", "y": 1982}, {"dz": 3370776, "a": "Alaska Y Los Pegamoides", "t": "El hospital", "y": 1982}]};let REAL=false;try{const q=/[?&]rec=([01])/.exec(location.search);if(q)localStorage.setItem('rec',q[1]);REAL=localStorage.getItem('rec')==='1'}catch(e){}
+const footEl=[...document.querySelectorAll('div,p')].find(e=>!e.children.length&&e.textContent.trim()==='Real records: 30-second previews from Deezer.'),footT=footEl&&footEl.textContent;
+function recFoot(){if(footEl)footEl.textContent=REAL?'Real records: 30-second previews from Deezer.':footT}recFoot();
+if(window.REC_ONLY)REAL=true;
+window.isReal=()=>REAL;window.setReal=v=>{if(window.REC_ONLY)return;REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
+// The record lives in its own box under the card text, which paint() leaves alone while the same genre is showing,
+// so the player is not torn down and reloaded on every mouse movement.
+const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb').after(RH);{const cs=getComputedStyle($('pb'));RH.style.marginLeft=cs.paddingLeft;RH.style.marginRight=cs.paddingRight}let recT=null;
+// several records per genre: Next in the top bar, and the card moves on by itself when a 30-second clip ends
+const IDX={};let advT=null;const NX=document.createElement('button');NX.type='button';NX.className='rnx';NX.hidden=true;NX.textContent='Next ›';
+$('pk').after(NX);NX.addEventListener('click',e=>{e.stopPropagation();recNext()});
+function recNext(){if(cur==null)return;const L=REC[D[cur][0]];if(!L||L.length<2)return;IDX[D[cur][0]]=((IDX[D[cur][0]]||0)+1)%L.length;RH.dataset.k='';paint()}
+function recClear(){$('pk').parentNode.classList.remove('hasrec');clearTimeout(recT);clearTimeout(advT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true;RH.classList.remove('box');$('pk').classList.remove('rpk');NX.hidden=true}
+const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
+// moving onto empty page space lets go of a record that was only hovered, as it does for the loops
+document.addEventListener('mouseover',e=>{if(REAL&&PIN==null&&RH.dataset.k&&!e.target.closest('#pts .g')&&!e.target.closest('#panel'))recClear()});
+const _rs=start;start=function(i){const L=REC[D[i][0]];if(window.REC_ONLY||(REAL&&L&&L.length)){_rst();return}_rs(i)};
+const player=r=>{clearTimeout(advT);advT=setTimeout(recNext,31500);const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
+  f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
+  f.setAttribute('frameborder','0');f.width='100%';f.height='152';return f};
+const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
+  // Chrome lets a page start sound by itself once the visitor has clicked or tapped anywhere on it
+  const name=D[cur][0],L=REC[name]||[],ix=(IDX[name]||0)%(L.length||1),r=L[ix],base=name+'#'+ix,held=PIN===cur,live=held||!navigator.userActivation||navigator.userActivation.hasBeenActive,k=base+(held?'|held':live?'':'|wait');
+  // the record goes in the card's top bar; the Deezer player itself is hidden (George's call, 16 Dec)
+  const pk=$('pk');pk.classList.add('rpk');const of=L.length>1?' '+(ix+1)+'/'+L.length:'',kick=r?(held||live?'Now playing'+of+' · Deezer':'Real record'+of+' · Deezer'):'No real record yet';
+  pk.innerHTML='';const a=document.createElement('span');a.className='rk';a.textContent=kick;const t=document.createElement('span');t.className='rt';t.textContent=r?r.a+' – '+r.t+(r.y?' ('+r.y+')':''):'Playing the generated loop';pk.append(a,t);pk.parentNode.classList.toggle('hasrec',!!r);NX.style.color=getComputedStyle($('pk')).color;NX.hidden=!(r&&L.length>1&&(held||live));
+  if(RH.dataset.k===k||(RH.dataset.k===base+'|held'&&!held))return;
+  if(RH.dataset.k===base&&held&&RH.querySelector('iframe'))return void(RH.dataset.k=k);
+  recClear();pk.classList.add('rpk');pk.parentNode.classList.toggle('hasrec',!!r);NX.hidden=!(r&&L.length>1&&(held||live));RH.dataset.k=k;if(!r)return;
+  if(held){RH.append(player(r));return}
+  if(live){recT=setTimeout(()=>{if(RH.dataset.k===k)RH.append(player(r))},250);return}
+  RH.hidden=false;RH.classList.add('box');
+  const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';RH.append(b);
+  const n=document.createElement('div');n.className='rn';n.textContent='Click once anywhere and records will then play as you hover.';RH.append(n);
+  b.addEventListener('click',e=>{e.stopPropagation();RH.classList.remove('box');RH.hidden=true;RH.innerHTML='';RH.append(player(r));
+    if(pk.firstChild)pk.firstChild.textContent='Now playing'+of+' · Deezer';NX.hidden=L.length<2;try{placePanel()}catch(x){}})};
+
+let famFor=-2,famUp=new Map(),famDown=new Map();
+function famLit(k){if(cur==null)return 0;if(famFor!==cur){famFor=cur;famUp=new Map();famDown=new Map();
+    const walk=(m,from,to)=>{let q=[cur],d=0;while(q.length){d++;const nx=[];for(const n of q)LK.forEach(l=>{if(l[from]===n&&!m.has(l[to])&&l[to]!==cur){m.set(l[to],d);nx.push(l[to])}});q=nx}};
+    walk(famUp,'b','a');walk(famDown,'a','b')}
+  const l=LK[k];if(!window.FAM_ALL)return l.a===cur||l.b===cur?1:0;if((l.b===cur||famUp.has(l.b))&&famUp.has(l.a)&&(l.b===cur||famUp.get(l.a)>famUp.get(l.b)))return famUp.get(l.a);
+  if((l.a===cur||famDown.has(l.a))&&famDown.has(l.b)&&(l.a===cur||famDown.get(l.b)>famDown.get(l.a)))return famDown.get(l.b);return 0}
+// the far end of a lit link gives its colour
+function famEnd(k){const l=LK[k];return famUp.has(l.a)&&(l.b===cur||famUp.has(l.b))?l.a:l.b}
+// each lit line fades along its length, from its generation nearer the selected genre to the one further out
+const famOp=d=>Math.pow(.7,d),famA=(hex,o)=>hex+Math.round(Math.min(1,o)*255).toString(16).padStart(2,'0');
+// the near end of a lit link, as 'a' or 'b' (lines are drawn from a to b)
+const famNear=k=>{const l=LK[k];return famUp.has(l.a)&&(l.b===cur||famUp.has(l.b))?'b':'a'};
+const _fp=paint;paint=function(){_fp();lkEls.forEach((el,k)=>{const d=famLit(k);
+  if(!d){el.style.background='';el.style.height='0';el.style.marginTop='';return}
+  const c=C[D[famEnd(k)][3]],n=famA(c,famOp(d-1)),f=famA(c,famOp(d)),w=d===1?2:1.5;
+  el.style.borderTop='0';el.style.height=w+'px';el.style.marginTop=(-w/2)+'px';el.style.opacity=1;
+  el.style.background=`linear-gradient(to right,${famNear(k)==='a'?n:f},${famNear(k)==='a'?f:n})`})};
+
+const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
+// the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
+function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
+  dusk.style.setProperty('--px',p.left+'px');dusk.style.setProperty('--py',p.top+'px');dusk.style.setProperty('--k',k);
+  dusk.style.clipPath=`path(evenodd,'M0 0H${W}V${H}H0Z M${p.left} ${p.top}H${p.right}V${p.bottom}H${p.left}Z')`}
+addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
+function mood(){const i=window.FX_OFF?null:(hov!=null?hov:PIN);if(i===moodI)return;moodI=i;
+  if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
+  const L=D[i][2],C=window.MOOD_CURVE,m=(L-5)/5,lerp=t=>{for(let j=1;j<t.length;j++)if(L<=t[j][0]){const[a,x]=t[j-1],[b,y]=t[j];return x+(y-x)*(L-a)/(b-a)}return t[t.length-1][1]};
+  const sk=C?lerp(C.sky):Math.max(0,m),nt=C?lerp(C.night):Math.max(0,-m),dp=C?Math.max(0,Math.min(1,(C.deep-L)/C.deep)):0;
+  sky.style.opacity=sk.toFixed(2);document.body.classList.toggle('lift',sk>=.4);night.style.opacity=nt.toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
+  for(const el of [night,dusk])el.style.setProperty('--deep',dp.toFixed(2));
+  const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
+  const nx=((r.left-p.left)/k+60)+'px',ny=((r.top-p.top)/k)+'px';
+  for(const el of [night,dusk]){el.style.setProperty('--nx',nx);el.style.setProperty('--ny',ny)}duskPlace()}
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
+document.addEventListener('pointerleave',()=>{hov=null;mood()});
+const _mp=paint;paint=function(){_mp();mood()};
+
+const PNL=$('panel'),PLOT=$('plot');let pxy=null,wasTag=false;
+function placePanel(){if(!PLOT.offsetWidth)return;const tag=cur!=null&&PIN!==cur;PNL.classList.toggle('tag',tag);PNL.style.transition=(tag||wasTag)?'none':'left .3s ease,top .3s ease';wasTag=tag;const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=16;
+  const boxes=[...document.querySelectorAll('#pts .g')].map((g,i)=>{const r=[g.querySelector('.dot'),g.querySelector('.lab')].map(e=>e.getBoundingClientRect());
+    return{i,l:(Math.min(r[0].left,r[1].left)-pr.left)/k,t:(Math.min(r[0].top,r[1].top)-pr.top)/k,r:(Math.max(r[0].right,r[1].right)-pr.left)/k,b:(Math.max(r[0].bottom,r[1].bottom)-pr.top)/k}});
+  const me=cur!=null?boxes[cur]:null,cx=me?(me.l+me.r)/2:PW/2,cy=me?(me.t+me.b)/2:PH/2;
+  const score=(x,y)=>{let sc=0;boxes.forEach(b=>{const pad=b===me?14:6;if(b.r>x-pad&&b.l<x+w+pad&&b.b>y-pad&&b.t<y+h+pad)sc+=b===me?1e4:10});
+    const dx=Math.max(x-cx,0,cx-(x+w)),dy=Math.max(y-cy,0,cy-(y+h));return sc+Math.hypot(dx,dy)/(tag?3:25)};
+  let best=null,bs=1e9;const st=tag?8:20;for(let x=m;x<=PW-w-m;x+=st)for(let y=m;y<=PH-h-m;y+=st){const sc=score(x,y);if(sc<bs){bs=sc;best=[x,y]}}
+  if(!tag&&pxy&&pxy[0]<=PW-w-m&&pxy[1]<=PH-h-m&&score(pxy[0],pxy[1])<=bs+.8)best=pxy;
+  if(!tag)pxy=best;PNL.style.left=best[0]+'px';PNL.style.top=best[1]+'px'}
+const _pp=paint;paint=function(){_pp();placePanel()};
+addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{const z=PNL.offsetWidth+'x'+PNL.offsetHeight;if(z!==lastSz){lastSz=z;placePanel()}}).observe(PNL);placePanel();if(document.fonts)document.fonts.ready.then(placePanel);
+
+// phones: tempo down the page, dark to light across, panel as a bottom sheet
+(()=>{const PHQ=matchMedia('(max-width:760px)'),MP=document.createElement('div');MP.id='m';
+const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=20;
+const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.textContent='Close';PNL.querySelector('.ph').append(mx);
+mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
+// Close takes the colour of the bar's own label, so it shows on any bar colour
+const mxc=()=>{const k=document.getElementById('pk');if(k)mx.style.color=getComputedStyle(k).color};
+// swipe the sheet down to close it: from the top bar, or from anywhere once its text is scrolled to the top
+{let sy=null,dy=0;const T=v=>{PNL.style.setProperty('transition',v?'none':'','important');PNL.style.transform=v?'translateY('+v+'px)':''};
+ PNL.addEventListener('touchstart',e=>{sy=null;dy=0;if(!document.body.classList.contains('sheet')||e.touches.length>1||e.target.closest('button,a,label,input'))return;
+   if(e.target.closest('.ph')||PNL.scrollTop<=0)sy=e.touches[0].clientY},{passive:true});
+ PNL.addEventListener('touchmove',e=>{if(sy==null)return;dy=e.touches[0].clientY-sy;if(dy>0){T(dy);if(e.cancelable)e.preventDefault()}else if(!e.target.closest('.ph')){sy=null;T(0)}},{passive:false});
+ PNL.addEventListener('touchend',()=>{if(sy==null)return;sy=null;T(0);if(dy>70)mx.click()});
+ PNL.addEventListener('touchcancel',()=>{sy=null;T(0)})}
+function build(){built=true;
+  const top=document.querySelector('#poster .top').cloneNode(true);
+  const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear real records and see where it came from.';
+  MP.append(top);
+  const band=document.createElement('div');band.className='mband';const a=document.createElement('span'),z=document.createElement('span');
+  a.textContent='Dark';z.textContent='Light';band.append(a,document.createElement('i'),z);MP.append(band);
+  MPL=document.createElement('div');MPL.id='mplot';MPL.innerHTML='<svg class="ml" width="100%"></svg>';
+  const svg=MPL.querySelector('svg');
+  mlines=LK.map(()=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');svg.append(l);return l});
+  mleads=D.map(d=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke',C[d[3]]);l.setAttribute('stroke-width','1.5');svg.append(l);return l});
+  mg=real.map(b=>{const c=b.cloneNode(true);c.removeAttribute('style');MPL.append(c);return c});
+  MP.append(MPL);
+  const ft=document.querySelector('#poster .foot');if(ft)MP.append(ft.cloneNode(true));
+  MP.addEventListener('click',e=>{const b=e.target.closest('.g');
+    if(b){e.preventDefault();real[+b.dataset.i].click();requestAnimationFrame(()=>{const r=b.querySelector('.dot').getBoundingClientRect(),room=innerHeight-PNL.offsetHeight-24;if(document.body.classList.contains('sheet')&&r.bottom>room-20)scrollBy({top:r.bottom-room+60,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});return}
+    if(e.target.closest('#mplot')&&PIN!=null){PIN=null;stop();paint()}});
+  new ResizeObserver(()=>{if(document.body.classList.contains('phone'))lay()}).observe(MP)}
+const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
+// a zone name too long for its strip drops a leading 'The', then shrinks
+function fitZone(t){const sp=t.firstChild,room=t.offsetHeight-12;if(sp.offsetHeight<=room)return;sp.textContent=sp.textContent.replace(/^The /,'');if(sp.offsetHeight>room)sp.style.fontSize=Math.max(7,9*room/sp.offsetHeight)+'px'}
+window.MSTEP=window.MSTEP||[16,22];
+function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=PX,vs=D.map((d,i)=>val(i));
+  // era: a year with genres gets a full step, an empty year a thin slice, so long quiet stretches close up
+  const lo=Math.min(...vs),hi=Math.max(...vs),cnt={},cum=[0];vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);for(let y=lo;y<=hi;y++)cum.push(cum[cum.length-1]+(cnt[y]?window.MSTEP[0]+window.MSTEP[1]*cnt[y]:era?(window.ERA_EMPTY||7):4));
+  const EY=y=>{y=Math.max(lo,Math.min(hi+1,y));const k=Math.min(Math.floor(y)-lo,cum.length-2);return 30+cum[k]+(y-lo-k)*(cum[k+1]-cum[k])};
+  b0=lo;const b1=hi+1,Hm=EY(hi+1)+30;
+  mg.forEach((c,i)=>{const r=c.querySelector('.rg');if(!r)return;if(!r.dataset.t)r.dataset.t=r.textContent;r.textContent=era?String(vs[i]):r.dataset.t});
+  MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
+  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{if(c<=lo||a>hi)return;const t=document.createElement('div');t.className='mgold mzone';const ta=a<=lo?0:EY(a);t.style.top=ta+'px';t.style.height=(EY(c)-ta)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t);fitZone(t)});
+  if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{if(c<lo||a>hi)return;const t=document.createElement('div');t.className='mgold';t.style.top=EY(a)+'px';t.style.height=(EY(c+1)-EY(a))+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
+  if(era){const st=window.ERA_STEP||10,d0=Math.floor(lo/st)*st;for(let b=d0;b<=hi;b+=st){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b}${window.ERA_STEP?'':'s'}</span>`;MPL.prepend(t)}}
+  else{const d0=Math.floor(lo/10)*10;for(let b=d0;b<=hi;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b===d0?b+' BPM':b}</span>`;MPL.prepend(t)}}
+  const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear real records and see where it came from.';
+  const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,EY(val(i)+.5)]);
+  pos.forEach((p,i)=>{while(pos.slice(0,i).some(q=>Math.abs(q[0]-p[0])<18&&Math.abs(q[1]-p[1])<18))p[1]+=18});// dots that would sit on top of each other step down
+  mg.forEach((c,i)=>{c.style.left=pos[i][0]+'px';c.style.top=pos[i][1]+'px'});
+  mlines.forEach((l,k)=>{const A=pos[LK[k].a],B=pos[LK[k].b];l.setAttribute('x1',A[0]);l.setAttribute('y1',A[1]);l.setAttribute('x2',B[0]);l.setAttribute('y2',B[1])});
+  // labels: right of the dot unless that runs off screen, then left; shifted down past any label already placed
+  // labels that find no room go first on the next try, up to four tries
+  let first=[];for(let t=0;t<4;t++){const fail=[];
+  const placed=pos.map(([x,y],i)=>({l:x-10,r:x+24,t:y-10,b:y+10,d:i}));/* the space just right of a dot is kept for its own label */
+  [...first,...[...mg.keys()].filter(i=>!first.includes(i)).sort((a,b)=>pos[a][1]-pos[b][1])].forEach(i=>{const lab=mg[i].querySelector('.lab');lab.style.cssText='';
+    const w=lab.offsetWidth,h=lab.offsetHeight,[x,y]=pos[i];
+    const sides=x+14+w<=W?['r','l']:['l','r'];let best=null;
+    for(const sh of [0,24,48,72,96,120,144,168,192])for(const dy of DYS)for(const sd of sides){if(best)break;if(sh&&Math.abs(dy)>90)continue;
+      const L=sd==='r'?x+14+sh:x-14-w-sh;if(sd==='l'&&L<gl-4)continue;if(sd==='r'&&L+w>W)continue;const T=y-h/2+dy;
+      if(!placed.some(p=>p.d!==i&&L<p.r+4&&L+w>p.l-4&&T<p.b&&T+h>p.t)){best={sd,L,T,dy,sh}}}
+    if(!best){fail.push(i);best={sd:sides[0],L:sides[0]==='r'?x+14:x-14-w,T:y-h/2,dy:0,sh:0}}
+    lab.style.left=(best.L-x)+'px';lab.style.top=(best.T-y)+'px';lab.style.textAlign=best.sd==='r'?'left':'right';
+    placed.push({l:best.L,r:best.L+w,t:best.T,b:best.T+h});
+    const ld=mleads[i],far=Math.abs(best.dy)>10||best.sh>0;ld.style.display=far?'':'none';
+    if(far){const ax=best.sd==='r'?best.L-2:best.L+w+2,ay=best.T+Math.min(h/2,11);ld.setAttribute('x1',x);ld.setAttribute('y1',y);ld.setAttribute('x2',ax);ld.setAttribute('y2',ay)}});
+  if(!fail.length)break;first=[...new Set([...fail,...first])]}
+  sync()}
+function sync(){if(!built)return;
+  mg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
+  mlines.forEach((l,k)=>{const d=famLit(k),lit=d>0;let st='#5A5A62';
+    if(lit){const c=C[D[famEnd(k)][3]],id='fg'+k,svg=l.ownerSVGElement;let g=svg.querySelector('#'+id);
+      if(!g){let defs=svg.querySelector('defs');if(!defs){defs=document.createElementNS(svg.namespaceURI,'defs');svg.prepend(defs)}
+        g=document.createElementNS(svg.namespaceURI,'linearGradient');g.id=id;g.setAttribute('gradientUnits','userSpaceOnUse');g.innerHTML='<stop offset="0"/><stop offset="1"/>';defs.append(g)}
+      const near=famNear(k)==='a',[s0,s1]=g.children;['x1','y1','x2','y2'].forEach(a=>g.setAttribute(a,l.getAttribute(a)));
+      s0.setAttribute('stop-color',c);s1.setAttribute('stop-color',c);s0.setAttribute('stop-opacity',famOp(near?d-1:d));s1.setAttribute('stop-opacity',famOp(near?d:d-1));st=`url(#${id})`}
+    l.setAttribute('stroke',st);l.setAttribute('stroke-width',lit?(d===1?2:1.5):1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?1:(cur==null?.3:.12))});
+  document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);mxc();
+}
+const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
+window.MLAY=()=>{if(document.body.classList.contains('phone'))lay()};
+// a finger scrolling over a dot should not start it playing
+addEventListener('pointermove',e=>{if(document.body.classList.contains('phone')&&e.pointerType!=='mouse')e.stopPropagation()},true);
+function set(){const on=PHQ.matches;document.body.classList.toggle('phone',on);
+  if(on){if(!built)build();if(!MP.isConnected)$('wrap').after(MP);if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}
+  else{document.body.classList.remove('sheet');if(PNL.parentNode!==PLOT)PLOT.insertBefore(PNL,$('pts'));placePanel()}}
+PHQ.addEventListener('change',set);set();if(document.fonts)document.fonts.ready.then(()=>{if(PHQ.matches)lay()});})();
+
+// x axis: tempo or era (see ERA_CSS)
+(()=>{const YR={"Tonás and martinetes": 1840, "Seguiriya": 1850, "Soleá": 1860, "Malagueña": 1870, "Cantes mineros": 1880, "Tientos": 1885, "Granaína": 1905, "Saeta": 1910, "Cante jondo": 1922, "Concert flamenco guitar": 1928, "Jota": 1750, "Sevillanas": 1800, "Alegrías": 1850, "Fandango de Huelva": 1850, "Zarzuela": 1851, "Sardana": 1850, "Tangos flamencos": 1880, "Bulería": 1890, "Trikitixa": 1890, "Farruca": 1900, "Cuplé": 1900, "Pasodoble": 1900, "Flamenco Christmas": 1900, "Cante alentejano": 1900, "Ópera flamenca": 1924, "Fado de Coimbra": 1925, "Copla": 1935, "Nova cançó": 1961, "Rumba flamenca": 1962, "Rumba catalana": 1963, "Portuguese guitar": 1963, "Basque new song": 1966, "Flamenco jazz": 1967, "Modern flamenco guitar": 1973, "Rumba quinqui": 1973, "Rock andaluz": 1975, "Portuguese folk revival": 1975, "Galician and Asturian": 1975, "Rock urbano": 1978, "Nuevo flamenco": 1979, "Movida madrileña": 1980, "Andalusí fusion": 1985, "Flamenco pop": 1995, "Experimental flamenco": 1996, "Flamenco rap": 2000, "Flamenco chill": 2002, "Flamenquito": 2003, "Flamenco urbano": 2018, "Sephardic song": 1500, "Fado": 1840},GOLD=[[1922, 1935, "Granada contest and ópera flamenca"], [1967, 1979, "Paco and Camarón"], [1980, 1992, "Movida and nuevo flamenco"]],PHQ=matchMedia('(max-width:760px)');
+const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XE=y=>Math.round((window.ERA_WARP?ERA_WARP(y):(y-E0)/(E1-E0))*W);
+// dots that would sit on each other are nudged sideways, the smallest move either way, earliest year first; a nudge may never put a genre before its parent or after its child
+const EX=[],done=[],yr=i=>YR[D[i][0]];[...D.keys()].sort((a,b)=>yr(a)-yr(b)||a-b).forEach(i=>{const x0=XE(yr(i)),y=Y(D[i][2]);let x=x0;for(let k=0;k<60;k++){const c=x0+(k%2?1:-1)*Math.ceil(k/2)*8;if(done.some(j=>Math.abs(EX[j]-c)<26&&Math.abs(Y(D[j][2])-y)<20))continue;if(TREE.some(([p,q])=>(q===D[i][0]&&idx[p]!=null&&EX[idx[p]]!=null&&yr(idx[p])<yr(i)&&EX[idx[p]]>=c)||(p===D[i][0]&&idx[q]!=null&&EX[idx[q]]!=null&&yr(idx[q])>yr(i)&&EX[idx[q]]<=c)))continue;x=c;break}EX[i]=x;done.push(i)});
+let era=false;window.ERA_ON=()=>era;window.ERA_Y=i=>YR[D[i][0]];
+const G=$('grid'),gT=G.innerHTML,tmp=document.createElement('div');tmp.innerHTML=gT;
+let gE=[...tmp.children].filter(e=>/left:0;right:0|left:-22px/.test(e.getAttribute('style'))).map(e=>e.outerHTML).join('');
+// golden eras: faint bands behind the dots, named along the top
+window.ERA_GOLD=GOLD;
+GOLD.forEach(([a,b,n])=>{const l=XE(a),r=XE(b+1);gE+=`<div class="ab" style="top:0;bottom:0;left:${l}px;width:${r-l}px;background:rgba(194,120,0,.07);border-left:1px solid rgba(194,120,0,.22);border-right:1px solid rgba(194,120,0,.22)"></div><div class="ab" style="bottom:calc(100% + 6px);left:${l}px;width:${r-l}px;text-align:center;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700">${n}</div>`});
+(window.ERA_TICKS||[...Array(Math.round((E1-E0)/10)+1).keys()].map(k=>E0+k*10)).forEach(y=>{const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #260E11"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#DCC6B4;font-weight:500">${y}${window.ERA_TICKS?'':'s'}</div>`:'')})
+const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e.textContent)),axT=axt&&axt.textContent;
+const lede=document.querySelector('#poster .lede'),ledeT=lede&&lede.textContent;
+const fd=document.querySelector('#poster .foot>div'),fdT=fd&&fd.textContent;
+const gs=[...document.querySelectorAll('#pts .g')],labs=gs.map(g=>g.querySelector('.lab')),rgs=gs.map(g=>g.querySelector('.rg')),rgT=rgs.map(r=>r&&r.textContent);
+let sideT=null,sideE=null;
+function placeEra(xf,pref){xf=xf||(i=>EX[i]);// labels go right or left of the dot, nudged up or down, or just above or below it; never over a dot or a label.
+  // Greedy placement depends on the order, so many orders are tried and the layout whose furthest label is closest wins.
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const base=[...D.keys()].sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||D[b][2]-D[a][2]);let best=null;
+  for(let t=0;t<160;t++){let ord=base.slice();if(t){for(let k=ord.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}}
+    if(best&&best.fail.length)ord=[...best.fail,...ord.filter(i=>!best.fail.includes(i))];
+    const r=tryEra(ord,xf,pref);if(!best||r.fail.length<best.fail.length||(r.fail.length===best.fail.length&&(r.max<best.max||(r.max===best.max&&r.sum<best.sum))))best=r}
+  best.fail.forEach(i=>console.warn('label: no room for',D[i][0]));return best.out}
+function tryEra(ord,xf,pref){
+  const boxes=D.map((d,i)=>{const x=xf(i),y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[],fail=[];let max=0,sum=0;
+  ord.forEach(i=>{const x=xf(i),y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;const C=[];
+    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54,-64,64,-76,76])for(const s of ['R','L'])C.push({s,dy,c:Math.abs(dy)+(pref?(s===pref(i)?0:3):(s==='L'?2:0)),L:s==='R'?x+16:x-16-w,T:y-h/2+dy});
+    for(const s of ['T','B'])for(const dx of [0,-12,12,-24,24])C.push({s,dy:0,dx,c:12+Math.abs(dx),L:x-w/2+dx,T:s==='T'?y-11-h:y+11});
+    C.sort((a,b)=>a.c-b.c);let best=null;
+    for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
+      if(!placed.some(p=>p!==boxes[i]&&bx.l<p.r+4&&bx.r>p.l-4&&bx.t<p.b&&bx.b>p.t)){best={...k,bx};break}}
+    if(!best){fail.push(i);let lo=1e9;for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
+      let o=0;for(const p of placed){if(p===boxes[i])continue;const ox=Math.min(bx.r,p.r+4)-Math.max(bx.l,p.l-4),oy=Math.min(bx.b,p.b)-Math.max(bx.t,p.t);if(ox>0&&oy>0)o+=ox*oy}
+      o+=k.c*4;if(o<lo){lo=o;best={...k,bx}}}if(!best)best={s:'R',dy:0,c:0,bx:null}}if(best.bx)placed.push(best.bx);max=Math.max(max,best.c);sum+=best.c;
+    let lead=null;if(best.bx&&best.c>11){const px=Math.max(best.bx.l,Math.min(x,best.bx.r)),py=Math.max(best.bx.t,Math.min(y,best.bx.b)),dx=px-x,dy=py-y,len=Math.hypot(dx,dy);if(len>12)lead={len:len-9,ang:Math.atan2(dy,dx)*180/Math.PI}}
+    out[i]=best.s==='T'||best.s==='B'?{left:best.dx+'px',top:(best.s==='T'?-11:11)+'px',transform:best.s==='T'?'translate(-50%,-100%)':'translate(-50%,0)',textAlign:'center'}
+      :{left:(best.s==='L'?-16:16)+'px',top:best.dy+'px',transform:best.s==='L'?'translate(-100%,-50%)':'translateY(-50%)',textAlign:best.s==='L'?'right':''};out[i].lead=lead});
+  return {out,fail,max,sum}}
+function links(){LK.forEach((l,k)=>{const A=D[l.a],B=D[l.b],xa=era?EX[l.a]:X(A[1]),xb=era?EX[l.b]:X(B[1]),ay=Y(A[2]),dx=xb-xa,dy=Y(B[2])-ay,e=lkEls[k];
+  e.style.left=xa+'px';e.style.top=ay+'px';e.style.width=Math.round(Math.hypot(dx,dy))+'px';e.style.transform=`rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)`})}
+function apply(first){
+  rgs.forEach((r,i)=>{if(r)r.textContent=era?String(YR[D[i][0]]):rgT[i]});
+  document.body.classList.toggle('era',era);if(era&&!sideE)sideE=placeEra();if(!era&&!sideT)sideT=placeEra(i=>X(D[i][1]),i=>D[i][4]);
+  gs.forEach((g,i)=>{g.style.left=(era?EX[i]:X(D[i][1]))+'px';const st=era?sideE[i]:sideT[i];Object.assign(labs[i].style,{left:st.left,top:st.top,transform:st.transform,textAlign:st.textAlign});
+    let ld=g.querySelector('.lead');const L=(era?sideE:sideT)[i].lead;if(L&&!ld){ld=document.createElement('span');ld.className='lead';g.prepend(ld)}
+    if(ld){ld.style.width=L?L.len+'px':'0';ld.style.transform=L?'rotate('+L.ang.toFixed(1)+'deg) translateX(9px)':'none';ld.style.opacity=L?'':'0'}});
+  links();if(first)G.innerHTML=era?gE:gT;else{G.style.opacity=0;setTimeout(()=>{G.innerHTML=era?gE:gT;G.style.opacity=1},250)}
+  if(axt)axt.textContent=era?'Era: the year each genre took shape':axT;
+  if(lede)lede.textContent=era?ledeT.replace(/^Tempo across the bottom/,'Era across the bottom'):ledeT;
+  if(fd)fd.textContent=era?fdT.replace(/^Dots sit at a typical tempo; small print shows the usual range\./,'Dots sit at the year each genre took shape, shown in small print.'):fdT;
+  setTimeout(()=>{placePanel();moodI=-1;mood()},750);if(window.MLAY)MLAY()}
+const vw=document.createElement('div');vw.className='vw';vw.setAttribute('role','group');vw.setAttribute('aria-label','Across the bottom');
+vw.innerHTML='<button type="button" data-v="tempo">Tempo</button><button type="button" data-v="era">Era</button>';
+const famw=document.createElement('div');famw.className='opts';famw.innerHTML='<label class="fam"><input type="checkbox"> Whole family tree</label><label class="fam fx"><input type="checkbox" checked> Light effects</label>';
+// Light effects: the page brightening and darkening with each genre; off keeps the page plain
+const fxBox=famw.querySelector('.fx input');try{fxBox.checked=localStorage.getItem('fx')!=='0'}catch(e){}window.FX_OFF=!fxBox.checked;
+fxBox.addEventListener('change',()=>{window.FX_OFF=!fxBox.checked;try{localStorage.setItem('fx',fxBox.checked?'1':'0')}catch(e){}moodI=-1;mood()});
+// on phones both controls float together at the bottom, side by side
+const ctl=document.createElement('div');ctl.className='ctl';
+// unticked: a genre's parents and children; ticked: every ancestor and descendant, fading with distance
+const famBox=famw.querySelector('.fam input');try{famBox.checked=window.FAM_ALL=localStorage.getItem('tree')==='1'}catch(e){}
+famBox.addEventListener('change',()=>{window.FAM_ALL=famBox.checked;try{localStorage.setItem('tree',famBox.checked?'1':'0')}catch(e){}paint();if(window.MLAY)MLAY()});
+// on bigger screens they sit in the poster, under the legend, just above the chart
+const bar=document.createElement('div');bar.className='bar';const lg=document.querySelector('#poster .legend');let side=null;
+if(lg){side=document.createElement('div');side.className='side';lg.before(side);side.append(lg,bar)}
+// below 1200px the poster shrinks too far for the controls to be tappable, so they float at the bottom as on phones
+const BQ=matchMedia('(max-width:1199px)');
+// Tempo/Era sits under the x-axis; the two display settings live behind a cog at the right of the nav
+const axw=document.createElement('div');axw.className='axw';axw.append(vw);
+const chartEl=document.querySelector('#poster .chart'),posterEl=document.getElementById('poster');
+const cog=document.createElement('button');cog.type='button';cog.className='cog';cog.setAttribute('aria-label','Settings');cog.setAttribute('aria-expanded','false');
+cog.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
+const setp=document.createElement('div');setp.className='setp';setp.hidden=true;setp.append(famw);
+const siteNav=document.getElementById('site');if(siteNav){siteNav.append(cog,setp)}
+cog.addEventListener('click',e=>{e.stopPropagation();setp.hidden=!setp.hidden;cog.setAttribute('aria-expanded',String(!setp.hidden))});
+document.addEventListener('click',e=>{if(!setp.hidden&&!setp.contains(e.target)&&e.target!==cog){setp.hidden=true;cog.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!setp.hidden){setp.hidden=true;cog.setAttribute('aria-expanded','false');cog.focus()}});
+// phones use the vertical layout, where tempo runs down the page: there the switch floats at the bottom instead
+const PQ=matchMedia('(max-width:760px)');
+const home=()=>{if(PQ.matches){axw.classList.add('float');if(axw.parentNode!==document.body)document.body.append(axw);return}
+  axw.classList.remove('float');const t=chartEl;if(t&&axw.previousElementSibling!==t)t.after(axw);requestAnimationFrame(alignAx)};PQ.addEventListener('change',home);
+// line the switch up with the middle of the plot (the x-axis title), not the page
+function alignAx(){vw.style.marginLeft='';if(axw.classList.contains('float')||!chartEl)return;const xs=[...chartEl.querySelectorAll('.axt')];if(!xs.length)return;
+  const x=xs.reduce((a,b)=>b.getBoundingClientRect().bottom>a.getBoundingClientRect().bottom?b:a),r=x.getBoundingClientRect();axw.style.justifyContent='flex-start';
+  const c=axw.getBoundingClientRect(),k=c.width/axw.offsetWidth||1,v=vw.getBoundingClientRect();vw.style.marginLeft=Math.max(0,(r.left+r.width/2-c.left-v.width/2)/k)+'px';
+  // correct for anything the first estimate missed (padding, scaling) by measuring once more
+  const v2=vw.getBoundingClientRect(),d=(r.left+r.width/2)-(v2.left+v2.width/2);if(Math.abs(d)>1)vw.style.marginLeft=Math.max(0,parseFloat(vw.style.marginLeft)+d/k)+'px'}
+addEventListener('resize',()=>requestAnimationFrame(alignAx));addEventListener('load',alignAx);if(document.fonts)document.fonts.ready.then(alignAx);setTimeout(alignAx,900);if(window.ResizeObserver&&chartEl)new ResizeObserver(()=>requestAnimationFrame(alignAx)).observe(chartEl);
+function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply(first)}
+vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
+home();BQ.addEventListener('change',home);
+let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';
+if(v0==='era')G.innerHTML=gE;const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts)document.fonts.ready.then(go);else go();})();
+}
+</script>
+</body>
+</html>

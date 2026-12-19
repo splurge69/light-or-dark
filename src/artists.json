@@ -19502,5 +19502,1469 @@
         "Allah-Las"
       ]
     }
+  },
+  "eastasia": {
+    "Korean court music": {
+      "a": [
+        "National Gugak Center",
+        "Orchestra of the National Music Institute",
+        "King Sejong",
+        "Pak Yeon",
+        "Kim Ki-su"
+      ]
+    },
+    "Guqin music": {
+      "a": [
+        "Guan Pinghu",
+        "Wu Jinglue",
+        "Li Xiangting",
+        "Gong Yi",
+        "Wu Na",
+        "Cheng Gongliang"
+      ]
+    },
+    "Kunqu": {
+      "a": [
+        "Yu Bin",
+        "Zhang Jun",
+        "Zhao Qun",
+        "Hua Wenyi",
+        "Cai Zhengren",
+        "Liang Guyin"
+      ]
+    },
+    "Nanguan": {
+      "a": [
+        "Wang Xin-Xin",
+        "Tsai Hsiao-yueh",
+        "Chen Mei-o",
+        "Han Tang Yuefu"
+      ]
+    },
+    "Pansori": {
+      "a": [
+        "Kim So-hee",
+        "Park Dong-jin",
+        "Ahn Sook-sun",
+        "Cho Sang-hyun",
+        "Lee Ja-ram",
+        "Song Soon-seop"
+      ]
+    },
+    "Peking opera": {
+      "a": [
+        "Mei Lanfang",
+        "Cheng Yanqiu",
+        "Ma Lianliang",
+        "Li Shengsu",
+        "Yu Kuizhi",
+        "Zhao Qun"
+      ]
+    },
+    "Pipa solo": {
+      "a": [
+        "Liu Dehai",
+        "Lin Shicheng",
+        "Wu Man",
+        "Liu Fang",
+        "Yang Jing",
+        "Zhang Hongyan"
+      ]
+    },
+    "Sanjo": {
+      "a": [
+        "Kim Chang-jo",
+        "Kim Juk-pa",
+        "Ham Dong-jeongwol",
+        "Ji Ae-ri",
+        "Kim Hae-sook",
+        "Lee Saeng-kang"
+      ]
+    },
+    "Jiangnan sizhu": {
+      "a": [
+        "Lu Chunling",
+        "Zhou Hao",
+        "Lingling Yu",
+        "Ma Xiaohui",
+        "Shanghai Chinese Orchestra"
+      ]
+    },
+    "Chinese orchestra": {
+      "a": [
+        "Peng Xiuwen",
+        "Liu Wenjin",
+        "Hong Kong Chinese Orchestra",
+        "Taipei Chinese Orchestra",
+        "Shanghai Chinese Orchestra",
+        "Singapore Chinese Orchestra"
+      ]
+    },
+    "Guangdong music": {
+      "a": [
+        "Lü Wencheng",
+        "Yi Jianquan",
+        "Qiu Hechou",
+        "Yu Qiwei",
+        "Guangdong Music Troupe Orchestra"
+      ]
+    },
+    "Minyo": {
+      "a": [
+        "Lee Chun-hee",
+        "Kim Young-im",
+        "Ahn Bi-chwi",
+        "Muk Gye-wol",
+        "Ko Geum-seong",
+        "Song Sohee"
+      ]
+    },
+    "Guoyue": {
+      "a": [
+        "Liu Tianhua",
+        "Abing",
+        "Min Huifen",
+        "Yu Hongmei",
+        "Song Fei",
+        "Zhang Yongyin"
+      ]
+    },
+    "Shidaiqu": {
+      "a": [
+        "Zhou Xuan",
+        "Li Xianglan",
+        "Yao Lee",
+        "Bai Guang",
+        "Wu Yingyin",
+        "Li Jinhui"
+      ]
+    },
+    "Cantonese opera": {
+      "a": [
+        "Yam Kim Fai",
+        "Pak Suet Sin",
+        "Hung Sin Nui",
+        "Sit Kok Sin",
+        "Ma Si Tsang",
+        "Leung Sing Por"
+      ]
+    },
+    "Hokkien pop": {
+      "a": [
+        "Chun-chun",
+        "Wen Hsia",
+        "Hung Yi-feng",
+        "Jody Chiang",
+        "Yeh Chi-tien",
+        "Chen Ying-git"
+      ]
+    },
+    "Trot": {
+      "a": [
+        "Lee Nan-young",
+        "Lee Mi-ja",
+        "Na Hoon-a",
+        "Nam Jin",
+        "Joo Hyun-mi",
+        "Shim Soo-bong"
+      ]
+    },
+    "Changjak gugak": {
+      "a": [
+        "Hwang Byungki",
+        "Kang Kwon-soon",
+        "Kim Young-dong",
+        "Won Il",
+        "Lee Sung-chun"
+      ]
+    },
+    "Early Korean rock": {
+      "a": [
+        "Shin Jung-hyeon",
+        "Kim Choo-ja",
+        "Pearl Sisters",
+        "Key Boys",
+        "Kim Jung-mi",
+        "Sanullim"
+      ]
+    },
+    "Korean folk": {
+      "a": [
+        "Kim Min-ki",
+        "Yang Hee-eun",
+        "Song Chang-sik",
+        "Han Dae-soo",
+        "Twin Folio",
+        "Kim Kwang-seok"
+      ]
+    },
+    "Cantopop": {
+      "a": [
+        "Sam Hui",
+        "Leslie Cheung",
+        "Anita Mui",
+        "Jacky Cheung",
+        "Faye Wong",
+        "Eason Chan"
+      ]
+    },
+    "Taiwanese campus folk": {
+      "a": [
+        "Yang Hsien",
+        "Chyi Yu",
+        "Tsai Chin",
+        "Pan An-bang",
+        "Hou Te-chien",
+        "Lee Chien-fu"
+      ]
+    },
+    "Mandopop": {
+      "a": [
+        "Teresa Teng",
+        "Lo Ta-yu",
+        "Jonathan Lee",
+        "Faye Wong",
+        "A-mei",
+        "Jay Chou"
+      ]
+    },
+    "Samul nori": {
+      "a": [
+        "Kim Duk-soo",
+        "Kim Yong-bae",
+        "Lee Kwang-soo",
+        "Choi Jong-sil",
+        "Noreum Machi"
+      ]
+    },
+    "Korean ballad": {
+      "a": [
+        "Lee Moon-sae",
+        "Yoo Jae-ha",
+        "Byun Jin-sub",
+        "Shin Seung-hun",
+        "Lee Sun-hee",
+        "Sung Si-kyung"
+      ]
+    },
+    "Chinese rock": {
+      "a": [
+        "Cui Jian",
+        "Tang Dynasty",
+        "Black Panther",
+        "Dou Wei",
+        "Zhang Chu",
+        "Xu Wei"
+      ]
+    },
+    "Hong Kong band boom": {
+      "a": [
+        "Beyond",
+        "Tat Ming Pair",
+        "Tai Chi",
+        "Raidas",
+        "Blue Jeans",
+        "Wong Ka-kui"
+      ]
+    },
+    "Korean city pop": {
+      "a": [
+        "Kim Hyun-chul",
+        "Light & Salt",
+        "Bom Yeoreum Gaeul Gyeoul",
+        "Kim Wan-sun",
+        "Yoon Soo-il"
+      ]
+    },
+    "Korean new jack swing": {
+      "a": [
+        "Seo Taiji and Boys",
+        "Deux",
+        "Hyun Jin-young",
+        "Kim Gun-mo",
+        "Roo’ra",
+        "Clon"
+      ]
+    },
+    "Taiwanese rock": {
+      "a": [
+        "Wu Bai & China Blue",
+        "Mayday",
+        "Quarterback",
+        "Chthonic",
+        "Fire EX."
+      ]
+    },
+    "K-pop": {
+      "a": [
+        "H.O.T.",
+        "S.E.S.",
+        "Shinhwa",
+        "Fin.K.L",
+        "g.o.d",
+        "Sechs Kies"
+      ]
+    },
+    "Korean punk": {
+      "a": [
+        "Crying Nut",
+        "No Brain",
+        "Rux",
+        "Galaxy Express",
+        "Lazybone"
+      ]
+    },
+    "Mandarin R&B": {
+      "a": [
+        "David Tao",
+        "Khalil Fong",
+        "Wang Leehom",
+        "Jay Chou",
+        "Tanya Chua"
+      ]
+    },
+    "Korean hip hop": {
+      "a": [
+        "Drunken Tiger",
+        "Epik High",
+        "Dynamic Duo",
+        "Zico",
+        "Jay Park",
+        "Beenzino"
+      ]
+    },
+    "Korean R&B": {
+      "a": [
+        "Brown Eyes",
+        "Brown Eyed Soul",
+        "Naul",
+        "DEAN",
+        "Colde",
+        "Zion.T"
+      ]
+    },
+    "Korean drama OST": {
+      "a": [
+        "Ryu",
+        "Baek Ji-young",
+        "Gummy",
+        "Ailee",
+        "Davichi",
+        "Gaho"
+      ]
+    },
+    "Zhongguo feng": {
+      "a": [
+        "Jay Chou",
+        "Vincent Fang",
+        "JJ Lin",
+        "Wang Leehom",
+        "Xu Song",
+        "Huo Zun"
+      ]
+    },
+    "Trot revival": {
+      "a": [
+        "Jang Yoon-jeong",
+        "Hong Jin-young",
+        "Park Hyun-bin",
+        "Lim Young-woong",
+        "Song Ga-in",
+        "Young Tak"
+      ]
+    },
+    "Taiwanese indie": {
+      "a": [
+        "Sodagreen",
+        "Cheer Chen",
+        "Deserts Chang",
+        "Crowd Lu",
+        "Sunset Rollercoaster",
+        "No Party for Cao Dong"
+      ]
+    },
+    "Chinese indie rock": {
+      "a": [
+        "Carsick Cars",
+        "P.K.14",
+        "Re-TROS",
+        "Snapline",
+        "Hedgehog",
+        "Omnipotent Youth Society"
+      ]
+    },
+    "Gufeng": {
+      "a": [
+        "Yinlin",
+        "Hetu",
+        "HITA",
+        "Shuang Sheng",
+        "Deng Shenme Jun",
+        "Yinque Shiting"
+      ]
+    },
+    "Second-generation K-pop": {
+      "a": [
+        "Wonder Girls",
+        "Girls’ Generation",
+        "BIGBANG",
+        "KARA",
+        "2NE1",
+        "SHINee"
+      ]
+    },
+    "Korean indie": {
+      "a": [
+        "Jang Kiha and the Faces",
+        "Busker Busker",
+        "Hyukoh",
+        "The Black Skirts",
+        "Se So Neon",
+        "Jaurim"
+      ]
+    },
+    "Fusion gugak": {
+      "a": [
+        "Jambinai",
+        "Leenalchi",
+        "Black String",
+        "SsingSsing",
+        "ADG7",
+        "Song Sohee"
+      ]
+    },
+    "Chinese new folk": {
+      "a": [
+        "Zhao Lei",
+        "Song Dongye",
+        "Ma Di",
+        "Chen Hongyu",
+        "Zhou Yunpeng",
+        "Hao Meimei"
+      ]
+    },
+    "Third-generation K-pop": {
+      "a": [
+        "BTS",
+        "EXO",
+        "TWICE",
+        "BLACKPINK",
+        "Red Velvet",
+        "SEVENTEEN"
+      ]
+    },
+    "Chinese idol pop": {
+      "a": [
+        "TFBOYS",
+        "Jackson Yee",
+        "Rocket Girls 101",
+        "SNH48",
+        "R1SE"
+      ]
+    },
+    "Chinese hip hop": {
+      "a": [
+        "Higher Brothers",
+        "GAI",
+        "Masiwei",
+        "Jony J",
+        "Bridge",
+        "MC HotDog"
+      ]
+    },
+    "Fourth-generation K-pop": {
+      "a": [
+        "Stray Kids",
+        "ITZY",
+        "aespa",
+        "IVE",
+        "NewJeans",
+        "LE SSERAFIM"
+      ]
+    },
+    "Korean shoegaze": {
+      "a": [
+        "Parannoul",
+        "Asian Glow",
+        "Della Zyr",
+        "Brokenteeth"
+      ]
+    }
+  },
+  "andes": {
+    "Paraguayan polka": {
+      "a": [
+        "Félix Pérez Cardozo",
+        "Luis Bordón",
+        "Los Paraguayos",
+        "Luis Alberto del Paraná",
+        "Digno García",
+        "Nicolás Caballero"
+      ]
+    },
+    "Afro-Bolivian saya": {
+      "a": [
+        "Movimiento Cultural Saya Afroboliviana",
+        "Luis Rico",
+        "Wilson Hoyle",
+        "Ayllu Masikuna"
+      ]
+    },
+    "Sikuri": {
+      "a": [
+        "Bolivia Manta",
+        "Savia Andina",
+        "Los Incas",
+        "Machu Picchu",
+        "Rumillajta"
+      ]
+    },
+    "Marinera": {
+      "a": [
+        "Los Morochucos",
+        "Óscar Avilés",
+        "Lucha Reyes",
+        "Arturo “Zambo” Cavero",
+        "Jesús Vásquez",
+        "Los Troveros Criollos"
+      ]
+    },
+    "Candombe": {
+      "a": [
+        "Pedro Ferreira",
+        "Lágrima Ríos",
+        "Rubén Rada",
+        "Chabela Ramírez",
+        "Hugo Fattoruso"
+      ]
+    },
+    "Morenada": {
+      "a": [
+        "Banda Espectacular Pagador de Oruro",
+        "Banda Intercontinental Poopó",
+        "Los Kjarkas",
+        "Los Tekis",
+        "Llajtaymanta"
+      ]
+    },
+    "Tango": {
+      "a": [
+        "Francisco Canaro",
+        "Juan D’Arienzo",
+        "Carlos Di Sarli",
+        "Aníbal Troilo",
+        "Osvaldo Pugliese",
+        "Roberto Firpo"
+      ]
+    },
+    "Pasillo": {
+      "a": [
+        "Julio Jaramillo",
+        "Carlota Jaramillo",
+        "Benítez y Valencia",
+        "Olimpo Cárdenas",
+        "Hermanos Miño Naranjo",
+        "Paulina Tamayo"
+      ]
+    },
+    "Uruguayan murga": {
+      "a": [
+        "Falta y Resto",
+        "Agarrate Catalina",
+        "La Reina de la Teja",
+        "Araca la Cana",
+        "Contrafarsa",
+        "Jaime Roos"
+      ]
+    },
+    "Sanjuanito": {
+      "a": [
+        "Ñanda Mañachi",
+        "Charijayac",
+        "Hermanos Miño Naranjo",
+        "Yarina",
+        "Pueblo Nuevo"
+      ]
+    },
+    "Tango canción": {
+      "a": [
+        "Carlos Gardel",
+        "Ignacio Corsini",
+        "Libertad Lamarque",
+        "Hugo del Carril",
+        "Tita Merello",
+        "Edmundo Rivero"
+      ]
+    },
+    "Vals criollo": {
+      "a": [
+        "Los Morochucos",
+        "Chabuca Granda",
+        "Lucha Reyes",
+        "Jesús Vásquez",
+        "Eva Ayllón",
+        "Arturo “Zambo” Cavero"
+      ]
+    },
+    "Chacarera": {
+      "a": [
+        "Los Hermanos Ábalos",
+        "Los Manseros Santiagueños",
+        "Carlos Carabajal",
+        "Peteco Carabajal",
+        "Mercedes Sosa",
+        "Los Carabajal"
+      ]
+    },
+    "Guarania": {
+      "a": [
+        "José Asunción Flores",
+        "Luis Alberto del Paraná",
+        "Los Paraguayos",
+        "Los Tres Sudamericanos",
+        "Berta Rojas"
+      ]
+    },
+    "Cueca": {
+      "a": [
+        "Los Cuatro Huasos",
+        "Los Huasos Quincheros",
+        "Margot Loyola",
+        "Los Chileneros",
+        "Los de Ramón",
+        "Los Tres"
+      ]
+    },
+    "Chamamé": {
+      "a": [
+        "Tránsito Cocomarola",
+        "Ernesto Montiel",
+        "Isaco Abitbol",
+        "Raúl Barboza",
+        "Antonio Tarragó Ros",
+        "Teresa Parodi"
+      ]
+    },
+    "Milonga": {
+      "a": [
+        "Francisco Canaro",
+        "Juan D’Arienzo",
+        "Rodolfo Biagi",
+        "Pedro Laurenz",
+        "Ángel D’Agostino",
+        "Mariano Mores"
+      ]
+    },
+    "Carnavalito": {
+      "a": [
+        "Edmundo Zaldívar",
+        "Jaime Torres",
+        "Uña Ramos",
+        "Ricardo Vilca",
+        "Tomás Lipán",
+        "Los Hermanos Ábalos"
+      ]
+    },
+    "Cuarteto": {
+      "a": [
+        "Cuarteto Leo",
+        "La Mona Jiménez",
+        "Rodrigo",
+        "Tru La La",
+        "Ulises Bueno",
+        "La Barra"
+      ]
+    },
+    "Zamba": {
+      "a": [
+        "Los Chalchaleros",
+        "Eduardo Falú",
+        "Gustavo “Cuchi” Leguizamón",
+        "Los Fronterizos",
+        "Mercedes Sosa",
+        "Los Nocheros"
+      ]
+    },
+    "Huayno": {
+      "a": [
+        "Picaflor de los Andes",
+        "Pastorita Huaracina",
+        "Flor Pucarina",
+        "Jilguero del Huascarán",
+        "Amanda Portales",
+        "Dina Páucar"
+      ]
+    },
+    "Chilean folk revival": {
+      "a": [
+        "Violeta Parra",
+        "Margot Loyola",
+        "Rolando Alarcón",
+        "Héctor Pavez",
+        "Gabriela Pizarro",
+        "Los de Ramón"
+      ]
+    },
+    "Nuevo tango": {
+      "a": [
+        "Astor Piazzolla",
+        "Horacio Salgán",
+        "Eduardo Rovira",
+        "Rodolfo Mederos",
+        "Pablo Ziegler"
+      ]
+    },
+    "Festejo": {
+      "a": [
+        "Perú Negro",
+        "Eva Ayllón",
+        "Nicomedes Santa Cruz",
+        "Victoria Santa Cruz",
+        "Lucila Campos",
+        "Arturo “Zambo” Cavero"
+      ]
+    },
+    "Baguala": {
+      "a": [
+        "Leda Valladares",
+        "Mariana Carrizo",
+        "Atahualpa Yupanqui",
+        "Tomás Lipán",
+        "Mercedes Sosa"
+      ]
+    },
+    "Argentine folklore boom": {
+      "a": [
+        "Los Chalchaleros",
+        "Los Fronterizos",
+        "Jorge Cafrune",
+        "Horacio Guarany",
+        "Los Huanca Huá",
+        "Atahualpa Yupanqui"
+      ]
+    },
+    "Canto popular uruguayo": {
+      "a": [
+        "Alfredo Zitarrosa",
+        "Daniel Viglietti",
+        "Los Olimareños",
+        "José Carbajal",
+        "Numa Moraes",
+        "Larbanois & Carrero"
+      ]
+    },
+    "Nuevo cancionero": {
+      "a": [
+        "Mercedes Sosa",
+        "César Isella",
+        "Tito Francia",
+        "Armando Tejada Gómez",
+        "Oscar Matus"
+      ]
+    },
+    "Chilean neofolklore": {
+      "a": [
+        "Los Cuatro Cuartos",
+        "Las Cuatro Brujas",
+        "Los de las Condes",
+        "Pedro Messone",
+        "Los Huasos Quincheros"
+      ]
+    },
+    "Landó": {
+      "a": [
+        "Susana Baca",
+        "Chabuca Granda",
+        "Perú Negro",
+        "Nicomedes Santa Cruz",
+        "Eva Ayllón",
+        "Lucila Campos"
+      ]
+    },
+    "Nueva canción": {
+      "a": [
+        "Violeta Parra",
+        "Víctor Jara",
+        "Quilapayún",
+        "Inti-Illimani",
+        "Patricio Manns",
+        "Ángel Parra"
+      ]
+    },
+    "Andean folk groups": {
+      "a": [
+        "Los Jairas",
+        "Los Kjarkas",
+        "Savia Andina",
+        "Ernesto Cavour",
+        "K’ala Marka",
+        "Bolivia Manta"
+      ]
+    },
+    "Rock nacional": {
+      "a": [
+        "Los Gatos",
+        "Almendra",
+        "Manal",
+        "Sui Generis",
+        "Pescado Rabioso",
+        "Serú Girán"
+      ]
+    },
+    "Candombe beat": {
+      "a": [
+        "El Kinto",
+        "Eduardo Mateo",
+        "Rubén Rada",
+        "Opa",
+        "Jaime Roos",
+        "Hugo Fattoruso"
+      ]
+    },
+    "Chicha": {
+      "a": [
+        "Los Destellos",
+        "Los Mirlos",
+        "Juaneco y su Combo",
+        "Los Shapis",
+        "Chacalón",
+        "Los Hijos del Sol"
+      ]
+    },
+    "Caporal": {
+      "a": [
+        "Los Kjarkas",
+        "Proyección",
+        "Llajtaymanta",
+        "Tupay",
+        "Pháway",
+        "Banda Intercontinental Poopó"
+      ]
+    },
+    "Andean rock": {
+      "a": [
+        "Wara",
+        "Los Jaivas",
+        "Uchpa",
+        "Del Pueblo del Barrio"
+      ]
+    },
+    "Tinku": {
+      "a": [
+        "Llajtaymanta",
+        "Los Kjarkas",
+        "K’ala Marka",
+        "Inti-Illimani",
+        "Tarancón",
+        "Bonanza"
+      ]
+    },
+    "Argentine new wave": {
+      "a": [
+        "Virus",
+        "Soda Stereo",
+        "Los Abuelos de la Nada",
+        "Charly García",
+        "GIT",
+        "Los Twist"
+      ]
+    },
+    "Chilean rock": {
+      "a": [
+        "Los Prisioneros",
+        "Los Tres",
+        "La Ley",
+        "Lucybell",
+        "Los Bunkers",
+        "Upa!"
+      ]
+    },
+    "Andean new age": {
+      "a": [
+        "Uña Ramos",
+        "Inkuyo",
+        "Alborada",
+        "Leo Rojas",
+        "Gonzalo Vargas"
+      ]
+    },
+    "Rock barrial": {
+      "a": [
+        "Patricio Rey y sus Redonditos de Ricota",
+        "La Renga",
+        "Los Piojos",
+        "Callejeros",
+        "Viejas Locas",
+        "Intoxicados"
+      ]
+    },
+    "Folklore joven": {
+      "a": [
+        "Soledad",
+        "Los Nocheros",
+        "Chaqueño Palavecino",
+        "Los Tekis",
+        "Abel Pintos",
+        "Luciano Pereyra"
+      ]
+    },
+    "Cumbia villera": {
+      "a": [
+        "Damas Gratis",
+        "Pibes Chorros",
+        "Flor de Piedra",
+        "Yerba Brava",
+        "Mala Fama",
+        "Los Gedes"
+      ]
+    },
+    "Nueva cumbia chilena": {
+      "a": [
+        "Chico Trujillo",
+        "Juana Fe",
+        "La Mano Ajena",
+        "Banda Conmoción",
+        "Santaferia",
+        "La Combo Tortuga"
+      ]
+    },
+    "Electrotango": {
+      "a": [
+        "Gotan Project",
+        "Bajofondo",
+        "Tanghetto",
+        "Otros Aires",
+        "Narcotango",
+        "Carlos Libedinsky"
+      ]
+    },
+    "Nuevo folklore": {
+      "a": [
+        "Raly Barrionuevo",
+        "Juan Quintero",
+        "Mariana Baraj",
+        "Tonolec",
+        "Luna Monti",
+        "Bruno Arias"
+      ]
+    },
+    "Digital cumbia": {
+      "a": [
+        "Chancha Vía Circuito",
+        "El Remolón",
+        "Fauna",
+        "Frikstailers",
+        "Tremor",
+        "Dengue Dengue Dengue"
+      ]
+    },
+    "Chilean new folk": {
+      "a": [
+        "Pascuala Ilabaca",
+        "Camila Moreno",
+        "Nano Stern",
+        "Evelyn Cornejo",
+        "Manuel García",
+        "Chinoy"
+      ]
+    },
+    "Andean electronica": {
+      "a": [
+        "Nicola Cruz",
+        "Chancha Vía Circuito",
+        "Dengue Dengue Dengue",
+        "El Búho",
+        "Quixosis",
+        "Mateo Kingman"
+      ]
+    }
+  },
+  "flamenco": {
+    "Tonás and martinetes": {
+      "a": [
+        "Antonio Mairena",
+        "Manolo Caracol",
+        "Manuel Agujetas",
+        "Camarón de la Isla",
+        "Enrique Morente",
+        "José Menese"
+      ]
+    },
+    "Seguiriya": {
+      "a": [
+        "Manuel Torre",
+        "Tomás Pavón",
+        "Antonio Mairena",
+        "Manuel Agujetas",
+        "Enrique Morente",
+        "José Menese"
+      ]
+    },
+    "Soleá": {
+      "a": [
+        "Antonio Mairena",
+        "Fernanda de Utrera",
+        "Juan Talega",
+        "Camarón de la Isla",
+        "Enrique Morente",
+        "José Menese"
+      ]
+    },
+    "Malagueña": {
+      "a": [
+        "Antonio Chacón",
+        "Enrique Morente",
+        "Fosforito",
+        "Camarón de la Isla",
+        "Carmen Linares",
+        "Miguel Poveda"
+      ]
+    },
+    "Cantes mineros": {
+      "a": [
+        "Antonio Chacón",
+        "Antonio Piñana",
+        "Encarnación Fernández",
+        "Pencho Cros",
+        "Enrique Morente",
+        "Carmen Linares"
+      ]
+    },
+    "Tientos": {
+      "a": [
+        "La Niña de los Peines",
+        "Antonio Mairena",
+        "Camarón de la Isla",
+        "Enrique Morente",
+        "Carmen Linares",
+        "Arcángel"
+      ]
+    },
+    "Granaína": {
+      "a": [
+        "Antonio Chacón",
+        "Pepe Marchena",
+        "Enrique Morente",
+        "Estrella Morente",
+        "Juan Valderrama",
+        "Marina Heredia"
+      ]
+    },
+    "Saeta": {
+      "a": [
+        "Manuel Centeno",
+        "Manuel Torre",
+        "La Niña de los Peines",
+        "Antonio Mairena",
+        "Manolo Caracol",
+        "Pastora Soler"
+      ]
+    },
+    "Cante jondo": {
+      "a": [
+        "Manolo Caracol",
+        "Tomás Pavón",
+        "Antonio Mairena",
+        "Fernanda de Utrera",
+        "Terremoto de Jerez",
+        "Tía Anica la Piriñaca"
+      ]
+    },
+    "Concert flamenco guitar": {
+      "a": [
+        "Ramón Montoya",
+        "Sabicas",
+        "Niño Ricardo",
+        "Mario Escudero",
+        "Manolo Sanlúcar",
+        "Esteban de Sanlúcar"
+      ]
+    },
+    "Jota": {
+      "a": [
+        "José Oto",
+        "Pilar de las Heras",
+        "Raimundo Lanas",
+        "Cecilio Navarro",
+        "Nuevo Mester de Juglaría"
+      ]
+    },
+    "Sevillanas": {
+      "a": [
+        "Los del Río",
+        "Amigos de Gines",
+        "Los Romeros de la Puebla",
+        "Cantores de Híspalis",
+        "María del Monte",
+        "Isabel Pantoja"
+      ]
+    },
+    "Alegrías": {
+      "a": [
+        "Pericón de Cádiz",
+        "Aurelio Sellés",
+        "Chano Lobato",
+        "La Perla de Cádiz",
+        "Camarón de la Isla",
+        "Rancapino"
+      ]
+    },
+    "Fandango de Huelva": {
+      "a": [
+        "Paco Toronjo",
+        "Paco Isidro",
+        "Manuel Vallejo",
+        "Rocío Márquez",
+        "Arcángel"
+      ]
+    },
+    "Zarzuela": {
+      "a": [
+        "Francisco Asenjo Barbieri",
+        "Ruperto Chapí",
+        "Federico Chueca",
+        "Pablo Sorozábal",
+        "Plácido Domingo",
+        "Teresa Berganza"
+      ]
+    },
+    "Sardana": {
+      "a": [
+        "Cobla Sant Jordi",
+        "Cobla Barcelona",
+        "Cobla La Principal de la Bisbal",
+        "Pep Ventura",
+        "Juli Garreta",
+        "Cobla Mediterrània"
+      ]
+    },
+    "Tangos flamencos": {
+      "a": [
+        "La Niña de los Peines",
+        "Camarón de la Isla",
+        "Enrique Morente",
+        "Remedios Amaya",
+        "Diego el Cigala",
+        "Estrella Morente"
+      ]
+    },
+    "Bulería": {
+      "a": [
+        "La Niña de los Peines",
+        "La Paquera de Jerez",
+        "Terremoto de Jerez",
+        "Lola Flores",
+        "Camarón de la Isla",
+        "José Mercé"
+      ]
+    },
+    "Trikitixa": {
+      "a": [
+        "Kepa Junkera",
+        "Joseba Tapia",
+        "Tapia eta Leturia",
+        "Alaitz eta Maider",
+        "Laja eta Landakanda"
+      ]
+    },
+    "Farruca": {
+      "a": [
+        "Ramón Montoya",
+        "Sabicas",
+        "Paco de Lucía",
+        "Manolo Sanlúcar",
+        "Vicente Amigo"
+      ]
+    },
+    "Cuplé": {
+      "a": [
+        "Raquel Meller",
+        "Sara Montiel",
+        "Olga Ramos",
+        "Concha Piquer",
+        "Lilian de Celis"
+      ]
+    },
+    "Pasodoble": {
+      "a": [
+        "Pascual Marquina",
+        "Manuel Penella",
+        "Banda de Música del Maestro Tejera",
+        "Concha Piquer",
+        "Manolo Escobar"
+      ]
+    },
+    "Flamenco Christmas": {
+      "a": [
+        "Tía Juana la del Pipa",
+        "Moraíto Chico",
+        "La Macanita",
+        "José Mercé",
+        "Diego Carrasco",
+        "Niña Pastori"
+      ]
+    },
+    "Cante alentejano": {
+      "a": [
+        "Grupo Coral do Sindicato Mineiro de Aljustrel",
+        "Grupo Coral de Ourique",
+        "Cantadores do Redondo",
+        "Pedro Mestre",
+        "Buba Espinho"
+      ]
+    },
+    "Ópera flamenca": {
+      "a": [
+        "Pepe Marchena",
+        "Juanito Valderrama",
+        "Pepe Pinto",
+        "La Niña de la Puebla",
+        "Manuel Vallejo",
+        "Antonio Molina"
+      ]
+    },
+    "Fado de Coimbra": {
+      "a": [
+        "António Menano",
+        "Edmundo Bettencourt",
+        "Luiz Goes",
+        "José Afonso",
+        "Fernando Machado Soares",
+        "Adriano Correia de Oliveira"
+      ]
+    },
+    "Copla": {
+      "a": [
+        "Concha Piquer",
+        "Estrellita Castro",
+        "Lola Flores",
+        "Juanita Reina",
+        "Rocío Jurado",
+        "Isabel Pantoja"
+      ]
+    },
+    "Nova cançó": {
+      "a": [
+        "Raimon",
+        "Lluís Llach",
+        "Joan Manuel Serrat",
+        "Maria del Mar Bonet",
+        "Ovidi Montllor",
+        "Marina Rossell"
+      ]
+    },
+    "Rumba flamenca": {
+      "a": [
+        "Bambino",
+        "Lola Flores",
+        "Paco de Lucía",
+        "El Pescaílla",
+        "Rosario",
+        "Ketama"
+      ]
+    },
+    "Rumba catalana": {
+      "a": [
+        "Peret",
+        "El Pescaílla",
+        "Los Amaya",
+        "Gato Pérez",
+        "Gipsy Kings",
+        "Estopa"
+      ]
+    },
+    "Portuguese guitar": {
+      "a": [
+        "Carlos Paredes",
+        "Armandinho",
+        "Pedro Caldeira Cabral",
+        "António Chainho",
+        "Ricardo Rocha",
+        "Custódio Castelo"
+      ]
+    },
+    "Basque new song": {
+      "a": [
+        "Mikel Laboa",
+        "Benito Lertxundi",
+        "Xabier Lete",
+        "Lourdes Iriondo",
+        "Oskorri",
+        "Ruper Ordorika"
+      ]
+    },
+    "Flamenco jazz": {
+      "a": [
+        "Pedro Iturralde",
+        "Jorge Pardo",
+        "Chano Domínguez",
+        "Carles Benavent",
+        "Jerry González",
+        "Dorantes"
+      ]
+    },
+    "Modern flamenco guitar": {
+      "a": [
+        "Paco de Lucía",
+        "Tomatito",
+        "Vicente Amigo",
+        "Gerardo Núñez",
+        "Diego del Morao",
+        "Paco Peña"
+      ]
+    },
+    "Rumba quinqui": {
+      "a": [
+        "Los Chichos",
+        "Los Chunguitos",
+        "Las Grecas",
+        "Los Calis",
+        "Bordón 4"
+      ]
+    },
+    "Rock andaluz": {
+      "a": [
+        "Triana",
+        "Smash",
+        "Medina Azahara",
+        "Alameda",
+        "Imán Califato Independiente",
+        "Cai"
+      ]
+    },
+    "Portuguese folk revival": {
+      "a": [
+        "Brigada Victor Jara",
+        "Gaiteiros de Lisboa",
+        "Galandum Galundaina",
+        "Vai de Roda",
+        "Né Ladeiras"
+      ]
+    },
+    "Galician and Asturian": {
+      "a": [
+        "Milladoiro",
+        "Carlos Núñez",
+        "Hevia",
+        "Luar na Lubre",
+        "Susana Seivane",
+        "Tanxugueiras"
+      ]
+    },
+    "Rock urbano": {
+      "a": [
+        "Leño",
+        "Rosendo",
+        "Barricada",
+        "Extremoduro",
+        "Burning",
+        "Platero y Tú"
+      ]
+    },
+    "Nuevo flamenco": {
+      "a": [
+        "Camarón de la Isla",
+        "Ketama",
+        "Pata Negra",
+        "Ray Heredia",
+        "Raimundo Amador",
+        "Kiko Veneno"
+      ]
+    },
+    "Movida madrileña": {
+      "a": [
+        "Alaska y los Pegamoides",
+        "Radio Futura",
+        "Nacha Pop",
+        "Mecano",
+        "Gabinete Caligari",
+        "Los Secretos"
+      ]
+    },
+    "Andalusí fusion": {
+      "a": [
+        "El Lebrijano",
+        "Orquesta Andalusí de Tánger",
+        "Radio Tarifa",
+        "Eduardo Paniagua",
+        "Amina Alaoui"
+      ]
+    },
+    "Flamenco pop": {
+      "a": [
+        "Rosario",
+        "Niña Pastori",
+        "Antonio Carmona",
+        "Alejandro Sanz",
+        "Diana Navarro",
+        "Pastora Soler"
+      ]
+    },
+    "Experimental flamenco": {
+      "a": [
+        "Enrique Morente",
+        "Lagartija Nick",
+        "Niño de Elche",
+        "Rocío Márquez",
+        "Raúl Cantizano"
+      ]
+    },
+    "Flamenco rap": {
+      "a": [
+        "La Mala Rodríguez",
+        "Ojos de Brujo",
+        "La Excepción",
+        "Haze",
+        "El Langui"
+      ]
+    },
+    "Flamenco chill": {
+      "a": [
+        "Chambao",
+        "Ojos de Brujo",
+        "Bebe",
+        "Buika"
+      ]
+    },
+    "Flamenquito": {
+      "a": [
+        "Andy & Lucas",
+        "Siempre Así",
+        "Junco",
+        "Maka",
+        "Lérica",
+        "Demarco Flamenco"
+      ]
+    },
+    "Flamenco urbano": {
+      "a": [
+        "Rosalía",
+        "C. Tangana",
+        "Dellafuente",
+        "María José Llergo",
+        "Califato ¾",
+        "Maka"
+      ]
+    },
+    "Sephardic song": {
+      "a": [
+        "Yasmin Levy",
+        "Savina Yannatou",
+        "Françoise Atlan",
+        "Jordi Savall",
+        "Montserrat Figueras",
+        "Mor Karbasi"
+      ]
+    },
+    "Fado": {
+      "a": [
+        "Amália Rodrigues",
+        "Carlos do Carmo",
+        "Alfredo Marceneiro",
+        "Maria Teresa de Noronha",
+        "Mariza",
+        "Camané"
+      ]
+    }
   }
 }

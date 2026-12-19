@@ -1438,5 +1438,137 @@
   "light": 3.2,
   "year": 1991,
   "range": "70–100 BPM"
+ },
+ "Kunqu": {
+  "bpm": 56,
+  "light": 5.0,
+  "year": 1560,
+  "range": "40–80 BPM"
+ },
+ "Peking opera": {
+  "bpm": 96,
+  "light": 5.4,
+  "year": 1790,
+  "range": "70–140 BPM"
+ },
+ "Cantonese opera": {
+  "bpm": 84,
+  "light": 4.4,
+  "year": 1930,
+  "range": "60–120 BPM"
+ },
+ "Cantopop": {
+  "bpm": 86,
+  "light": 5.7,
+  "year": 1974,
+  "range": "70–125 BPM"
+ },
+ "Mandopop": {
+  "bpm": 79,
+  "light": 6.5,
+  "year": 1978,
+  "range": "65–100 BPM"
+ },
+ "K-pop": {
+  "bpm": 131,
+  "light": 8.0,
+  "year": 1996,
+  "range": "100–140 BPM"
+ },
+ "Korean hip hop": {
+  "bpm": 96,
+  "light": 6.0,
+  "year": 1999,
+  "range": "85–105 BPM"
+ },
+ "Tango": {
+  "bpm": 116,
+  "light": 4.2,
+  "year": 1910,
+  "range": "110–125 BPM"
+ },
+ "Nuevo tango": {
+  "bpm": 98,
+  "light": 3.6,
+  "year": 1955,
+  "range": "70–120 BPM"
+ },
+ "Nueva canción": {
+  "bpm": 82,
+  "light": 4.6,
+  "year": 1965,
+  "range": "70–100 BPM"
+ },
+ "Rock nacional": {
+  "bpm": 120,
+  "light": 5.0,
+  "year": 1967,
+  "range": "95–140 BPM"
+ },
+ "Chicha": {
+  "bpm": 98,
+  "light": 7.6,
+  "year": 1968,
+  "range": "90–110 BPM"
+ },
+ "Electrotango": {
+  "bpm": 104,
+  "light": 4.8,
+  "year": 2000,
+  "range": "95–120 BPM"
+ },
+ "Digital cumbia": {
+  "bpm": 101,
+  "light": 6.4,
+  "year": 2008,
+  "range": "90–110 BPM"
+ },
+ "Zarzuela": {
+  "bpm": 113,
+  "light": 7.2,
+  "year": 1851,
+  "range": "90–130 BPM"
+ },
+ "Copla": {
+  "bpm": 105,
+  "light": 4.0,
+  "year": 1935,
+  "range": "85–125 BPM"
+ },
+ "Nova cançó": {
+  "bpm": 98,
+  "light": 5.2,
+  "year": 1961,
+  "range": "75–120 BPM"
+ },
+ "Rumba catalana": {
+  "bpm": 112,
+  "light": 8.8,
+  "year": 1963,
+  "range": "100–130 BPM"
+ },
+ "Galician and Asturian": {
+  "bpm": 118,
+  "light": 7.2,
+  "year": 1975,
+  "range": "100–140 BPM"
+ },
+ "Sephardic song": {
+  "bpm": 86,
+  "light": 4.8,
+  "year": 1500,
+  "range": "65–110 BPM"
+ },
+ "Fado": {
+  "bpm": 74,
+  "light": 3.8,
+  "year": 1840,
+  "range": "60–100 BPM"
+ },
+ "Rock andaluz": {
+  "bpm": 100,
+  "light": 4.8,
+  "year": 1975,
+  "range": "85–130 BPM"
  }
 }

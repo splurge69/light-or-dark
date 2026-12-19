@@ -6,6 +6,9 @@ import json, math, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
 PAGES = [
+    ('flamenco', 'Flamenco and Iberia', 'An interactive infographic of flamenco and the music of Spain and Portugal, from tonás, seguiriya, soleá and saeta to alegrías, bulerías, sevillanas, Paco de Lucía’s guitar, Camarón, rumba, rock andaluz, the Movida, jota, sardana, trikitixa, fado de Coimbra and Rosalía’s flamenco urbano, plotted by tempo and light or dark, with real records from Deezer.'),
+    ('andes', 'Andes and Southern Cone', 'An interactive field guide to the music of the Andes and the Southern Cone, from tango, milonga, candombe, murga, chacarera, zamba, chamamé, guarania and cueca to huayno, marinera, vals criollo, landó, festejo, sikuri, morenada, caporal, tinku, pasillo, nueva canción, rock nacional, cuarteto, chicha, cumbia villera and Andean electronica, plotted by tempo and light or dark, with real records from Deezer.'),
+    ('eastasia', 'China and Korea', 'An interactive infographic of the music of China and Korea, from guqin, pipa, Jiangnan sizhu, Kunqu, Peking opera, Korean court music, sanjo and pansori to shidaiqu, Hokkien pop, trot, Cantopop, Mandopop, Cui Jian’s Chinese rock, Seo Taiji, K-pop, gufeng and Chinese hip hop, plotted by tempo and light or dark, with real records from Deezer.'),
     ('prog', 'Prog and psychedelia', 'An interactive infographic of prog and psychedelia, from freakbeat, garage psych, raga rock, the San Francisco sound and acid rock to symphonic prog, the Canterbury scene, krautrock, zeuhl, Rock in Opposition, Rock progressivo italiano, Anatolian rock, Zamrock, neo-prog, jam bands, stoner rock and the psych revival, plotted by tempo and light or dark, with real records from Deezer.'),
     ('goth', 'Goth, darkwave and industrial', 'An interactive field guide to goth, darkwave and industrial, from post-punk, gothic rock, deathrock, the Batcave, positive punk, ethereal wave, coldwave, darkwave, minimal wave, Throbbing Gristle’s industrial, power electronics, EBM, electro-industrial, Neue Deutsche Todeskunst, industrial metal, Neue Deutsche Härte, aggrotech and futurepop to neofolk, dark cabaret, witch house and the darkwave revival, plotted by tempo and light or dark, with real records from Deezer.'),
     ('punk', 'Punk and hardcore', 'An interactive infographic of punk and hardcore, from proto-punk, the New York Dolls and CBGB to the Sex Pistols, Oi!, Crass and anarcho-punk, UK82, d-beat and crust, Black Flag, Minor Threat and straight edge, New York hardcore, Japanese and Brazilian hardcore, skate punk, riot grrrl, emo, screamo, pop punk, easycore and IDLES, plotted by tempo and light or dark, with real records from Deezer.'),
@@ -96,7 +99,7 @@ def label(p, t):
 GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'ambient', 'trance', 'techno']),
           ('Rock and roots', 'Roots', ['rock', 'indie', 'metal', 'country', 'celtic', 'blues', 'punk', 'goth', 'prog']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae', 'rnb', 'funk', 'caribbean']),
-          ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil', 'pacific', 'balkans']),
+          ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil', 'pacific', 'balkans', 'eastasia', 'andes', 'flamenco']),
           ('Concert hall', 'Concert', ['jazz', 'classical', 'opera']),
           ('Pop', 'Pop', ['pop', 'lounge', 'eurosong']),
           ('Miscellaneous', 'Misc', ['film', 'videogame', 'christmas'])]
@@ -766,7 +769,7 @@ def build_page(name, title):
     return read_data(src)
 
 
-TAG = {'prog': 'Pink Floyd and Magma to King Gizzard', 'goth': 'Bauhaus and Throbbing Gristle to Lebanon Hanover', 'punk': 'The Ramones and Crass to IDLES', 'caribbean': 'Calypso and steelpan to zouk, kompa and soca', 'funk': 'James Brown and the Meters to Vulfpeck and future funk', 'rnb': 'New jack swing and TLC to Frank Ocean and SZA', 'techno': 'Detroit and Tresor to hypnotic and hard techno', 'eurosong': 'Piaf and Sanremo to schlager and Eurovision', 'lounge': 'Mantovani and Martin Denny to Café del Mar', 'opera': 'Monteverdi and Mozart to Sondheim and Hamilton', 'trance': 'Dream trance and Goa to hardstyle and speedcore', 'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and all its children',
+TAG = {'flamenco': 'Cante jondo and Paco de Lucía to Rosalía', 'andes': 'Chacarera and huayno to rock nacional and chicha', 'eastasia': 'Guqin and pansori to Cui Jian, trot and K-pop', 'prog': 'Pink Floyd and Magma to King Gizzard', 'goth': 'Bauhaus and Throbbing Gristle to Lebanon Hanover', 'punk': 'The Ramones and Crass to IDLES', 'caribbean': 'Calypso and steelpan to zouk, kompa and soca', 'funk': 'James Brown and the Meters to Vulfpeck and future funk', 'rnb': 'New jack swing and TLC to Frank Ocean and SZA', 'techno': 'Detroit and Tresor to hypnotic and hard techno', 'eurosong': 'Piaf and Sanremo to schlager and Eurovision', 'lounge': 'Mantovani and Martin Denny to Café del Mar', 'opera': 'Monteverdi and Mozart to Sondheim and Hamilton', 'trance': 'Dream trance and Goa to hardstyle and speedcore', 'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and all its children',
        'hiphop': 'Old school to drill', 'soul': 'Doo-wop, Motown, P-Funk and Studio 54',
        'jazz': 'Ragtime to the London scene', 'reggae': 'Mento and ska to dancehall',
        'country': 'Old-time string bands to indie folk', 'classical': 'Gregorian chant to minimalism, by year',
@@ -789,7 +792,7 @@ TAG = {'prog': 'Pink Floyd and Magma to King Gizzard', 'goth': 'Bauhaus and Thro
 
 # The home page map: one bubble per guide inside a big copy of the logo, light on the cream half, dark on the black half.
 GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8', 'Misc': '#B5AE9E'}
-MAPLAB = {'prog': 'Prog', 'goth': 'Goth', 'punk': 'Punk', 'caribbean': 'Caribbean', 'funk': 'Funk', 'rnb': 'R&B', 'techno': 'Techno', 'eurosong': 'Euro song', 'lounge': 'Lounge', 'opera': 'Opera', 'trance': 'Trance', 'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
+MAPLAB = {'flamenco': 'Flamenco', 'andes': 'Andes', 'eastasia': 'China, Korea', 'prog': 'Prog', 'goth': 'Goth', 'punk': 'Punk', 'caribbean': 'Caribbean', 'funk': 'Funk', 'rnb': 'R&B', 'techno': 'Techno', 'eurosong': 'Euro song', 'lounge': 'Lounge', 'opera': 'Opera', 'trance': 'Trance', 'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
           'indian': 'Indian', 'seasia': 'SE Asia', 'mideast': 'Mid East', 'ambient': 'Ambient', 'videogame': 'Games', 'christmas': 'Christmas',
           'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'pacific': 'Pacific', 'balkans': 'Balkans', 'film': 'Film', 'house': 'House', 'indie': 'Indie', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
 
