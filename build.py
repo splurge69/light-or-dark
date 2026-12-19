@@ -1174,7 +1174,7 @@ HOW_HTML = """<section class="how" id="how" aria-labelledby="howh" hidden>
 <li class="s2"><svg viewBox="0 0 74 74" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F0EA"/><stop offset="1" stop-color="#2A2A30"/></linearGradient></defs><rect x="12" y="12" width="4" height="50" rx="2" fill="url(#hg)"/><path d="M22 62h42" stroke="#34343A" stroke-width="2"/><circle class="d1" cx="30" cy="22" r="5" fill="#FFC233"/><circle class="d2" cx="46" cy="38" r="5" fill="#5CC8FF"/><circle class="d3" cx="58" cy="52" r="5" fill="#B98CFF"/></svg>
 <div><b>Explore</b><p>Light styles rise, dark ones sink. Lay them out by tempo or by era.</p></div></li>
 <li class="s3"><svg viewBox="0 0 74 74" aria-hidden="true"><circle class="w2" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle class="w1" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle cx="37" cy="37" r="11" fill="#FF7A52"/><path d="M34 32v10l8-5z" fill="#0E0E10"/></svg>
-<div><b>Discover</b><p>Tap a dot to hear real records, then follow the ones you love on Deezer.</p></div></li>
+<div><b>Discover</b><p>Tap a dot to hear real record samples, with links to Spotify playlists.</p></div></li>
 </ol></section>"""
 HOW_JS = """<script>(()=>{const h=document.getElementById('how'),o=document.getElementById('howo');let seen=0;try{seen=localStorage.getItem('lod-how')==='0'}catch(e){}
 const show=v=>{h.hidden=!v;o.hidden=v};show(!seen);
