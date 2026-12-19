@@ -4532,6 +4532,76 @@
         "Dorian Electra",
         "umru"
       ]
+    },
+    "Dub techno": {
+      "a": [
+        "Basic Channel",
+        "Maurizio",
+        "Rhythm & Sound",
+        "Monolake",
+        "Deepchord",
+        "Vladislav Delay"
+      ]
+    },
+    "Darksynth": {
+      "a": [
+        "Perturbator",
+        "Carpenter Brut",
+        "GosT",
+        "Dance with the Dead",
+        "Power Glove",
+        "Magic Sword"
+      ]
+    },
+    "Hardstyle": {
+      "a": [
+        "Showtek",
+        "Headhunterz",
+        "Brennan Heart",
+        "Technoboy",
+        "Wildstylez",
+        "Noisecontrollers"
+      ]
+    },
+    "Psytrance": {
+      "a": [
+        "Infected Mushroom",
+        "Astrix",
+        "Skazi",
+        "Vini Vici",
+        "Hilight Tribe",
+        "Ace Ventura"
+      ]
+    },
+    "Electro swing": {
+      "a": [
+        "Parov Stelar",
+        "Caravan Palace",
+        "Caro Emerald",
+        "Gramophonedzie",
+        "Jamie Berry",
+        "Swing Republic"
+      ]
+    },
+    "Miami bass": {
+      "a": [
+        "2 Live Crew",
+        "DJ Magic Mike",
+        "Luke",
+        "Afro-Rican",
+        "L'Trimm",
+        "Tag Team"
+      ]
+    },
+    "Festival trap": {
+      "a": [
+        "Baauer",
+        "RL Grime",
+        "TNGHT",
+        "Flosstradamus",
+        "UZ",
+        "Yellow Claw"
+      ]
     }
   },
   "latin": {
@@ -8969,6 +9039,106 @@
         "Suzanne Kraft",
         "Ana Roxanne"
       ]
+    },
+    "Berlin school": {
+      "a": [
+        "Tangerine Dream",
+        "Klaus Schulze",
+        "Edgar Froese",
+        "Ashra",
+        "Michael Hoenig",
+        "Peter Baumann"
+      ]
+    },
+    "Kosmische": {
+      "a": [
+        "Cluster",
+        "Harmonia",
+        "Popol Vuh",
+        "Ash Ra Tempel",
+        "Neu!",
+        "Hans-Joachim Roedelius"
+      ]
+    },
+    "Psybient": {
+      "a": [
+        "Shpongle",
+        "Carbon Based Lifeforms",
+        "Solar Fields",
+        "Entheogenic",
+        "Ott",
+        "Bluetech"
+      ]
+    },
+    "Atmospheric drum and bass": {
+      "a": [
+        "LTJ Bukem",
+        "Blame",
+        "Omni Trio",
+        "Photek",
+        "PFM",
+        "Peshay"
+      ]
+    },
+    "Chance music": {
+      "a": [
+        "John Cage",
+        "Morton Feldman",
+        "Earle Brown",
+        "Christian Wolff",
+        "Cornelius Cardew",
+        "David Tudor"
+      ]
+    },
+    "Drone metal": {
+      "a": [
+        "Earth",
+        "Sunn O)))",
+        "Boris",
+        "Khanate",
+        "Nadja",
+        "Bell Witch"
+      ]
+    },
+    "Dungeon synth": {
+      "a": [
+        "Mortiis",
+        "Depressive Silence",
+        "Erang",
+        "Old Tower",
+        "Fief",
+        "Thangorodrim"
+      ]
+    },
+    "Tribal ambient": {
+      "a": [
+        "Steve Roach",
+        "Robert Rich",
+        "Michael Stearns",
+        "Vidna Obmana",
+        "Jorge Reyes",
+        "Lights in a Fat City"
+      ]
+    },
+    "Vaporwave": {
+      "a": [
+        "Macintosh Plus",
+        "Saint Pepsi",
+        "Blank Banshee",
+        "HKE",
+        "2814",
+        "Chuck Person"
+      ]
+    },
+    "Trip hop": {
+      "a": [
+        "Massive Attack",
+        "Portishead",
+        "Tricky",
+        "Morcheeba",
+        "DJ Shadow",
+        "Lamb"
+      ]
     }
   },
   "videogame": {
@@ -11871,6 +12041,106 @@
         "Broods",
         "Marlon Williams"
       ]
+    },
+    "Aussie country": {
+      "a": [
+        "John Williamson",
+        "Lee Kernaghan",
+        "Kasey Chambers",
+        "Keith Urban",
+        "Troy Cassar-Daley",
+        "James Blundell"
+      ]
+    },
+    "Aussie metalcore": {
+      "a": [
+        "Parkway Drive",
+        "The Amity Affliction",
+        "Northlane",
+        "Polaris",
+        "I Killed the Prom Queen",
+        "In Hearts Wake"
+      ]
+    },
+    "Melbourne bounce": {
+      "a": [
+        "Will Sparks",
+        "TJR",
+        "Joel Fletcher",
+        "Timmy Trumpet",
+        "Deorro",
+        "Uberjakd"
+      ]
+    },
+    "Aussie alt rock": {
+      "a": [
+        "Silverchair",
+        "Powderfinger",
+        "You Am I",
+        "Regurgitator",
+        "Spiderbait",
+        "The Living End"
+      ]
+    },
+    "Te reo Māori pop": {
+      "a": [
+        "Six60",
+        "Stan Walker",
+        "Maisey Rika",
+        "Rob Ruha",
+        "Ria Hall",
+        "Tiki Taane"
+      ]
+    },
+    "Aussie blues and roots": {
+      "a": [
+        "John Butler Trio",
+        "Xavier Rudd",
+        "The Waifs",
+        "The Cat Empire",
+        "Ash Grunwald",
+        "Pete Murray"
+      ]
+    },
+    "Aboriginal country": {
+      "a": [
+        "Jimmy Little",
+        "Dougie Young",
+        "Roger Knox",
+        "Bob Randall",
+        "Kev Carmody",
+        "Troy Cassar-Daley"
+      ]
+    },
+    "Aussie surf": {
+      "a": [
+        "The Atlantics",
+        "Little Pattie",
+        "The Denvermen",
+        "The Delltones",
+        "The Joy Boys",
+        "The Sunsets"
+      ]
+    },
+    "Kiwi beat": {
+      "a": [
+        "Ray Columbus and the Invaders",
+        "The La De Da’s",
+        "Larry’s Rebels",
+        "Max Merritt and the Meteors",
+        "The Chicks",
+        "Mr Lee Grant"
+      ]
+    },
+    "Tahitian kaina": {
+      "a": [
+        "Gabilou",
+        "Bobby Holcomb",
+        "Angelo Ariitai",
+        "Te Ava Piti",
+        "Esther Tefana",
+        "Andy Tupaia"
+      ]
     }
   },
   "indie": {
@@ -13765,6 +14035,116 @@
         "Vintage Culture",
         "KVSH",
         "Topic"
+      ]
+    },
+    "Detroit house": {
+      "a": [
+        "Moodymann",
+        "Theo Parrish",
+        "Inner City",
+        "MK",
+        "Omar-S",
+        "Floorplan"
+      ]
+    },
+    "Hi-NRG": {
+      "a": [
+        "Patrick Cowley",
+        "Bobby O",
+        "Evelyn Thomas",
+        "Hazell Dean",
+        "Divine",
+        "Dead or Alive"
+      ]
+    },
+    "Nu-disco": {
+      "a": [
+        "Lindstrøm",
+        "Prins Thomas",
+        "Todd Terje",
+        "Aeroplane",
+        "Breakbot",
+        "Purple Disco Machine"
+      ]
+    },
+    "Funky house": {
+      "a": [
+        "Spiller",
+        "Shapeshifters",
+        "Eric Prydz",
+        "Roger Sanchez",
+        "Junior Jack",
+        "Freemasons"
+      ]
+    },
+    "Fidget house": {
+      "a": [
+        "Switch",
+        "Hervé",
+        "Fake Blood",
+        "Crookers",
+        "Sinden",
+        "Jack Beats"
+      ]
+    },
+    "Dutch house": {
+      "a": [
+        "Chuckie",
+        "Afrojack",
+        "Sidney Samson",
+        "Laidback Luke",
+        "Bingo Players",
+        "R3hab"
+      ]
+    },
+    "Bassline": {
+      "a": [
+        "T2",
+        "H Two O",
+        "DJ Q",
+        "Delinquent",
+        "Platnum",
+        "Jamie Duggan"
+      ]
+    },
+    "Cosmic disco": {
+      "a": [
+        "Daniele Baldelli",
+        "Beppe Loda",
+        "Space",
+        "Manuel Göttsching",
+        "Tullio De Piscopo",
+        "Klein & M.B.O."
+      ]
+    },
+    "Dream house": {
+      "a": [
+        "Robert Miles",
+        "Zhi-Vago",
+        "Nylon Moon",
+        "BBE",
+        "Datura",
+        "DJ Dado"
+      ]
+    },
+    "Vogue house": {
+      "a": [
+        "Masters at Work",
+        "Junior Vasquez",
+        "Kevin Aviance",
+        "MikeQ",
+        "Kevin JZ Prodigy",
+        "Vjuan Allure"
+      ]
+    },
+    "Complextro": {
+      "a": [
+        "Porter Robinson",
+        "Wolfgang Gartner",
+        "Madeon",
+        "Zedd",
+        "Mord Fustang",
+        "Feed Me"
       ]
     }
   }

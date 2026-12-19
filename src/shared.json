@@ -778,5 +778,71 @@
   "light": 5.6,
   "year": 1994,
   "range": "140–150 BPM"
+ },
+ "Nu-disco": {
+  "bpm": 119,
+  "light": 7.8,
+  "year": 2005,
+  "range": "110–125 BPM"
+ },
+ "Fidget house": {
+  "bpm": 128,
+  "light": 6.4,
+  "year": 2006,
+  "range": "126–132 BPM"
+ },
+ "Bassline": {
+  "bpm": 142,
+  "light": 7.3,
+  "year": 2005,
+  "range": "135–142 BPM"
+ },
+ "Cosmic disco": {
+  "bpm": 108,
+  "light": 5.8,
+  "year": 1979,
+  "range": "95–115 BPM"
+ },
+ "Dub techno": {
+  "bpm": 122,
+  "light": 3.6,
+  "year": 1993,
+  "range": "115–130 BPM"
+ },
+ "Miami bass": {
+  "bpm": 132,
+  "light": 8.8,
+  "year": 1985,
+  "range": "125–140 BPM"
+ },
+ "Berlin school": {
+  "bpm": 113,
+  "light": 4.6,
+  "year": 1974,
+  "range": "100–130 BPM"
+ },
+ "Kosmische": {
+  "bpm": 84,
+  "light": 4.8,
+  "year": 1971,
+  "range": "60–110 BPM"
+ },
+ "Drone metal": {
+  "bpm": 54,
+  "light": 1.0,
+  "year": 1993,
+  "range": "30–70 BPM"
+ },
+ "Vaporwave": {
+  "bpm": 81,
+  "light": 5.6,
+  "year": 2011,
+  "range": "60–100 BPM"
+ },
+ "Trip hop": {
+  "bpm": 90,
+  "light": 3.6,
+  "year": 1991,
+  "range": "80–100 BPM"
  }
 }

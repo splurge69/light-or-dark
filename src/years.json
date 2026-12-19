@@ -489,7 +489,14 @@
 "Tropical house": 2014,
 "Deconstructed club": 2015,
 "Amapiano": 2016,
-"Hyperpop": 2019
+"Hyperpop": 2019,
+"Dub techno": 1993,
+"Darksynth": 2013,
+"Hardstyle": 2000,
+"Psytrance": 1998,
+"Electro swing": 2008,
+"Miami bass": 1985,
+"Festival trap": 2012
 },
 "latin": {
 "Danzón": 1879,
@@ -948,7 +955,17 @@
 "Hauntology": 2005,
 "Experimental hip hop": 2011,
 "Lo-fi beats": 2013,
-"Ambient revival": 2013
+"Ambient revival": 2013,
+"Berlin school": 1974,
+"Kosmische": 1971,
+"Psybient": 1998,
+"Atmospheric drum and bass": 1993,
+"Chance music": 1951,
+"Drone metal": 1993,
+"Dungeon synth": 1993,
+"Tribal ambient": 1988,
+"Vaporwave": 2011,
+"Trip hop": 1991
 },
 "videogame": {
 "Arcade bleeps": 1978,
@@ -1249,7 +1266,17 @@
 "Polynesian hip hop": 1988,
 "Roots and dub": 2000,
 "Antipodean drum and bass": 2000,
-"New Zealand pop": 2013
+"New Zealand pop": 2013,
+"Aussie country": 1973,
+"Aussie metalcore": 2003,
+"Melbourne bounce": 2012,
+"Aussie alt rock": 1994,
+"Te reo Māori pop": 2019,
+"Aussie blues and roots": 1998,
+"Aboriginal country": 1963,
+"Aussie surf": 1963,
+"Kiwi beat": 1964,
+"Tahitian kaina": 1976
 },
 "indie": {
 "Garage rock": 1964,
@@ -1446,7 +1473,18 @@
 "Lo-fi house": 2016,
 "Amapiano": 2016,
 "Organic house": 2018,
-"Slap house": 2019
+"Slap house": 2019,
+"Detroit house": 1994,
+"Hi-NRG": 1983,
+"Nu-disco": 2005,
+"Funky house": 2000,
+"Fidget house": 2006,
+"Dutch house": 2008,
+"Bassline": 2005,
+"Cosmic disco": 1979,
+"Dream house": 1995,
+"Vogue house": 1991,
+"Complextro": 2010
 },
 "_gold": {
 "rock": [
