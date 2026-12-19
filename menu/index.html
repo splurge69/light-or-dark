@@ -149,6 +149,33 @@ h3 span{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px
 .t-techno{--bg:#111214;--plot:#17181B;--line:#34363B;--axis:#34363B;--acc:#EDEDED;border:2px solid #EDEDED;border-radius:4px}
 .t-techno h2{font-family:'Big Shoulders Display',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
 .t-techno .go{font-family:'Big Shoulders Display',sans-serif;font-weight:400;font-size:15px;color:#EDEDED}
+
+.how{position:relative;margin:4px 0 22px;border:1px solid #26262B;border-radius:14px;background:#111114;padding:18px 20px 20px}
+.how[hidden],.howo[hidden]{display:none}
+.how h2{margin:0 0 14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#77756E;font-weight:600}
+.how .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:99px;background:none;color:#77756E;font-size:22px;line-height:1;cursor:pointer}
+.how .x:hover{color:#F2F0EA;background:#1C1C21}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps svg{flex:none;width:74px;height:74px;border-radius:12px;background:#0B0B0D;border:1px solid #26262B}
+.steps b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:17px;text-transform:uppercase;margin:2px 0 4px}
+.steps b::before{counter-increment:st;content:counter(st);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:99px;background:#E3FF4A;color:#0E0E10;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;vertical-align:2px}
+.steps p{margin:0 0 6px;font-size:15px;line-height:1.4;color:#B9B7AE}
+.steps a,.steps button.lk{font:inherit;font-size:14px;font-weight:600;color:#E3FF4A;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.steps a:hover,.steps button.lk:hover{text-decoration:underline}
+.howo{display:block;font:inherit;font-size:14px;font-weight:600;color:#77756E;background:none;border:0;padding:0;margin:-6px 0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.howo:hover{color:#F2F0EA}
+.s1 .cur{animation:blink 1s steps(1) infinite}.s1 .typ{animation:typ 3.2s steps(6) infinite}
+.s2 .d1{animation:bob 3s ease-in-out infinite}.s2 .d2{animation:bob 3s ease-in-out .6s infinite}.s2 .d3{animation:bob 3s ease-in-out 1.2s infinite}
+.s3 .w1{animation:ring 2s ease-out infinite}.s3 .w2{animation:ring 2s ease-out .7s infinite}
+@keyframes blink{50%{opacity:0}}@keyframes typ{0%{width:0}60%,100%{width:30px}}
+@keyframes bob{50%{transform:translateY(-3px)}}@keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.25)}}
+.s3 .w1,.s3 .w2{transform-origin:37px 37px}
+@media (prefers-reduced-motion:reduce){.how *{animation:none!important}}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:12px}.steps svg{width:56px;height:56px}.how{padding:16px 16px 16px}}
+html.light .how{background:#FFFFFF;border-color:#D8D4C9}html.light .steps svg{background:#F3F1EA;border-color:#D8D4C9}
+html.light .steps p{color:#4A4842}html.light .steps a,html.light .steps button.lk{color:#5A6A00}html.light .how h2,html.light .howo,html.light .how .x{color:#6E6B63}
+html.light .steps b::before{background:#141416;color:#F3F1EA}html.light .how .x:hover{background:#ECE9E0;color:#141416}
 .cards .t-rock h2{font-size:28px;padding:0 10px;align-self:flex-start}.cards .t-rock p{font-size:16px;color:#2A2724}
 .cards .t-soul{margin-top:18px}.cards .t-hiphop h2{font-size:30px;margin-bottom:10px}.cards .t-jazz h2{font-size:30px}
 .foot{color:#77756E;font-size:14px;margin-top:44px;line-height:1.5}
@@ -207,6 +234,16 @@ html.light #mode rect,html.light .vg rect:not(.vf){fill:#141416}
 <div class="kick">Field guides to music</div>
 <div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
 <p class="lede">Every artist and genre plotted by how light or dark it feels. Open a guide to hear each style, where it came from and what it led to.</p>
+<section class="how" id="how" aria-labelledby="howh" hidden>
+<h2 id="howh">How it works</h2><button class="x" type="button" aria-label="Close how it works">×</button>
+<ol class="steps">
+<li class="s1"><svg viewBox="0 0 74 74" aria-hidden="true"><rect x="10" y="27" width="54" height="20" rx="10" fill="none" stroke="#77756E" stroke-width="2"/><circle cx="21" cy="37" r="4" fill="none" stroke="#E3FF4A" stroke-width="2"/><path d="M24 40l3 3" stroke="#E3FF4A" stroke-width="2"/><svg x="30" y="32" width="30" height="10" overflow="hidden"><rect class="typ" x="0" y="2" height="6" rx="3" fill="#F2F0EA" width="30"/></svg><rect class="cur" x="60" y="31" width="2" height="12" fill="#E3FF4A"/></svg>
+<div><b>Search</b><p>Type an artist or a genre to find the guide and style it lives in.</p><button class="lk" type="button" data-go="q">Try a search →</button></div></li>
+<li class="s2"><svg viewBox="0 0 74 74" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F0EA"/><stop offset="1" stop-color="#2A2A30"/></linearGradient></defs><rect x="12" y="12" width="4" height="50" rx="2" fill="url(#hg)"/><path d="M22 62h42" stroke="#34343A" stroke-width="2"/><circle class="d1" cx="30" cy="22" r="5" fill="#FFC233"/><circle class="d2" cx="46" cy="38" r="5" fill="#5CC8FF"/><circle class="d3" cx="58" cy="52" r="5" fill="#B98CFF"/></svg>
+<div><b>Read the chart</b><p>Light styles float to the top, dark ones sink. Read them across tempo or by era.</p><a href="../pop/">Open the Pop chart →</a></div></li>
+<li class="s3"><svg viewBox="0 0 74 74" aria-hidden="true"><circle class="w2" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle class="w1" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle cx="37" cy="37" r="11" fill="#FF7A52"/><path d="M34 32v10l8-5z" fill="#0E0E10"/></svg>
+<div><b>Discover</b><p>Tap a dot to hear real records, then follow the ones you love on Deezer.</p><a href="../soul/">Start with Soul →</a></div></li>
+</ol></section><button class="howo" id="howo" type="button" hidden>How it works</button>
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label><a href="#pop">Pop</a><a href="#roots">Roots</a><a href="#dance">Dance</a><a href="#groove">Groove</a><a href="#world">World</a><a href="#concert">Concert</a><a href="#misc">Misc</a><a href="#charts">Charts</a><span class="n">33 guides · 1680 styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
 <div id="all"><section class="grp" id="pop"><h3>Pop<span>3 guides</span></h3><div class="cards"><a class="card t-pop" href="../pop/"><h2>Pop</h2><p>Tin Pan Alley to K-pop and Billie Eilish</p><span class="go">51 styles →</span></a><a class="card t-lounge" href="../lounge/"><h2>Easy listening and lounge</h2><p>Mantovani and Martin Denny to Café del Mar</p><span class="go">50 styles →</span></a><a class="card t-eurosong" href="../eurosong/"><h2>European song</h2><p>Piaf and Sanremo to schlager and Eurovision</p><span class="go">50 styles →</span></a></div></section>
@@ -315,4 +352,8 @@ let t;q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(draw,120)});
 q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';draw()}});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
 const q0=new URLSearchParams(location.search).get('q');if(q0){q.value=q0;draw()}})();
-</script></body></html>
+</script><script>(()=>{const h=document.getElementById('how'),o=document.getElementById('howo');let seen=0;try{seen=localStorage.getItem('lod-how')==='0'}catch(e){}
+const show=v=>{h.hidden=!v;o.hidden=v};show(!seen);
+h.querySelector('.x').addEventListener('click',()=>{show(false);try{localStorage.setItem('lod-how','0')}catch(e){}o.focus()});
+o.addEventListener('click',()=>{show(true);try{localStorage.removeItem('lod-how')}catch(e){}h.querySelector('.x').focus()});
+h.querySelector('[data-go=q]').addEventListener('click',()=>{const q=document.getElementById('q');q.scrollIntoView({block:'center',behavior:'smooth'});q.focus({preventScroll:true})});})();</script></body></html>
