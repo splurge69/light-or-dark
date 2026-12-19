@@ -70,9 +70,55 @@ html.light .seg button{color:#6A6860}html.light .seg button[aria-pressed=true]{b
 html.light .zoom button{background:#FFFDF7;color:#141416}html.light #card{background:#FFFDF7;border-color:#D8D4C9;box-shadow:0 12px 40px rgba(0,0,0,.12)}
 html.light #card p{color:#4A4943}html.light #card .m{color:#6A6860}html.light .key .grad{box-shadow:inset 0 0 0 1px #C9C5BA}
 @media (max-width:700px){main{padding:28px 16px 48px}.time output{min-width:96px}#card{width:220px}.lab{font-size:9px}}
-</style></head>
-<body><main>
-<div class="kick"><a href="/menu/">← All the guides</a>Charts</div>
+
+#site .key{margin-left:auto;display:flex;align-items:center;gap:9px;color:#9A988F;font-size:13px;white-space:nowrap}
+#site .key i{width:9px;height:9px;border-radius:50%;background:#55534D;outline:1.5px dashed #9A988F;outline-offset:3px}
+#site .key+.jump{margin-left:0}
+@media(max-width:820px){#site .key{display:none}#site .key+.jump{margin-left:auto}}
+#site{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(14,14,16,.94);border-bottom:1px solid #26262B;backdrop-filter:blur(6px);font-family:'Space Grotesk',system-ui,sans-serif}
+#site a{color:#9A988F;text-decoration:none;font-weight:600;font-size:15px}
+#site a{white-space:nowrap}#site .ls{display:none}
+@media(max-width:1300px){#site .lf{display:none}#site .ls{display:inline}}
+#site a:hover,#site a.on{color:#F2F0EA}
+#site a.on{box-shadow:inset 0 -2px 0 #E3FF4A;padding-bottom:4px}
+#site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#E3FF4A;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
+#site .lg{width:30px;height:auto;flex:none;display:block}
+#site .tabs{display:flex;gap:22px}
+#site .grp{position:relative}
+#site .gb{display:inline-flex;align-items:center;gap:7px}
+#site .gb .cur{font-weight:500;opacity:.75}
+#site .gb .cur::before{content:'· ';opacity:.6}
+#site .gb::after{content:'';width:5px;height:5px;margin-left:1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6}
+#site .gm{position:absolute;top:calc(100% + 16px);left:-12px;min-width:210px;display:none;flex-direction:column;gap:2px;padding:8px;background:#17171A;border:1px solid #303036;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:60}
+#site .gm::before{content:'';position:absolute;left:0;right:0;top:-18px;height:18px}
+#site .gm a{padding:9px 12px;border-radius:6px;box-shadow:none!important;font-size:15px}
+#site .gm a:hover{background:rgba(255,255,255,.06)}
+#site .gm a.on{background:rgba(255,255,255,.09)}
+#site .grp.open .gm{display:flex}
+@media(max-width:760px){#site .tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}#site .tabs::-webkit-scrollbar{display:none}#site .home,#site .cog{flex:none}}
+@media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
+@media(max-width:1180px){#site .gb .cur{display:none}}
+@media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
+@media(max-width:340px){#site{gap:7px!important;padding:0 8px!important}#site .tabs{gap:8px!important}#site .lg{width:24px!important}#site a{font-size:13px!important}}
+@media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
+#site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
+#panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
+#panel a.sp:hover{background:#3BE477}
+#panel a.sp svg{flex:none}
+#panel a.ar{color:#F2F0EA;text-decoration:underline;text-decoration-color:#55555C;text-underline-offset:3px}
+#panel a.ar:hover{text-decoration-color:#1DB954}
+#panel .pin{margin-top:10px;font-size:12px;color:#77756E}
+#site select{background:#18181B;color:#F2F0EA;border:1px solid #34343A;border-radius:6px;padding:6px 8px;font:inherit;font-size:14px}
+body{padding-top:52px}
+@media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home span{display:none}#site .lg{width:34px}}</style></head>
+<body>
+<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides"><svg class="lg" viewBox="5 9.5 54 46" aria-hidden="true"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></svg><span>Light or dark?</span></a><div class="tabs"><div class="grp"><a class="gb" href="../dance/" aria-haspopup="true" aria-expanded="false"><span class="lf">Dance and electronic</span><span class="ls">Dance</span></a><div class="gm"><a href="../dance/">UK dance</a><a href="../electronic/">Electronic</a><a href="../house/">House worldwide</a><a href="../ambient/">Ambient and experimental</a></div></div><div class="grp"><a class="gb" href="../rock/" aria-haspopup="true" aria-expanded="false"><span class="lf">Rock and roots</span><span class="ls">Roots</span></a><div class="gm"><a href="../rock/">Rock</a><a href="../indie/">Indie and alternative</a><a href="../metal/">Metal</a><a href="../country/">Country and folk</a><a href="../celtic/">Celtic and British folk</a><a href="../blues/">Blues and gospel</a></div></div><div class="grp"><a class="gb" href="../soul/" aria-haspopup="true" aria-expanded="false"><span class="lf">Groove</span><span class="ls">Groove</span></a><div class="gm"><a href="../soul/">Soul, funk and disco</a><a href="../hiphop/">Hip hop</a><a href="../reggae/">Reggae</a></div></div><div class="grp"><a class="gb" href="../latin/" aria-haspopup="true" aria-expanded="false"><span class="lf">World</span><span class="ls">World</span></a><div class="gm"><a href="../latin/">Latin</a><a href="../african/">African music</a><a href="../indian/">Indian and South Asian</a><a href="../seasia/">South East Asian</a><a href="../mideast/">Middle Eastern</a><a href="../japan/">Japanese music</a><a href="../brazil/">Brazilian music</a><a href="../pacific/">Pacific and Oceania</a><a href="../balkans/">Balkans and Eastern Europe</a></div></div><div class="grp"><a class="gb" href="../jazz/" aria-haspopup="true" aria-expanded="false"><span class="lf">Concert hall</span><span class="ls">Concert</span></a><div class="gm"><a href="../jazz/">Jazz</a><a href="../classical/">Classical</a></div></div><a class="solo" href="../pop/">Pop</a><div class="grp"><a class="gb" href="../film/" aria-haspopup="true" aria-expanded="false"><span class="lf">Miscellaneous</span><span class="ls">Misc</span></a><div class="gm"><a href="../film/">Film and TV scores</a><a href="../videogame/">Video game music</a><a href="../christmas/">Christmas music</a></div></div><div class="grp"><a class="gb on" href="../chart/" aria-haspopup="true" aria-expanded="false"><span class="lf">Charts</span><span class="ls">Charts</span></a><div class="gm"><a href="../chart/">Every genre on one chart</a><a href="../map/" class=on>Where every style was born</a><a href="../fusion/">Where styles fuse</a><a href="../scale/">How light and dark are scored</a></div></div></div></nav><script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
+const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
+gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('#site .grp'))gs.forEach(shut)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});
+addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script><main>
+<div class="kick">Charts</div>
 <h1>Where every style was born</h1>
 <p class="lede">Every style in every guide, on the spot where it took shape. Zoom into a city to pull its styles apart, point at one to read where it came from, and play the years to watch music spread.</p>
 <div class="bar">

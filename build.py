@@ -109,6 +109,7 @@ def nav(current):
     out = ''
     for full, short, ps in GROUPS:
         on = current in ps
+        if current in dict(CHARTS): on = False
         items = ''.join(f'<a href="../{p}/"{" class=on" if p == current else ""}>{html.escape(names[p])}</a>' for p in ps)
         cur = f'<span class="cur">{html.escape(names[current])}</span>' if on else ''
         if len(ps) == 1:
@@ -116,8 +117,9 @@ def nav(current):
             continue
         out += (f'<div class="grp"><a class="gb{" on" if on else ""}" href="../{ps[0]}/" aria-haspopup="true" aria-expanded="false">'
                 f'<span class="lf">{html.escape(full)}</span><span class="ls">{html.escape(short)}</span>{cur}</a><div class="gm">{items}</div></div>')
-    charts = ''.join(f'<a href="../{u}/">{t}</a>' for u, t in CHARTS)
-    out += (f'<div class="grp"><a class="gb" href="../chart/" aria-haspopup="true" aria-expanded="false">'
+    cn = dict(CHARTS)
+    charts = ''.join(f'<a href="../{u}/"{" class=on" if u == current else ""}>{t}</a>' for u, t in CHARTS)
+    out += (f'<div class="grp"><a class="gb{" on" if current in cn else ""}" href="../chart/" aria-haspopup="true" aria-expanded="false">'
             f'<span class="lf">Charts</span><span class="ls">Charts</span></a><div class="gm">{charts}</div></div>')
     return f'''<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides">{MARK}<span>Light or dark?</span></a><div class="tabs">{out}</div></nav>''' + NAV_JS
 
@@ -163,6 +165,18 @@ NAV_CSS = '''
 #site select{background:#18181B;color:#F2F0EA;border:1px solid #34343A;border-radius:6px;padding:6px 8px;font:inherit;font-size:14px}
 body{padding-top:52px}
 '''
+
+# the chart pages (chart, map, fusion, scale) carry the same top bar; the phone rules guides get from MOBILE_CSS come along
+CHART_NAV_CSS = '@media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home span{display:none}#site .lg{width:34px}}'
+
+
+def with_nav(page, current):
+    assert page.count('<body>') == 1 and '</style>' in page
+    page = page.replace('</style>', NAV_CSS + CHART_NAV_CSS + '</style>', 1)
+    page = page.replace('<a href="/menu/">← All the guides</a>', '')
+    page = page.replace('<div class="kick"></div>', '<div class="kick">Charts</div>')
+    if '<title>' not in page: page = page.replace('</head>', f'<title>{html.escape(dict(CHARTS)[current] if current != "scale" else "Light or dark? How light and dark are scored")}</title></head>', 1)
+    return page.replace('<body>', '<body>\n' + nav(current), 1)
 
 DRILL_JS = '''
 // site: jump list and #genre links
@@ -1000,7 +1014,7 @@ html.light #charts #card{{background:#FFFDF7;border-color:#D8D4C9;box-shadow:0 1
 <script>document.querySelectorAll('tr').forEach((r,i)=>{{if(!i)return;const v=10-i+.5,g=Math.round(239-(239-10)*(1-v/10));r.firstElementChild.style.setProperty('--sw',`rgb(${{g}},${{g-2}},${{g-8}})`)}})</script>
 </body></html>"""
     (ROOT / 'scale').mkdir(exist_ok=True)
-    (ROOT / 'scale' / 'index.html').write_text(page)
+    (ROOT / 'scale' / 'index.html').write_text(with_nav(page, 'scale'))
 
 
 _YR = re.compile(r"\b(1[0-9]{3}|20[0-9]{2}|[0-9]{1,2}(st|nd|rd|th) century|[0-9]{3,4}s|BC|AD|antiquity|ancient|medieval)\b", re.I)
@@ -1073,7 +1087,7 @@ def map_concept(data):
             .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in CHART_GROUPS])).replace('__NOTE__', html.escape(note)))
     page = page.replace('__META__', head_meta('Light or dark? Where every style was born', 'Every style from the Light or dark? guides on a world map, coloured light to dark, playing out year by year.', '/map/', 'home'))
     (ROOT / 'map').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'map' / 'index.html').write_text(page)
+    (ROOT / 'map' / 'index.html').write_text(with_nav(page, 'map'))
 
 
 def fusion_concept(data):
@@ -1104,7 +1118,7 @@ def fusion_concept(data):
             .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in CHART_GROUPS])).replace('__NOTE__', html.escape(note)))
     page = page.replace('__META__', head_meta('Light or dark? Where styles fuse', 'The styles whose parents come from different corners of music, on a wheel of every Light or dark? guide. Point at one to hear it.', '/fusion/', 'home'))
     (ROOT / 'fusion').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'fusion' / 'index.html').write_text(page)
+    (ROOT / 'fusion' / 'index.html').write_text(with_nav(page, 'fusion'))
 
 
 def menu_page(data, up='../'):
@@ -1423,9 +1437,9 @@ if __name__ == '__main__':
     fusion_concept(data)
     # the spectrum concept was retired 19 Dec: the same view is on /scale/, and the worker redirects its old address
     (ROOT / 'chart').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'chart' / 'index.html').write_text((ROOT / 'src' / 'chart_concept.html').read_text()
+    (ROOT / 'chart' / 'index.html').write_text(with_nav((ROOT / 'src' / 'chart_concept.html').read_text()
             .replace('__META__', head_meta('Light or dark? Every genre on one chart', 'Every Light or dark? guide on one chart: how light its styles feel, and when they took shape. Point at a guide to see each of its styles.', '/chart/', 'home'))
             .replace('__IX__', menu_page.chart_idx_js)
-            .replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in CHART_GROUPS])))
+            .replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in CHART_GROUPS])), 'chart'))
     (ROOT / '.nojekyll').write_text('')
     print('built', ', '.join(f'{n} ({len(d[1])})' for (n, _, _), d in zip(PAGES, data)))
