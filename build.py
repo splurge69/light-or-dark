@@ -1076,7 +1076,11 @@ def fusion_concept(data):
         if len(ps) < 2 or child not in row: continue
         if len({g for p_ in ps for g in ing.get(p_, [])}) < 2: continue
         g, r = row[child]
-        fus.append([child, g, r[2], YEARS.get(g, {}).get(child), [[p_, ing.get(p_, [])] for p_ in sorted(ps)]])
+        recs = REC.get(g, {}).get(child) or next((REC[x][child] for x in ing[child] if child in REC.get(x, {})), [])
+        arts = list(EXTRA.get(g, {}).get(child, {}).get('a', [])) + [x['a'] for x in recs]
+        seen_a = set(); arts = [x for x in arts if not (x.lower() in seen_a or seen_a.add(x.lower()))][:10]
+        fus.append([child, g, r[2], YEARS.get(g, {}).get(child), [[p_, ing.get(p_, [])] for p_ in sorted(ps)],
+                    [[x['dz'], x['a'], x['t'], x.get('y')] for x in recs[:7]], arts])
     guides = {n: [t, next(i for i, (_, _, gs) in enumerate(GROUPS) if n in gs)] for n, t, _ in PAGES}
     note = (f'{len(fus)} styles with two or more parents in the guides\' family trees, where those parents between them appear in more than one guide. '
             'Across genres keeps the ones whose parents span two or more of the menu\'s six groups. A parent shared by several guides pulls toward each of them.')
