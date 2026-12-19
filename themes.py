@@ -1338,6 +1338,42 @@ h1{margin:8px 0 14px;font-size:50px;line-height:1.08;color:#FFF1DC;text-shadow:3
 #panel.tag #pb>:first-child{font-size:18px!important}
 #panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
 """),
+    'caribbean': dict(
+        font='https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+        swap={'#0E0E10': '#0A1C2A', '#151518': '#102636', '#2E2E33': '#2A4A5E', '#232327': '#14303F', '#9A988F': '#BFD6DE',
+              '#E3FF4A': '#FFD23F'},
+        css="""
+html,body{background:radial-gradient(ellipse at 50% -20%,rgba(0,196,204,.16),transparent 55%),radial-gradient(ellipse 40% 30% at 92% 4%,rgba(255,122,61,.12),transparent 70%),#0A1C2A fixed}
+h1,#site .home{font-family:'Luckiest Guy',cursive;font-weight:400;letter-spacing:.02em}
+h1{margin:8px 0 14px;font-size:62px;line-height:1.05;color:#FFF6E0;text-shadow:3px 3px 0 #E0473A,6px 6px 0 #0E7C86}
+.kick{display:table;color:#0A1C2A;background:#FFD23F;padding:5px 11px;letter-spacing:.16em;font-weight:700;border-radius:3px;transform:rotate(-1deg)}
+.legend{font-size:13px;font-weight:600}
+#site{background:rgba(8,22,33,.96);border-bottom:6px solid transparent;border-image:repeating-linear-gradient(90deg,#FF7A3D 0 14px,#FFD23F 14px 28px,#3DDC84 28px 42px,#4FA8FF 42px 56px,#E15BD6 56px 70px) 6}
+#site .home{font-size:21px;color:#FFF6E0;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #FFD23F}
+#panel{border:2px solid #FFD23F;border-radius:10px;background:#FFF6E0;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:0 0 0 4px #0A1C2A,0 0 0 6px #00C4CC}
+#panel .ph{background:#0A1C2A;padding:9px 12px 9px 16px;margin:0;border-bottom:5px solid transparent;border-image:repeating-linear-gradient(90deg,#FF7A3D 0 10px,#FFD23F 10px 20px,#3DDC84 20px 30px,#4FA8FF 30px 40px,#E15BD6 40px 50px) 5}
+#panel #pk{color:#FFD23F!important;font-weight:700!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#102636!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Luckiest Guy',cursive!important;font-weight:400;font-size:28px!important;line-height:1.1!important;letter-spacing:.02em;color:#B8322A!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#FFF6E0!important;background:#0E6E78;font-weight:700;font-size:12px!important;padding:3px 9px;margin:0 0 6px!important;border-radius:10px}
+#pb>div{color:#102636!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid #EADDBF;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#B8322A!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#102636;text-decoration-color:#FF7A3D;text-underline-offset:3px}
+#panel a.ar:hover{color:#B8322A}
+#panel a.sp{border-radius:16px;background:#0A1C2A;color:#FFF6E0;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#0E6E78}
+#panel .pin{color:#6B7A80!important;font-size:12px!important}
+#panel .rec .rp{background:#0E6E78;color:#FFF6E0}
+#panel .rec .rn{color:#5A686E}
+#panel .rec.box{border-top-color:#EADDBF}
+#panel.tag{padding:0;box-shadow:0 0 0 3px #00C4CC}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:4px solid #FFD23F}
+#panel.tag #pb>:first-child{font-size:19px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+"""),
 }
 
 
@@ -1354,7 +1390,7 @@ def theme(name, src):
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
               '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Yeseva+One&family=Limelight&family=Krona+One&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Reem+Kufi:wght@700&family=Syne:wght@700&family=Silkscreen:wght@700&family=Mountains+of+Christmas:wght@700&family=Dela+Gothic+One&family=Titan+One&family=Uncial+Antiqua&family=Paytone+One&family=Special+Elite'
-              '&family=Audiowide&family=Cinzel+Decorative:wght@700&family=Yellowtail&family=Abril+Fatface&family=Big+Shoulders+Display:wght@800;900&family=Bodoni+Moda:ital,wght@1,700;1,900&family=Chango&family=Space+Grotesk:wght@400;500;600;700&display=swap')
+              '&family=Audiowide&family=Cinzel+Decorative:wght@700&family=Yellowtail&family=Abril+Fatface&family=Big+Shoulders+Display:wght@800;900&family=Bodoni+Moda:ital,wght@1,700;1,900&family=Chango&family=Luckiest+Guy&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
 .card{background:var(--bg);border-color:var(--line)}
@@ -1465,4 +1501,7 @@ HOME_CSS = """
 .t-funk{--bg:#1C0F0A;--plot:#25150E;--line:#4E3021;--axis:#4E3021;--acc:#FFB627;border:2px solid #FFB627;border-radius:4px}
 .t-funk h2{font-family:'Chango',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
 .t-funk .go{font-family:'Chango',sans-serif;font-weight:400;font-size:15px;color:#FFB627}
+.t-caribbean{--bg:#0A1C2A;--plot:#102636;--line:#2A4A5E;--axis:#2A4A5E;--acc:#FFD23F;border:2px solid #FFD23F;border-radius:4px}
+.t-caribbean h2{font-family:'Luckiest Guy',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
+.t-caribbean .go{font-family:'Luckiest Guy',sans-serif;font-weight:400;font-size:15px;color:#FFD23F}
 """

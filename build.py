@@ -6,6 +6,7 @@ import json, math, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
 PAGES = [
+    ('caribbean', 'Caribbean', 'An interactive field guide to Caribbean music, from calypso, steelband, parang, chutney, soca, chutney soca, rapso and kaseko to biguine, kompa, mini-jazz, gwoka, zouk, zouk love, mizik rasin, cadence-lypso, bouyon, junkanoo, punta rock, power soca, groovy soca, jab jab and dennery segment, plotted by tempo and light or dark, with real records from Deezer.'),
     ('funk', 'Funk', 'An interactive field guide to funk worldwide, from James Brown, New Orleans funk, Memphis funk, Sly Stone, P-Funk, Tower of Power, Ohio funk, disco-funk, go-go, boogie, the Minneapolis sound and G-funk to Ethio-funk, Ghanaian Afro-funk, Black Rio, Bollywood funk, Japanese funk, acid jazz, Daptone, Vulfpeck and future funk, plotted by tempo and light or dark, with real records from Deezer.'),
     ('rnb', 'Modern R&B', 'An interactive field guide to modern R&B worldwide, from new jack swing, hip hop soul, R&B girl groups, slow jams and neo-soul to Timbaland’s futuristic R&B, crunk&B, UK R&B, 2-step, alternative R&B, trap soul, Afro-R&B, alté, J-R&B, K-R&B and private school amapiano, plotted by tempo and light or dark, with real records from Deezer.'),
     ('techno', 'Techno', 'Techno worldwide from electro, Detroit techno, Chicago acid and Underground Resistance to bleep, Tresor, dub techno, Birmingham techno, acid techno, minimal, schranz, Berlin techno, hypnotic, industrial, peak-time, melodic, Afro tech, Georgian and hard techno, plotted by tempo and light or dark, with real records from Deezer.'),
@@ -91,7 +92,7 @@ def label(p, t):
 # the top bar groups the guides into short menus; the current guide shows beside its group
 GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'ambient', 'trance', 'techno']),
           ('Rock and roots', 'Roots', ['rock', 'indie', 'metal', 'country', 'celtic', 'blues']),
-          ('Groove', 'Groove', ['soul', 'hiphop', 'reggae', 'rnb', 'funk']),
+          ('Groove', 'Groove', ['soul', 'hiphop', 'reggae', 'rnb', 'funk', 'caribbean']),
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil', 'pacific', 'balkans']),
           ('Concert hall', 'Concert', ['jazz', 'classical', 'opera']),
           ('Pop', 'Pop', ['pop', 'lounge', 'eurosong']),
@@ -762,7 +763,7 @@ def build_page(name, title):
     return read_data(src)
 
 
-TAG = {'funk': 'James Brown and the Meters to Vulfpeck and future funk', 'rnb': 'New jack swing and TLC to Frank Ocean and SZA', 'techno': 'Detroit and Tresor to hypnotic and hard techno', 'eurosong': 'Piaf and Sanremo to schlager and Eurovision', 'lounge': 'Mantovani and Martin Denny to Café del Mar', 'opera': 'Monteverdi and Mozart to Sondheim and Hamilton', 'trance': 'Dream trance and Goa to hardstyle and speedcore', 'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and all its children',
+TAG = {'caribbean': 'Calypso and steelpan to zouk, kompa and soca', 'funk': 'James Brown and the Meters to Vulfpeck and future funk', 'rnb': 'New jack swing and TLC to Frank Ocean and SZA', 'techno': 'Detroit and Tresor to hypnotic and hard techno', 'eurosong': 'Piaf and Sanremo to schlager and Eurovision', 'lounge': 'Mantovani and Martin Denny to Café del Mar', 'opera': 'Monteverdi and Mozart to Sondheim and Hamilton', 'trance': 'Dream trance and Goa to hardstyle and speedcore', 'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and all its children',
        'hiphop': 'Old school to drill', 'soul': 'Doo-wop, Motown, P-Funk and Studio 54',
        'jazz': 'Ragtime to the London scene', 'reggae': 'Mento and ska to dancehall',
        'country': 'Old-time string bands to indie folk', 'classical': 'Gregorian chant to minimalism, by year',
@@ -785,7 +786,7 @@ TAG = {'funk': 'James Brown and the Meters to Vulfpeck and future funk', 'rnb': 
 
 # The home page map: one bubble per guide inside a big copy of the logo, light on the cream half, dark on the black half.
 GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8', 'Misc': '#B5AE9E'}
-MAPLAB = {'funk': 'Funk', 'rnb': 'R&B', 'techno': 'Techno', 'eurosong': 'Euro song', 'lounge': 'Lounge', 'opera': 'Opera', 'trance': 'Trance', 'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
+MAPLAB = {'caribbean': 'Caribbean', 'funk': 'Funk', 'rnb': 'R&B', 'techno': 'Techno', 'eurosong': 'Euro song', 'lounge': 'Lounge', 'opera': 'Opera', 'trance': 'Trance', 'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
           'indian': 'Indian', 'seasia': 'SE Asia', 'mideast': 'Mid East', 'ambient': 'Ambient', 'videogame': 'Games', 'christmas': 'Christmas',
           'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'pacific': 'Pacific', 'balkans': 'Balkans', 'film': 'Film', 'house': 'House', 'indie': 'Indie', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
 

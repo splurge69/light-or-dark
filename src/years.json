@@ -1850,6 +1850,58 @@
 "Indie funk": 2014,
 "Global psych": 2015
 },
+"caribbean": {
+"Calypso": 1934,
+"Steelband": 1946,
+"Parang": 1950,
+"Baithak gana": 1960,
+"Kaseko": 1965,
+"Chutney": 1968,
+"Rapso": 1971,
+"Soca": 1973,
+"Soca parang": 1983,
+"Pan jazz": 1985,
+"Chutney soca": 1987,
+"Biguine": 1929,
+"Rara": 1900,
+"Vodou jazz": 1943,
+"Twoubadou": 1950,
+"Kompa": 1955,
+"Gwoka": 1960,
+"Bèlè": 1965,
+"Mini-jazz": 1965,
+"Gwoka jazz": 1969,
+"Antillean kadans": 1970,
+"Biguine jazz": 1975,
+"Zouk": 1980,
+"Chouval bwa": 1985,
+"Zouk love": 1986,
+"Mizik rasin": 1987,
+"Rake and scrape": 1945,
+"Goombay": 1951,
+"Limón calypso": 1955,
+"Spouge": 1966,
+"Cadence-lypso": 1973,
+"Junkanoo": 1975,
+"Punta rock": 1978,
+"Bouyon": 1988,
+"Bajan soca": 1993,
+"Paranda": 1900,
+"London calypso": 1948,
+"Calypso craze": 1956,
+"Kizomba": 1984,
+"Rap kreyòl": 1982,
+"Nouvèl jenerasyon": 1990,
+"Power soca": 1991,
+"Ragga soca": 1993,
+"Gospelypso": 1995,
+"Bashment soca": 2002,
+"Groovy soca": 2005,
+"Jab jab": 2008,
+"Kompa gouyad": 2010,
+"Dennery segment": 2012,
+"Shatta": 2016
+},
 "_gold": {
 "rock": [
 [
@@ -2424,6 +2476,23 @@
 2002,
 2015,
 "Daptone to Uptown Funk"
+]
+],
+"caribbean": [
+[
+1950,
+1959,
+"Calypso goes worldwide"
+],
+[
+1973,
+1986,
+"Soca, kadans and zouk"
+],
+[
+1991,
+2008,
+"Power soca and the fete years"
 ]
 ]
 }

@@ -1252,5 +1252,23 @@
   "light": 9.2,
   "year": 2013,
   "range": "110–125 BPM"
+ },
+ "Calypso": {
+  "bpm": 116,
+  "light": 8.8,
+  "year": 1934,
+  "range": "100–130 BPM"
+ },
+ "Chutney": {
+  "bpm": 130,
+  "light": 9.2,
+  "year": 1968,
+  "range": "115–145 BPM"
+ },
+ "Kizomba": {
+  "bpm": 89,
+  "light": 6.6,
+  "year": 1984,
+  "range": "80–100 BPM"
  }
 }

@@ -17569,5 +17569,458 @@
         "Paradise Bangkok Molam International Band"
       ]
     }
+  },
+  "caribbean": {
+    "Calypso": {
+      "a": [
+        "Roaring Lion",
+        "Attila the Hun",
+        "Lord Kitchener",
+        "Mighty Sparrow",
+        "Lord Invader",
+        "Lord Melody"
+      ]
+    },
+    "Steelband": {
+      "a": [
+        "Desperadoes Steel Orchestra",
+        "Renegades Steel Orchestra",
+        "Trinidad All Stars",
+        "Esso Trinidad Steel Band",
+        "Trinidad Tripoli Steel Band",
+        "Ebony Steelband"
+      ]
+    },
+    "Parang": {
+      "a": [
+        "Daisy Voisin",
+        "Lara Brothers",
+        "Los Alumnos de San Juan",
+        "Sharlene Flores",
+        "Flores de San José"
+      ]
+    },
+    "Baithak gana": {
+      "a": [
+        "Ramdew Chaitoe",
+        "Kries Ramkhelawan",
+        "Dhroeh Nankoe",
+        "Raj Mohan"
+      ]
+    },
+    "Kaseko": {
+      "a": [
+        "Lieve Hugo",
+        "Max Nijman",
+        "Aphiong Boyz",
+        "Ronald Snijders",
+        "Trafassi"
+      ]
+    },
+    "Chutney": {
+      "a": [
+        "Sundar Popo",
+        "Dropati",
+        "Anand Yankaran",
+        "Ramdew Chaitoe",
+        "Rikki Jai"
+      ]
+    },
+    "Rapso": {
+      "a": [
+        "Lancelot Layne",
+        "Brother Resistance",
+        "3canal",
+        "Kindred",
+        "Ataklan"
+      ]
+    },
+    "Soca": {
+      "a": [
+        "Lord Shorty",
+        "Lord Kitchener",
+        "Mighty Sparrow",
+        "Calypso Rose",
+        "Arrow",
+        "Explainer"
+      ]
+    },
+    "Soca parang": {
+      "a": [
+        "Scrunter",
+        "Crazy",
+        "Baron",
+        "Sugar Aloes",
+        "Kenny J"
+      ]
+    },
+    "Pan jazz": {
+      "a": [
+        "Len Boogsie Sharpe",
+        "Andy Narell",
+        "Ray Holman",
+        "Robert Greenidge",
+        "Ken Professor Philmore",
+        "Othello Molineaux"
+      ]
+    },
+    "Chutney soca": {
+      "a": [
+        "Drupatee Ramgoonai",
+        "Rikki Jai",
+        "Sonny Mann",
+        "Ravi B",
+        "Rooplal Girdharrie"
+      ]
+    },
+    "Biguine": {
+      "a": [
+        "Alexandre Stellio",
+        "Sam Castendet",
+        "Ernest Léardée",
+        "Léona Gabriel",
+        "Al Lirvat"
+      ]
+    },
+    "Rara": {
+      "a": [
+        "Rara Machine",
+        "RAM",
+        "Boukman Eksperyans",
+        "Racine Mapou de Azor"
+      ]
+    },
+    "Vodou jazz": {
+      "a": [
+        "Jazz des Jeunes",
+        "Orchestre Septentrional",
+        "Issa El Saieh",
+        "Orchestre Tropicana",
+        "Raoul Guillaume"
+      ]
+    },
+    "Twoubadou": {
+      "a": [
+        "Ti Paris",
+        "Coupé Cloué",
+        "Les Frères Parent",
+        "Toto Nécessité"
+      ]
+    },
+    "Kompa": {
+      "a": [
+        "Nemours Jean-Baptiste",
+        "Webert Sicot",
+        "Tabou Combo",
+        "Skah Shah",
+        "Coupé Cloué",
+        "Les Frères Déjean"
+      ]
+    },
+    "Gwoka": {
+      "a": [
+        "Vélo",
+        "Robert Loyson",
+        "Guy Konket",
+        "Ti Céleste",
+        "Akiyo",
+        "Anzala"
+      ]
+    },
+    "Bèlè": {
+      "a": [
+        "Ti Émile",
+        "Ti Raoul Grivalliers",
+        "Eugène Mona",
+        "Edmond Mondésir"
+      ]
+    },
+    "Mini-jazz": {
+      "a": [
+        "Shleu-Shleu",
+        "Tabou Combo",
+        "Les Gypsies de Pétion-Ville",
+        "Bossa Combo",
+        "Les Difficiles de Pétion-Ville",
+        "Skah Shah"
+      ]
+    },
+    "Gwoka jazz": {
+      "a": [
+        "Gérard Lockel",
+        "Jacques Schwarz-Bart",
+        "David Murray",
+        "Sonny Troupé",
+        "Franck Nicolas"
+      ]
+    },
+    "Antillean kadans": {
+      "a": [
+        "Les Vikings de la Guadeloupe",
+        "La Perfecta",
+        "Typical Combo",
+        "Les Aiglons",
+        "Simon Jurad"
+      ]
+    },
+    "Biguine jazz": {
+      "a": [
+        "Marius Cultier",
+        "Max Cilla",
+        "Alain Jean-Marie",
+        "Mario Canonge",
+        "Ronald Tulle"
+      ]
+    },
+    "Zouk": {
+      "a": [
+        "Kassav’",
+        "Jacob Desvarieux",
+        "Jocelyne Béroard",
+        "Patrick Saint-Éloi",
+        "Zouk Machine",
+        "Francky Vincent"
+      ]
+    },
+    "Chouval bwa": {
+      "a": [
+        "Dédé Saint-Prix",
+        "Marcé et Tumpak",
+        "Franck Rochard",
+        "Mino Cinelu"
+      ]
+    },
+    "Zouk love": {
+      "a": [
+        "Jocelyne Béroard",
+        "Edith Lefel",
+        "Gilles Floro",
+        "Tanya Saint-Val",
+        "Jean-Michel Rotin",
+        "Medhy Custos"
+      ]
+    },
+    "Mizik rasin": {
+      "a": [
+        "Boukman Eksperyans",
+        "RAM",
+        "Boukan Ginen",
+        "Foula",
+        "Racine Mapou de Azor"
+      ]
+    },
+    "Rake and scrape": {
+      "a": [
+        "Bo Hog and Da Rooters",
+        "Ophie and Da Websites",
+        "Lassie Doh Boys",
+        "Ancient Man"
+      ]
+    },
+    "Goombay": {
+      "a": [
+        "Blind Blake",
+        "George Symonette",
+        "Joseph Spence",
+        "Freddie Munnings"
+      ]
+    },
+    "Limón calypso": {
+      "a": [
+        "Walter Ferguson",
+        "Cantoamérica",
+        "Manuel Monestel",
+        "Herbert Lenky Cunningham"
+      ]
+    },
+    "Spouge": {
+      "a": [
+        "Jackie Opel",
+        "The Draytons Two",
+        "Blue Rhythm Combo",
+        "The Merrymen"
+      ]
+    },
+    "Cadence-lypso": {
+      "a": [
+        "Exile One",
+        "Grammacks",
+        "Midnight Groovers",
+        "Ophelia Marie",
+        "Gordon Henderson"
+      ]
+    },
+    "Junkanoo": {
+      "a": [
+        "Ronnie Butler",
+        "Eddie Minnis",
+        "Exuma",
+        "Baha Men",
+        "Kirkland Bodie"
+      ]
+    },
+    "Punta rock": {
+      "a": [
+        "Pen Cayetano",
+        "Andy Palacio",
+        "Supa G",
+        "Chico Ramos",
+        "Aurelio Martínez"
+      ]
+    },
+    "Bouyon": {
+      "a": [
+        "WCK",
+        "Triple Kay International",
+        "Asa Bantan",
+        "Signal Band",
+        "Reo"
+      ]
+    },
+    "Bajan soca": {
+      "a": [
+        "Krosfyah",
+        "Square One",
+        "Red Plastic Bag",
+        "Edwin Yearwood",
+        "Alison Hinds",
+        "Rupee"
+      ]
+    },
+    "Paranda": {
+      "a": [
+        "Paul Nabor",
+        "Andy Palacio",
+        "Aurelio Martínez",
+        "The Garifuna Collective",
+        "Jursino Cayetano"
+      ]
+    },
+    "London calypso": {
+      "a": [
+        "Lord Kitchener",
+        "Lord Beginner",
+        "Mighty Terror",
+        "Young Tiger",
+        "Cy Grant"
+      ]
+    },
+    "Calypso craze": {
+      "a": [
+        "Harry Belafonte",
+        "The Duke of Iron",
+        "Lord Flea",
+        "Sir Lancelot",
+        "Lord Invader"
+      ]
+    },
+    "Kizomba": {
+      "a": [
+        "Eduardo Paím",
+        "Bonga",
+        "Anselmo Ralph",
+        "Kaysha",
+        "C4 Pedro",
+        "Nelson Freitas"
+      ]
+    },
+    "Rap kreyòl": {
+      "a": [
+        "Master Dji",
+        "Barikad Crew",
+        "Rockfam",
+        "King Posse"
+      ]
+    },
+    "Nouvèl jenerasyon": {
+      "a": [
+        "Sweet Micky",
+        "Zin",
+        "T-Vice",
+        "Carimi",
+        "Djakout Mizik",
+        "Phantoms"
+      ]
+    },
+    "Power soca": {
+      "a": [
+        "Super Blue",
+        "Iwer George",
+        "Machel Montano",
+        "Bunji Garlin",
+        "Destra Garcia",
+        "Skinny Fabulous"
+      ]
+    },
+    "Ragga soca": {
+      "a": [
+        "Bunji Garlin",
+        "General Grant",
+        "Maximus Dan",
+        "KMC"
+      ]
+    },
+    "Gospelypso": {
+      "a": [
+        "Sherwin Gardner",
+        "Jeffrey Sighting Antoine",
+        "Eddie Neblett",
+        "Content Johnson"
+      ]
+    },
+    "Bashment soca": {
+      "a": [
+        "Lil Rick",
+        "Peter Ram",
+        "Mr Dale",
+        "Blood",
+        "Alison Hinds"
+      ]
+    },
+    "Groovy soca": {
+      "a": [
+        "Kes",
+        "Machel Montano",
+        "Nadia Batson",
+        "Olatunji",
+        "Voice",
+        "Patrice Roberts"
+      ]
+    },
+    "Jab jab": {
+      "a": [
+        "Mr Killa",
+        "Tallpree",
+        "Lavaman",
+        "Terra D Governor"
+      ]
+    },
+    "Kompa gouyad": {
+      "a": [
+        "Harmonik",
+        "Kreyòl La",
+        "Klass",
+        "Vayb",
+        "Nu-Look"
+      ]
+    },
+    "Dennery segment": {
+      "a": [
+        "Freezy",
+        "Mauri",
+        "Ricky T",
+        "Jardel",
+        "Siig’s"
+      ]
+    },
+    "Shatta": {
+      "a": [
+        "Meryl",
+        "Kalash",
+        "Bamby",
+        "Jahyanai King",
+        "DJ Kawest"
+      ]
+    }
   }
 }
