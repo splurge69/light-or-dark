@@ -905,6 +905,7 @@ def scale_page(data):
     gcol = {g: c for (_, _, gs), c in zip(GROUPS, ['#B98CFF', '#FF7A52', '#FFC233', '#2EE6A8', '#5CC8FF', '#FF5FC8', '#B5AE9E']) for g in gs}
     spec = []
     for (name, title, _), (_, rows, _, _) in zip(PAGES, data):
+        if name not in CHART_GUIDES: continue
         L = [r[2] for r in rows]
         spec.append((q(L, .5), name, title, q(L, .75), q(L, .25)))
     spec.sort(key=lambda r: -r[0])
@@ -1403,7 +1404,7 @@ if __name__ == '__main__':
     for slug, src in (('chart', 'chart_concept.html'), ('spectrum', 'spectrum_concept.html')):
         (ROOT / 'concepts' / slug).mkdir(parents=True, exist_ok=True)
         (ROOT / 'concepts' / slug / 'index.html').write_text((ROOT / 'src' / src).read_text()
-            .replace('__IX__', menu_page.chart_idx_js if slug == 'chart' else menu_page.idx_js)
-            .replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in (CHART_GROUPS if slug == 'chart' else GROUPS)])))
+            .replace('__IX__', menu_page.chart_idx_js)
+            .replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in CHART_GROUPS])))
     (ROOT / '.nojekyll').write_text('')
     print('built', ', '.join(f'{n} ({len(d[1])})' for (n, _, _), d in zip(PAGES, data)))
