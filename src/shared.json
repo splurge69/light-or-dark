@@ -1114,5 +1114,143 @@
   "light": 2.4,
   "year": 2005,
   "range": "128–140 BPM"
+ },
+ "Quiet storm": {
+  "bpm": 70,
+  "light": 6.2,
+  "year": 1976,
+  "range": "60–80 BPM"
+ },
+ "New jack swing": {
+  "bpm": 111,
+  "light": 8.2,
+  "year": 1987,
+  "range": "100–115 BPM"
+ },
+ "Reggae fusion": {
+  "bpm": 90,
+  "light": 8.8,
+  "year": 1992,
+  "range": "80–100 BPM"
+ },
+ "Neo-soul": {
+  "bpm": 86,
+  "light": 6.2,
+  "year": 1995,
+  "range": "75–95 BPM"
+ },
+ "2-step": {
+  "bpm": 134,
+  "light": 8.2,
+  "year": 1997,
+  "range": "part of garage · 130–138 BPM"
+ },
+ "J-R&B": {
+  "bpm": 90,
+  "light": 6.2,
+  "year": 1998,
+  "range": "70–100 BPM"
+ },
+ "UK R&B": {
+  "bpm": 94,
+  "light": 7.0,
+  "year": 2000,
+  "range": "85–130 BPM"
+ },
+ "2000s R&B": {
+  "bpm": 98,
+  "light": 6.9,
+  "year": 2000,
+  "range": "70–110 BPM"
+ },
+ "Alternative R&B": {
+  "bpm": 76,
+  "light": 3.8,
+  "year": 2011,
+  "range": "60–90 BPM"
+ },
+ "Ratchet music": {
+  "bpm": 101,
+  "light": 7.8,
+  "year": 2012,
+  "range": "95–105 BPM"
+ },
+ "Trap soul": {
+  "bpm": 68,
+  "light": 4.2,
+  "year": 2015,
+  "range": "60–80 BPM"
+ },
+ "Alté": {
+  "bpm": 97,
+  "light": 4.8,
+  "year": 2016,
+  "range": "80–105 BPM"
+ },
+ "Afroswing": {
+  "bpm": 104,
+  "light": 7.8,
+  "year": 2016,
+  "range": "98–110 BPM"
+ },
+ "Funk": {
+  "bpm": 104,
+  "light": 7.6,
+  "year": 1967,
+  "range": "95–120 BPM"
+ },
+ "Jazz-funk": {
+  "bpm": 108,
+  "light": 6.8,
+  "year": 1973,
+  "range": "95–120 BPM"
+ },
+ "P-Funk": {
+  "bpm": 100,
+  "light": 7.2,
+  "year": 1970,
+  "range": "90–115 BPM"
+ },
+ "Go-go": {
+  "bpm": 100,
+  "light": 7.6,
+  "year": 1978,
+  "range": "90–110 BPM"
+ },
+ "Boogie": {
+  "bpm": 112,
+  "light": 8.2,
+  "year": 1980,
+  "range": "105–120 BPM"
+ },
+ "Electro-funk": {
+  "bpm": 112,
+  "light": 7.0,
+  "year": 1981,
+  "range": "100–120 BPM"
+ },
+ "Minneapolis sound": {
+  "bpm": 118,
+  "light": 7.4,
+  "year": 1981,
+  "range": "105–130 BPM"
+ },
+ "G-funk": {
+  "bpm": 95,
+  "light": 7.6,
+  "year": 1992,
+  "range": "90–100 BPM"
+ },
+ "Modern funk": {
+  "bpm": 103,
+  "light": 7.4,
+  "year": 2009,
+  "range": "95–115 BPM"
+ },
+ "Future funk": {
+  "bpm": 120,
+  "light": 9.2,
+  "year": 2013,
+  "range": "110–125 BPM"
  }
 }

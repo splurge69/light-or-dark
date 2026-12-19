@@ -16584,5 +16584,990 @@
         "SPFDJ"
       ]
     }
+  },
+  "rnb": {
+    "Quiet storm": {
+      "a": [
+        "Smokey Robinson",
+        "Luther Vandross",
+        "Anita Baker",
+        "Sade",
+        "Freddie Jackson",
+        "Teddy Pendergrass"
+      ]
+    },
+    "Urban contemporary": {
+      "a": [
+        "Luther Vandross",
+        "Freddie Jackson",
+        "Whitney Houston",
+        "Jeffrey Osborne",
+        "Alexander O’Neal",
+        "Regina Belle"
+      ]
+    },
+    "New jack swing": {
+      "a": [
+        "Teddy Riley",
+        "Guy",
+        "Bobby Brown",
+        "Keith Sweat",
+        "Johnny Kemp",
+        "Bell Biv DeVoe"
+      ]
+    },
+    "Slow jam": {
+      "a": [
+        "Keith Sweat",
+        "Jodeci",
+        "Silk",
+        "H-Town",
+        "Joe",
+        "Johnny Gill"
+      ]
+    },
+    "Bay Area R&B": {
+      "a": [
+        "Tony! Toni! Toné!",
+        "Keyshia Cole",
+        "Goapele",
+        "Kehlani",
+        "H.E.R.",
+        "Raphael Saadiq"
+      ]
+    },
+    "New jill swing": {
+      "a": [
+        "Janet Jackson",
+        "Pebbles",
+        "Karyn White",
+        "Shanice",
+        "Tara Kemp",
+        "Jade"
+      ]
+    },
+    "R&B girl groups": {
+      "a": [
+        "En Vogue",
+        "TLC",
+        "SWV",
+        "Xscape",
+        "Destiny’s Child",
+        "Total"
+      ]
+    },
+    "R&B power ballad": {
+      "a": [
+        "Mariah Carey",
+        "Whitney Houston",
+        "Toni Braxton",
+        "Deborah Cox",
+        "Tamia",
+        "Brandy"
+      ]
+    },
+    "R&B vocal groups": {
+      "a": [
+        "Boyz II Men",
+        "Jodeci",
+        "Shai",
+        "Dru Hill",
+        "112",
+        "K-Ci & JoJo"
+      ]
+    },
+    "Hip hop soul": {
+      "a": [
+        "Mary J. Blige",
+        "Faith Evans",
+        "Jodeci",
+        "Total",
+        "Case",
+        "Blackstreet"
+      ]
+    },
+    "Reggae fusion": {
+      "a": [
+        "Shaggy",
+        "Sean Paul",
+        "Maxi Priest",
+        "Wayne Wonder",
+        "Chaka Demus & Pliers",
+        "Kevin Lyttle"
+      ]
+    },
+    "Cabo love": {
+      "a": [
+        "Gil Semedo",
+        "Suzanna Lubrano",
+        "Nelson Freitas",
+        "Mika Mendes",
+        "Johnny Ramos",
+        "Kaysha"
+      ]
+    },
+    "Swingbeat": {
+      "a": [
+        "Eternal",
+        "Mark Morrison",
+        "MN8",
+        "Damage",
+        "Kavana",
+        "Ultimate Kaos"
+      ]
+    },
+    "Southern R&B": {
+      "a": [
+        "Toni Braxton",
+        "Usher",
+        "Monica",
+        "Xscape",
+        "Jagged Edge",
+        "112"
+      ]
+    },
+    "Teen R&B": {
+      "a": [
+        "Brandy",
+        "Aaliyah",
+        "Monica",
+        "Usher",
+        "Immature",
+        "Tevin Campbell"
+      ]
+    },
+    "Neo-soul": {
+      "a": [
+        "D’Angelo",
+        "Erykah Badu",
+        "Maxwell",
+        "Lauryn Hill",
+        "India.Arie",
+        "Angie Stone"
+      ]
+    },
+    "Adult R&B": {
+      "a": [
+        "Kem",
+        "Anthony Hamilton",
+        "Charlie Wilson",
+        "Brian McKnight",
+        "Babyface",
+        "Fantasia"
+      ]
+    },
+    "Chicago stepping": {
+      "a": [
+        "Avant",
+        "Maze",
+        "The Whispers",
+        "The Isley Brothers",
+        "Kem",
+        "Charlie Wilson"
+      ]
+    },
+    "Futuristic R&B": {
+      "a": [
+        "Aaliyah",
+        "Timbaland",
+        "Missy Elliott",
+        "Ginuwine",
+        "Kelis",
+        "Justin Timberlake"
+      ]
+    },
+    "UK neo-soul": {
+      "a": [
+        "Omar",
+        "Lynden David Hall",
+        "Lewis Taylor",
+        "Beverley Knight",
+        "Corinne Bailey Rae",
+        "Laura Mvula"
+      ]
+    },
+    "2-step": {
+      "a": [
+        "Craig David",
+        "Artful Dodger",
+        "MJ Cole",
+        "Shanks & Bigfoot",
+        "Sweet Female Attitude",
+        "Mis-Teeq"
+      ]
+    },
+    "Mandarin R&B": {
+      "a": [
+        "David Tao",
+        "Jay Chou",
+        "Leehom Wang",
+        "Khalil Fong",
+        "Dean Ting",
+        "9m88"
+      ]
+    },
+    "J-R&B": {
+      "a": [
+        "Hikaru Utada",
+        "MISIA",
+        "Crystal Kay",
+        "AI",
+        "Double",
+        "Thelma Aoyama"
+      ]
+    },
+    "French R&B": {
+      "a": [
+        "Assia",
+        "Matt Houston",
+        "Corneille",
+        "M. Pokora",
+        "Aya Nakamura",
+        "Dadju"
+      ]
+    },
+    "Pinoy R&B": {
+      "a": [
+        "South Border",
+        "Kyla",
+        "Jay R",
+        "Kris Lawrence",
+        "Arthur Nery",
+        "Zack Tabudlo"
+      ]
+    },
+    "Philly neo-soul": {
+      "a": [
+        "Jill Scott",
+        "Musiq Soulchild",
+        "Bilal",
+        "Floetry",
+        "Vivian Green",
+        "Kindred the Family Soul"
+      ]
+    },
+    "UK R&B": {
+      "a": [
+        "Craig David",
+        "Mis-Teeq",
+        "Jamelia",
+        "Lemar",
+        "Ms. Dynamite",
+        "Javine"
+      ]
+    },
+    "2000s R&B": {
+      "a": [
+        "Beyoncé",
+        "Usher",
+        "Ashanti",
+        "Ne-Yo",
+        "Alicia Keys",
+        "Mario"
+      ]
+    },
+    "Urban bachata": {
+      "a": [
+        "Aventura",
+        "Romeo Santos",
+        "Prince Royce",
+        "Toby Love",
+        "Xtreme",
+        "Leslie Grace"
+      ]
+    },
+    "K-R&B": {
+      "a": [
+        "Brown Eyed Soul",
+        "Wheesung",
+        "Zion.T",
+        "Crush",
+        "DEAN",
+        "Heize"
+      ]
+    },
+    "Afro-soul": {
+      "a": [
+        "Simphiwe Dana",
+        "Zonke",
+        "Lira",
+        "Thandiswa Mazwai",
+        "Ami Faku",
+        "Msaki"
+      ]
+    },
+    "Crunk&B": {
+      "a": [
+        "Usher",
+        "Ciara",
+        "Lil Jon",
+        "Pretty Ricky",
+        "Lloyd",
+        "Trillville"
+      ]
+    },
+    "Auto-Tune R&B": {
+      "a": [
+        "T-Pain",
+        "Akon",
+        "The-Dream",
+        "Jamie Foxx",
+        "Kanye West",
+        "Chris Brown"
+      ]
+    },
+    "Ringtone R&B": {
+      "a": [
+        "Chris Brown",
+        "Bobby V.",
+        "Lloyd",
+        "Sean Kingston",
+        "Jeremih",
+        "Omarion"
+      ]
+    },
+    "Club R&B": {
+      "a": [
+        "Usher",
+        "Chris Brown",
+        "Ne-Yo",
+        "Jason Derulo",
+        "Kelly Rowland",
+        "Rihanna"
+      ]
+    },
+    "Alternative R&B": {
+      "a": [
+        "The Weeknd",
+        "Frank Ocean",
+        "Miguel",
+        "How to Dress Well",
+        "Jhené Aiko",
+        "PartyNextDoor"
+      ]
+    },
+    "Future beats": {
+      "a": [
+        "Kaytranada",
+        "Sango",
+        "Esta",
+        "Ta-ku",
+        "Mr. Carmack",
+        "IAMNOBODI"
+      ]
+    },
+    "UK alternative R&B": {
+      "a": [
+        "James Blake",
+        "Jessie Ware",
+        "FKA twigs",
+        "Sampha",
+        "Jorja Smith",
+        "NAO"
+      ]
+    },
+    "Future soul": {
+      "a": [
+        "Hiatus Kaiyote",
+        "Thundercat",
+        "Moonchild",
+        "Jordan Rakei",
+        "Cleo Sol",
+        "Emily King"
+      ]
+    },
+    "Ratchet music": {
+      "a": [
+        "Mustard",
+        "Ty Dolla $ign",
+        "Tinashe",
+        "Jeremih",
+        "YG",
+        "Kid Ink"
+      ]
+    },
+    "Trap soul": {
+      "a": [
+        "Bryson Tiller",
+        "PartyNextDoor",
+        "6LACK",
+        "Tory Lanez",
+        "Jacquees",
+        "Kehlani"
+      ]
+    },
+    "R&B revival": {
+      "a": [
+        "Bruno Mars",
+        "Silk Sonic",
+        "Lucky Daye",
+        "Coco Jones",
+        "Muni Long",
+        "Victoria Monét"
+      ]
+    },
+    "Art R&B": {
+      "a": [
+        "Solange",
+        "Frank Ocean",
+        "Kelela",
+        "Moses Sumney",
+        "Blood Orange",
+        "serpentwithfeet"
+      ]
+    },
+    "Alté": {
+      "a": [
+        "Odunsi (The Engine)",
+        "Santi",
+        "Tay Iwar",
+        "Lady Donli",
+        "Amaarae",
+        "Prettyboy D-O"
+      ]
+    },
+    "Afroswing": {
+      "a": [
+        "J Hus",
+        "Not3s",
+        "Kojo Funds",
+        "NSG",
+        "Yxng Bane",
+        "Belly Squad"
+      ]
+    },
+    "Bedroom R&B": {
+      "a": [
+        "Steve Lacy",
+        "Daniel Caesar",
+        "Raveena",
+        "Joyce Wrice",
+        "Mac Ayres",
+        "Snoh Aalegra"
+      ]
+    },
+    "Streaming-era R&B": {
+      "a": [
+        "SZA",
+        "Summer Walker",
+        "Brent Faiyaz",
+        "Giveon",
+        "H.E.R.",
+        "Jhené Aiko"
+      ]
+    },
+    "Afro-R&B": {
+      "a": [
+        "Tems",
+        "Wizkid",
+        "Omah Lay",
+        "Ayra Starr",
+        "Tiwa Savage",
+        "Simi"
+      ]
+    },
+    "Latin R&B": {
+      "a": [
+        "Rauw Alejandro",
+        "Kali Uchis",
+        "Jhayco",
+        "Sech",
+        "Mora",
+        "Paloma Mami"
+      ]
+    },
+    "Private school amapiano": {
+      "a": [
+        "Kelvin Momo",
+        "Babalwa M",
+        "Mhaw Keys",
+        "Sha Sha",
+        "Ami Faku",
+        "Kabza De Small"
+      ]
+    }
+  },
+  "funk": {
+    "Proto-funk": {
+      "a": [
+        "James Brown",
+        "Lee Dorsey",
+        "Jr. Walker & The All Stars",
+        "Dyke & The Blazers",
+        "Wilson Pickett",
+        "Rufus Thomas"
+      ]
+    },
+    "Funk": {
+      "a": [
+        "James Brown",
+        "The J.B.’s",
+        "Fred Wesley",
+        "Maceo Parker",
+        "Lyn Collins",
+        "Bobby Byrd"
+      ]
+    },
+    "New Orleans funk": {
+      "a": [
+        "The Meters",
+        "Allen Toussaint",
+        "Lee Dorsey",
+        "Dr. John",
+        "Eddie Bo",
+        "The Wild Tchoupitoulas"
+      ]
+    },
+    "Memphis funk": {
+      "a": [
+        "Rufus Thomas",
+        "The Bar-Kays",
+        "Isaac Hayes",
+        "Booker T. & the M.G.’s",
+        "The Staple Singers"
+      ]
+    },
+    "Psychedelic funk": {
+      "a": [
+        "Sly & The Family Stone",
+        "Funkadelic",
+        "The Temptations",
+        "The Undisputed Truth",
+        "Edwin Starr",
+        "The Chambers Brothers"
+      ]
+    },
+    "Organ funk": {
+      "a": [
+        "Dr. Lonnie Smith",
+        "Lou Donaldson",
+        "Charles Earland",
+        "Reuben Wilson",
+        "Jimmy McGriff",
+        "Funk Inc."
+      ]
+    },
+    "Private-press funk": {
+      "a": [
+        "The Highlighters",
+        "Kashmere Stage Band",
+        "The Fabulous Counts",
+        "The Gaturs",
+        "Eddie Bo",
+        "Marvin Holmes & The Uptights"
+      ]
+    },
+    "Bay Area funk": {
+      "a": [
+        "Tower of Power",
+        "Graham Central Station",
+        "Cold Blood",
+        "Con Funk Shun",
+        "Larry Graham"
+      ]
+    },
+    "Miami funk": {
+      "a": [
+        "Betty Wright",
+        "Little Beaver",
+        "Timmy Thomas",
+        "Gwen McCrae",
+        "KC and The Sunshine Band",
+        "Latimore"
+      ]
+    },
+    "Crossover funk": {
+      "a": [
+        "Kool & The Gang",
+        "Earth, Wind & Fire",
+        "Commodores",
+        "Average White Band",
+        "Mandrill",
+        "Rufus"
+      ]
+    },
+    "Jazz-funk": {
+      "a": [
+        "Herbie Hancock",
+        "Donald Byrd",
+        "Roy Ayers",
+        "The Blackbyrds",
+        "Lonnie Liston Smith",
+        "Ronnie Laws"
+      ]
+    },
+    "P-Funk": {
+      "a": [
+        "Parliament",
+        "Funkadelic",
+        "George Clinton",
+        "Bootsy’s Rubber Band",
+        "Bernie Worrell",
+        "Parlet"
+      ]
+    },
+    "Ohio funk": {
+      "a": [
+        "Ohio Players",
+        "Slave",
+        "Lakeside",
+        "Sun",
+        "Faze-O",
+        "Dayton"
+      ]
+    },
+    "Funk breaks": {
+      "a": [
+        "The Incredible Bongo Band",
+        "The Jimmy Castor Bunch",
+        "Dennis Coffey",
+        "Babe Ruth",
+        "The Winstons",
+        "Melvin Bliss"
+      ]
+    },
+    "Disco-funk": {
+      "a": [
+        "B.T. Express",
+        "The Fatback Band",
+        "Brass Construction",
+        "Chic",
+        "Crown Heights Affair",
+        "Instant Funk"
+      ]
+    },
+    "Punk funk": {
+      "a": [
+        "Rick James",
+        "Teena Marie",
+        "Mary Jane Girls",
+        "Stone City Band"
+      ]
+    },
+    "Go-go": {
+      "a": [
+        "Chuck Brown & The Soul Searchers",
+        "Trouble Funk",
+        "E.U.",
+        "Rare Essence",
+        "Junkyard Band"
+      ]
+    },
+    "Mutant disco": {
+      "a": [
+        "ESG",
+        "Liquid Liquid",
+        "James Chance and the Contortions",
+        "A Certain Ratio",
+        "Gang of Four",
+        "Talking Heads"
+      ]
+    },
+    "Dayton funk": {
+      "a": [
+        "Zapp",
+        "Roger",
+        "Shirley Murdock",
+        "DJ Quik",
+        "Teddy Riley"
+      ]
+    },
+    "Boogie": {
+      "a": [
+        "The Gap Band",
+        "D Train",
+        "Yarbrough & Peoples",
+        "The S.O.S. Band",
+        "Kashif",
+        "Mtume"
+      ]
+    },
+    "Electro-funk": {
+      "a": [
+        "Afrika Bambaataa & The Soulsonic Force",
+        "Midnight Star",
+        "Cameo",
+        "Mantronix",
+        "Herbie Hancock",
+        "Newcleus"
+      ]
+    },
+    "Minneapolis sound": {
+      "a": [
+        "Prince",
+        "The Time",
+        "Vanity 6",
+        "Sheila E.",
+        "Alexander O’Neal",
+        "Cherrelle"
+      ]
+    },
+    "G-funk": {
+      "a": [
+        "Dr. Dre",
+        "Snoop Doggy Dogg",
+        "Warren G",
+        "Nate Dogg",
+        "DJ Quik",
+        "Coolio"
+      ]
+    },
+    "Latin funk": {
+      "a": [
+        "War",
+        "El Chicano",
+        "Malo",
+        "Mandrill",
+        "Joe Bataan",
+        "Coke Escovedo"
+      ]
+    },
+    "Library funk": {
+      "a": [
+        "Keith Mansfield",
+        "Alan Hawkshaw",
+        "Johnny Pearson",
+        "Alan Parker",
+        "Brian Bennett",
+        "The Mohawks"
+      ]
+    },
+    "Ethio-funk": {
+      "a": [
+        "Alemayehu Eshete",
+        "Mahmoud Ahmed",
+        "Muluken Melesse",
+        "Hailu Mergia",
+        "Walias Band",
+        "Girma Bèyènè"
+      ]
+    },
+    "Bollywood funk": {
+      "a": [
+        "Rahul Dev Burman",
+        "Asha Bhosle",
+        "Kishore Kumar",
+        "Kalyanji-Anandji",
+        "Usha Uthup"
+      ]
+    },
+    "Nigerian funk": {
+      "a": [
+        "The Funkees",
+        "Monomono",
+        "Ofege",
+        "The Lijadu Sisters",
+        "Orlando Julius",
+        "Joni Haastrup"
+      ]
+    },
+    "Beninese funk": {
+      "a": [
+        "Orchestre Poly-Rythmo de Cotonou",
+        "Gnonnas Pedro",
+        "El Rego et ses Commandos",
+        "Antoine Dougbé",
+        "Lokonon André"
+      ]
+    },
+    "Cameroonian funk": {
+      "a": [
+        "Manu Dibango",
+        "Tala Andre Marie",
+        "Eko Roosevelt",
+        "Francis Bebey"
+      ]
+    },
+    "Ghanaian Afro-funk": {
+      "a": [
+        "Ebo Taylor",
+        "Gyedu-Blay Ambolley",
+        "K. Frimpong",
+        "Pat Thomas",
+        "Marijata",
+        "Rob"
+      ]
+    },
+    "Anatolian funk": {
+      "a": [
+        "Mustafa Özkent",
+        "Barış Manço",
+        "Ersen",
+        "Cem Karaca",
+        "Erkin Koray"
+      ]
+    },
+    "Black Rio": {
+      "a": [
+        "Banda Black Rio",
+        "Tim Maia",
+        "Gerson King Combo",
+        "Cassiano",
+        "Carlos Dafé",
+        "Hyldon"
+      ]
+    },
+    "Japanese funk": {
+      "a": [
+        "Minako Yoshida",
+        "Hiroshi Suzuki",
+        "Masayoshi Takanaka",
+        "Kingo Hamada",
+        "Yasuko Agawa",
+        "Junko Ohashi"
+      ]
+    },
+    "Nigerian boogie": {
+      "a": [
+        "William Onyeabor",
+        "Christy Essien Igbokwe",
+        "Steve Monite",
+        "Oby Onyioha",
+        "Kris Okotie"
+      ]
+    },
+    "Brazilian boogie": {
+      "a": [
+        "Robson Jorge",
+        "Lincoln Olivetti",
+        "Marcos Valle",
+        "Tim Maia",
+        "Sandra de Sá",
+        "Ed Motta"
+      ]
+    },
+    "Funk carioca": {
+      "a": [
+        "DJ Marlboro",
+        "Cidinho & Doca",
+        "Bonde do Tigrão",
+        "Tati Quebra Barraco",
+        "MC Kevinho",
+        "Anitta"
+      ]
+    },
+    "Acid jazz": {
+      "a": [
+        "Jamiroquai",
+        "The Brand New Heavies",
+        "Galliano",
+        "Incognito",
+        "Young Disciples",
+        "US3"
+      ]
+    },
+    "Jam-band funk": {
+      "a": [
+        "Galactic",
+        "Soulive",
+        "Lettuce",
+        "Medeski Martin & Wood",
+        "Karl Denson’s Tiny Universe",
+        "The Greyboy Allstars"
+      ]
+    },
+    "Afrobeat revival": {
+      "a": [
+        "Antibalas",
+        "Femi Kuti",
+        "Seun Kuti & Egypt 80",
+        "The Budos Band",
+        "Ibibio Sound Machine",
+        "Kokoroko"
+      ]
+    },
+    "Funk revival": {
+      "a": [
+        "Sharon Jones & The Dap-Kings",
+        "Lee Fields",
+        "Charles Bradley",
+        "Menahan Street Band",
+        "Nicole Willis",
+        "Durand Jones & The Indications"
+      ]
+    },
+    "Nu-funk": {
+      "a": [
+        "The Quantic Soul Orchestra",
+        "The New Mastersounds",
+        "The Bamboos",
+        "Smoove & Turrell",
+        "Kraak & Smaak",
+        "The Allergies"
+      ]
+    },
+    "Nu-boogie": {
+      "a": [
+        "Chromeo",
+        "Breakbot",
+        "Tuxedo",
+        "Mayer Hawthorne",
+        "Benny Sings"
+      ]
+    },
+    "Funktronica": {
+      "a": [
+        "Pretty Lights",
+        "GRiZ",
+        "Gramatik",
+        "Big Gigantic",
+        "The Funk Hunters"
+      ]
+    },
+    "Modern funk": {
+      "a": [
+        "Dâm-Funk",
+        "7 Days of Funk",
+        "Tuxedo",
+        "XL Middleton",
+        "Steve Arrington"
+      ]
+    },
+    "Minimalist funk": {
+      "a": [
+        "Vulfpeck",
+        "Cory Wong",
+        "The Fearless Flyers",
+        "Theo Katzman",
+        "Joey Dosik"
+      ]
+    },
+    "Future funk": {
+      "a": [
+        "Macross 82-99",
+        "Yung Bae",
+        "Moe Shop",
+        "Skylar Spence",
+        "Night Tempo"
+      ]
+    },
+    "Funk-pop revival": {
+      "a": [
+        "Mark Ronson",
+        "Bruno Mars",
+        "Daft Punk",
+        "Silk Sonic",
+        "Lizzo",
+        "Anderson .Paak"
+      ]
+    },
+    "Indie funk": {
+      "a": [
+        "Jungle",
+        "Parcels",
+        "Tom Misch",
+        "Franc Moody",
+        "Khruangbin"
+      ]
+    },
+    "Global psych": {
+      "a": [
+        "Khruangbin",
+        "Altın Gün",
+        "Mildlife",
+        "Glass Beams",
+        "Paradise Bangkok Molam International Band"
+      ]
+    }
   }
 }

@@ -1746,6 +1746,110 @@
 "Afro tech": 2017,
 "Hard techno": 2019
 },
+"rnb": {
+"Quiet storm": 1976,
+"Urban contemporary": 1981,
+"New jack swing": 1987,
+"Slow jam": 1987,
+"Bay Area R&B": 1988,
+"New jill swing": 1989,
+"R&B girl groups": 1990,
+"R&B power ballad": 1990,
+"R&B vocal groups": 1991,
+"Hip hop soul": 1992,
+"Reggae fusion": 1992,
+"Cabo love": 1992,
+"Swingbeat": 1993,
+"Southern R&B": 1993,
+"Teen R&B": 1994,
+"Neo-soul": 1995,
+"Adult R&B": 1995,
+"Chicago stepping": 1995,
+"Futuristic R&B": 1996,
+"UK neo-soul": 1997,
+"2-step": 1997,
+"Mandarin R&B": 1997,
+"J-R&B": 1998,
+"French R&B": 1999,
+"Pinoy R&B": 1999,
+"Philly neo-soul": 1999,
+"UK R&B": 2000,
+"2000s R&B": 2000,
+"Urban bachata": 2002,
+"K-R&B": 2003,
+"Afro-soul": 2004,
+"Crunk&B": 2004,
+"Auto-Tune R&B": 2005,
+"Ringtone R&B": 2006,
+"Club R&B": 2009,
+"Alternative R&B": 2011,
+"Future beats": 2011,
+"UK alternative R&B": 2011,
+"Future soul": 2012,
+"Ratchet music": 2012,
+"Trap soul": 2015,
+"R&B revival": 2016,
+"Art R&B": 2016,
+"Alté": 2016,
+"Afroswing": 2016,
+"Bedroom R&B": 2017,
+"Streaming-era R&B": 2017,
+"Afro-R&B": 2019,
+"Latin R&B": 2019,
+"Private school amapiano": 2020
+},
+"funk": {
+"Proto-funk": 1965,
+"Funk": 1967,
+"New Orleans funk": 1969,
+"Memphis funk": 1969,
+"Psychedelic funk": 1968,
+"Organ funk": 1968,
+"Private-press funk": 1969,
+"Bay Area funk": 1970,
+"Miami funk": 1971,
+"Crossover funk": 1973,
+"Jazz-funk": 1973,
+"P-Funk": 1970,
+"Ohio funk": 1973,
+"Funk breaks": 1973,
+"Disco-funk": 1974,
+"Punk funk": 1978,
+"Go-go": 1978,
+"Mutant disco": 1979,
+"Dayton funk": 1980,
+"Boogie": 1980,
+"Electro-funk": 1981,
+"Minneapolis sound": 1981,
+"G-funk": 1992,
+"Latin funk": 1970,
+"Library funk": 1970,
+"Ethio-funk": 1971,
+"Bollywood funk": 1971,
+"Nigerian funk": 1972,
+"Beninese funk": 1972,
+"Cameroonian funk": 1972,
+"Ghanaian Afro-funk": 1973,
+"Anatolian funk": 1973,
+"Black Rio": 1976,
+"Japanese funk": 1976,
+"Nigerian boogie": 1979,
+"Brazilian boogie": 1982,
+"Funk carioca": 1989,
+"Acid jazz": 1987,
+"Jam-band funk": 1994,
+"Afrobeat revival": 1998,
+"Funk revival": 2002,
+"Nu-funk": 2003,
+"Nu-boogie": 2004,
+"Funktronica": 2008,
+"Modern funk": 2009,
+"Minimalist funk": 2011,
+"Future funk": 2013,
+"Funk-pop revival": 2014,
+"Indie funk": 2014,
+"Global psych": 2015
+},
 "_gold": {
 "rock": [
 [
@@ -2286,6 +2390,40 @@
 2012,
 2019,
 "Berghain and the global underground"
+]
+],
+"rnb": [
+[
+1990,
+1996,
+"New jack to hip hop soul"
+],
+[
+2000,
+2006,
+"The TRL years"
+],
+[
+2011,
+2017,
+"The alternative turn"
+]
+],
+"funk": [
+[
+1967,
+1975,
+"From Cold Sweat to the Mothership"
+],
+[
+1979,
+1984,
+"Boogie and the Minneapolis sound"
+],
+[
+2002,
+2015,
+"Daptone to Uptown Funk"
 ]
 ]
 }

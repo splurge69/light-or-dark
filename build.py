@@ -6,6 +6,8 @@ import json, math, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
 PAGES = [
+    ('funk', 'Funk', 'An interactive field guide to funk worldwide, from James Brown, New Orleans funk, Memphis funk, Sly Stone, P-Funk, Tower of Power, Ohio funk, disco-funk, go-go, boogie, the Minneapolis sound and G-funk to Ethio-funk, Ghanaian Afro-funk, Black Rio, Bollywood funk, Japanese funk, acid jazz, Daptone, Vulfpeck and future funk, plotted by tempo and light or dark, with real records from Deezer.'),
+    ('rnb', 'Modern R&B', 'An interactive field guide to modern R&B worldwide, from new jack swing, hip hop soul, R&B girl groups, slow jams and neo-soul to Timbaland’s futuristic R&B, crunk&B, UK R&B, 2-step, alternative R&B, trap soul, Afro-R&B, alté, J-R&B, K-R&B and private school amapiano, plotted by tempo and light or dark, with real records from Deezer.'),
     ('techno', 'Techno', 'Techno worldwide from electro, Detroit techno, Chicago acid and Underground Resistance to bleep, Tresor, dub techno, Birmingham techno, acid techno, minimal, schranz, Berlin techno, hypnotic, industrial, peak-time, melodic, Afro tech, Georgian and hard techno, plotted by tempo and light or dark, with real records from Deezer.'),
     ('eurosong', 'European song', 'An interactive infographic of European popular song, from music hall, bal-musette, chanson réaliste, Weimar cabaret and canzone napoletana to fado, copla, Sanremo, cantautori, nova cançó, Schlager, levenslied, Swedish visa, dansband, Finnish tango and Eurovision, plotted by tempo and light or dark, with real records from Deezer.'),
     ('lounge', 'Easy listening and lounge', 'An interactive field guide to easy listening and lounge, from British light music, mood music, Mantovani, exotica, space age pop, bachelor pad, Bert Kaempfert, the Tijuana Brass, Hammond lounge, library music, middle of the road, soft rock and smooth jazz to the lounge revival, tiki revival, Café del Mar chill, nu-lounge, hotel lounge and vaporwave, plotted by tempo and light or dark, with real records from Deezer.'),
@@ -89,7 +91,7 @@ def label(p, t):
 # the top bar groups the guides into short menus; the current guide shows beside its group
 GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'ambient', 'trance', 'techno']),
           ('Rock and roots', 'Roots', ['rock', 'indie', 'metal', 'country', 'celtic', 'blues']),
-          ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
+          ('Groove', 'Groove', ['soul', 'hiphop', 'reggae', 'rnb', 'funk']),
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil', 'pacific', 'balkans']),
           ('Concert hall', 'Concert', ['jazz', 'classical', 'opera']),
           ('Pop', 'Pop', ['pop', 'lounge', 'eurosong']),
@@ -760,7 +762,7 @@ def build_page(name, title):
     return read_data(src)
 
 
-TAG = {'techno': 'Detroit and Tresor to hypnotic and hard techno', 'eurosong': 'Piaf and Sanremo to schlager and Eurovision', 'lounge': 'Mantovani and Martin Denny to Café del Mar', 'opera': 'Monteverdi and Mozart to Sondheim and Hamilton', 'trance': 'Dream trance and Goa to hardstyle and speedcore', 'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and all its children',
+TAG = {'funk': 'James Brown and the Meters to Vulfpeck and future funk', 'rnb': 'New jack swing and TLC to Frank Ocean and SZA', 'techno': 'Detroit and Tresor to hypnotic and hard techno', 'eurosong': 'Piaf and Sanremo to schlager and Eurovision', 'lounge': 'Mantovani and Martin Denny to Café del Mar', 'opera': 'Monteverdi and Mozart to Sondheim and Hamilton', 'trance': 'Dream trance and Goa to hardstyle and speedcore', 'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and all its children',
        'hiphop': 'Old school to drill', 'soul': 'Doo-wop, Motown, P-Funk and Studio 54',
        'jazz': 'Ragtime to the London scene', 'reggae': 'Mento and ska to dancehall',
        'country': 'Old-time string bands to indie folk', 'classical': 'Gregorian chant to minimalism, by year',
@@ -783,7 +785,7 @@ TAG = {'techno': 'Detroit and Tresor to hypnotic and hard techno', 'eurosong': '
 
 # The home page map: one bubble per guide inside a big copy of the logo, light on the cream half, dark on the black half.
 GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8', 'Misc': '#B5AE9E'}
-MAPLAB = {'techno': 'Techno', 'eurosong': 'Euro song', 'lounge': 'Lounge', 'opera': 'Opera', 'trance': 'Trance', 'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
+MAPLAB = {'funk': 'Funk', 'rnb': 'R&B', 'techno': 'Techno', 'eurosong': 'Euro song', 'lounge': 'Lounge', 'opera': 'Opera', 'trance': 'Trance', 'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
           'indian': 'Indian', 'seasia': 'SE Asia', 'mideast': 'Mid East', 'ambient': 'Ambient', 'videogame': 'Games', 'christmas': 'Christmas',
           'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'pacific': 'Pacific', 'balkans': 'Balkans', 'film': 'Film', 'house': 'House', 'indie': 'Indie', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
 
@@ -1184,7 +1186,7 @@ def menu_page(data, up='../'):
         for name in names:
             title, fam, rows = info[name]
             tiles += (f'<a class="card t-{name}" href="{up}{name}/"><h2>{html.escape(title)}</h2>'
-                      f'<p>{html.escape(TAG[name])}</p><span class="go">{len(rows)} styles →</span></a>')
+                      f'<span class="go">{len(rows)} styles →</span></a>')
         plural = 's' if len(names) > 1 else ''
         cards += (f'<section class="grp" id="{short.lower()}"><h3>{html.escape(label)}<span>{len(names)} guide{plural}</span></h3>'
                   f'<div class="cards">{tiles}</div></section>\n')
@@ -1230,7 +1232,7 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 .card h2{{text-transform:uppercase}}.cards .card h2{{margin:0 0 6px;font-size:24px;line-height:1.25;text-wrap:balance}}
 .card p{{margin:0 0 12px;font-size:15px;color:#B9B7AE;line-height:1.4;flex:1}}
 .go{{font-weight:600;font-size:15px;color:#E3FF4A}}
-{HOME_CSS}{HOW_CSS}.cards .t-rock h2{{font-size:28px;padding:0 10px;align-self:flex-start}}.cards .t-rock p{{font-size:16px;color:#2A2724}}
+{HOME_CSS}.cards .go{{margin-top:auto;padding-top:14px;align-self:flex-end}}{HOW_CSS}.cards .t-rock h2{{font-size:28px;padding:0 10px;align-self:flex-start}}.cards .t-rock p{{font-size:16px;color:#2A2724}}
 .cards .t-soul{{margin-top:18px}}.cards .t-hiphop h2{{font-size:30px;margin-bottom:10px}}.cards .t-jazz h2{{font-size:30px}}
 .foot{{color:#77756E;font-size:14px;margin-top:44px;line-height:1.5}}
 .srch{{flex:1 1 260px;max-width:380px;display:flex;align-items:center;gap:8px;border:1px solid #34343A;border-radius:99px;padding:0 14px;background:#0E0E10}}

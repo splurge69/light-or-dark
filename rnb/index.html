@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://lightordark.co.uk/rnb/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#150B1A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Light or dark?">
+<meta property="og:title" content="Light or dark? Modern R&amp;B">
+<meta property="og:description" content="An interactive field guide to modern R&amp;B worldwide, from new jack swing, hip hop soul, R&amp;B girl groups, slow jams and neo-soul to Timbaland’s futuristic R&amp;B, crunk&amp;B, UK R&amp;B, 2-step, alternative R&amp;B, trap soul, Afro-R&amp;B, alté, J-R&amp;B, K-R&amp;B and private school amapiano, plotted by tempo and light or dark, with real records from Deezer.">
+<meta property="og:url" content="https://lightordark.co.uk/rnb/">
+<meta property="og:image" content="https://lightordark.co.uk/og/rnb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Light or dark? Modern R&amp;B: genres plotted by tempo against how light or dark they feel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Light or dark? Modern R&amp;B">
+<meta name="twitter:description" content="An interactive field guide to modern R&amp;B worldwide, from new jack swing, hip hop soul, R&amp;B girl groups, slow jams and neo-soul to Timbaland’s futuristic R&amp;B, crunk&amp;B, UK R&amp;B, 2-step, alternative R&amp;B, trap soul, Afro-R&amp;B, alté, J-R&amp;B, K-R&amp;B and private school amapiano, plotted by tempo and light or dark, with real records from Deezer.">
+<meta name="twitter:image" content="https://lightordark.co.uk/og/rnb.png">
+<title>Light or dark? Modern R&B</title>
+<meta name="description" content="An interactive field guide to modern R&B worldwide, from new jack swing, hip hop soul, R&B girl groups, slow jams and neo-soul to Timbaland’s futuristic R&B, crunk&B, UK R&B, 2-step, alternative R&B, trap soul, Afro-R&B, alté, J-R&B, K-R&B and private school amapiano, plotted by tempo and light or dark, with real records from Deezer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,700;1,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night-out field guide, playful but accurate
+   IDEA: a mixtape inlay card that doubles as a family tree
+   PICTURE: the BPM x light/dark chart itself, with lineage lines
+   COLOUR and TYPE: club black, four family neons; Archivo Black + Space Grotesk
+   LAYOUT: one fixed 1600x1200 poster, scaled to the window */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#150B1A;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
+body{overflow-x:auto}
+#wrap{position:relative;margin:0 auto}
+#poster{width:1600px;height:1200px;padding:56px 56px 40px;display:flex;flex-direction:column;gap:28px;transform-origin:0 0;position:absolute;left:0;top:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.kick{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#F4B9A4;font-weight:600}
+h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-height:.95;text-transform:uppercase}
+.roots{margin:8px 0 0;max-width:900px;font-size:14px;line-height:1.45;color:#CDBBD3}.roots b{color:#F2F0EA;font-weight:600;margin-right:6px}
+.lede{margin:0;font-size:18px;line-height:1.45;color:#B9B7AE;max-width:900px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;font-size:15px;font-weight:500;flex-shrink:0}
+.legend div{display:flex;align-items:center;gap:10px}
+.sw{width:14px;height:14px;border-radius:50%}
+.chart{position:relative;height:840px}
+#plot{position:absolute;left:230px;top:30px;width:1300px;height:740px;border-left:2px solid #F2F0EA;border-bottom:2px solid #F2F0EA}
+.ab{position:absolute}
+.axt{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.g{position:absolute;width:0;height:0;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.g:focus{outline:none}
+.g:focus-visible .lab{outline:2px solid #F4B9A4;outline-offset:4px;border-radius:4px}
+.g:hover .nm{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.dot{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.lab{position:absolute;top:0;white-space:nowrap;line-height:1.15;display:block;padding:4px 0;text-shadow:0 0 4px #150B1A,0 0 4px #150B1A,0 0 8px #150B1A}
+.nm{display:block;font-size:15px;font-weight:600;color:#F2F0EA}
+.rg{display:block;font-size:12px}
+#panel{position:absolute;left:24px;top:20px;width:340px;padding:18px 20px;border:1px solid #3D2747;border-radius:12px;background:#1D1124;display:flex;flex-direction:column;gap:10px;z-index:2}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#snd{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #F4B9A4;background:transparent;color:#F4B9A4;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#snd.on{background:#F4B9A4;color:#150B1A}
+#snd:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.foot{display:flex;justify-content:space-between;gap:40px;font-size:13px;color:#CDBBD3;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#site .key{margin-left:auto;display:flex;align-items:center;gap:9px;color:#CDBBD3;font-size:13px;white-space:nowrap}
+#site .key i{width:9px;height:9px;border-radius:50%;background:#55534D;outline:1.5px dashed #CDBBD3;outline-offset:3px}
+#site .key+.jump{margin-left:0}
+@media(max-width:820px){#site .key{display:none}#site .key+.jump{margin-left:auto}}
+#site{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(14,14,16,.94);border-bottom:1px solid #26262B;backdrop-filter:blur(6px);font-family:'Space Grotesk',system-ui,sans-serif}
+#site a{color:#CDBBD3;text-decoration:none;font-weight:600;font-size:15px}
+#site a{white-space:nowrap}#site .ls{display:none}
+@media(max-width:1300px){#site .lf{display:none}#site .ls{display:inline}}
+#site a:hover,#site a.on{color:#F2F0EA}
+#site a.on{box-shadow:inset 0 -2px 0 #F4B9A4;padding-bottom:4px}
+#site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#F4B9A4;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
+#site .lg{width:30px;height:auto;flex:none;display:block}
+#site .tabs{display:flex;gap:22px}
+#site .grp{position:relative}
+#site .gb{display:inline-flex;align-items:center;gap:7px}
+#site .gb .cur{font-weight:500;opacity:.75}
+#site .gb .cur::before{content:'· ';opacity:.6}
+#site .gb::after{content:'';width:5px;height:5px;margin-left:1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6}
+#site .gm{position:absolute;top:calc(100% + 16px);left:-12px;min-width:210px;display:none;flex-direction:column;gap:2px;padding:8px;background:#17171A;border:1px solid #303036;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:60}
+#site .gm::before{content:'';position:absolute;left:0;right:0;top:-18px;height:18px}
+#site .gm a{padding:9px 12px;border-radius:6px;box-shadow:none!important;font-size:15px}
+#site .gm a:hover{background:rgba(255,255,255,.06)}
+#site .gm a.on{background:rgba(255,255,255,.09)}
+#site .grp.open .gm{display:flex}
+@media(max-width:760px){#site .tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}#site .tabs::-webkit-scrollbar{display:none}#site .home,#site .cog{flex:none}}
+@media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
+@media(max-width:1180px){#site .gb .cur{display:none}}
+@media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
+@media(max-width:340px){#site{gap:7px!important;padding:0 8px!important}#site .tabs{gap:8px!important}#site .lg{width:24px!important}#site a{font-size:13px!important}}
+@media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
+#site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#CDBBD3;font-size:14px}
+#panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#150B1A;font-weight:700;font-size:14px;text-decoration:none}
+#panel a.sp:hover{background:#3BE477}
+#panel a.sp svg{flex:none}
+#panel a.ar{color:#F2F0EA;text-decoration:underline;text-decoration-color:#55555C;text-underline-offset:3px}
+#panel a.ar:hover{text-decoration-color:#1DB954}
+#panel .pin{margin-top:10px;font-size:12px;color:#77756E}
+#site select{background:#18181B;color:#F2F0EA;border:1px solid #34343A;border-radius:6px;padding:6px 8px;font:inherit;font-size:14px}
+body{padding-top:52px}
+
+@property --nx{syntax:'<length>';inherits:false;initial-value:800px}
+@property --ny{syntax:'<length>';inherits:false;initial-value:600px}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease;
+ background:radial-gradient(ellipse 110% 75% at 50% -8%,rgba(255,246,222,.62),rgba(255,236,200,.22) 50%,transparent 80%),linear-gradient(#8a857b,#66625a)}
+#wrap{z-index:1}
+body.lift #poster .lede,body.lift #poster .foot,body.lift #poster .axt,body.lift #poster .kick,body.lift #poster :not(#panel *)[style*="color:#CDBBD3"],body.lift #grid div{text-shadow:0 0 2px rgba(14,14,16,.85),0 0 7px rgba(14,14,16,.75)}
+body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)[style*="color:#CDBBD3"]{color:#EDEAE1!important}
+#dusk{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
+ background:radial-gradient(circle calc(1100px*var(--k,1)) at calc(var(--px,0px) + var(--nx)*var(--k,1)) calc(var(--py,0px) + var(--ny)*var(--k,1)),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc((80px - 30px*var(--deep,0))*var(--k,1)),rgba(3,2,7,calc(.6 + .15*var(--deep,0))) calc((330px - 60px*var(--deep,0))*var(--k,1)),rgba(3,2,7,.9) calc((1100px - 200px*var(--deep,0))*var(--k,1)))}
+body.phone #dusk{display:none}
+#night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
+ background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc(80px - 30px*var(--deep,0)),rgba(3,2,7,calc(.6 + .15*var(--deep,0))) calc(330px - 60px*var(--deep,0)),rgba(3,2,7,.9) calc(1100px - 200px*var(--deep,0)))}
+
+#panel.tag{width:auto;max-width:260px;padding:8px 12px;gap:0;pointer-events:none;border-radius:8px}
+#panel.tag .ph,#panel.tag #pb>:nth-child(n+3){display:none}
+#panel.tag #pb>:first-child{font-size:16px!important;margin:0!important;line-height:1.2!important}
+#panel.tag #pb>:nth-child(2){margin-top:2px!important}
+
+#m{display:none;position:relative;z-index:1;padding:76px 16px 46vh}
+body.phone #m{display:block}body.phone #wrap{display:none}
+#m .top{display:block}
+#m h1{font-size:clamp(44px,14vw,64px)!important;line-height:1!important;margin:10px 0 14px!important}
+#m .lede{font-size:17px;max-width:none}
+#m .legend{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:13px}
+.mband{position:sticky;top:52px;z-index:3;display:flex;align-items:center;gap:10px;margin:14px -16px 0;padding:9px 16px;font-size:12px;font-weight:700;color:#CDBBD3;background:#150B1A;border-bottom:1px solid #3D2747}
+#mplot{position:relative;margin-top:18px}
+.mband i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#050506,#3A3A40 30%,#8A877E 62%,#FFF6D8);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.mt{position:absolute;left:0;right:0;border-top:1px dashed #22142A}
+.mt span{position:absolute;left:0;top:-9px;font-size:12px;line-height:18px;color:#CDBBD3;background:#150B1A;padding-right:6px}
+.ml{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#mplot .g{position:absolute}
+#mplot .lab{top:0}
+#m .foot{display:block;margin-top:28px;font-size:13px}
+#m .foot>*{margin-bottom:8px}
+.mx{display:none}
+body.phone #panel{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-width:none!important;max-height:62vh;overflow:auto;z-index:60;
+ transform:translateY(calc(100% + 24px));transition:transform .25s ease!important;pointer-events:auto!important}
+body.phone.sheet #panel{transform:none}
+body.phone .mx{display:block;min-height:44px;padding:0 14px;border:1px solid #3D2747;border-radius:22px;background:none;color:#F2F0EA;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
+@media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home{font-size:15px!important;background:none!important;padding:0!important}#site .home span{display:none}#site .lg{width:34px}}
+@media (prefers-reduced-motion:reduce){body.phone #panel{transition:none!important}}
+
+.vw{display:flex;border:1px solid #34343A;border-radius:18px;overflow:hidden;flex-shrink:0}
+#site .vw button,.ctl .vw button,.bar .vw button{background:none;border:0;color:#CDBBD3;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
+#site .vw button[aria-pressed=true],.ctl .vw button[aria-pressed=true],.bar .vw button[aria-pressed=true]{background:#F4B9A4;color:#150B1A}
+.opts{display:flex;align-items:center;border:1px solid #34343A;border-radius:18px;min-height:34px;flex-shrink:0;margin-left:10px}
+.opts .fx{border-left:1px solid #34343A}
+.fam{display:flex;align-items:center;gap:6px;padding:0 12px;align-self:stretch;color:#CDBBD3;font:600 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.fam input{accent-color:#F4B9A4;width:15px;height:15px;margin:0;cursor:pointer}
+.ctl{display:none!important;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:flex;gap:8px;transition:opacity .2s}
+.axw{display:flex;justify-content:center;margin:14px 0 6px;width:100%;box-sizing:border-box;align-self:stretch;position:relative;z-index:5}.axw.float{width:auto}.axw.float{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);margin:0;z-index:55;transition:opacity .2s}.axw.float .vw{box-shadow:0 6px 20px rgba(0,0,0,.45)}body.sheet>.axw{opacity:0;pointer-events:none}
+@media(max-width:760px){#site .cog{width:30px;height:30px;margin-left:auto}#site .cog svg{width:17px;height:17px}}@media(max-width:440px){#site{gap:7px!important;padding:0 7px!important}#site .tabs{gap:8px!important}#site .cog{width:28px;height:28px}}
+.axw .vw{background:#18181B;border-radius:22px}.axw .vw button{background:none;border:0;color:#CDBBD3;font:600 14px 'Space Grotesk',system-ui,sans-serif;padding:8px 16px;min-height:36px;cursor:pointer}
+.axw .vw button[aria-pressed=true]{background:#F4B9A4;color:#150B1A}
+#site .cog{margin-left:auto;flex:none;background:none;border:1px solid #34343A;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:#C9C7BF;cursor:pointer;padding:0}
+#site .cog:hover,#site .cog[aria-expanded=true]{color:#150B1A;background:#F4B9A4;border-color:#F4B9A4}
+#site .setp,#site .setp *{color:#E9E7E0!important}#site .setp .opts,#site .setp .fam{background:none!important}
+#site .setp{position:absolute;top:50px;right:12px;background:#18181B!important;border:1px solid #34343A!important;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:60}
+#site .setp .opts{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;border:0;border-radius:0;min-height:0;align-items:flex-start;max-width:none}#site .setp .fx{border:0}#site .setp .fam{padding:0;align-self:auto;font:600 14px 'Space Grotesk',system-ui,sans-serif}#site .setp .fam input{width:16px;height:16px;margin:0}#site .setp .fam{font-size:14px;color:#E9E7E0;display:flex;gap:8px;align-items:center;white-space:nowrap;cursor:pointer}
+.ctl>*{background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.ctl{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px)}
+.ctl .opts{margin:0;min-height:38px}.ctl .fam{font-size:13px}
+body.sheet>.ctl{opacity:0;pointer-events:none}
+.ctl .vw button{padding:8px 14px;font-size:14px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:22px;flex-shrink:0}
+.bar{display:flex;gap:10px;align-items:center}
+.bar .vw{border-radius:22px}.bar .vw button{padding:9px 18px;font-size:15px;min-height:42px}
+.bar .opts{margin:0;min-height:42px;border-radius:22px}.bar .fam{font-size:15px;padding:0 16px;gap:8px}.bar .fam input{width:17px;height:17px}
+.vw .vl{color:#77756E;font:600 12px 'Space Grotesk',system-ui,sans-serif;padding:0 4px 0 12px;align-self:center}
+body>.vw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .2s}
+body.sheet>.vw{opacity:0;pointer-events:none}
+body>.vw button{padding:8px 14px;font-size:14px}
+#pts .g{transition:left .7s cubic-bezier(.4,0,.2,1)}
+#pts .lab{transition:left .35s ease,top .35s ease,transform .35s ease}
+#pts .lead{position:absolute;left:0;top:0;height:0;border-top:1.5px solid currentColor;opacity:.85;transform-origin:0 0;pointer-events:none;transition:opacity .35s ease}
+.lk{transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+#grid{transition:opacity .25s ease}
+body.era #pts .rg{display:none}
+.mgold{position:absolute;left:40px;right:0;background:rgba(194,120,0,.07);border-top:1px solid rgba(194,120,0,.22);border-bottom:1px solid rgba(194,120,0,.22);pointer-events:none}
+.mzone{background:none;border-bottom:0;border-top:1px solid rgba(46,46,51,.45)}.mzone span{color:#CDBBD3!important}
+.mgold span{position:absolute;left:0;top:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;line-height:10px;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700;white-space:nowrap}
+#mplot .g{transition:left .5s ease,top .5s ease}
+/* phones held sideways and small tablets: keep the top bar on one line */
+@media(min-width:761px) and (max-width:1000px){#site{gap:10px!important;padding:0 10px!important}#site .tabs{gap:10px!important}#site a,#site .home{white-space:nowrap}#site .tabs a{font-size:14px}#site .home{font-size:15px!important}#site .vw button{padding:6px 9px;font-size:12px}.opts{margin-left:6px}.fam{padding:0 8px;font-size:12px;gap:5px}}
+@media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}
+
+#panel .rec[hidden]{display:none}
+#panel .rec{position:relative}
+#panel .rec.box{margin-top:10px;padding-top:9px;border-top:1px dashed #3A3355}
+#panel .rec .rn{font-size:12px;color:#CDBBD3;margin-top:6px}
+#panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#F4B9A4;color:#150B1A;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#panel .rec iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:0;bottom:0}
+#panel .ph .rnx{flex:none;min-height:32px;padding:0 12px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:700 12px 'Space Grotesk',sans-serif;cursor:pointer;white-space:nowrap}
+#panel .ph .rnx[hidden],#panel .ph.hasrec #snd{display:none!important}
+#panel #pk.rpk{display:flex!important;flex-direction:column;gap:2px;min-width:0;text-transform:none!important;letter-spacing:0!important}
+#panel #pk.rpk .rk{display:block;font-size:9px!important;letter-spacing:.18em!important;text-transform:uppercase!important;opacity:.7}
+#panel #pk.rpk .rt{display:block;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;font-size:13px!important;line-height:1.25;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:440px){.ctl .opts{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}.ctl .fam{padding:0 7px;font-size:12px;gap:4px}}
+#snd,.foot{display:none!important}
+html,body{background:radial-gradient(ellipse at 50% -20%,rgba(255,95,162,.13),transparent 55%),radial-gradient(ellipse 40% 30% at 92% 4%,rgba(244,185,164,.10),transparent 70%),#150B1A fixed}
+h1,#site .home{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:900;letter-spacing:-.01em}
+h1{margin:8px 0 14px;font-size:62px;line-height:1.02;color:#FFF1EC;text-shadow:0 0 18px rgba(255,95,162,.35),3px 3px 0 #5B1F4F}
+.kick{display:table;color:#150B1A;background:linear-gradient(90deg,#F4B9A4,#F7D9C9);padding:5px 12px;letter-spacing:.16em;font-weight:700;border-radius:2px}
+.legend{font-size:13px;font-weight:600}
+#site{background:rgba(19,10,24,.96);border-bottom:5px solid transparent;border-image:linear-gradient(90deg,#FF5FA2,#F2A93B,#3EC6FF,#A58BFF) 5}
+#site .home{font-size:21px;color:#FFF1EC;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #F4B9A4}
+#panel{border:1px solid #F4B9A4;border-radius:10px;background:#FFF4EF;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:0 0 0 4px #150B1A,0 0 0 5px #FF5FA2,0 14px 34px rgba(0,0,0,.45)}
+#panel .ph{background:linear-gradient(90deg,#150B1A,#3A1640);padding:9px 12px 9px 16px;margin:0;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#FF5FA2,#F2A93B,#3EC6FF,#A58BFF) 4}
+#panel #pk{color:#F4B9A4!important;font-weight:700!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#24122A!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Bodoni Moda',serif!important;font-style:italic;font-weight:900;font-size:28px!important;line-height:1.08!important;color:#8A1F5E!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#FFF4EF!important;background:#5B1F4F;font-weight:700;font-size:12px!important;padding:3px 9px;margin:0 0 6px!important;border-radius:2px}
+#pb>div{color:#24122A!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid #EFD9D2;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#B0306F!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#24122A;text-decoration-color:#FF5FA2;text-underline-offset:3px}
+#panel a.ar:hover{color:#8A1F5E}
+#panel a.sp{border-radius:20px;background:#150B1A;color:#FFF1EC;font-weight:700;font-size:12px;padding:9px 15px}
+#panel a.sp:hover{background:#8A1F5E}
+#panel .pin{color:#7D6A80!important;font-size:12px!important}
+#panel .rec .rp{background:#8A1F5E;color:#FFF4EF}
+#panel .rec .rn{color:#6B5A6E}
+#panel .rec.box{border-top-color:#EFD9D2}
+#panel.tag{padding:0;box-shadow:0 0 0 3px #FF5FA2}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:4px solid #F4B9A4}
+#panel.tag #pb>:first-child{font-size:20px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+</style>
+</head>
+<body>
+<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides"><svg class="lg" viewBox="5 9.5 54 46" aria-hidden="true"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></svg><span>Light or dark?</span></a><div class="tabs"><div class="grp"><a class="gb" href="../dance/" aria-haspopup="true" aria-expanded="false"><span class="lf">Dance and electronic</span><span class="ls">Dance</span></a><div class="gm"><a href="../dance/">UK dance</a><a href="../electronic/">Electronic</a><a href="../house/">House worldwide</a><a href="../ambient/">Ambient and experimental</a><a href="../trance/">Trance and hard dance</a><a href="../techno/">Techno</a></div></div><div class="grp"><a class="gb" href="../rock/" aria-haspopup="true" aria-expanded="false"><span class="lf">Rock and roots</span><span class="ls">Roots</span></a><div class="gm"><a href="../rock/">Rock</a><a href="../indie/">Indie and alternative</a><a href="../metal/">Metal</a><a href="../country/">Country and folk</a><a href="../celtic/">Celtic and British folk</a><a href="../blues/">Blues and gospel</a></div></div><div class="grp"><a class="gb on" href="../soul/" aria-haspopup="true" aria-expanded="false"><span class="lf">Groove</span><span class="ls">Groove</span><span class="cur">Modern R&amp;B</span></a><div class="gm"><a href="../soul/">Soul, funk and disco</a><a href="../hiphop/">Hip hop</a><a href="../reggae/">Reggae</a><a href="../rnb/" class=on>Modern R&amp;B</a><a href="../funk/">Funk</a></div></div><div class="grp"><a class="gb" href="../latin/" aria-haspopup="true" aria-expanded="false"><span class="lf">World</span><span class="ls">World</span></a><div class="gm"><a href="../latin/">Latin</a><a href="../african/">African music</a><a href="../indian/">Indian and South Asian</a><a href="../seasia/">South East Asian</a><a href="../mideast/">Middle Eastern</a><a href="../japan/">Japanese music</a><a href="../brazil/">Brazilian music</a><a href="../pacific/">Pacific and Oceania</a><a href="../balkans/">Balkans and Eastern Europe</a></div></div><div class="grp"><a class="gb" href="../jazz/" aria-haspopup="true" aria-expanded="false"><span class="lf">Concert hall</span><span class="ls">Concert</span></a><div class="gm"><a href="../jazz/">Jazz</a><a href="../classical/">Classical</a><a href="../opera/">Opera and musical theatre</a></div></div><div class="grp"><a class="gb" href="../pop/" aria-haspopup="true" aria-expanded="false"><span class="lf">Pop</span><span class="ls">Pop</span></a><div class="gm"><a href="../pop/">Pop</a><a href="../lounge/">Easy listening and lounge</a><a href="../eurosong/">European song</a></div></div><div class="grp"><a class="gb" href="../film/" aria-haspopup="true" aria-expanded="false"><span class="lf">Miscellaneous</span><span class="ls">Misc</span></a><div class="gm"><a href="../film/">Film and TV scores</a><a href="../videogame/">Video game music</a><a href="../christmas/">Christmas music</a></div></div><div class="grp"><a class="gb" href="../chart/" aria-haspopup="true" aria-expanded="false"><span class="lf">Charts</span><span class="ls">Charts</span></a><div class="gm"><a href="../chart/">Every genre on one chart</a><a href="../map/">Where every style was born</a><a href="../fusion/">Where styles fuse</a><a href="../scale/">How light and dark are scored</a></div></div></div></nav><script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
+const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
+gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('#site .grp'))gs.forEach(shut)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});
+addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script>
+<div id="sky"></div>
+<div id="dusk"></div>
+<div id="wrap">
+<div id="poster">
+<div id="night"></div>
+  <div class="top">
+    <div>
+      <div class="kick">A field guide to modern R&B</div>
+      <h1>Light or dark?</h1>
+      <p class="roots"><b>Roots</b> Soul, funk, gospel choirs, Motown and Philadelphia ballads, and the drum machines of 1980s pop.</p>
+    </div>
+    <div class="legend">
+      <div><span class="sw" style="background:#FF5FA2"></span>New jack and the 1990s</div>
+      <div><span class="sw" style="background:#F2A93B"></span>Neo-soul and grown R&B</div>
+      <div><span class="sw" style="background:#3EC6FF"></span>The 2000s, club and radio</div>
+      <div><span class="sw" style="background:#A58BFF"></span>Alternative and global now</div>
+    </div>
+  </div>
+  <div class="chart">
+    <div class="ab axt" style="left:0;top:0">Dark to light</div>
+    <div id="plot">
+      <div id="grid"></div>
+      <div id="links"></div>
+      <div id="panel">
+        <div class="ph"><div id="pk" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#CDBBD3;font-weight:600">Listen</div><button type="button" id="snd">Sound on</button></div>
+        <div id="pb" style="font-size:15px;line-height:1.45;color:#B9B7AE">Click any genre to hear 30-second previews of real records from Deezer. After that first click, hovering plays them too. On a touch screen, tap a genre.</div>
+      </div>
+      <div id="pts"></div>
+    </div>
+    <div class="ab axt" style="left:230px;width:1300px;top:806px;text-align:center">Tempo (BPM): slow to fast</div>
+  </div>
+  <div class="foot">
+    <div>Dots sit at a typical tempo; small print shows the usual range. Lines show which genre grew out of which; hover one to light up its family. R&B before 1990 lives in the soul guide, rap with sung hooks in hip hop, UK garage in dance and Afrobeats in Africa.</div>
+    <div style="white-space:nowrap">Real records: 30-second previews from Deezer.</div>
+  </div>
+</div>
+</div>
+<script>
+{
+let PIN=null;const EX={"Quiet storm": {"a": ["Smokey Robinson", "Luther Vandross", "Anita Baker", "Sade", "Freddie Jackson", "Teddy Pendergrass"]}, "Urban contemporary": {"a": ["Luther Vandross", "Freddie Jackson", "Whitney Houston", "Jeffrey Osborne", "Alexander O’Neal", "Regina Belle"]}, "New jack swing": {"a": ["Teddy Riley", "Guy", "Bobby Brown", "Keith Sweat", "Johnny Kemp", "Bell Biv DeVoe"]}, "Slow jam": {"a": ["Keith Sweat", "Jodeci", "Silk", "H-Town", "Joe", "Johnny Gill"]}, "Bay Area R&B": {"a": ["Tony! Toni! Toné!", "Keyshia Cole", "Goapele", "Kehlani", "H.E.R.", "Raphael Saadiq"]}, "New jill swing": {"a": ["Janet Jackson", "Pebbles", "Karyn White", "Shanice", "Tara Kemp", "Jade"]}, "R&B girl groups": {"a": ["En Vogue", "TLC", "SWV", "Xscape", "Destiny’s Child", "Total"]}, "R&B power ballad": {"a": ["Mariah Carey", "Whitney Houston", "Toni Braxton", "Deborah Cox", "Tamia", "Brandy"]}, "R&B vocal groups": {"a": ["Boyz II Men", "Jodeci", "Shai", "Dru Hill", "112", "K-Ci & JoJo"]}, "Hip hop soul": {"a": ["Mary J. Blige", "Faith Evans", "Jodeci", "Total", "Case", "Blackstreet"]}, "Reggae fusion": {"a": ["Shaggy", "Sean Paul", "Maxi Priest", "Wayne Wonder", "Chaka Demus & Pliers", "Kevin Lyttle"]}, "Cabo love": {"a": ["Gil Semedo", "Suzanna Lubrano", "Nelson Freitas", "Mika Mendes", "Johnny Ramos", "Kaysha"]}, "Swingbeat": {"a": ["Eternal", "Mark Morrison", "MN8", "Damage", "Kavana", "Ultimate Kaos"]}, "Southern R&B": {"a": ["Toni Braxton", "Usher", "Monica", "Xscape", "Jagged Edge", "112"]}, "Teen R&B": {"a": ["Brandy", "Aaliyah", "Monica", "Usher", "Immature", "Tevin Campbell"]}, "Neo-soul": {"a": ["D’Angelo", "Erykah Badu", "Maxwell", "Lauryn Hill", "India.Arie", "Angie Stone"]}, "Adult R&B": {"a": ["Kem", "Anthony Hamilton", "Charlie Wilson", "Brian McKnight", "Babyface", "Fantasia"]}, "Chicago stepping": {"a": ["Avant", "Maze", "The Whispers", "The Isley Brothers", "Kem", "Charlie Wilson"]}, "Futuristic R&B": {"a": ["Aaliyah", "Timbaland", "Missy Elliott", "Ginuwine", "Kelis", "Justin Timberlake"]}, "UK neo-soul": {"a": ["Omar", "Lynden David Hall", "Lewis Taylor", "Beverley Knight", "Corinne Bailey Rae", "Laura Mvula"]}, "2-step": {"a": ["Craig David", "Artful Dodger", "MJ Cole", "Shanks & Bigfoot", "Sweet Female Attitude", "Mis-Teeq"]}, "Mandarin R&B": {"a": ["David Tao", "Jay Chou", "Leehom Wang", "Khalil Fong", "Dean Ting", "9m88"]}, "J-R&B": {"a": ["Hikaru Utada", "MISIA", "Crystal Kay", "AI", "Double", "Thelma Aoyama"]}, "French R&B": {"a": ["Assia", "Matt Houston", "Corneille", "M. Pokora", "Aya Nakamura", "Dadju"]}, "Pinoy R&B": {"a": ["South Border", "Kyla", "Jay R", "Kris Lawrence", "Arthur Nery", "Zack Tabudlo"]}, "Philly neo-soul": {"a": ["Jill Scott", "Musiq Soulchild", "Bilal", "Floetry", "Vivian Green", "Kindred the Family Soul"]}, "UK R&B": {"a": ["Craig David", "Mis-Teeq", "Jamelia", "Lemar", "Ms. Dynamite", "Javine"]}, "2000s R&B": {"a": ["Beyoncé", "Usher", "Ashanti", "Ne-Yo", "Alicia Keys", "Mario"]}, "Urban bachata": {"a": ["Aventura", "Romeo Santos", "Prince Royce", "Toby Love", "Xtreme", "Leslie Grace"]}, "K-R&B": {"a": ["Brown Eyed Soul", "Wheesung", "Zion.T", "Crush", "DEAN", "Heize"]}, "Afro-soul": {"a": ["Simphiwe Dana", "Zonke", "Lira", "Thandiswa Mazwai", "Ami Faku", "Msaki"]}, "Crunk&B": {"a": ["Usher", "Ciara", "Lil Jon", "Pretty Ricky", "Lloyd", "Trillville"]}, "Auto-Tune R&B": {"a": ["T-Pain", "Akon", "The-Dream", "Jamie Foxx", "Kanye West", "Chris Brown"]}, "Ringtone R&B": {"a": ["Chris Brown", "Bobby V.", "Lloyd", "Sean Kingston", "Jeremih", "Omarion"]}, "Club R&B": {"a": ["Usher", "Chris Brown", "Ne-Yo", "Jason Derulo", "Kelly Rowland", "Rihanna"]}, "Alternative R&B": {"a": ["The Weeknd", "Frank Ocean", "Miguel", "How to Dress Well", "Jhené Aiko", "PartyNextDoor"]}, "Future beats": {"a": ["Kaytranada", "Sango", "Esta", "Ta-ku", "Mr. Carmack", "IAMNOBODI"]}, "UK alternative R&B": {"a": ["James Blake", "Jessie Ware", "FKA twigs", "Sampha", "Jorja Smith", "NAO"]}, "Future soul": {"a": ["Hiatus Kaiyote", "Thundercat", "Moonchild", "Jordan Rakei", "Cleo Sol", "Emily King"]}, "Ratchet music": {"a": ["Mustard", "Ty Dolla $ign", "Tinashe", "Jeremih", "YG", "Kid Ink"]}, "Trap soul": {"a": ["Bryson Tiller", "PartyNextDoor", "6LACK", "Tory Lanez", "Jacquees", "Kehlani"]}, "R&B revival": {"a": ["Bruno Mars", "Silk Sonic", "Lucky Daye", "Coco Jones", "Muni Long", "Victoria Monét"]}, "Art R&B": {"a": ["Solange", "Frank Ocean", "Kelela", "Moses Sumney", "Blood Orange", "serpentwithfeet"]}, "Alté": {"a": ["Odunsi (The Engine)", "Santi", "Tay Iwar", "Lady Donli", "Amaarae", "Prettyboy D-O"]}, "Afroswing": {"a": ["J Hus", "Not3s", "Kojo Funds", "NSG", "Yxng Bane", "Belly Squad"]}, "Bedroom R&B": {"a": ["Steve Lacy", "Daniel Caesar", "Raveena", "Joyce Wrice", "Mac Ayres", "Snoh Aalegra"]}, "Streaming-era R&B": {"a": ["SZA", "Summer Walker", "Brent Faiyaz", "Giveon", "H.E.R.", "Jhené Aiko"]}, "Afro-R&B": {"a": ["Tems", "Wizkid", "Omah Lay", "Ayra Starr", "Tiwa Savage", "Simi"]}, "Latin R&B": {"a": ["Rauw Alejandro", "Kali Uchis", "Jhayco", "Sech", "Mora", "Paloma Mami"]}, "Private school amapiano": {"a": ["Kelvin Momo", "Babalwa M", "Mhaw Keys", "Sha Sha", "Ami Faku", "Kabza De Small"]}};
+const C={swing:'#FF5FA2',neo:'#F2A93B',club:'#3EC6FF',alt:'#A58BFF'};
+// name, plotBpm, light, family, side, range, origin, ledTo, drums, bass, lead, playBpm
+const D=[
+['Slow jam',62,6.3,'swing','L','56–75 BPM','New York, 1987, Keith Sweat’s Make It Last Forever: slow, pleading bedroom songs for late-night radio','90s vocal groups and trap soul','rock16','funkbass','organ',64],
+['R&B power ballad',68,5.4,'swing','L','58–80 BPM','New York, 1990, Mariah Carey’s Vision of Love: gospel runs, five-octave drama and the key change','J-R&B, Mandarin R&B and talent-show soul','rock16','funkbass','organ',68],
+['Trap soul',68,4.2,'alt','R','60–80 BPM','Louisville, 2015, Bryson Tiller’s T R A P S O U L: sung hooks over slow, dark trap beats','streaming-era R&B','rock16','funkbass','organ',68],
+['Quiet storm',70,6.2,'neo','L','60–80 BPM','Washington, DC, 1976, Melvin Lindsey’s late-night show on WHUR, named after Smokey Robinson’s album','slow jams, adult R&B and neo-soul','rock16','funkbass','organ',70],
+['R&B vocal groups',72,6.8,'swing','L','60–100 BPM','Philadelphia, 1991, Boyz II Men’s Motownphilly: doo-wop harmony for the hip hop generation','boy bands and Pinoy R&B','rock16','funkbass','organ',76],
+['Alternative R&B',76,3.8,'alt','R','60–90 BPM','Toronto, 2011, The Weeknd’s House of Balloons mixtape, with Frank Ocean and Miguel in Los Angeles','trap soul, art R&B and bedroom R&B','rock16','funkbass','organ',76],
+['Pinoy R&B',79,6.4,'club','L','62–95 BPM','Manila, 1999, South Border, Kyla and Jay R, then Arthur Nery and Zack Tabudlo','OPM’s streaming ballads','rock16','funkbass','organ',78],
+['Adult R&B',78,7.1,'neo','L','65–100 BPM','United States, 1990s, urban adult contemporary radio: grown love songs for listeners past their clubbing years','Kem, Anthony Hamilton and today’s grown R&B','rock16','funkbass','organ',80],
+['Art R&B',80,4.4,'neo','L','65–100 BPM','Los Angeles, 2016, Frank Ocean’s Blonde and Solange’s A Seat at the Table, R&B as an album art form','bedroom R&B and today’s experimental soul','rock16','funkbass','organ',80],
+['Mandarin R&B',78,5.8,'club','L','65–100 BPM','Taipei, 1997, David Tao’s debut album, then Jay Chou, Leehom Wang and Khalil Fong','Chinese pop’s R&B ballads','rock16','funkbass','organ',82],
+['K-R&B',83,5.8,'alt','L','65–100 BPM','Seoul, 2003, Brown Eyed Soul and Wheesung, then Zion.T, Crush, DEAN and Heize','K-pop’s R&B ballads','rock16','funkbass','organ',84],
+['Bedroom R&B',82,5.2,'neo','L','70–100 BPM','Los Angeles, 2017, Steve Lacy recording songs on his phone, with Daniel Caesar and Raveena close by','today’s soft indie R&B','rock16','funkbass','organ',84],
+['Streaming-era R&B',84,4.6,'alt','R','65–100 BPM','Los Angeles, 2017, SZA’s Ctrl, then Summer Walker, Brent Faiyaz and Giveon: diary-like R&B for the playlist age','the sound of R&B in the 2020s','rock16','funkbass','organ',84],
+['Neo-soul',86,6.2,'neo','L','75–95 BPM','New York, 1995, D’Angelo’s Brown Sugar, then Erykah Badu and Maxwell taking R&B back to live soul','Philly neo-soul, future soul and art R&B','rock16','funkbass','organ',86],
+['UK alternative R&B',86,4.0,'alt','R','70–100 BPM','London, 2011, James Blake and Jessie Ware putting soul singing over sparse post-dubstep, then FKA twigs and Sampha','Jorja Smith and today’s UK soul','rock16','funkbass','organ',86],
+['UK neo-soul',90,5.4,'neo','L','75–100 BPM','London, 1997, Lynden David Hall, Lewis Taylor and Omar, then Corinne Bailey Rae and Laura Mvula','UK alternative R&B','rock16','funkbass','organ',88],
+['Philly neo-soul',87,6.7,'neo','R','75–100 BPM','Philadelphia, 1999, Jill Scott, Musiq Soulchild and Bilal around The Roots and the Black Lily nights','adult R&B and future soul','rock16','funkbass','organ',88],
+['Reggae fusion',90,8.8,'swing','L','80–100 BPM','Kingston, 1992, dancehall riddims under R&B hooks, from Shabba Ranks and Maxi Priest to Sean Paul','Afroswing and the dancehall pop of Rihanna','rock16','funkbass','organ',90],
+['Cabo love',87,6.7,'alt','L','80–100 BPM','Rotterdam, 1990s, Cape Verdean emigrants slowing zouk down into R&B love songs','kizomba and Afro-R&B','rock16','funkbass','organ',90],
+['Southern R&B',87,7.0,'swing','L','75–105 BPM','Atlanta, 1993, LaFace and So So Def: Toni Braxton, Usher, Xscape and Jagged Edge','crunk&B and 2000s R&B','rock16','funkbass','organ',90],
+['J-R&B',90,6.2,'club','L','70–100 BPM','Tokyo, 1998, Utada Hikaru’s Automatic and Misia’s soaring debut','J-pop’s R&B divas','rock16','funkbass','organ',90],
+['Auto-Tune R&B',86,7.6,'club','L','75–105 BPM','Tallahassee, 2005, T-Pain’s I’m Sprung, then Akon, The-Dream and Kanye’s 808s & Heartbreak','alternative R&B and trap soul','rock16','funkbass','organ',90],
+['Latin R&B',91,5.7,'alt','R','80–100 BPM','San Juan, 2019, Rauw Alejandro and Jhayco, with Kali Uchis singing R&B in Spanish','reggaeton’s R&B side','rock16','funkbass','organ',90],
+['Bay Area R&B',96,6.6,'swing','R','80–105 BPM','Oakland, 1988, Tony! Toni! Toné! mixing old soul with new beats, then Keyshia Cole, Kehlani and H.E.R.','neo-soul and the girl groups','rock16','funkbass','organ',92],
+['French R&B',91,6.2,'club','R','80–105 BPM','Paris, late 1990s, Assia, Matt Houston and Corneille singing R&B in French, then Aya Nakamura and Dadju','Afro-R&B in French','rock16','funkbass','organ',92],
+['Afro-soul',91,5.2,'neo','R','80–105 BPM','Johannesburg, 2004, Simphiwe Dana, Zonke and Lira mixing jazz, R&B and Xhosa song','private school amapiano','rock16','funkbass','organ',92],
+['Future soul',91,5.8,'neo','L','75–105 BPM','Melbourne, 2012, Hiatus Kaiyote’s Tawk Tomahawk, broken neo-soul with jazz chords and electronics','art R&B and the new jazz-soul','rock16','funkbass','organ',92],
+['Hip hop soul',98,5.7,'swing','R','85–100 BPM','New York, 1992, Mary J. Blige’s What’s the 411? with Puff Daddy: soul singing over hard hip hop beats','futuristic R&B, neo-soul and 2000s R&B','rock16','funkbass','organ',94],
+['UK R&B',94,7.0,'club','L','85–130 BPM','London, 2000, Craig David, Mis-Teeq and Ms. Dynamite after the garage boom','Afroswing and UK alternative R&B','rock16','funkbass','organ',94],
+['Teen R&B',92,7.5,'swing','L','85–110 BPM','Los Angeles, 1994, Brandy, Aaliyah and Monica, teenagers singing about first love over hip hop beats','2000s R&B and ringtone R&B','rock16','funkbass','organ',96],
+['Futuristic R&B',100,5.2,'club','R','80–110 BPM','Virginia Beach, 1996, Timbaland and Missy Elliott’s stuttering beats for Aaliyah and Ginuwine, then the Neptunes','2000s R&B and alternative R&B','rock16','funkbass','organ',96],
+['Future beats',99,6.1,'alt','R','85–110 BPM','Los Angeles, 2011, the Soulection radio show and SoundCloud producers bending R&B into wonky electronic beats','bedroom R&B and future soul','rock16','funkbass','organ',96],
+['Alté',97,4.8,'alt','R','80–105 BPM','Lagos, 2016, Odunsi, Santi and Tay Iwar, young Lagosians mixing R&B, Afrobeats and indie','Afro-R&B','rock16','funkbass','organ',97],
+['R&B girl groups',102,7.4,'swing','L','85–110 BPM','Oakland, 1990, En Vogue’s Hold On, then TLC in Atlanta, SWV in New York and Destiny’s Child in Houston','girl-power pop and 2000s R&B','rock16','funkbass','organ',98],
+['2000s R&B',98,6.9,'club','R','70–110 BPM','Houston, 2000, Destiny’s Child and Beyoncé, with Ashanti, Usher and Ne-Yo topping the pop charts','crunk&B, Auto-Tune R&B and club R&B','rock16','funkbass','organ',98],
+['R&B revival',94,8.0,'neo','L','85–115 BPM','Los Angeles, 2016, Bruno Mars’s 24K Magic, then Silk Sonic, Lucky Daye, Coco Jones and Muni Long','the 2020s comeback of grown R&B','rock16','funkbass','organ',98],
+['Chicago stepping',102,7.4,'neo','R','90–110 BPM','Chicago, 1990s, smooth mid-tempo soul for steppers, the city’s partner dance','grown R&B and steppers’ sets','rock16','funkbass','organ',100],
+['Ringtone R&B',100,8.4,'club','L','90–110 BPM','United States, 2006, finger snaps and sing-along hooks sold as phone ringtones: Chris Brown, Bobby V. and Lloyd','club R&B and ratchet music','rock16','funkbass','organ',100],
+['Afro-R&B',104,6.5,'alt','R','90–110 BPM','Lagos, 2019, Tems, Omah Lay and Wizkid’s Made in Lagos softening Afrobeats into R&B','global Afrobeats ballads','rock16','funkbass','organ',100],
+['Ratchet music',101,7.8,'club','L','95–105 BPM','Los Angeles, 2012, DJ Mustard’s bare, finger-snapping club beats under hooks from Ty Dolla $ign and Tinashe','West Coast party R&B','rock16','funkbass','organ',101],
+['Urban contemporary',106,7.0,'neo','R','85–115 BPM','New York, 1981, Luther Vandross’s Never Too Much and the polished soul Frankie Crocker played on WBLS','new jack swing and the big R&B ballad','rock16','funkbass','organ',102],
+['Swingbeat',104,8.0,'swing','L','95–112 BPM','London, 1993, the British name for new jack swing, sung by Eternal, MN8 and Mark Morrison','UK R&B and 2-step vocals','rock16','funkbass','organ',104],
+['Afroswing',104,7.8,'alt','R','98–110 BPM','London, 2016, J Hus and Not3s blending Afrobeats, dancehall and UK rap with sung hooks','UK Afrobeats and UK drill hooks','rock16','funkbass','organ',104],
+['Crunk&B',109,7.8,'club','R','95–110 BPM','Atlanta, 2004, Lil Jon’s crunk beats under Usher’s Yeah! and Ciara’s Goodies','ringtone R&B and ratchet music','rock16','funkbass','organ',105],
+['New jill swing',110,8.4,'swing','L','98–115 BPM','Minneapolis, 1989, Jam and Lewis’s Rhythm Nation for Janet Jackson, with Pebbles and Karyn White','R&B girl groups and teen R&B','rock16','funkbass','organ',107],
+['New jack swing',111,8.2,'swing','R','100–115 BPM','Harlem, New York, 1987, Teddy Riley putting hip hop drum machines under gospel-trained singing','hip hop soul, swingbeat and the 90s groups','rock16','funkbass','organ',111],
+['Private school amapiano',116,6.6,'alt','R','108–115 BPM','Johannesburg, 2020, Kelvin Momo and Babalwa M: soft, jazzy amapiano built for soulful singing','today’s South African R&B','rock16','funkbass','organ',112],
+['Urban bachata',126,5.6,'club','L','118–135 BPM','The Bronx, New York, 2002, Aventura’s Obsesión: Dominican bachata with R&B singing and Spanglish','Latin R&B','rock16','funkbass','organ',126],
+['Club R&B',126,8.0,'club','L','120–130 BPM','Los Angeles, 2009, R&B stars moving onto Euro house and electro beats, from Usher’s OMG to Chris Brown’s Yeah 3x','EDM pop and Afro-house crossovers','rock16','funkbass','organ',126],
+['2-step',134,8.2,'club','L','part of garage · 130–138 BPM','London, 1997, garage with the kick drum skipping, carrying R&B vocals to the top of the charts','UK R&B and grime','rock16','funkbass','organ',134]
+];
+const TREE=[['Quiet storm','Urban contemporary'],['Quiet storm','Slow jam'],['Quiet storm','Adult R&B'],['Quiet storm','Chicago stepping'],['Urban contemporary','New jack swing'],['Urban contemporary','Bay Area R&B'],['New jack swing','New jill swing'],['New jack swing','R&B girl groups'],['New jack swing','R&B vocal groups'],['New jack swing','Hip hop soul'],['New jack swing','Swingbeat'],['New jack swing','Teen R&B'],['New jack swing','Southern R&B'],['New jack swing','R&B revival'],['Slow jam','Cabo love'],['Bay Area R&B','Neo-soul'],['New jill swing','R&B girl groups'],['R&B power ballad','J-R&B'],['R&B power ballad','Mandarin R&B'],['R&B vocal groups','Pinoy R&B'],['Hip hop soul','Southern R&B'],['Hip hop soul','Futuristic R&B'],['Hip hop soul','2000s R&B'],['Hip hop soul','French R&B'],['Reggae fusion','Afroswing'],['Swingbeat','2-step'],['2-step','UK R&B'],['Teen R&B','J-R&B'],['Teen R&B','Ringtone R&B'],['Southern R&B','Crunk&B'],['Futuristic R&B','2000s R&B'],['Futuristic R&B','Alternative R&B'],['Neo-soul','Philly neo-soul'],['Neo-soul','UK neo-soul'],['Neo-soul','Afro-soul'],['Neo-soul','Future soul'],['Neo-soul','Art R&B'],['Adult R&B','Chicago stepping'],['2000s R&B','Crunk&B'],['2000s R&B','Auto-Tune R&B'],['2000s R&B','Urban bachata'],['J-R&B','K-R&B'],['Crunk&B','Ringtone R&B'],['Auto-Tune R&B','Alternative R&B'],['Ringtone R&B','Club R&B'],['Ringtone R&B','Ratchet music'],['UK R&B','UK alternative R&B'],['UK neo-soul','UK alternative R&B'],['UK R&B','Afroswing'],['Alternative R&B','Trap soul'],['Alternative R&B','Streaming-era R&B'],['Alternative R&B','Alté'],['Future beats','Future soul'],['Future beats','Bedroom R&B'],['Art R&B','Bedroom R&B'],['Trap soul','Streaming-era R&B'],['Ratchet music','Trap soul'],['Alté','Afro-R&B'],['Afroswing','Afro-R&B'],['Cabo love','Afro-R&B'],['Urban bachata','Latin R&B'],['Afro-soul','Private school amapiano'],['Afro-R&B','Private school amapiano']];
+const W=1300,H=740,X=b=>Math.round((b-55)/90*W),Y=v=>Math.round((10-v)/7*H);
+const $=id=>document.getElementById(id);
+const idx={};D.forEach((d,i)=>idx[d[0]]=i);
+
+// grid
+const ylab=['3 a.m. texts to an ex', 'Parked outside their house', 'Quiet storm on the car radio', 'Getting ready to go out', 'Cookout with the cousins', 'Skating rink, Saturday night'];
+let g='';
+ylab.forEach((l,i)=>{if(i*2<3||i*2>10)return;const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #3D2747"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#CDBBD3">${i*2} / 10</div></div>`});
+for(let b=60;b<=140;b+=20){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #22142A"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#CDBBD3;font-weight:500">${b}</div>`}
+// tempo zones: named bands across the top, split by faint lines (the shaded zone above has its own label)
+const TZ=[[55,85,'Slow jams'],[85,110,'Mid-tempo'],[110,145,'Club tempo']];window.TEMPO_ZONES=TZ;
+TZ.forEach(([a,b,n],k)=>{if(k)g+=`<div class="ab" style="top:-30px;bottom:0;left:${X(a)}px;border-left:1px solid #3D2747;opacity:.6"></div>`;g+=`<div class="ab" style="top:-26px;left:${Math.round((X(a)+X(b))/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#CDBBD3;white-space:nowrap;font-weight:600">${n}</div>`});
+$('grid').innerHTML=g;
+
+// points
+$('pts').innerHTML=D.map((d,i)=>{const L=d[4]==='L',c=C[d[3]];return `<button type="button" class="g" data-i="${i}" aria-label="${d[0]}, ${d[5]}. Play a loop and show its origin." style="left:${X(d[1])}px;top:${Y(d[2])}px"><span class="dot" style="background:${c};box-shadow:0 0 0 4px #150B1A"></span><span class="lab" style="left:${L?-16:16}px;transform:${L?'translate(-100%,-50%)':'translateY(-50%)'};text-align:${L?'right':'left'}"><span class="nm">${d[0]}</span><span class="rg" style="color:${c}">${d[5]}</span></span></button>`}).join('');
+
+// links
+const LK=TREE.map(e=>{const a=idx[e[0]],b=idx[e[1]];return{a,b}});
+$('links').innerHTML=LK.map(l=>{const A=D[l.a],B=D[l.b],ax=X(A[1]),ay=Y(A[2]),dx=X(B[1])-ax,dy=Y(B[2])-ay;return `<div class="ab lk" style="left:${ax}px;top:${ay}px;width:${Math.round(Math.hypot(dx,dy))}px;height:0;transform-origin:0 0;transform:rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)"></div>`}).join('');
+const lkEls=[...document.querySelectorAll('.lk')],dots=[...document.querySelectorAll('.dot')];
+
+let cur=null,sound=false;
+function paint(){
+  lkEls.forEach((el,k)=>{const l=LK[k],lit=cur===l.a||cur===l.b;el.style.borderTop=lit?'2px solid '+C[D[cur===l.a?l.b:l.a][3]]:'1px dashed #5A5A62';el.style.opacity=lit?1:(cur==null?.55:.18)});
+  dots.forEach((el,i)=>el.style.boxShadow=i===cur?`0 0 0 4px #150B1A,0 0 0 7px ${C[D[i][3]]}`:'0 0 0 4px #150B1A');
+  const snd=$('snd');snd.textContent=sound?'Sound off':'Sound on';snd.classList.toggle('on',sound);
+  if(cur==null){$('pk').textContent='Listen';return}
+  const d=D[cur];$('pk').textContent=sound?'Now playing':'Sound is off';
+  const pb=$('pb');pb.style.color='#F2F0EA';pb.innerHTML='';
+  const t=document.createElement('div');t.style.cssText=`font-family:'Archivo Black',sans-serif;font-size:26px;line-height:1.05;color:${C[d[3]]};margin-bottom:8px`;t.textContent=d[0];pb.append(t);
+  [['',d[5]],['From ',d[6]],['Led to ',d[7]]].forEach(([k,v],j)=>{const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.4;margin-top:6px;color:'+(j?'#F2F0EA':'#CDBBD3');if(k){const s=document.createElement('span');s.style.color='#CDBBD3';s.textContent=k;r.append(s)}r.append(v);pb.append(r)});
+}
+
+// audio engine: breakbeats, 808s, trap hats, dusty samples, 4-bar harmony
+let ctx=null,OUT=null,REV=null,DLY=null,noise=null,loop=null,timer=null;const CURVES={};
+// per-genre character: kick and snare type, swing, room, echo, vinyl, scratches, drunk timing, dusty filter
+const FX={
+'Quiet storm':{kick:'soft',snare:'soft',rev:.3},
+'Urban contemporary':{kick:'soft',snare:'soft',rev:.3},
+'New jack swing':{kick:'soft',snare:'soft',rev:.3},
+'Slow jam':{kick:'soft',snare:'soft',rev:.3},
+'Bay Area R&B':{kick:'soft',snare:'soft',rev:.3},
+'New jill swing':{kick:'soft',snare:'soft',rev:.3},
+'R&B girl groups':{kick:'soft',snare:'soft',rev:.3},
+'R&B power ballad':{kick:'soft',snare:'soft',rev:.3},
+'R&B vocal groups':{kick:'soft',snare:'soft',rev:.3},
+'Hip hop soul':{kick:'soft',snare:'soft',rev:.3},
+'Reggae fusion':{kick:'soft',snare:'soft',rev:.3},
+'Cabo love':{kick:'soft',snare:'soft',rev:.3},
+'Swingbeat':{kick:'soft',snare:'soft',rev:.3},
+'Southern R&B':{kick:'soft',snare:'soft',rev:.3},
+'Teen R&B':{kick:'soft',snare:'soft',rev:.3},
+'Neo-soul':{kick:'soft',snare:'soft',rev:.3},
+'Adult R&B':{kick:'soft',snare:'soft',rev:.3},
+'Chicago stepping':{kick:'soft',snare:'soft',rev:.3},
+'Futuristic R&B':{kick:'soft',snare:'soft',rev:.3},
+'UK neo-soul':{kick:'soft',snare:'soft',rev:.3},
+'2-step':{kick:'soft',snare:'soft',rev:.3},
+'Mandarin R&B':{kick:'soft',snare:'soft',rev:.3},
+'J-R&B':{kick:'soft',snare:'soft',rev:.3},
+'French R&B':{kick:'soft',snare:'soft',rev:.3},
+'Pinoy R&B':{kick:'soft',snare:'soft',rev:.3},
+'Philly neo-soul':{kick:'soft',snare:'soft',rev:.3},
+'UK R&B':{kick:'soft',snare:'soft',rev:.3},
+'2000s R&B':{kick:'soft',snare:'soft',rev:.3},
+'Urban bachata':{kick:'soft',snare:'soft',rev:.3},
+'K-R&B':{kick:'soft',snare:'soft',rev:.3},
+'Afro-soul':{kick:'soft',snare:'soft',rev:.3},
+'Crunk&B':{kick:'soft',snare:'soft',rev:.3},
+'Auto-Tune R&B':{kick:'soft',snare:'soft',rev:.3},
+'Ringtone R&B':{kick:'soft',snare:'soft',rev:.3},
+'Club R&B':{kick:'soft',snare:'soft',rev:.3},
+'Alternative R&B':{kick:'soft',snare:'soft',rev:.3},
+'Future beats':{kick:'soft',snare:'soft',rev:.3},
+'UK alternative R&B':{kick:'soft',snare:'soft',rev:.3},
+'Future soul':{kick:'soft',snare:'soft',rev:.3},
+'Ratchet music':{kick:'soft',snare:'soft',rev:.3},
+'Trap soul':{kick:'soft',snare:'soft',rev:.3},
+'R&B revival':{kick:'soft',snare:'soft',rev:.3},
+'Art R&B':{kick:'soft',snare:'soft',rev:.3},
+'Alté':{kick:'soft',snare:'soft',rev:.3},
+'Afroswing':{kick:'soft',snare:'soft',rev:.3},
+'Bedroom R&B':{kick:'soft',snare:'soft',rev:.3},
+'Streaming-era R&B':{kick:'soft',snare:'soft',rev:.3},
+'Afro-R&B':{kick:'soft',snare:'soft',rev:.3},
+'Latin R&B':{kick:'soft',snare:'soft',rev:.3},
+'Private school amapiano':{kick:'soft',snare:'soft',rev:.3}
+};
+// drums: one character per 16th; digit = velocity; hats can roll: t = triplet, f = two 32nds, q = four 64ths
+// k kick, s snare, c clap, h hat, o open hat, ri ride, rm rim, cb cowbell, sh shaker
+const DR={
+none:{k:'................'},
+twobeat:{k:'9.......8.......',s:'....7.......7...',ri:'7...7...7...7...'},
+shuffle:{k:'7...6...7...6...',s:'....8.......8...',h:'8.6.8.6.8.6.8.6.'},
+swing:{k:'4...4...4...4...',h:'....8.......8...',ri:'9...9.79...9.7.',s:'..........4.....'},
+bigswing:{k:'7...6...7...6...',h:'....8.......8...',ri:'9...9.79...9.7.',s:'....5.......5...'},
+brushes:{k:'4.......4.......',sh:'7.5.7.5.7.5.7.5.',h:'....6.......6...'},
+bop:{k:'.......5.....6..',h:'....8.......8...',ri:'9...9.79...9.7.',s:'..4...5....4..5.'},
+afro:{k:'9.....8.9.......',cb:'9..9...9..9.9...',rm:'....9.......9...',sh:'7777777777777777'},
+bossa:{k:'9..79..79..79..7',rm:'9..9..9...9..9..',sh:'6464646464646464'},
+free:{k:'9..6.....7..5...',s:'.6..7.5...8.6.79',ri:'9.7..8.69..7.8.6',cb:'......5.........'},
+spirit:{k:'9.....7...8.....',ri:'9.7.9.7.9.7.9.7.',sh:'6.6.6.6.6.6.6.6.',h:'....7.......7...'},
+ethio:{k:'9.....9...9.....',s:'....9.......9...',h:'7.7.7.7.7.7.7.7.',cb:'9...9..9..9.9...'},
+dark:{k:'9...............',s:'........6.......',sh:'5.......5.......'},
+rock16:{k:'9.....9.9.....7.',s:'....9.......9...',h:'7676767676767676'},
+ecm:{k:'6...........5...',ri:'7.......6...5...',sh:'4...4...4...4...'},
+smooth:{k:'9.....8...9.....',s:'....9.......9...',h:'6.5.6.5.6.5.6.5.'},
+break:{k:'9.8.......89....',s:'....9..6.6..9..6',h:'7.6.7.6.7.6.7.6.',o:'..........7.....'},
+afrobeat:{k:'9.....8...9..7..',s:'....9..5....9...',h:'7.7.7.7.7.7.7.7.',o:'..6.......6.....',cb:'9..9..9...9.9...'}
+};
+// basses that follow the kick, and their note moves
+const FOLLOW={sub:1,'808':1,slide808:1,dist808:1,boom808:1};
+const BN={'808':[0,0,0,0,0,0,0,0,0,0,7,7,7,7,5,5],slide808:[0,0,0,0,0,0,12,12,12,10,10,10,10,10,7,7],dist808:[0,0,0,0,0,0,0,0,0,0,-2,-2,-2,3,3,3]};
+// basses with their own line
+const BL={
+funkbass:{p:'9..7.79...9.7.9.',len:1.2,n:[0,0,0,12,0,12,0,0,0,0,0,0,12,0,10,0]},
+synth:{p:'9.79.79.9.79.79.',len:.9,n:[0,0,12,0,0,12,0,0,0,0,12,0,0,12,0,0]},
+upright:{p:'9...8...9...8...',len:3.6},
+moog:{p:'9.....7.9...7.9.',len:2.4,n:[0,0,0,0,0,0,-2,0,0,0,0,0,3,0,5,0]},
+slap:{p:'9..9..9...9..9..',len:1.5,n:[0,0,0,0,0,0,12,0,0,0,0,0,0,0,10,0]},
+oompah:{p:'9...7...9...7...',len:2,n:[0,0,0,0,7,0,0,0,12,0,0,0,7,0,0,0]},
+boogie:{p:'9.9.9.9.9.9.9.9.',len:1.6,n:[0,0,4,0,7,0,9,0,10,0,9,0,7,0,4,0]},
+octave:{p:'9.9.9.9.9.9.9.9.',len:.9,n:[0,0,12,0,0,0,12,0,0,0,12,0,0,0,12,0]},
+motown:{p:'9..7.7..9.7..7..',len:1.5,n:[0,0,0,7,0,12,0,0,0,0,10,0,0,7,0,0]}
+};
+// leads: rhythm and melody (semitones above the chord root; 'c' plays the chord)
+const LD={
+funkgtr:{p:'..9.7.9...9.7.9.',m:'c'},
+robot:{p:'9797979797979797',m:[12,24,19,24,15,24,19,24,12,24,19,24,15,22,19,22]},
+horns:{p:'9.....9.......7.',m:'c'},
+piano:{p:'9..7..9.7..9..7.',m:'c'},
+vibes:{p:'9...7...9..7....',m:'c'},
+soul:{p:'..9.......9.7...',m:[24,24,24,24,24,24,24,24,24,24,22,22,19,19,19,19]},
+strings:{p:'9.......9.......',m:'c'},
+grimpiano:{p:'9...9...9...9..7',m:[24,24,24,24,25,25,25,25,24,24,24,24,20,20,19,19]},
+rhodes:{p:'9.........7.....',m:'c'},
+tapekeys:{p:'9.......7.......',m:'c'},
+stab:{p:'9.......9..9....',m:'c'},
+whine:{p:'9.......7...9...',m:[24,24,24,24,24,24,24,24,22,22,22,22,19,19,19,19]},
+musicbox:{p:'9.7.9.7.9.7.9.7.',m:[24,24,27,27,31,31,30,30,24,24,27,27,25,25,24,24]},
+squeal:{p:'..9...9...9.7.9.',m:[24,24,24,24,24,24,27,27,27,27,24,24,22,22,24,24]},
+zap:{p:'..9.......9.9...',m:[24,24,24,24,24,24,24,24,24,24,24,24,19,19,19,19]},
+chant:{p:'....9.......9.9.',m:[12,12,12,12,12,12,12,12,12,12,12,12,12,12,15,15]},
+triangle:{p:'9.......9...9...',m:[12,12,12,12,12,12,12,12,15,15,15,15,13,13,13,13]},
+screw:{p:'9...............',m:'c'},
+synthstab:{p:'9..9..9...9..9..',m:'c'},
+cowbell:{p:'9797979797979797',m:[12,15,19,15,12,15,19,22,12,15,19,15,24,22,19,15]},
+flute:{p:'9...7.9...9.7...',m:[24,24,24,24,27,27,29,29,27,27,24,24,22,22,24,24]},
+bells:{p:'9.7.9.7.9.7.9.7.',m:[24,27,31,27,24,27,32,27,24,27,31,27,26,27,24,22]},
+darkstr:{p:'9..9..9.9..9..9.',m:'c'},
+choir:{p:'9...............',m:'c'},
+dreampad:{p:'9.7.9.7.9.7.9.7.',m:[24,28,31,35,24,28,31,35,24,28,31,35,26,28,31,33]},
+guitar:{p:'9.7.9.7.9.7.9.7.',m:[12,19,24,27,12,19,24,27,12,19,24,27,12,19,22,27]},
+pluggbell:{p:'9.7..7.9..7.9.7.',m:[24,24,26,26,28,28,31,31,28,28,26,26,24,24,21,21]},
+organ:{p:'9.....7.9.......',m:'c'},
+ragpiano:{p:'9.79..9.7.9..7.9',m:[24,24,28,28,31,31,28,28,26,26,29,29,31,31,28,28]},
+comp:{p:'...7.....9......',m:'c'},
+sax:{p:'9..7..9.7...9.7.',m:[24,27,29,31,34,31,29,27,24,22,24,27,29,27,24,22]},
+riff:{p:'9.....9.....9...',m:'c'},
+pompe:{p:'9...9...9...9...',m:'c'},
+modal:{p:'9.........7.....',m:'c'},
+italo:{p:'9.7.9.7.9.7.9.7.',m:[24,31,36,31,24,31,36,31,24,31,36,31,22,29,34,29]},
+ragesaw:{p:'9..9..9.9..9..9.',m:[24,24,24,24,24,24,27,27,24,24,24,24,22,22,19,19]}
+};
+// 4-bar progressions (semitones from A): light I vi ii V, dark i i VI v
+const PROG={light:{r:[0,9,2,7],q:['M','m','m','M']},dark:{r:[0,0,-4,-5],q:['m','m','M','m']}};
+const TONES={M:[0,4,7,11],m:[0,3,7,10]};
+function curve(k){if(CURVES[k])return CURVES[k];const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=(1+k)*x/(1+k*Math.abs(x))}return CURVES[k]=c}
+function shaper(k){const s=ctx.createWaveShaper();s.curve=curve(k);s.oversample='2x';return s}
+function osc(type,f,t){const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);return o}
+function filt(type,f,q){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b}
+function gain(v){const g=ctx.createGain();g.gain.value=v;return g}
+function env(g,t,peak,att,dec){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec)}
+function hold(g,t,peak,att,len,rel){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setValueAtTime(peak,t+Math.max(att,len));g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(att,len)+rel)}
+function nsrc(t,len){const n=ctx.createBufferSource();n.buffer=noise;n.start(t,Math.random()*1.5);n.stop(t+len+.05);return n}
+function run(o,t,len){o.start(t);o.stop(t+len+.1)}
+function rim(t,v,L){const o=osc('triangle',1700,t),g=gain(0);env(g,t,v*.3,.001,.025);o.connect(g);g.connect(L.drums);run(o,t,.04);
+  const n=nsrc(t,.03),bp=filt('bandpass',2600,2),ng=gain(0);env(ng,t,v*.3,.001,.02);n.connect(bp);bp.connect(ng);ng.connect(L.drums)}
+function shaker(t,v,L){const n=nsrc(t,.1),bp=filt('bandpass',7000,1.5),g=gain(0);env(g,t,v*.22,.008,.05);n.connect(bp);bp.connect(g);
+  if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=-.3;g.connect(pn);pn.connect(L.drums)}else g.connect(L.drums)}
+function conga(t,v,f,L){const o=osc('sine',f*1.35,t);o.frequency.exponentialRampToValueAtTime(f,t+.025);const g=gain(0);env(g,t,v*.45,.002,.22);o.connect(g);g.connect(L.drums);run(o,t,.26)}
+function crackle(t,L){const n=nsrc(t,.004),hp=filt('highpass',2000),g=gain(0);env(g,t,.04+Math.random()*.18,.0005,.003);n.connect(hp);hp.connect(g);g.connect(L.bus)}
+
+// hard house hoover: detuned saws swooping up into the note
+function hoover(t,f,len,v,L){const lp=filt('lowpass',3800,1),g=gain(0);hold(g,t,v*.05,.01,len,.15);
+  [-25,-9,0,9,25].forEach(c=>{const o=osc('sawtooth',f/2,t);o.detune.setValueAtTime(c-1200,t);o.detune.linearRampToValueAtTime(c,t+.14);o.connect(lp);run(o,t,len+.2)});
+  const pw=osc('square',f,t);pw.detune.setValueAtTime(-1200,t);pw.detune.linearRampToValueAtTime(0,t+.14);const pg=gain(.5);pw.connect(pg);pg.connect(lp);run(pw,t,len+.2);
+  lp.connect(g);toMusic(g,L)}
+// makina lead: bright square riff with a little glide
+function sqlead(t,f,len,v,L){const o=osc('square',f,t),o2=osc('square',f*2.004,t),lp=filt('lowpass',4500,2),g=gain(0),g2=gain(.25);o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);hold(g,t,v*.05,.003,len,.04);toMusic(g,L);run(o,t,len+.05);run(o2,t,len+.05)}
+// 2-step vocal chop: a sung 'ah' made from formant filters, cut short
+function vox(t,f,len,v,L){const o=osc('sawtooth',f,t),vib=osc('sine',5.5,t),vg=gain(f*.012);vib.connect(vg);vg.connect(o.frequency);o.frequency.setValueAtTime(f*.97,t);o.frequency.linearRampToValueAtTime(f,t+.04);
+  const g=gain(0);hold(g,t,v*.11,.01,len,.06);[[800,1,6],[1150,.6,8],[2900,.25,10]].forEach(([fq,a,q])=>{const bp=filt('bandpass',fq,q),ag=gain(a);o.connect(bp);bp.connect(ag);ag.connect(g)});
+  toMusic(g,L);run(o,t,len+.1);run(vib,t,len+.1)}
+
+// chords and leads
+function toMusic(g,L,send){g.connect(L.music);if(send!==false){g.connect(L.rs);g.connect(L.ds)}}
+function organ(t,f,len,v,L){const g=gain(0);hold(g,t,v*.06,.003,len,.08);[[1,1],[2,.5],[3,.28],[4,.12]].forEach(([m,a])=>{const o=osc('sine',f*m,t),ag=gain(a);o.connect(ag);ag.connect(g);run(o,t,len+.1)});toMusic(g,L)}
+function saws(t,f,len,v,L,thin){
+  const lp=filt('lowpass',6000,.7),hp=filt('highpass',180),g=gain(0);lp.frequency.setValueAtTime(6500,t);lp.frequency.exponentialRampToValueAtTime(2400,t+len+.1);
+  (thin?[-9,0,9]:[-16,-8,0,8,16]).forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.15)});
+  lp.connect(hp);hp.connect(g);hold(g,t,v*(thin?.06:.04),.004,len,.12);toMusic(g,L)}
+function eski(t,f,v,L){const o=osc('square',f,t),o2=osc('square',f*2,t),lp=filt('lowpass',3200),g=gain(0),g2=gain(.3);o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);env(g,t,v*.08,.002,.14);toMusic(g,L);run(o,t,.2);run(o2,t,.2)}
+function piano(t,f,v,L){
+  const g=gain(0);env(g,t,v*.11,.002,1.3);
+  [[f,1],[f*2.002,.35]].forEach(([fc,a])=>{const c=osc('sine',fc,t),m=osc('sine',fc,t),mg=gain(0);mg.gain.setValueAtTime(fc*4,t);mg.gain.exponentialRampToValueAtTime(fc*.3,t+.5);m.connect(mg);mg.connect(c.frequency);const ag=gain(a);c.connect(ag);ag.connect(g);run(c,t,1.4);run(m,t,1.4)});
+  toMusic(g,L)}
+function rhodes(t,f,len,v,L){
+  const L2=Math.min(2.6,len+.6),g=gain(0);env(g,t,v*.09,.004,L2);
+  const c=osc('sine',f,t),m=osc('sine',f,t),mg=gain(0);mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.15,t+.8);m.connect(mg);mg.connect(c.frequency);c.connect(g);
+  const tine=osc('sine',f*4,t),tm=osc('sine',f*14,t),tmg=gain(0),tg=gain(0);tmg.gain.setValueAtTime(f*3,t);tmg.gain.exponentialRampToValueAtTime(1,t+.06);tm.connect(tmg);tmg.connect(tine.frequency);env(tg,t,v*.025,.001,.18);tine.connect(tg);tg.connect(L.music);
+  const trem=osc('sine',4.5,t),trg=gain(.012);trem.connect(trg);trg.connect(g.gain);
+  [c,m,tine,tm,trem].forEach(o=>run(o,t,L2));toMusic(g,L)}
+function pad(t,f,len,L){
+  const lp=filt('lowpass',800,.8),g=gain(0);lp.frequency.setValueAtTime(700,t);lp.frequency.linearRampToValueAtTime(1700,t+len*.6);lp.frequency.linearRampToValueAtTime(900,t+len);
+  [-8,7].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.8)});
+  lp.connect(g);hold(g,t,.035,len*.35,len,.6);toMusic(g,L)}
+
+function panTo(g,p,dest){if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=p;g.connect(pn);pn.connect(dest)}else g.connect(dest)}
+function ensure(){
+  if(ctx)return ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.2;
+  const sat=shaper(1.3),master=gain(.5);
+  OUT=gain(1);OUT.connect(sat);sat.connect(comp);comp.connect(master);master.connect(ctx.destination);
+  noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  REV=ctx.createConvolver();const len=Math.floor(ctx.sampleRate*2.2),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++){const tt=i/ctx.sampleRate;d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)*Math.min(1,tt/.01)}}
+  REV.buffer=ir;const rlp=filt('lowpass',5500),rhp=filt('highpass',250);REV.connect(rlp);rlp.connect(rhp);rhp.connect(OUT);
+  DLY=ctx.createDelay(2);const fb=gain(.38),dlp=filt('lowpass',2800),dhp=filt('highpass',300);DLY.connect(dlp);dlp.connect(dhp);dhp.connect(fb);fb.connect(DLY);dhp.connect(OUT);
+  return ctx}
+
+function start(i){
+  if(!ensure())return;stop();
+  const row=D[i],fx=FX[row[0]]||{},t0=ctx.currentTime;
+  const bus=gain(1);
+  if(fx.lp){const lp=filt('lowpass',fx.lp,.5);bus.connect(lp);lp.connect(OUT)}else bus.connect(OUT);
+  const drums=gain(.9);drums.connect(bus);const music=gain(1);music.connect(bus);
+  const rs=gain(fx.rev||.15);rs.connect(REV);const ds=gain(fx.dly||0);ds.connect(DLY);
+  DLY.delayTime.setValueAtTime(60/row[11]*.75,t0);
+  loop={row,fx,bus,drums,music,rs,ds,step:0,next:t0+.06,mode:row[2]>=5?'light':'dark',hiss:null,lastF:0,leadF:0};
+  if(fx.crackle){const h=ctx.createBufferSource();h.buffer=noise;h.loop=true;const hp=filt('highpass',3500),g=gain(.012);h.connect(hp);hp.connect(g);g.connect(bus);h.start(t0);loop.hiss=h}
+  timer=setInterval(tick,25);tick()}
+
+function stop(){
+  if(timer){clearInterval(timer);timer=null}
+  if(loop&&ctx){const L=loop,t=ctx.currentTime;[L.bus,L.rs,L.ds].forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.12)});
+    setTimeout(()=>{if(L.hiss){try{L.hiss.stop()}catch(e){}}[L.bus,L.rs,L.ds].forEach(g=>{try{g.disconnect()}catch(e){}})},400)}
+  loop=null}
+
+function tick(){
+  if(!loop)return;const L=loop,dur=60/L.row[11]/4,sw=(L.fx.swing||0)*dur*.66;
+  while(L.next<ctx.currentTime+.15){const t=L.next+(L.step%2?sw:0)+(L.fx.trip&&L.step%4===2?dur*.67:0);step(L,L.step,t,dur);L.next+=dur;L.step=(L.step+1)%64}}
+
+function gap(str,s){for(let k=1;k<16;k++){const c=str[(s+k)%16];if(c&&c!=='.')return k}return 16}
+
+function step(L,st,t,dur){
+  const row=L.row,fx=L.fx,s=st%16,bar=Math.floor(st/16),p=DR[row[8]];
+  const at=str=>{const c=str&&str[s];return c&&c>='1'&&c<='9'?(+c)/9:0};
+  const dr=fx.drunk?.022:0;
+  const hum=()=>t+(Math.random()-.5)*.008,vj=v=>v*(.85+Math.random()*.25);
+  let v;
+  if((v=at(p.k)))kick(t-Math.random()*dr*.5,v,fx.kick||'boom',L);
+  if((v=at(p.s)))snare(hum(),vj(v),fx.snare||'fat',L);
+  if((v=at(p.c)))clap(hum(),vj(v),L);
+  const hc=p.h&&p.h[s];
+  if(hc&&hc!=='.'){
+    if(hc>='1'&&hc<='9')hat(hum()+Math.random()*dr,vj(+hc/9),false,L);
+    else{const n={t:3,f:2,q:4}[hc]||1;for(let k=0;k<n;k++)hat(t+k*dur/n,.55+.1*k,false,L)}}
+  if((v=at(p.o)))hat(hum(),vj(v),true,L);
+  if((v=at(p.ri)))ride(hum(),vj(v),L);
+  if((v=at(p.rm)))rim(hum(),vj(v),L);
+  if((v=at(p.sh)))shaker(hum(),vj(v),L);
+  if((v=at(p.cb)))cowbell(hum(),vj(v),540,L);
+  if(fx.scratch&&bar===3&&s>=8&&s%4===0)scratch(t,dur*3.5,L);
+  if(fx.crackle&&Math.random()<.5)crackle(t+Math.random()*dur,L);
+
+  const pr=PROG[L.mode],r0=pr.r[bar],r=r0>6?r0-12:r0,tones=TONES[pr.q[bar]];
+  const bassHz=55*Math.pow(2,r/12),root=220*Math.pow(2,r/12);
+  const chord=tones.map(x=>{let n=r0+x;while(n<-3)n+=12;while(n>=10)n-=12;return 220*Math.pow(2,n/12)}).sort((a,b)=>a-b);
+  const bk=row[9];
+  if(FOLLOW[bk]&&(v=at(p.k))){
+    const n=BN[bk]?BN[bk][s]:0,len=Math.min(gap(p.k,s),bk==='sub'?3:8)*dur;
+    b808(bk,t,bassHz*Math.pow(2,n/12),len,v,L)}
+  else if(BL[bk]&&(v=at(BL[bk].p))){
+    const B=BL[bk];let n=B.n?B.n[s]:0;
+    if(bk==='upright'){const w=L.mode==='light'?[0,4,7,9]:[0,3,7,10];n=w[Math.floor(s/4)]}
+    bassLine(bk,t,bassHz*Math.pow(2,n/12),B.len*dur,v,L)}
+  const ld=row[10],Q=LD[ld];
+  if(Q&&(v=at(Q.p))){
+    const f=Q.m==='c'?0:root*Math.pow(2,(Q.m[s]-12)/12);
+    lead(ld,t,f,chord,v,dur,s,L)}
+}
+
+// drums
+function kick(t,v,kind,L){
+  const K={boom:[140,46,.1,.42,1.8],k808:[120,44,.09,1.1,0],trap:[190,50,.035,.26,2.4],soft:[110,46,.08,.3,0]}[kind];
+  const o=osc('sine',K[0],t);o.frequency.exponentialRampToValueAtTime(K[1],t+K[2]);
+  const g=gain(0);env(g,t,v*.95,.002,K[3]);
+  if(K[4]){const sh=shaper(K[4]);o.connect(sh);sh.connect(g)}else o.connect(g);
+  g.connect(L.drums);run(o,t,K[3]+.05);
+  const n=nsrc(t,.015),lp=filt(kind==='trap'?'highpass':'bandpass',kind==='trap'?3000:1800),cg=gain(0);env(cg,t,v*(kind==='soft'?.15:.4),.001,.012);n.connect(lp);lp.connect(cg);cg.connect(L.drums)}
+function snare(t,v,kind,L){
+  const S={fat:[180,1000,.24,.5,1.6],tight:[220,1800,.15,.35,0],trap:[240,2200,.12,.3,0],soft:[170,1400,.16,.18,0]}[kind];
+  const o=osc('triangle',S[0],t),og=gain(0);o.frequency.exponentialRampToValueAtTime(S[0]*.8,t+.05);env(og,t,v*S[3],.001,.1);o.connect(og);og.connect(L.drums);run(o,t,.14);
+  const n=nsrc(t,.35),hp=filt('highpass',S[1]),lp=filt('lowpass',kind==='soft'?4500:9000),g=gain(0);env(g,t,v*(kind==='soft'?.4:.75),kind==='soft'?.006:.001,S[2]);
+  n.connect(hp);hp.connect(lp);
+  if(S[4]){const sh=shaper(S[4]);lp.connect(sh);sh.connect(g)}else lp.connect(g);
+  g.connect(L.drums);const sg=gain(.55);g.connect(sg);sg.connect(L.rs)}
+function clap(t,v,L){
+  const n=nsrc(t,.3),bp=filt('bandpass',1150,.9),g=gain(0);
+  g.gain.setValueAtTime(.0001,t);[0,.011,.022].forEach(d=>{g.gain.setValueAtTime(v*.8,t+d);g.gain.exponentialRampToValueAtTime(v*.15,t+d+.009)});
+  g.gain.setValueAtTime(v*.7,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+  n.connect(bp);bp.connect(g);g.connect(L.drums);const sg=gain(.6);g.connect(sg);sg.connect(L.rs)}
+function hat(t,v,open,L){
+  const bp=filt('bandpass',10000,.8),hp=filt('highpass',7000),g=gain(0);env(g,t,v*.3,.001,open?.3:.04);
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=osc('square',40*r,t);o.connect(bp);run(o,t,open?.32:.05)});
+  bp.connect(hp);hp.connect(g);panTo(g,.25,L.drums)}
+function ride(t,v,L){
+  const bp=filt('bandpass',6000,.6),hp=filt('highpass',3000),g=gain(0);env(g,t,v*.12,.001,.8);
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=osc('square',68*r,t);o.connect(bp);run(o,t,.85)});
+  bp.connect(hp);hp.connect(g);panTo(g,.3,L.drums)}
+function cowbell(t,v,f,L){
+  const bp=filt('bandpass',f*1.5,1.2),g=gain(0);env(g,t,v*.16,.001,.22);
+  [f,f*1.48].forEach(fr=>{const o=osc('square',fr,t);o.connect(bp);run(o,t,.28)});bp.connect(g);panTo(g,-.2,L.drums);const sg=gain(.3);g.connect(sg);sg.connect(L.rs)}
+function scratch(t,len,L){
+  const o=osc('sawtooth',300,t),bp=filt('bandpass',1400,2),g=gain(0);
+  [[0,300],[.3,950],[.45,250],[.7,900],[1,280]].forEach(([k,f])=>o.frequency.linearRampToValueAtTime(f,t+k*len));
+  g.gain.setValueAtTime(.0001,t);[0,.3,.45,.7].forEach((k,j)=>{g.gain.linearRampToValueAtTime(.09,t+k*len+.01);g.gain.linearRampToValueAtTime(j===1?.0001:.03,t+k*len+.12*len)});
+  g.gain.linearRampToValueAtTime(.0001,t+len);
+  const n=nsrc(t,len),nb=filt('bandpass',2500,1.5),ng=gain(.25);n.connect(nb);nb.connect(ng);ng.connect(bp);
+  o.connect(bp);bp.connect(g);panTo(g,-.15,L.music);run(o,t,len)}
+
+// bass
+function b808(kind,t,f,len,v,L){
+  const o=osc('sine',kind==='sub'?f:f*1.3,t);
+  if(kind==='slide808'&&L.lastF&&L.lastF!==f){o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(L.lastF,t);o.frequency.exponentialRampToValueAtTime(f,t+.09)}
+  else o.frequency.exponentialRampToValueAtTime(f,t+.04);
+  L.lastF=f;
+  const D2={sub:[1.5,260,.55,.05],'808':[3,900,.5,.12],slide808:[4,1100,.5,.12],dist808:[14,1800,.35,.08],boom808:[2,500,.6,.25]}[kind];
+  const sh=shaper(D2[0]),lp=filt('lowpass',D2[1]),g=gain(0);hold(g,t,v*D2[2],.004,len,D2[3]);
+  o.connect(sh);sh.connect(lp);lp.connect(g);g.connect(L.music);run(o,t,len+D2[3]+.05)}
+function bassLine(kind,t,f,len,v,L){
+  const g=gain(0);
+  if(kind==='upright'||kind==='oompah'||kind==='boogie'){const a=osc('sine',f,t),b=osc('triangle',f*2,t),bg=gain(.25),lp=filt('lowpass',700);a.connect(lp);b.connect(bg);bg.connect(lp);lp.connect(g);env(g,t,v*.55,.008,Math.max(.4,len));run(a,t,len+.5);run(b,t,len+.5)}
+  else if(kind==='moog'){const a=osc('sawtooth',f,t),lp=filt('lowpass',500,6),sub=osc('sine',f,t),sg=gain(.6);
+    if(L.lastF){a.frequency.setValueAtTime(L.lastF,t);a.frequency.exponentialRampToValueAtTime(f,t+.08);sub.frequency.setValueAtTime(L.lastF,t);sub.frequency.exponentialRampToValueAtTime(f,t+.08)}L.lastF=f;
+    lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(320,t+.25);a.connect(lp);lp.connect(g);sub.connect(sg);sg.connect(g);hold(g,t,v*.3,.005,len,.06);run(a,t,len+.1);run(sub,t,len+.1)}
+  else{const ty=kind==='synth'?'square':'sawtooth',a=osc(ty,f*2,t),lp=filt('lowpass',1300,kind==='synth'?6:2);lp.frequency.setValueAtTime(kind==='slap'?2400:1500,t);lp.frequency.exponentialRampToValueAtTime(280,t+.14);
+    const sub=osc('sine',f,t),sg=gain(.5);a.connect(lp);lp.connect(g);sub.connect(sg);sg.connect(g);hold(g,t,v*.3,.003,len,.04);run(a,t,len+.1);run(sub,t,len+.1)}
+  g.connect(L.music)}
+
+// leads
+function send(g,L,r,d){g.connect(L.music);if(r!==0){const rg=gain(r==null?1:r);g.connect(rg);rg.connect(L.rs)}if(d){const dg=gain(d);g.connect(dg);dg.connect(L.ds)}}
+function pluck(t,f,len,v,L,bright,p){const a=osc('sawtooth',f,t),b=osc('triangle',f*1.003,t),lp=filt('lowpass',bright?4500:3000,1),g=gain(0),ag=gain(.35);
+  lp.frequency.setValueAtTime(bright?4500:3000,t);lp.frequency.exponentialRampToValueAtTime(900,t+.3);a.connect(ag);ag.connect(lp);b.connect(lp);lp.connect(g);env(g,t,v*.1,.002,len);panTo(g,p||0,L.music);const rg=gain(.6);g.connect(rg);rg.connect(L.rs);g.connect(L.ds);run(a,t,len+.1);run(b,t,len+.1)}
+function brass(t,f,len,v,L){const lp=filt('lowpass',600,2),g=gain(0);lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2600,t+.04);lp.frequency.exponentialRampToValueAtTime(1100,t+len);
+  [-7,0,7].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.1)});lp.connect(g);hold(g,t,v*.05,.02,len,.08);send(g,L,.6)}
+function strs(t,f,len,v,L,att){const lp=filt('lowpass',2200,.7),g=gain(0);[-11,0,10].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.4)});
+  const vib=osc('sine',5,t),vg=gain(6);vib.connect(vg);run(vib,t,len+.4);lp.connect(g);hold(g,t,v*.035,att,len,att>.05?.35:.05);send(g,L,.8)}
+function bell(t,f,v,L,ratio,dec,amp){const c=osc('sine',f,t),m=osc('sine',f*ratio,t),mg=gain(0),g=gain(0);mg.gain.setValueAtTime(f*2.5,t);mg.gain.exponentialRampToValueAtTime(f*.1,t+dec*.6);
+  m.connect(mg);mg.connect(c.frequency);c.connect(g);env(g,t,v*(amp||.09),.002,dec);send(g,L,.7,.4);run(c,t,dec+.1);run(m,t,dec+.1)}
+function choirNote(t,f,len,v,L,att,fm){const o=osc('sawtooth',f,t),vib=osc('sine',5,t),vg=gain(f*.01);vib.connect(vg);vg.connect(o.frequency);const g=gain(0);hold(g,t,v*.06,att,len,.3);
+  (fm||[[700,1,7],[1100,.5,9],[2600,.2,10]]).forEach(([fq,a,q])=>{const bp=filt('bandpass',fq,q),ag=gain(a);o.connect(bp);bp.connect(ag);ag.connect(g)});send(g,L,.9);run(o,t,len+.4);run(vib,t,len+.4)}
+
+function lead(kind,t,f,chord,v,dur,s,L){
+  const c3=chord.slice(0,3);
+  switch(kind){
+  case 'funkgtr':c3.forEach((fr,k)=>pluck(t+k*.004,fr*2,dur*.9,v*.8,L,true,.35));break;
+  case 'robot':{const o=osc('square',f,t),lp=filt('lowpass',2500,4),g=gain(0);o.connect(lp);lp.connect(g);env(g,t,v*.05,.002,dur*.9);send(g,L,.4,.3);run(o,t,dur+.1);break}
+  case 'horns':c3.forEach(fr=>brass(t,fr*2,dur*(s?1.5:3),v,L));break;
+  case 'piano':c3.forEach(fr=>piano(t,fr*2,v*.8,L));break;
+  case 'vibes':c3.forEach(fr=>{const o=osc('sine',fr*2,t),o4=osc('sine',fr*8,t),g=gain(0),g4=gain(0),tr=osc('sine',5.5,t),tg=gain(.025);env(g,t,v*.07,.002,1.6);env(g4,t,v*.02,.001,.2);tr.connect(tg);tg.connect(g.gain);o.connect(g);o4.connect(g4);g4.connect(g);send(g,L,.7);[o,o4,tr].forEach(x=>run(x,t,1.7))});break;
+  case 'soul':vox(t,f,dur*(s===2?6:2),v,L);if(s===2)chord.forEach((fr,k)=>rhodes(t+k*.012,fr,dur*12,v*.6,L));break;
+  case 'strings':c3.forEach(fr=>strs(t,fr*2,dur*7.5,v,L,.15));break;
+  case 'grimpiano':piano(t,f,v,L);piano(t,f/2,v*.5,L);break;
+  case 'rhodes':chord.forEach((fr,k)=>rhodes(t+k*.015,fr,dur*(s?5:9),v*.9,L));break;
+  case 'tapekeys':chord.forEach((fr,k)=>rhodes(t+k*.02,fr*(1+(Math.random()-.5)*.006),dur*7,v*.85,L));if(s===0)c3.forEach(fr=>pad(t,fr,dur*16,L));break;
+  case 'stab':{c3.concat([c3[0]/2]).forEach(fr=>{[-12,0,12].forEach(cd=>{const o=osc('sawtooth',fr*2,t);o.detune.value=cd;const lp=filt('lowpass',3000),g=gain(0);env(g,t,v*.04,.003,.35);o.connect(lp);lp.connect(g);send(g,L,1);run(o,t,.4)})});
+    const n=nsrc(t,.2),bp=filt('bandpass',3000,.8),ng=gain(0);env(ng,t,v*.08,.001,.12);n.connect(bp);bp.connect(ng);send(ng,L,1);break}
+  case 'whine':{const len=dur*(s===0?8:4),o=osc('sine',L.leadF||f,t),o2=osc('sawtooth',L.leadF||f,t),lp=filt('lowpass',1800),g=gain(0),g2=gain(.12);
+    o.frequency.exponentialRampToValueAtTime(f,t+.12);o2.frequency.exponentialRampToValueAtTime(f,t+.12);L.leadF=f;
+    const vib=osc('sine',6,t),vg=gain(0);vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.02,t+.35);vib.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
+    o.connect(g);o2.connect(g2);g2.connect(lp);lp.connect(g);hold(g,t,v*.08,.03,len,.1);send(g,L,.7,.3);[o,o2,vib].forEach(x=>run(x,t,len+.15));break}
+  case 'musicbox':{const g=gain(0),o=osc('sine',f*2,t),o2=osc('sine',f*8.02,t),g2=gain(.2);o2.connect(g2);g2.connect(g);o.connect(g);env(g,t,v*.06,.001,.9);send(g,L,1,.5);run(o,t,1);run(o2,t,1);break}
+  case 'squeal':{const o=osc('square',f*2*.8,t),lp=filt('lowpass',4000),g=gain(0);o.frequency.exponentialRampToValueAtTime(f*2,t+.06);o.connect(lp);lp.connect(g);env(g,t,v*.045,.003,dur*1.5);send(g,L,.4,.3);run(o,t,dur*1.6);break}
+  case 'zap':{const o=osc('sine',f*4,t),g=gain(0);o.frequency.exponentialRampToValueAtTime(f/2,t+.18);o.connect(g);env(g,t,v*.12,.001,.2);send(g,L,.4,.4);run(o,t,.25);break}
+  case 'chant':choirNote(t,f,dur*1.3,v*1.4,L,.01,[[750,1,6],[1800,.5,8],[2700,.2,10]]);break;
+  case 'triangle':{const len=dur*(s===0?7:3.5),o=osc('triangle',f,t),w=osc('sine',.6,t),wg=gain(14),lp=filt('lowpass',1500),g=gain(0);w.connect(wg);wg.connect(o.detune);o.connect(lp);lp.connect(g);hold(g,t,v*.12,.04,len,.2);send(g,L,.8,.2);run(o,t,len+.3);run(w,t,len+.3);break}
+  case 'screw':chord.forEach((fr,k)=>{const len=dur*15,c=osc('sine',fr*.94,t),m=osc('sine',fr*.94,t),mg=gain(0),g=gain(0);c.detune.setValueAtTime(0,t);c.detune.linearRampToValueAtTime(-40,t+len);mg.gain.setValueAtTime(fr*1.5,t);mg.gain.exponentialRampToValueAtTime(fr*.1,t+1);m.connect(mg);mg.connect(c.frequency);c.connect(g);hold(g,t+k*.03,v*.07,.02,len*.7,len*.3);send(g,L,1,.8);run(c,t,len+.1);run(m,t,len+.1)});break;
+  case 'synthstab':c3.forEach(fr=>{const g=gain(0),lp=filt('lowpass',3500,1);[-10,10].forEach(cd=>{const o=osc('sawtooth',fr*2,t);o.detune.value=cd;o.connect(lp);run(o,t,.25)});const sh=shaper(3);lp.connect(sh);sh.connect(g);env(g,t,v*.035,.002,.18);send(g,L,.5)});break;
+  case 'cowbell':cowbell(t,v*1.3,f*2,L);break;
+  case 'flute':{const len=dur*(s%8===0?3.5:1.8),o=osc('sine',f*2,t),o2=osc('triangle',f*4,t),g2=gain(.06),vib=osc('sine',5,t),vg=gain(f*.012),g=gain(0);vib.connect(vg);vg.connect(o.frequency);o2.connect(g2);g2.connect(g);o.connect(g);
+    const n=nsrc(t,len),bp=filt('bandpass',f*4,3),ng=gain(.15);n.connect(bp);bp.connect(ng);ng.connect(g);hold(g,t,v*.09,.04,len,.08);send(g,L,.7,.3);[o,o2,vib].forEach(x=>run(x,t,len+.1));break}
+  case 'ragpiano':piano(t,f*2,v*.8,L);break;
+  case 'comp':c3.forEach(fr=>piano(t,fr*2,v*.6,L));break;
+  case 'sax':brass(t,f*2,dur*1.8,v*.8,L);break;
+  case 'riff':c3.forEach(fr=>brass(t,fr*2,dur*1.5,v,L));break;
+  case 'pompe':c3.forEach((fr,k)=>pluck(t+k*.006,fr*2,dur*.8,v*(s%8===4?.9:.6),L,true,.3));break;
+  case 'modal':[0,5,10,15].forEach(x=>piano(t,c3[0]*2*Math.pow(2,x/12),v*.6,L));break;
+  case 'organ':c3.forEach(fr=>organ(t,fr,dur*(s?2:5),v,L));break;
+  case 'italo':sqlead(t,f,dur*1.2,v,L);break;
+  case 'bells':bell(t,f*2,v,L,3.5,1.1);break;
+  case 'darkstr':c3.forEach(fr=>strs(t,fr,dur*1.6,v*1.3,L,.01));if(s===0)piano(t,c3[0],v*.8,L);break;
+  case 'choir':c3.forEach(fr=>choirNote(t,fr,dur*15,v*.9,L,.4));break;
+  case 'dreampad':{if(s===0)c3.forEach(fr=>pad(t,fr,dur*16,L));const o=osc('sine',f*2,t),g=gain(0);o.connect(g);env(g,t,v*.05,.004,.6);send(g,L,1,.8);run(o,t,.7);break}
+  case 'guitar':pluck(t,f,dur*6,v,L,false,.2);break;
+  case 'pluggbell':{bell(t,f*2,v,L,2,.9,.07);const o=osc('sine',f*4,t),g=gain(0);o.connect(g);env(g,t,v*.025,.001,.25);send(g,L,.5,.4);run(o,t,.3);break}
+  case 'ragesaw':{const g=gain(0),lp=filt('lowpass',5200,.7),sh=shaper(6);[-22,-11,0,11,22].forEach(cd=>{const o=osc('sawtooth',f*2,t);o.detune.value=cd;o.connect(sh);run(o,t,dur*2.4)});sh.connect(lp);lp.connect(g);hold(g,t,v*.028,.004,dur*2,.08);send(g,L,.5,.3);break}
+  }
+}
+
+function soundOn(){const c=ensure();if(c&&c.state==='suspended')c.resume().catch(()=>{});sound=true}
+$('snd').addEventListener('click',()=>{if(sound){stop();sound=false}else{soundOn();if(cur!=null)start(cur)}paint()});
+const pts=$('pts');
+const pick=(e,clicked)=>{const b=e.target.closest('.g');if(!b)return;const i=+b.dataset.i;if(!clicked&&PIN!=null)return;if(clicked){if(PIN===i){PIN=null;paint();return}PIN=i}if(clicked&&!sound)soundOn();if(cur===i&&loop&&!clicked)return;cur=i;if(sound)start(i);paint()};
+pts.addEventListener('mouseover',e=>pick(e,false));
+pts.addEventListener('focusin',e=>pick(e,false));
+pts.addEventListener('click',e=>pick(e,true));
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false);else if(loop&&PIN==null&&!e.target.closest('#panel'))stop()});
+document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false)});
+pts.addEventListener('focusout',e=>{if(PIN==null&&!pts.contains(e.relatedTarget))stop()});
+paint();
+
+// fit the poster to the window
+const wrap=$('wrap'),poster=$('poster');
+function fit(){const k=Math.min(1.25,window.innerWidth/1600,Math.max(.55,(window.innerHeight-52)/1200));poster.style.transform=`scale(${k})`;wrap.style.width=1600*k+'px';wrap.style.height=1200*k+'px'}
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
+
+// site: jump list and #genre links
+(()=>{const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const jump=document.createElement('select');
+D.map((r,i)=>[r[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,i])=>{const o=document.createElement('option');o.value=sl(n);o.textContent=n;jump.appendChild(o)});
+const show=h=>{const i=D.findIndex(r=>sl(r[0])===h);if(i<0)return;cur=i;PIN=i;if(sound)start(i);paint();jump.value=h;const el=document.querySelectorAll('.g')[i];if(el)el.focus({preventScroll:true})};
+jump.addEventListener('change',()=>{if(jump.value){history.replaceState(null,'','#'+jump.value);show(jump.value)}});
+document.getElementById('pts').addEventListener('click',e=>{const b=e.target.closest('.g');if(b){const h=sl(D[+b.dataset.i][0]);history.replaceState(null,'','#'+h);jump.value=h}});
+// panel extras: notable artists and Spotify
+const sp=(q,kind)=>'https://open.spotify.com/search/'+encodeURIComponent(q)+'/'+kind;
+const base=paint;paint=function(){base();if(cur==null)return;const d=D[cur],x=EX[d[0]]||{},pb=$('pb');
+  if(PIN!==cur){const h=document.createElement('div');h.className='pin';h.textContent='Click the dot for key artists and Spotify playlists.';pb.append(h);return}
+  if(x.a&&x.a.length){const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.5;margin-top:6px';const k=document.createElement('span');k.style.color='#CDBBD3';k.textContent='Key artists ';r.append(k);
+    x.a.forEach((n,j)=>{if(j)r.append(', ');const a=document.createElement('a');a.className='ar';a.href=sp(n,'artists');a.target='_blank';a.rel='noopener';a.textContent=n;r.append(a)});pb.append(r)}
+  const b=document.createElement('a');b.className='sp';b.href=x.pl||sp(x.q||d[0],'playlists');b.target='_blank';b.rel='noopener';b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';b.append(x.pl?'Play the playlist on Spotify':'Find '+d[0]+' playlists on Spotify');pb.append(b);
+};
+$('plot').addEventListener('click',e=>{if(PIN!=null&&!e.target.closest('.g')&&!e.target.closest('#panel')){PIN=null;paint()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PIN!=null){PIN=null;paint()}});
+jump.addEventListener('change',()=>{if(jump.value)PIN=cur});
+paint();
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+if(location.hash.length>1)show(location.hash.slice(1));})();
+
+const AUD=new Set(["Quiet storm", "New jack swing", "Neo-soul", "2-step", "Alternative R&B", "Afroswing"]),ABUF={},_start=start,_stop=stop;
+document.querySelectorAll('#pts .g').forEach(b=>b.classList.toggle('todo',!AUD.has(D[+b.dataset.i][0])));
+const slugOf=n=>n.toLowerCase().replace(/\u2019/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function getBuf(n){return ABUF[n]||(ABUF[n]=fetch('/audio/'+slugOf(n)+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).catch(e=>{delete ABUF[n];throw e}))}
+stop=function(){const L=loop;_stop();if(L&&L.src&&ctx){try{L.src.stop(ctx.currentTime+.15)}catch(e){}}};
+start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
+  if(!ensure())return;stop();
+  const bus=ctx.createGain();bus.gain.value=0;bus.connect(ctx.destination);
+  const L={row,fx:{},bus,rs:bus,ds:bus,file:1,src:null};loop=L;
+  getBuf(row[0]).then(b=>{if(loop!==L)return;
+    const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(b.duration,32*60/row[row.length-1]);
+    s.connect(bus);const t=ctx.currentTime+.02;s.start(t);bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(.9,t+.04);L.src=s})
+  .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
+window.REC_ONLY=1;
+
+const REC={"Quiet storm": [{"dz": 549326382, "a": "Smokey Robinson", "t": "Quiet Storm", "y": 1975}, {"dz": 717534, "a": "Anita Baker", "t": "Sweet Love", "y": 1986}, {"dz": 2796268, "a": "Luther Vandross", "t": "So Amazing", "y": 1986}, {"dz": 10686127, "a": "Sade", "t": "Smooth Operator", "y": 1984}, {"dz": 3464346, "a": "Freddie Jackson", "t": "You Are My Lady", "y": 1985}, {"dz": 350419021, "a": "Teddy Pendergrass", "t": "Turn Off the Lights", "y": 1979}, {"dz": 80276746, "a": "Smokey Robinson", "t": "Cruisin'", "y": 1979}], "Urban contemporary": [{"dz": 608507, "a": "Luther Vandross", "t": "Never Too Much", "y": 1981}, {"dz": 3464347, "a": "Freddie Jackson", "t": "Rock Me Tonight", "y": 1985}, {"dz": 1131188, "a": "Whitney Houston", "t": "You Give Good Love", "y": 1985}, {"dz": 548874652, "a": "Jeffrey Osborne", "t": "On the Wings of Love", "y": 1982}, {"dz": 540138072, "a": "Alexander O'Neal", "t": "Criticize", "y": 1987}, {"dz": 1026502, "a": "Regina Belle", "t": "Show Me the Way", "y": 1987}, {"dz": 1761583777, "a": "Atlantic Starr", "t": "Secret Lovers", "y": 1985}], "New jack swing": [{"dz": 1143681, "a": "Guy", "t": "Groove Me", "y": 1988}, {"dz": 921945582, "a": "Bobby Brown", "t": "My Prerogative", "y": 1988}, {"dz": 3613835, "a": "Keith Sweat", "t": "I Want Her", "y": 1987}, {"dz": 67876415, "a": "Johnny Kemp", "t": "Just Got Paid", "y": 1988}, {"dz": 765887552, "a": "Bell Biv DeVoe", "t": "Poison", "y": 1990}, {"dz": 4094793, "a": "Al B. Sure!", "t": "Nite and Day", "y": 1988}, {"dz": 85756036, "a": "Hi-Five", "t": "I Like the Way (The Kissing Game)", "y": 1990}], "Slow jam": [{"dz": 3918744, "a": "Keith Sweat", "t": "Make It Last Forever", "y": 1987}, {"dz": 3822013, "a": "Silk", "t": "Freak Me", "y": 1993}, {"dz": 2175402, "a": "Jodeci", "t": "Feenin'", "y": 1993}, {"dz": 2221574, "a": "Joe", "t": "I Wanna Know", "y": 1999}, {"dz": 1148544, "a": "Johnny Gill", "t": "My, My, My", "y": 1990}, {"dz": 3616531, "a": "Keith Sweat", "t": "Twisted", "y": 1996}, {"dz": 14628788, "a": "Tevin Campbell", "t": "Can We Talk", "y": 1993}], "Bay Area R&B": [{"dz": 1762481587, "a": "Tony! Toni! Toné!", "t": "Feels Good", "y": 1990}, {"dz": 953734, "a": "Keyshia Cole", "t": "Love", "y": 2005}, {"dz": 64066479, "a": "Goapele", "t": "Closer", "y": 2001}, {"dz": 613420582, "a": "Kehlani", "t": "Nights Like This", "y": 2019}, {"dz": 2319003, "a": "Raphael Saadiq", "t": "Still Ray", "y": 2002}, {"dz": 2487415, "a": "Tony! Toni! Toné!", "t": "Anniversary", "y": 1993}, {"dz": 885965, "a": "Keyshia Cole", "t": "Let It Go", "y": 2007}], "New jill swing": [{"dz": 2459635, "a": "Janet Jackson", "t": "Rhythm Nation", "y": 1989}, {"dz": 7789972, "a": "Karyn White", "t": "Romantic", "y": 1991}, {"dz": 910925, "a": "Shanice", "t": "I Love Your Smile", "y": 1991}, {"dz": 81945628, "a": "Tara Kemp", "t": "Hold You Tight", "y": 1991}, {"dz": 5617992, "a": "Jade", "t": "Don't Walk Away", "y": 1992}, {"dz": 2459641, "a": "Janet Jackson", "t": "Miss You Much", "y": 1989}, {"dz": 24457261, "a": "Pebbles", "t": "Mercedes Boy", "y": 1988}], "R&B girl groups": [{"dz": 917648312, "a": "En Vogue", "t": "Hold On", "y": 1990}, {"dz": 1043894, "a": "TLC", "t": "Waterfalls", "y": 1995}, {"dz": 13157903, "a": "SWV", "t": "Weak", "y": 1993}, {"dz": 15176288, "a": "Xscape", "t": "Just Kickin' It", "y": 1993}, {"dz": 580936, "a": "Destiny's Child", "t": "Say My Name", "y": 1999}, {"dz": 62196498, "a": "Total", "t": "Kissin' You", "y": 1996}, {"dz": 1043879, "a": "TLC", "t": "Creep", "y": 1994}], "R&B power ballad": [{"dz": 1055713, "a": "Mariah Carey", "t": "Vision of Love", "y": 1990}, {"dz": 7675404, "a": "Whitney Houston", "t": "I Have Nothing", "y": 1992}, {"dz": 67163992, "a": "Toni Braxton", "t": "Un-Break My Heart", "y": 1996}, {"dz": 962223, "a": "Deborah Cox", "t": "Nobody's Supposed to Be Here", "y": 1998}, {"dz": 6634973, "a": "Tamia", "t": "Officially Missing You", "y": 2003}, {"dz": 662368, "a": "Brandy", "t": "Have You Ever?", "y": 1998}, {"dz": 2442224775, "a": "Mariah Carey", "t": "Hero", "y": 1993}], "R&B vocal groups": [{"dz": 2426056, "a": "Boyz II Men", "t": "End of the Road", "y": 1992}, {"dz": 99161184, "a": "Jodeci", "t": "Forever My Lady", "y": 1991}, {"dz": 1146011, "a": "Shai", "t": "If I Ever Fall in Love", "y": 1992}, {"dz": 6624021, "a": "112", "t": "Cupid", "y": 1996}, {"dz": 2428523, "a": "K-Ci & JoJo", "t": "All My Life", "y": 1997}, {"dz": 649771222, "a": "Boyz II Men", "t": "Motownphilly", "y": 1991}, {"dz": 916490, "a": "Blackstreet", "t": "Before I Let You Go", "y": 1994}], "Hip hop soul": [{"dz": 2112268, "a": "Mary J. Blige", "t": "Real Love", "y": 1992}, {"dz": 5416775, "a": "Faith Evans", "t": "You Used to Love Me", "y": 1995}, {"dz": 2175401, "a": "Jodeci", "t": "Cry for You", "y": 1993}, {"dz": 1798930587, "a": "Total", "t": "Can't You See", "y": 1995}, {"dz": 2855883, "a": "Case", "t": "Touch Me Tease Me", "y": 1996}, {"dz": 916496, "a": "Blackstreet", "t": "No Diggity", "y": 1996}, {"dz": 2112294, "a": "Mary J. Blige", "t": "Be Happy", "y": 1994}], "Reggae fusion": [{"dz": 2122532, "a": "Shaggy", "t": "It Wasn't Me", "y": 2000}, {"dz": 364292561, "a": "Sean Paul", "t": "Get Busy", "y": 2003}, {"dz": 3125893, "a": "Maxi Priest", "t": "Close to You", "y": 1990}, {"dz": 86453301, "a": "Wayne Wonder", "t": "No Letting Go", "y": 2002}, {"dz": 1178340, "a": "Chaka Demus & Pliers", "t": "Murder She Wrote", "y": 1992}, {"dz": 705531, "a": "Kevin Lyttle", "t": "Turn Me On", "y": 2003}, {"dz": 623627, "a": "Shabba Ranks", "t": "Mr. Loverman", "y": 1992}], "Cabo love": [{"dz": 654556572, "a": "Gil Semedo", "t": "Maria Julia", "y": 1991}, {"dz": 6866157, "a": "Suzanna Lubrano", "t": "Tudo Pa Bo", "y": 2002}, {"dz": 2557400112, "a": "Nelson Freitas", "t": "Miúda Linda", "y": 2010}, {"dz": 638696542, "a": "Gil Semedo", "t": "Casa Ku Mi", "y": 1994}, {"dz": 2557403612, "a": "Nelson Freitas", "t": "Bo Tem Mel", "y": 2010}, {"dz": 6866150, "a": "Suzanna Lubrano", "t": "Nha Sonho", "y": 2002}, {"dz": 1782176797, "a": "Gil Semedo", "t": "Gostu Sabi", "y": 1999}], "Swingbeat": [{"dz": 3151558, "a": "Eternal", "t": "Stay", "y": 1993}, {"dz": 703748, "a": "Mark Morrison", "t": "Return of the Mack", "y": 1996}, {"dz": 90630589, "a": "MN8", "t": "I've Got a Little Something for You", "y": 1995}, {"dz": 68493166, "a": "Damage", "t": "Forever", "y": 1996}, {"dz": 3363722, "a": "Kavana", "t": "I Can Make You Feel Good", "y": 1997}, {"dz": 446707702, "a": "Ultimate Kaos", "t": "Some Girls", "y": 1994}, {"dz": 17542452, "a": "Eternal", "t": "Just a Step from Heaven", "y": 1994}], "Southern R&B": [{"dz": 1043825, "a": "Toni Braxton", "t": "Another Sad Love Song", "y": 1993}, {"dz": 15388218, "a": "Usher", "t": "My Way", "y": 1997}, {"dz": 958160, "a": "Monica", "t": "The First Night", "y": 1998}, {"dz": 15177259, "a": "Xscape", "t": "Understanding", "y": 1993}, {"dz": 624575, "a": "Jagged Edge", "t": "He Can't Love U", "y": 1999}, {"dz": 3907871, "a": "112", "t": "Only You", "y": 1996}, {"dz": 1018099112, "a": "Toni Braxton", "t": "You're Makin' Me High", "y": 1996}], "Teen R&B": [{"dz": 3822647, "a": "Brandy", "t": "I Wanna Be Down", "y": 1994}, {"dz": 612837, "a": "Aaliyah", "t": "Back & Forth", "y": 1994}, {"dz": 13165815, "a": "Monica", "t": "Don't Take It Personal (Just One of Dem Days)", "y": 1995}, {"dz": 15389508, "a": "Usher", "t": "Nice & Slow", "y": 1997}, {"dz": 25839581, "a": "Immature", "t": "Never Lie", "y": 1994}, {"dz": 3822645, "a": "Brandy", "t": "Baby", "y": 1994}, {"dz": 15606619, "a": "Aaliyah", "t": "Age Ain't Nothing but a Number", "y": 1994}], "Neo-soul": [{"dz": 139103999, "a": "D'Angelo", "t": "Brown Sugar", "y": 1995}, {"dz": 1123844, "a": "Erykah Badu", "t": "On & On", "y": 1997}, {"dz": 13164793, "a": "Maxwell", "t": "Ascension (Don't Ever Wonder)", "y": 1996}, {"dz": 595774782, "a": "Lauryn Hill", "t": "Ex-Factor", "y": 1998}, {"dz": 2112973, "a": "India.Arie", "t": "Video", "y": 2001}, {"dz": 966648, "a": "Angie Stone", "t": "Wish I Didn't Miss You", "y": 2001}, {"dz": 139102925, "a": "D'Angelo", "t": "Untitled (How Does It Feel)", "y": 2000}], "Adult R&B": [{"dz": 628313, "a": "Anthony Hamilton", "t": "Charlene", "y": 2003}, {"dz": 2454172, "a": "Charlie Wilson", "t": "There Goes My Baby", "y": 2009}, {"dz": 2173612, "a": "Brian McKnight", "t": "Back at One", "y": 1999}, {"dz": 608916, "a": "Babyface", "t": "When Can I See You", "y": 1994}, {"dz": 13158129, "a": "Fantasia", "t": "When I See U", "y": 2007}, {"dz": 7025327, "a": "Kem", "t": "Share My Life", "y": 2005}, {"dz": 71926145, "a": "Anthony Hamilton", "t": "The Point of It All", "y": 2008}], "Chicago stepping": [{"dz": 620269712, "a": "Avant", "t": "Separated", "y": 2000}, {"dz": 4615843, "a": "Maze", "t": "Before I Let Go", "y": 1981}, {"dz": 131726792, "a": "The Whispers", "t": "Rock Steady", "y": 1987}, {"dz": 586087, "a": "The Isley Brothers", "t": "Between the Sheets", "y": 1983}, {"dz": 3975729, "a": "Kem", "t": "I Can't Stop Loving You", "y": 2005}, {"dz": 7312601, "a": "Charlie Wilson", "t": "You Are", "y": 2010}, {"dz": 2263708, "a": "Avant", "t": "Makin' Good Love", "y": 2002}], "Futuristic R&B": [{"dz": 3006552841, "a": "Aaliyah", "t": "One in a Million", "y": 1996}, {"dz": 82524066, "a": "Ginuwine", "t": "Pony", "y": 1996}, {"dz": 2803643, "a": "Missy Elliott", "t": "The Rain (Supa Dupa Fly)", "y": 1997}, {"dz": 2504288151, "a": "Kelis", "t": "Caught Out There", "y": 1999}, {"dz": 969494, "a": "Justin Timberlake", "t": "Cry Me a River", "y": 2002}, {"dz": 3380594201, "a": "Aaliyah", "t": "Are You That Somebody?", "y": 1998}, {"dz": 5611640, "a": "Tweet", "t": "Oops (Oh My)", "y": 2002}], "UK neo-soul": [{"dz": 1184389, "a": "Omar", "t": "There's Nothing Like This", "y": 1990}, {"dz": 389209401, "a": "Lynden David Hall", "t": "Sexy Cinderella", "y": 1997}, {"dz": 2432626, "a": "Lewis Taylor", "t": "Lucky", "y": 1996}, {"dz": 3098084, "a": "Beverley Knight", "t": "Shoulda Woulda Coulda", "y": 2002}, {"dz": 3119484, "a": "Corinne Bailey Rae", "t": "Put Your Records On", "y": 2006}, {"dz": 64784549, "a": "Laura Mvula", "t": "Green Garden", "y": 2013}, {"dz": 3119482, "a": "Corinne Bailey Rae", "t": "Like a Star", "y": 2005}], "2-step": [{"dz": 143169092, "a": "Craig David", "t": "Fill Me In", "y": 1999}, {"dz": 109217960, "a": "MJ Cole", "t": "Sincere", "y": 1998}, {"dz": 1785913277, "a": "Artful Dodger", "t": "Movin' Too Fast", "y": 1999}, {"dz": 432057162, "a": "DJ Luck & MC Neat", "t": "A Little Bit of Luck", "y": 1999}, {"dz": 579927212, "a": "MJ Cole", "t": "Crazy Love", "y": 2000}, {"dz": 402695832, "a": "Wookie", "t": "Battle", "y": 2000}], "Mandarin R&B": [{"dz": 82195204, "a": "David Tao", "t": "Small town girl", "y": 1997}, {"dz": 527638051, "a": "David Tao", "t": "Airport in 10:30", "y": 1997}, {"dz": 84841335, "a": "David Tao", "t": "Melody", "y": 2002}, {"dz": 3860058, "a": "Khalil Fong", "t": "Love Song", "y": 2007}, {"dz": 1455132102, "a": "Khalil Fong", "t": "Special Person", "y": 2011}, {"dz": 13233970, "a": "Leehom Wang", "t": "Wei Yi", "y": 2001}, {"dz": 13233976, "a": "Leehom Wang", "t": "Ai De Jiu Shi Ni", "y": 2001}], "J-R&B": [{"dz": 435816172, "a": "Hikaru Utada", "t": "Automatic", "y": 1998}, {"dz": 976058522, "a": "MISIA", "t": "Tsutsumikomu Youni", "y": 1998}, {"dz": 1282536542, "a": "Crystal Kay", "t": "Koi ni Ochitara", "y": 2005}, {"dz": 4601605, "a": "AI", "t": "Story", "y": 2005}, {"dz": 435816202, "a": "Hikaru Utada", "t": "First Love", "y": 1999}, {"dz": 1282507252, "a": "MISIA", "t": "Everything", "y": 2000}, {"dz": 435816182, "a": "Hikaru Utada", "t": "Movin' On Without You", "y": 1999}], "French R&B": [{"dz": 3135367, "a": "Assia", "t": "Elle est à toi", "y": 2000}, {"dz": 1479367082, "a": "Matt Houston", "t": "Positif", "y": 2003}, {"dz": 138782813, "a": "Corneille", "t": "Parce qu'on vient de loin", "y": 2003}, {"dz": 3140433441, "a": "M. Pokora", "t": "Elle me contrôle", "y": 2004}, {"dz": 576851222, "a": "Aya Nakamura", "t": "Djadja", "y": 2018}, {"dz": 429974992, "a": "Dadju", "t": "Reine", "y": 2019}, {"dz": 32701531, "a": "Kayna Samet", "t": "Ecorchée vive", "y": 2005}], "Pinoy R&B": [{"dz": 8540587, "a": "South Border", "t": "Rainbow", "y": 2003}, {"dz": 3567854831, "a": "Kyla", "t": "Hanggang Ngayon", "y": 2000}, {"dz": 4145549542, "a": "Jay R", "t": "Bakit Pa Ba", "y": 2003}, {"dz": 1507704882, "a": "Arthur Nery", "t": "Pagsamo", "y": 2021}, {"dz": 1280024862, "a": "Zack Tabudlo", "t": "Binibini", "y": 2021}, {"dz": 3567939391, "a": "South Border", "t": "Habang Atin Ang Gabi", "y": 1999}, {"dz": 1564532862, "a": "Arthur Nery", "t": "Higa", "y": 2021}], "Philly neo-soul": [{"dz": 15235619, "a": "Jill Scott", "t": "A Long Walk", "y": 2000}, {"dz": 2162812, "a": "Musiq Soulchild", "t": "Just Friends (Sunny)", "y": 2000}, {"dz": 1579681, "a": "Bilal", "t": "Soul Sista", "y": 2000}, {"dz": 2285273, "a": "Floetry", "t": "Say Yes", "y": 2002}, {"dz": 626245, "a": "Vivian Green", "t": "Emotional Rollercoaster", "y": 2002}, {"dz": 5779618, "a": "Kindred the Family Soul", "t": "Far Away", "y": 2003}, {"dz": 14997236, "a": "Jill Scott", "t": "Golden", "y": 2004}], "UK R&B": [{"dz": 143169102, "a": "Craig David", "t": "7 Days", "y": 2000}, {"dz": 3976969171, "a": "Mis-Teeq", "t": "Scandalous", "y": 2003}, {"dz": 1855814847, "a": "Jamelia", "t": "Superstar", "y": 2003}, {"dz": 1583377, "a": "Ms. Dynamite", "t": "It Takes More", "y": 2002}, {"dz": 3502019, "a": "Javine", "t": "Real Things", "y": 2003}, {"dz": 143169114, "a": "Craig David", "t": "Walking Away", "y": 2000}, {"dz": 1855524197, "a": "Jamelia", "t": "Thank You", "y": 2003}], "2000s R&B": [{"dz": 609244, "a": "Beyoncé", "t": "Crazy in Love", "y": 2003}, {"dz": 1125953, "a": "Ashanti", "t": "Foolish", "y": 2002}, {"dz": 2319631, "a": "Ne-Yo", "t": "So Sick", "y": 2006}, {"dz": 629466, "a": "Alicia Keys", "t": "If I Ain't Got You", "y": 2003}, {"dz": 597166, "a": "Mario", "t": "Let Me Love You", "y": 2004}, {"dz": 969347, "a": "Usher", "t": "U Remind Me", "y": 2001}, {"dz": 2553109, "a": "Amerie", "t": "1 Thing", "y": 2005}], "Urban bachata": [{"dz": 64848628, "a": "Aventura", "t": "Obsesión", "y": 2002}, {"dz": 69305455, "a": "Romeo Santos", "t": "Propuesta Indecente", "y": 2013}, {"dz": 69957458, "a": "Prince Royce", "t": "Corazón Sin Cara", "y": 2010}, {"dz": 69505512, "a": "Toby Love", "t": "Tengo un Amor", "y": 2006}, {"dz": 1255475312, "a": "Xtreme", "t": "Te Extraño", "y": 2005}, {"dz": 64848612, "a": "Aventura", "t": "Un Beso", "y": 2002}, {"dz": 73786725, "a": "Aventura", "t": "Dile al Amor", "y": 2009}], "K-R&B": [{"dz": 3201514091, "a": "Brown Eyed Soul", "t": "Love Ballad", "y": 2003}, {"dz": 444800542, "a": "DEAN", "t": "instagram", "y": 2017}, {"dz": 121589236, "a": "DEAN", "t": "D (Half Moon)", "y": 2016}, {"dz": 996031392, "a": "Heize", "t": "You're Cold", "y": 2017}, {"dz": 3112513941, "a": "Colde", "t": "WA-R-R", "y": 2017}, {"dz": 3201514021, "a": "Brown Eyed Soul", "t": "If It's the Same", "y": 2003}], "Afro-soul": [{"dz": 3608226582, "a": "Simphiwe Dana", "t": "Ndiredi", "y": 2004}, {"dz": 3088506391, "a": "Zonke", "t": "Feelings", "y": 2011}, {"dz": 13242142, "a": "Lira", "t": "Feel Good", "y": 2006}, {"dz": 73063089, "a": "Thandiswa Mazwai", "t": "Nizalwa Ngobani", "y": 2004}, {"dz": 3608226572, "a": "Simphiwe Dana", "t": "Zandisile", "y": 2004}, {"dz": 3088506401, "a": "Zonke", "t": "Jik'izinto", "y": 2011}, {"dz": 648165402, "a": "Ami Faku", "t": "Ubuhle Bakho", "y": 2021}], "Crunk&B": [{"dz": 13783449, "a": "Usher", "t": "Yeah!", "y": 2004}, {"dz": 569217, "a": "Ciara", "t": "Goodies", "y": 2004}, {"dz": 10215873, "a": "Lil Jon", "t": "Lovers & Friends", "y": 2004}, {"dz": 662685, "a": "Pretty Ricky", "t": "Grind with Me", "y": 2005}, {"dz": 2496270, "a": "Lloyd", "t": "Southside", "y": 2004}, {"dz": 1416125702, "a": "Trillville", "t": "Some Cut", "y": 2004}, {"dz": 569213, "a": "Ciara", "t": "1, 2 Step", "y": 2004}], "Auto-Tune R&B": [{"dz": 583424, "a": "T-Pain", "t": "I'm Sprung", "y": 2005}, {"dz": 78869175, "a": "Akon", "t": "Locked Up", "y": 2004}, {"dz": 4230207, "a": "The-Dream", "t": "Shawty Is a 10", "y": 2007}, {"dz": 623741432, "a": "Kanye West", "t": "Heartless", "y": 2008}, {"dz": 15590961, "a": "Chris Brown", "t": "Forever", "y": 2008}, {"dz": 552315, "a": "T-Pain", "t": "Buy U a Drank", "y": 2007}, {"dz": 87675737, "a": "T-Pain", "t": "Bartender", "y": 2007}], "Ringtone R&B": [{"dz": 13140203, "a": "Chris Brown", "t": "Run It!", "y": 2005}, {"dz": 2261899, "a": "Bobby Valentino", "t": "Slow Down", "y": 2005}, {"dz": 7520269, "a": "Lloyd", "t": "You", "y": 2007}, {"dz": 13705276, "a": "Sean Kingston", "t": "Beautiful Girls", "y": 2007}, {"dz": 4125116, "a": "Jeremih", "t": "Birthday Sex", "y": 2009}, {"dz": 13144433, "a": "Omarion", "t": "Ice Box", "y": 2006}, {"dz": 538352, "a": "Chris Brown", "t": "Kiss Kiss", "y": 2007}], "Club R&B": [{"dz": 15597227, "a": "Usher", "t": "OMG", "y": 2010}, {"dz": 652442562, "a": "Chris Brown", "t": "Yeah 3x", "y": 2010}, {"dz": 7438413, "a": "Ne-Yo", "t": "Beautiful Monster", "y": 2010}, {"dz": 5420471, "a": "Jason Derulo", "t": "Whatcha Say", "y": 2009}, {"dz": 14539503, "a": "Kelly Rowland", "t": "Commander", "y": 2010}, {"dz": 13529563, "a": "Rihanna", "t": "Only Girl (In the World)", "y": 2010}, {"dz": 15597245, "a": "Usher", "t": "DJ Got Us Fallin' in Love", "y": 2010}], "Alternative R&B": [{"dz": 62070467, "a": "The Weeknd", "t": "The Morning", "y": 2011}, {"dz": 97328562, "a": "Frank Ocean", "t": "Thinkin Bout You", "y": 2012}, {"dz": 51867991, "a": "Miguel", "t": "Adorn", "y": 2012}, {"dz": 141075579, "a": "How to Dress Well", "t": "Ready for the World", "y": 2010}, {"dz": 72089439, "a": "Jhené Aiko", "t": "The Worst", "y": 2013}, {"dz": 4295069802, "a": "PartyNextDoor", "t": "Recognize", "y": 2014}, {"dz": 62070468, "a": "The Weeknd", "t": "Wicked Games", "y": 2011}], "Future beats": [{"dz": 2471453941, "a": "Ta-ku", "t": "Down for You", "y": 2015}, {"dz": 2471453881, "a": "Ta-ku", "t": "Love Again", "y": 2015}, {"dz": 87195367, "a": "Mr. Carmack", "t": "Pay for What", "y": 2014}, {"dz": 138540037, "a": "Kaytranada", "t": "Glowed Up", "y": 2016}, {"dz": 138540041, "a": "Kaytranada", "t": "You're the One", "y": 2016}, {"dz": 138540045, "a": "Kaytranada", "t": "Lite Spots", "y": 2016}, {"dz": 98917038, "a": "Kaytranada", "t": "At All", "y": 2013}], "UK alternative R&B": [{"dz": 65631309, "a": "James Blake", "t": "Retrograde", "y": 2013}, {"dz": 66275115, "a": "Jessie Ware", "t": "Wildest Moments", "y": 2012}, {"dz": 83941471, "a": "FKA twigs", "t": "Two Weeks", "y": 2014}, {"dz": 140875593, "a": "Sampha", "t": "(No One Knows Me) Like the Piano", "y": 2017}, {"dz": 487433162, "a": "Jorja Smith", "t": "Blue Lights", "y": 2016}, {"dz": 129313250, "a": "NAO", "t": "Bad Blood", "y": 2016}, {"dz": 13793054, "a": "James Blake", "t": "The Wilhelm Scream", "y": 2011}], "Future soul": [{"dz": 2330191325, "a": "Hiatus Kaiyote", "t": "Nakamarra", "y": 2012}, {"dz": 140787083, "a": "Thundercat", "t": "Them Changes", "y": 2015}, {"dz": 3686983312, "a": "Moonchild", "t": "Cure", "y": 2017}, {"dz": 387316641, "a": "Jordan Rakei", "t": "Eye to Eye", "y": 2016}, {"dz": 913469992, "a": "Cleo Sol", "t": "Why Don't You", "y": 2020}, {"dz": 132192990, "a": "Emily King", "t": "Distance", "y": 2015}, {"dz": 96315838, "a": "Hiatus Kaiyote", "t": "Breathing Underwater", "y": 2015}], "Ratchet music": [{"dz": 74191300, "a": "Tinashe", "t": "2 On", "y": 2014}, {"dz": 70226076, "a": "Ty Dolla $ign", "t": "Paranoid", "y": 2013}, {"dz": 114477752, "a": "Jeremih", "t": "Don't Tell 'Em", "y": 2014}, {"dz": 1059242162, "a": "YG", "t": "Who Do You Love?", "y": 2014}, {"dz": 73493150, "a": "Kid Ink", "t": "Show Me", "y": 2013}, {"dz": 14930115, "a": "Tyga", "t": "Rack City", "y": 2011}, {"dz": 78516260, "a": "Teeflii", "t": "24 Hours", "y": 2014}], "Trap soul": [{"dz": 107744166, "a": "Bryson Tiller", "t": "Don't", "y": 2015}, {"dz": 4220351632, "a": "PartyNextDoor", "t": "Come and See Me", "y": 2016}, {"dz": 428308982, "a": "6LACK", "t": "PRBLMS", "y": 2016}, {"dz": 130414940, "a": "Tory Lanez", "t": "Say It", "y": 2015}, {"dz": 511064232, "a": "Jacquees", "t": "B.E.D.", "y": 2016}, {"dz": 140861955, "a": "Kehlani", "t": "Distraction", "y": 2016}, {"dz": 107744162, "a": "Bryson Tiller", "t": "Exchange", "y": 2015}], "R&B revival": [{"dz": 136336110, "a": "Bruno Mars", "t": "24K Magic", "y": 2016}, {"dz": 680574912, "a": "Lucky Daye", "t": "Roll Some Mo", "y": 2018}, {"dz": 2106871417, "a": "Coco Jones", "t": "ICU", "y": 2022}, {"dz": 1915382797, "a": "Muni Long", "t": "Hrs and Hrs", "y": 2021}, {"dz": 2410501775, "a": "Victoria Monét", "t": "On My Mama", "y": 2023}, {"dz": 136336124, "a": "Bruno Mars", "t": "Finesse", "y": 2016}, {"dz": 136336116, "a": "Bruno Mars", "t": "That's What I Like", "y": 2016}], "Art R&B": [{"dz": 133103636, "a": "Solange", "t": "Cranes in the Sky", "y": 2016}, {"dz": 717273922, "a": "Frank Ocean", "t": "Nights", "y": 2016}, {"dz": 411056832, "a": "Kelela", "t": "LMK", "y": 2017}, {"dz": 373795661, "a": "Moses Sumney", "t": "Doomed", "y": 2017}, {"dz": 539920562, "a": "Blood Orange", "t": "Charcoal Baby", "y": 2018}, {"dz": 496892162, "a": "serpentwithfeet", "t": "Bless Ur Heart", "y": 2018}, {"dz": 133103646, "a": "Solange", "t": "Don't Touch My Hair", "y": 2016}], "Alté": [{"dz": 566809312, "a": "Odunsi (The Engine)", "t": "Alté Cruise", "y": 2018}, {"dz": 577171832, "a": "Santi", "t": "Rapid Fire", "y": 2016}, {"dz": 2618882922, "a": "Lady Donli", "t": "Corner", "y": 2018}, {"dz": 1099993402, "a": "Amaarae", "t": "Fancy", "y": 2019}, {"dz": 950254522, "a": "Odunsi (The Engine)", "t": "Body Count", "y": 2018}, {"dz": 1099993422, "a": "Amaarae", "t": "Leave Me Alone", "y": 2019}, {"dz": 1855908037, "a": "Lady Donli", "t": "Cash", "y": 2019}], "Afroswing": [{"dz": 143139520, "a": "J Hus", "t": "Did You See", "y": 2017}, {"dz": 345224621, "a": "Not3s", "t": "Addison Lee", "y": 2016}, {"dz": 559256462, "a": "Kojo Funds", "t": "Dun Talkin'", "y": 2016}, {"dz": 587748202, "a": "NSG", "t": "Options", "y": 2018}, {"dz": 393218252, "a": "Yxng Bane", "t": "Rihanna", "y": 2017}, {"dz": 2061480097, "a": "Belly Squad", "t": "Banana", "y": 2017}, {"dz": 106738502, "a": "J Hus", "t": "Lean & Bop", "y": 2015}], "Bedroom R&B": [{"dz": 1860754817, "a": "Steve Lacy", "t": "Dark Red", "y": 2017}, {"dz": 3255009791, "a": "Daniel Caesar", "t": "Get You", "y": 2016}, {"dz": 492619202, "a": "Raveena", "t": "Honey", "y": 2018}, {"dz": 1656934812, "a": "Joyce Wrice", "t": "Iced Tea", "y": 2017}, {"dz": 391342512, "a": "Mac Ayres", "t": "Easy", "y": 2017}, {"dz": 1898962237, "a": "Snoh Aalegra", "t": "I Want You Around", "y": 2019}, {"dz": 1805106587, "a": "Steve Lacy", "t": "Bad Habit", "y": 2022}], "Streaming-era R&B": [{"dz": 370426001, "a": "SZA", "t": "Love Galore", "y": 2017}, {"dz": 642673832, "a": "Summer Walker", "t": "Girls Need Love", "y": 2018}, {"dz": 1064015492, "a": "Brent Faiyaz", "t": "Dead Man Walking", "y": 2022}, {"dz": 909312242, "a": "Giveon", "t": "Heartbreak Anniversary", "y": 2020}, {"dz": 761698962, "a": "H.E.R.", "t": "Slide", "y": 2019}, {"dz": 674575922, "a": "Jhené Aiko", "t": "Triggered", "y": 2020}, {"dz": 370426041, "a": "SZA", "t": "The Weekend", "y": 2017}], "Afro-R&B": [{"dz": 1083700452, "a": "Tems", "t": "Free Mind", "y": 2020}, {"dz": 1102672222, "a": "Wizkid", "t": "Essence", "y": 2020}, {"dz": 1145137172, "a": "Omah Lay", "t": "Godly", "y": 2020}, {"dz": 1434919532, "a": "Ayra Starr", "t": "Bloody Samaritan", "y": 2021}, {"dz": 1467333852, "a": "Tiwa Savage", "t": "Somebody's Son", "y": 2021}, {"dz": 1757169357, "a": "Simi", "t": "Duduke", "y": 2020}, {"dz": 723834332, "a": "Tems", "t": "Try Me", "y": 2020}], "Latin R&B": [{"dz": 1370066842, "a": "Rauw Alejandro", "t": "Todo de Ti", "y": 2021}, {"dz": 1148585682, "a": "Kali Uchis", "t": "Telepatía", "y": 2020}, {"dz": 859432282, "a": "Jhayco", "t": "No Me Conoce", "y": 2019}, {"dz": 664101732, "a": "Sech", "t": "Otro Trago", "y": 2019}, {"dz": 1230481012, "a": "Mora", "t": "512", "y": 2021}, {"dz": 557112312, "a": "Paloma Mami", "t": "Not Steady", "y": 2018}, {"dz": 730294552, "a": "Rauw Alejandro", "t": "Fantasías", "y": 2019}], "Private school amapiano": [{"dz": 3139970151, "a": "Kelvin Momo", "t": "Bo Gogo", "y": 2021}, {"dz": 3627237382, "a": "Babalwa M", "t": "Amaphutha", "y": 2021}, {"dz": 2484974261, "a": "Mhaw Keys", "t": "Ungowami", "y": 2021}, {"dz": 775988802, "a": "Sha Sha", "t": "Tender Love", "y": 2019}, {"dz": 2222862427, "a": "Kabza De Small", "t": "Sponono", "y": 2020}, {"dz": 3287722401, "a": "Babalwa M", "t": "Bo Thata", "y": 2022}, {"dz": 4463254442, "a": "Babalwa M", "t": "uMongameli", "y": 2021}]};let REAL=false;try{const q=/[?&]rec=([01])/.exec(location.search);if(q)localStorage.setItem('rec',q[1]);REAL=localStorage.getItem('rec')==='1'}catch(e){}
+const footEl=[...document.querySelectorAll('div,p')].find(e=>!e.children.length&&e.textContent.trim()==='Real records: 30-second previews from Deezer.'),footT=footEl&&footEl.textContent;
+function recFoot(){if(footEl)footEl.textContent=REAL?'Real records: 30-second previews from Deezer.':footT}recFoot();
+if(window.REC_ONLY)REAL=true;
+window.isReal=()=>REAL;window.setReal=v=>{if(window.REC_ONLY)return;REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
+// The record lives in its own box under the card text, which paint() leaves alone while the same genre is showing,
+// so the player is not torn down and reloaded on every mouse movement.
+const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb').after(RH);{const cs=getComputedStyle($('pb'));RH.style.marginLeft=cs.paddingLeft;RH.style.marginRight=cs.paddingRight}let recT=null;
+// several records per genre: Next in the top bar, and the card moves on by itself when a 30-second clip ends
+const IDX={};let advT=null;const NX=document.createElement('button');NX.type='button';NX.className='rnx';NX.hidden=true;NX.textContent='Next ›';
+$('pk').after(NX);NX.addEventListener('click',e=>{e.stopPropagation();recNext()});
+function recNext(){if(cur==null)return;const L=REC[D[cur][0]];if(!L||L.length<2)return;IDX[D[cur][0]]=((IDX[D[cur][0]]||0)+1)%L.length;RH.dataset.k='';paint()}
+function recClear(){$('pk').parentNode.classList.remove('hasrec');clearTimeout(recT);clearTimeout(advT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true;RH.classList.remove('box');$('pk').classList.remove('rpk');NX.hidden=true}
+const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
+// moving onto empty page space lets go of a record that was only hovered, as it does for the loops
+document.addEventListener('mouseover',e=>{if(REAL&&PIN==null&&RH.dataset.k&&!e.target.closest('#pts .g')&&!e.target.closest('#panel'))recClear()});
+const _rs=start;start=function(i){const L=REC[D[i][0]];if(window.REC_ONLY||(REAL&&L&&L.length)){_rst();return}_rs(i)};
+const player=r=>{clearTimeout(advT);advT=setTimeout(recNext,31500);const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
+  f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
+  f.setAttribute('frameborder','0');f.width='100%';f.height='152';return f};
+const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
+  // Chrome lets a page start sound by itself once the visitor has clicked or tapped anywhere on it
+  const name=D[cur][0],L=REC[name]||[],ix=(IDX[name]||0)%(L.length||1),r=L[ix],base=name+'#'+ix,held=PIN===cur,live=held||!navigator.userActivation||navigator.userActivation.hasBeenActive,k=base+(held?'|held':live?'':'|wait');
+  // the record goes in the card's top bar; the Deezer player itself is hidden (George's call, 16 Dec)
+  const pk=$('pk');pk.classList.add('rpk');const of=L.length>1?' '+(ix+1)+'/'+L.length:'',kick=r?(held||live?'Now playing'+of+' · Deezer':'Real record'+of+' · Deezer'):'No real record yet';
+  pk.innerHTML='';const a=document.createElement('span');a.className='rk';a.textContent=kick;const t=document.createElement('span');t.className='rt';t.textContent=r?r.a+' – '+r.t+(r.y?' ('+r.y+')':''):'Playing the generated loop';pk.append(a,t);pk.parentNode.classList.toggle('hasrec',!!r);NX.style.color=getComputedStyle($('pk')).color;NX.hidden=!(r&&L.length>1&&(held||live));
+  if(RH.dataset.k===k||(RH.dataset.k===base+'|held'&&!held))return;
+  if(RH.dataset.k===base&&held&&RH.querySelector('iframe'))return void(RH.dataset.k=k);
+  recClear();pk.classList.add('rpk');pk.parentNode.classList.toggle('hasrec',!!r);NX.hidden=!(r&&L.length>1&&(held||live));RH.dataset.k=k;if(!r)return;
+  if(held){RH.append(player(r));return}
+  if(live){recT=setTimeout(()=>{if(RH.dataset.k===k)RH.append(player(r))},250);return}
+  RH.hidden=false;RH.classList.add('box');
+  const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';RH.append(b);
+  const n=document.createElement('div');n.className='rn';n.textContent='Click once anywhere and records will then play as you hover.';RH.append(n);
+  b.addEventListener('click',e=>{e.stopPropagation();RH.classList.remove('box');RH.hidden=true;RH.innerHTML='';RH.append(player(r));
+    if(pk.firstChild)pk.firstChild.textContent='Now playing'+of+' · Deezer';NX.hidden=L.length<2;try{placePanel()}catch(x){}})};
+
+let famFor=-2,famUp=new Map(),famDown=new Map();
+function famLit(k){if(cur==null)return 0;if(famFor!==cur){famFor=cur;famUp=new Map();famDown=new Map();
+    const walk=(m,from,to)=>{let q=[cur],d=0;while(q.length){d++;const nx=[];for(const n of q)LK.forEach(l=>{if(l[from]===n&&!m.has(l[to])&&l[to]!==cur){m.set(l[to],d);nx.push(l[to])}});q=nx}};
+    walk(famUp,'b','a');walk(famDown,'a','b')}
+  const l=LK[k];if(!window.FAM_ALL)return l.a===cur||l.b===cur?1:0;if((l.b===cur||famUp.has(l.b))&&famUp.has(l.a)&&(l.b===cur||famUp.get(l.a)>famUp.get(l.b)))return famUp.get(l.a);
+  if((l.a===cur||famDown.has(l.a))&&famDown.has(l.b)&&(l.a===cur||famDown.get(l.b)>famDown.get(l.a)))return famDown.get(l.b);return 0}
+// the far end of a lit link gives its colour
+function famEnd(k){const l=LK[k];return famUp.has(l.a)&&(l.b===cur||famUp.has(l.b))?l.a:l.b}
+// each lit line fades along its length, from its generation nearer the selected genre to the one further out
+const famOp=d=>Math.pow(.7,d),famA=(hex,o)=>hex+Math.round(Math.min(1,o)*255).toString(16).padStart(2,'0');
+// the near end of a lit link, as 'a' or 'b' (lines are drawn from a to b)
+const famNear=k=>{const l=LK[k];return famUp.has(l.a)&&(l.b===cur||famUp.has(l.b))?'b':'a'};
+const _fp=paint;paint=function(){_fp();lkEls.forEach((el,k)=>{const d=famLit(k);
+  if(!d){el.style.background='';el.style.height='0';el.style.marginTop='';return}
+  const c=C[D[famEnd(k)][3]],n=famA(c,famOp(d-1)),f=famA(c,famOp(d)),w=d===1?2:1.5;
+  el.style.borderTop='0';el.style.height=w+'px';el.style.marginTop=(-w/2)+'px';el.style.opacity=1;
+  el.style.background=`linear-gradient(to right,${famNear(k)==='a'?n:f},${famNear(k)==='a'?f:n})`})};
+
+const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
+// the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
+function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
+  dusk.style.setProperty('--px',p.left+'px');dusk.style.setProperty('--py',p.top+'px');dusk.style.setProperty('--k',k);
+  dusk.style.clipPath=`path(evenodd,'M0 0H${W}V${H}H0Z M${p.left} ${p.top}H${p.right}V${p.bottom}H${p.left}Z')`}
+addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
+function mood(){const i=window.FX_OFF?null:(hov!=null?hov:PIN);if(i===moodI)return;moodI=i;
+  if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
+  const L=D[i][2],C=window.MOOD_CURVE,m=(L-5)/5,lerp=t=>{for(let j=1;j<t.length;j++)if(L<=t[j][0]){const[a,x]=t[j-1],[b,y]=t[j];return x+(y-x)*(L-a)/(b-a)}return t[t.length-1][1]};
+  const sk=C?lerp(C.sky):Math.max(0,m),nt=C?lerp(C.night):Math.max(0,-m),dp=C?Math.max(0,Math.min(1,(C.deep-L)/C.deep)):0;
+  sky.style.opacity=sk.toFixed(2);document.body.classList.toggle('lift',sk>=.4);night.style.opacity=nt.toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
+  for(const el of [night,dusk])el.style.setProperty('--deep',dp.toFixed(2));
+  const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
+  const nx=((r.left-p.left)/k+60)+'px',ny=((r.top-p.top)/k)+'px';
+  for(const el of [night,dusk]){el.style.setProperty('--nx',nx);el.style.setProperty('--ny',ny)}duskPlace()}
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
+document.addEventListener('pointerleave',()=>{hov=null;mood()});
+const _mp=paint;paint=function(){_mp();mood()};
+
+const PNL=$('panel'),PLOT=$('plot');let pxy=null,wasTag=false;
+function placePanel(){if(!PLOT.offsetWidth)return;const tag=cur!=null&&PIN!==cur;PNL.classList.toggle('tag',tag);PNL.style.transition=(tag||wasTag)?'none':'left .3s ease,top .3s ease';wasTag=tag;const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=16;
+  const boxes=[...document.querySelectorAll('#pts .g')].map((g,i)=>{const r=[g.querySelector('.dot'),g.querySelector('.lab')].map(e=>e.getBoundingClientRect());
+    return{i,l:(Math.min(r[0].left,r[1].left)-pr.left)/k,t:(Math.min(r[0].top,r[1].top)-pr.top)/k,r:(Math.max(r[0].right,r[1].right)-pr.left)/k,b:(Math.max(r[0].bottom,r[1].bottom)-pr.top)/k}});
+  const me=cur!=null?boxes[cur]:null,cx=me?(me.l+me.r)/2:PW/2,cy=me?(me.t+me.b)/2:PH/2;
+  const score=(x,y)=>{let sc=0;boxes.forEach(b=>{const pad=b===me?14:6;if(b.r>x-pad&&b.l<x+w+pad&&b.b>y-pad&&b.t<y+h+pad)sc+=b===me?1e4:10});
+    const dx=Math.max(x-cx,0,cx-(x+w)),dy=Math.max(y-cy,0,cy-(y+h));return sc+Math.hypot(dx,dy)/(tag?3:25)};
+  let best=null,bs=1e9;const st=tag?8:20;for(let x=m;x<=PW-w-m;x+=st)for(let y=m;y<=PH-h-m;y+=st){const sc=score(x,y);if(sc<bs){bs=sc;best=[x,y]}}
+  if(!tag&&pxy&&pxy[0]<=PW-w-m&&pxy[1]<=PH-h-m&&score(pxy[0],pxy[1])<=bs+.8)best=pxy;
+  if(!tag)pxy=best;PNL.style.left=best[0]+'px';PNL.style.top=best[1]+'px'}
+const _pp=paint;paint=function(){_pp();placePanel()};
+addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{const z=PNL.offsetWidth+'x'+PNL.offsetHeight;if(z!==lastSz){lastSz=z;placePanel()}}).observe(PNL);placePanel();if(document.fonts)document.fonts.ready.then(placePanel);
+
+// phones: tempo down the page, dark to light across, panel as a bottom sheet
+(()=>{const PHQ=matchMedia('(max-width:760px)'),MP=document.createElement('div');MP.id='m';
+const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=20;
+const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.textContent='Close';PNL.querySelector('.ph').append(mx);
+mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
+// Close takes the colour of the bar's own label, so it shows on any bar colour
+const mxc=()=>{const k=document.getElementById('pk');if(k)mx.style.color=getComputedStyle(k).color};
+// swipe the sheet down to close it: from the top bar, or from anywhere once its text is scrolled to the top
+{let sy=null,dy=0;const T=v=>{PNL.style.setProperty('transition',v?'none':'','important');PNL.style.transform=v?'translateY('+v+'px)':''};
+ PNL.addEventListener('touchstart',e=>{sy=null;dy=0;if(!document.body.classList.contains('sheet')||e.touches.length>1||e.target.closest('button,a,label,input'))return;
+   if(e.target.closest('.ph')||PNL.scrollTop<=0)sy=e.touches[0].clientY},{passive:true});
+ PNL.addEventListener('touchmove',e=>{if(sy==null)return;dy=e.touches[0].clientY-sy;if(dy>0){T(dy);if(e.cancelable)e.preventDefault()}else if(!e.target.closest('.ph')){sy=null;T(0)}},{passive:false});
+ PNL.addEventListener('touchend',()=>{if(sy==null)return;sy=null;T(0);if(dy>70)mx.click()});
+ PNL.addEventListener('touchcancel',()=>{sy=null;T(0)})}
+function build(){built=true;
+  const top=document.querySelector('#poster .top').cloneNode(true);
+  const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear real records and see where it came from.';
+  MP.append(top);
+  const band=document.createElement('div');band.className='mband';const a=document.createElement('span'),z=document.createElement('span');
+  a.textContent='Dark';z.textContent='Light';band.append(a,document.createElement('i'),z);MP.append(band);
+  MPL=document.createElement('div');MPL.id='mplot';MPL.innerHTML='<svg class="ml" width="100%"></svg>';
+  const svg=MPL.querySelector('svg');
+  mlines=LK.map(()=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');svg.append(l);return l});
+  mleads=D.map(d=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke',C[d[3]]);l.setAttribute('stroke-width','1.5');svg.append(l);return l});
+  mg=real.map(b=>{const c=b.cloneNode(true);c.removeAttribute('style');MPL.append(c);return c});
+  MP.append(MPL);
+  const ft=document.querySelector('#poster .foot');if(ft)MP.append(ft.cloneNode(true));
+  MP.addEventListener('click',e=>{const b=e.target.closest('.g');
+    if(b){e.preventDefault();real[+b.dataset.i].click();requestAnimationFrame(()=>{const r=b.querySelector('.dot').getBoundingClientRect(),room=innerHeight-PNL.offsetHeight-24;if(document.body.classList.contains('sheet')&&r.bottom>room-20)scrollBy({top:r.bottom-room+60,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});return}
+    if(e.target.closest('#mplot')&&PIN!=null){PIN=null;stop();paint()}});
+  new ResizeObserver(()=>{if(document.body.classList.contains('phone'))lay()}).observe(MP)}
+const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
+// a zone name too long for its strip drops a leading 'The', then shrinks
+function fitZone(t){const sp=t.firstChild,room=t.offsetHeight-12;if(sp.offsetHeight<=room)return;sp.textContent=sp.textContent.replace(/^The /,'');if(sp.offsetHeight>room)sp.style.fontSize=Math.max(7,9*room/sp.offsetHeight)+'px'}
+window.MSTEP=window.MSTEP||[16,22];
+function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=PX,vs=D.map((d,i)=>val(i));
+  // era: a year with genres gets a full step, an empty year a thin slice, so long quiet stretches close up
+  const lo=Math.min(...vs),hi=Math.max(...vs),cnt={},cum=[0];vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);for(let y=lo;y<=hi;y++)cum.push(cum[cum.length-1]+(cnt[y]?window.MSTEP[0]+window.MSTEP[1]*cnt[y]:era?(window.ERA_EMPTY||7):4));
+  const EY=y=>{y=Math.max(lo,Math.min(hi+1,y));const k=Math.min(Math.floor(y)-lo,cum.length-2);return 30+cum[k]+(y-lo-k)*(cum[k+1]-cum[k])};
+  b0=lo;const b1=hi+1,Hm=EY(hi+1)+30;
+  mg.forEach((c,i)=>{const r=c.querySelector('.rg');if(!r)return;if(!r.dataset.t)r.dataset.t=r.textContent;r.textContent=era?String(vs[i]):r.dataset.t});
+  MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
+  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{if(c<=lo||a>hi)return;const t=document.createElement('div');t.className='mgold mzone';const ta=a<=lo?0:EY(a);t.style.top=ta+'px';t.style.height=(EY(c)-ta)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t);fitZone(t)});
+  if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{if(c<lo||a>hi)return;const t=document.createElement('div');t.className='mgold';t.style.top=EY(a)+'px';t.style.height=(EY(c+1)-EY(a))+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
+  if(era){const st=window.ERA_STEP||10,d0=Math.floor(lo/st)*st;for(let b=d0;b<=hi;b+=st){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b}${window.ERA_STEP?'':'s'}</span>`;MPL.prepend(t)}}
+  else{const d0=Math.floor(lo/10)*10;for(let b=d0;b<=hi;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b===d0?b+' BPM':b}</span>`;MPL.prepend(t)}}
+  const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear real records and see where it came from.';
+  const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,EY(val(i)+.5)]);
+  pos.forEach((p,i)=>{while(pos.slice(0,i).some(q=>Math.abs(q[0]-p[0])<18&&Math.abs(q[1]-p[1])<18))p[1]+=18});// dots that would sit on top of each other step down
+  mg.forEach((c,i)=>{c.style.left=pos[i][0]+'px';c.style.top=pos[i][1]+'px'});
+  mlines.forEach((l,k)=>{const A=pos[LK[k].a],B=pos[LK[k].b];l.setAttribute('x1',A[0]);l.setAttribute('y1',A[1]);l.setAttribute('x2',B[0]);l.setAttribute('y2',B[1])});
+  // labels: right of the dot unless that runs off screen, then left; shifted down past any label already placed
+  // labels that find no room go first on the next try, up to four tries
+  let first=[];for(let t=0;t<4;t++){const fail=[];
+  const placed=pos.map(([x,y],i)=>({l:x-10,r:x+24,t:y-10,b:y+10,d:i}));/* the space just right of a dot is kept for its own label */
+  [...first,...[...mg.keys()].filter(i=>!first.includes(i)).sort((a,b)=>pos[a][1]-pos[b][1])].forEach(i=>{const lab=mg[i].querySelector('.lab');lab.style.cssText='';
+    const w=lab.offsetWidth,h=lab.offsetHeight,[x,y]=pos[i];
+    const sides=x+14+w<=W?['r','l']:['l','r'];let best=null;
+    for(const sh of [0,24,48,72,96,120,144,168,192])for(const dy of DYS)for(const sd of sides){if(best)break;if(sh&&Math.abs(dy)>90)continue;
+      const L=sd==='r'?x+14+sh:x-14-w-sh;if(sd==='l'&&L<gl-4)continue;if(sd==='r'&&L+w>W)continue;const T=y-h/2+dy;
+      if(!placed.some(p=>p.d!==i&&L<p.r+4&&L+w>p.l-4&&T<p.b&&T+h>p.t)){best={sd,L,T,dy,sh}}}
+    if(!best){fail.push(i);best={sd:sides[0],L:sides[0]==='r'?x+14:x-14-w,T:y-h/2,dy:0,sh:0}}
+    lab.style.left=(best.L-x)+'px';lab.style.top=(best.T-y)+'px';lab.style.textAlign=best.sd==='r'?'left':'right';
+    placed.push({l:best.L,r:best.L+w,t:best.T,b:best.T+h});
+    const ld=mleads[i],far=Math.abs(best.dy)>10||best.sh>0;ld.style.display=far?'':'none';
+    if(far){const ax=best.sd==='r'?best.L-2:best.L+w+2,ay=best.T+Math.min(h/2,11);ld.setAttribute('x1',x);ld.setAttribute('y1',y);ld.setAttribute('x2',ax);ld.setAttribute('y2',ay)}});
+  if(!fail.length)break;first=[...new Set([...fail,...first])]}
+  sync()}
+function sync(){if(!built)return;
+  mg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
+  mlines.forEach((l,k)=>{const d=famLit(k),lit=d>0;let st='#5A5A62';
+    if(lit){const c=C[D[famEnd(k)][3]],id='fg'+k,svg=l.ownerSVGElement;let g=svg.querySelector('#'+id);
+      if(!g){let defs=svg.querySelector('defs');if(!defs){defs=document.createElementNS(svg.namespaceURI,'defs');svg.prepend(defs)}
+        g=document.createElementNS(svg.namespaceURI,'linearGradient');g.id=id;g.setAttribute('gradientUnits','userSpaceOnUse');g.innerHTML='<stop offset="0"/><stop offset="1"/>';defs.append(g)}
+      const near=famNear(k)==='a',[s0,s1]=g.children;['x1','y1','x2','y2'].forEach(a=>g.setAttribute(a,l.getAttribute(a)));
+      s0.setAttribute('stop-color',c);s1.setAttribute('stop-color',c);s0.setAttribute('stop-opacity',famOp(near?d-1:d));s1.setAttribute('stop-opacity',famOp(near?d:d-1));st=`url(#${id})`}
+    l.setAttribute('stroke',st);l.setAttribute('stroke-width',lit?(d===1?2:1.5):1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?1:(cur==null?.3:.12))});
+  document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);mxc();
+}
+const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
+window.MLAY=()=>{if(document.body.classList.contains('phone'))lay()};
+// a finger scrolling over a dot should not start it playing
+addEventListener('pointermove',e=>{if(document.body.classList.contains('phone')&&e.pointerType!=='mouse')e.stopPropagation()},true);
+function set(){const on=PHQ.matches;document.body.classList.toggle('phone',on);
+  if(on){if(!built)build();if(!MP.isConnected)$('wrap').after(MP);if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}
+  else{document.body.classList.remove('sheet');if(PNL.parentNode!==PLOT)PLOT.insertBefore(PNL,$('pts'));placePanel()}}
+PHQ.addEventListener('change',set);set();if(document.fonts)document.fonts.ready.then(()=>{if(PHQ.matches)lay()});})();
+
+// x axis: tempo or era (see ERA_CSS)
+(()=>{const YR={"Quiet storm": 1976, "Urban contemporary": 1981, "New jack swing": 1987, "Slow jam": 1987, "Bay Area R&B": 1988, "New jill swing": 1989, "R&B girl groups": 1990, "R&B power ballad": 1990, "R&B vocal groups": 1991, "Hip hop soul": 1992, "Reggae fusion": 1992, "Cabo love": 1992, "Swingbeat": 1993, "Southern R&B": 1993, "Teen R&B": 1994, "Neo-soul": 1995, "Adult R&B": 1995, "Chicago stepping": 1995, "Futuristic R&B": 1996, "UK neo-soul": 1997, "2-step": 1997, "Mandarin R&B": 1997, "J-R&B": 1998, "French R&B": 1999, "Pinoy R&B": 1999, "Philly neo-soul": 1999, "UK R&B": 2000, "2000s R&B": 2000, "Urban bachata": 2002, "K-R&B": 2003, "Afro-soul": 2004, "Crunk&B": 2004, "Auto-Tune R&B": 2005, "Ringtone R&B": 2006, "Club R&B": 2009, "Alternative R&B": 2011, "Future beats": 2011, "UK alternative R&B": 2011, "Future soul": 2012, "Ratchet music": 2012, "Trap soul": 2015, "R&B revival": 2016, "Art R&B": 2016, "Alté": 2016, "Afroswing": 2016, "Bedroom R&B": 2017, "Streaming-era R&B": 2017, "Afro-R&B": 2019, "Latin R&B": 2019, "Private school amapiano": 2020},GOLD=[[1990, 1996, "New jack to hip hop soul"], [2000, 2006, "The TRL years"], [2011, 2017, "The alternative turn"]],PHQ=matchMedia('(max-width:760px)');
+const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XE=y=>Math.round((window.ERA_WARP?ERA_WARP(y):(y-E0)/(E1-E0))*W);
+// dots that would sit on each other are nudged sideways, the smallest move either way, earliest year first; a nudge may never put a genre before its parent or after its child
+const EX=[],done=[],yr=i=>YR[D[i][0]];[...D.keys()].sort((a,b)=>yr(a)-yr(b)||a-b).forEach(i=>{const x0=XE(yr(i)),y=Y(D[i][2]);let x=x0;for(let k=0;k<60;k++){const c=x0+(k%2?1:-1)*Math.ceil(k/2)*8;if(done.some(j=>Math.abs(EX[j]-c)<26&&Math.abs(Y(D[j][2])-y)<20))continue;if(TREE.some(([p,q])=>(q===D[i][0]&&idx[p]!=null&&EX[idx[p]]!=null&&yr(idx[p])<yr(i)&&EX[idx[p]]>=c)||(p===D[i][0]&&idx[q]!=null&&EX[idx[q]]!=null&&yr(idx[q])>yr(i)&&EX[idx[q]]<=c)))continue;x=c;break}EX[i]=x;done.push(i)});
+let era=false;window.ERA_ON=()=>era;window.ERA_Y=i=>YR[D[i][0]];
+const G=$('grid'),gT=G.innerHTML,tmp=document.createElement('div');tmp.innerHTML=gT;
+let gE=[...tmp.children].filter(e=>/left:0;right:0|left:-22px/.test(e.getAttribute('style'))).map(e=>e.outerHTML).join('');
+// golden eras: faint bands behind the dots, named along the top
+window.ERA_GOLD=GOLD;
+GOLD.forEach(([a,b,n])=>{const l=XE(a),r=XE(b+1);gE+=`<div class="ab" style="top:0;bottom:0;left:${l}px;width:${r-l}px;background:rgba(194,120,0,.07);border-left:1px solid rgba(194,120,0,.22);border-right:1px solid rgba(194,120,0,.22)"></div><div class="ab" style="bottom:calc(100% + 6px);left:${l}px;width:${r-l}px;text-align:center;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700">${n}</div>`});
+(window.ERA_TICKS||[...Array(Math.round((E1-E0)/10)+1).keys()].map(k=>E0+k*10)).forEach(y=>{const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #22142A"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#CDBBD3;font-weight:500">${y}${window.ERA_TICKS?'':'s'}</div>`:'')})
+const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e.textContent)),axT=axt&&axt.textContent;
+const lede=document.querySelector('#poster .lede'),ledeT=lede&&lede.textContent;
+const fd=document.querySelector('#poster .foot>div'),fdT=fd&&fd.textContent;
+const gs=[...document.querySelectorAll('#pts .g')],labs=gs.map(g=>g.querySelector('.lab')),rgs=gs.map(g=>g.querySelector('.rg')),rgT=rgs.map(r=>r&&r.textContent);
+let sideT=null,sideE=null;
+function placeEra(xf,pref){xf=xf||(i=>EX[i]);// labels go right or left of the dot, nudged up or down, or just above or below it; never over a dot or a label.
+  // Greedy placement depends on the order, so many orders are tried and the layout whose furthest label is closest wins.
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const base=[...D.keys()].sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||D[b][2]-D[a][2]);let best=null;
+  for(let t=0;t<160;t++){let ord=base.slice();if(t){for(let k=ord.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}}
+    if(best&&best.fail.length)ord=[...best.fail,...ord.filter(i=>!best.fail.includes(i))];
+    const r=tryEra(ord,xf,pref);if(!best||r.fail.length<best.fail.length||(r.fail.length===best.fail.length&&(r.max<best.max||(r.max===best.max&&r.sum<best.sum))))best=r}
+  best.fail.forEach(i=>console.warn('label: no room for',D[i][0]));return best.out}
+function tryEra(ord,xf,pref){
+  const boxes=D.map((d,i)=>{const x=xf(i),y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[],fail=[];let max=0,sum=0;
+  ord.forEach(i=>{const x=xf(i),y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;const C=[];
+    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54,-64,64,-76,76])for(const s of ['R','L'])C.push({s,dy,c:Math.abs(dy)+(pref?(s===pref(i)?0:3):(s==='L'?2:0)),L:s==='R'?x+16:x-16-w,T:y-h/2+dy});
+    for(const s of ['T','B'])for(const dx of [0,-12,12,-24,24])C.push({s,dy:0,dx,c:12+Math.abs(dx),L:x-w/2+dx,T:s==='T'?y-11-h:y+11});
+    C.sort((a,b)=>a.c-b.c);let best=null;
+    for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
+      if(!placed.some(p=>p!==boxes[i]&&bx.l<p.r+4&&bx.r>p.l-4&&bx.t<p.b&&bx.b>p.t)){best={...k,bx};break}}
+    if(!best){fail.push(i);let lo=1e9;for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
+      let o=0;for(const p of placed){if(p===boxes[i])continue;const ox=Math.min(bx.r,p.r+4)-Math.max(bx.l,p.l-4),oy=Math.min(bx.b,p.b)-Math.max(bx.t,p.t);if(ox>0&&oy>0)o+=ox*oy}
+      o+=k.c*4;if(o<lo){lo=o;best={...k,bx}}}if(!best)best={s:'R',dy:0,c:0,bx:null}}if(best.bx)placed.push(best.bx);max=Math.max(max,best.c);sum+=best.c;
+    let lead=null;if(best.bx&&best.c>11){const px=Math.max(best.bx.l,Math.min(x,best.bx.r)),py=Math.max(best.bx.t,Math.min(y,best.bx.b)),dx=px-x,dy=py-y,len=Math.hypot(dx,dy);if(len>12)lead={len:len-9,ang:Math.atan2(dy,dx)*180/Math.PI}}
+    out[i]=best.s==='T'||best.s==='B'?{left:best.dx+'px',top:(best.s==='T'?-11:11)+'px',transform:best.s==='T'?'translate(-50%,-100%)':'translate(-50%,0)',textAlign:'center'}
+      :{left:(best.s==='L'?-16:16)+'px',top:best.dy+'px',transform:best.s==='L'?'translate(-100%,-50%)':'translateY(-50%)',textAlign:best.s==='L'?'right':''};out[i].lead=lead});
+  return {out,fail,max,sum}}
+function links(){LK.forEach((l,k)=>{const A=D[l.a],B=D[l.b],xa=era?EX[l.a]:X(A[1]),xb=era?EX[l.b]:X(B[1]),ay=Y(A[2]),dx=xb-xa,dy=Y(B[2])-ay,e=lkEls[k];
+  e.style.left=xa+'px';e.style.top=ay+'px';e.style.width=Math.round(Math.hypot(dx,dy))+'px';e.style.transform=`rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)`})}
+function apply(first){
+  rgs.forEach((r,i)=>{if(r)r.textContent=era?String(YR[D[i][0]]):rgT[i]});
+  document.body.classList.toggle('era',era);if(era&&!sideE)sideE=placeEra();if(!era&&!sideT)sideT=placeEra(i=>X(D[i][1]),i=>D[i][4]);
+  gs.forEach((g,i)=>{g.style.left=(era?EX[i]:X(D[i][1]))+'px';const st=era?sideE[i]:sideT[i];Object.assign(labs[i].style,{left:st.left,top:st.top,transform:st.transform,textAlign:st.textAlign});
+    let ld=g.querySelector('.lead');const L=(era?sideE:sideT)[i].lead;if(L&&!ld){ld=document.createElement('span');ld.className='lead';g.prepend(ld)}
+    if(ld){ld.style.width=L?L.len+'px':'0';ld.style.transform=L?'rotate('+L.ang.toFixed(1)+'deg) translateX(9px)':'none';ld.style.opacity=L?'':'0'}});
+  links();if(first)G.innerHTML=era?gE:gT;else{G.style.opacity=0;setTimeout(()=>{G.innerHTML=era?gE:gT;G.style.opacity=1},250)}
+  if(axt)axt.textContent=era?'Era: the year each genre took shape':axT;
+  if(lede)lede.textContent=era?ledeT.replace(/^Tempo across the bottom/,'Era across the bottom'):ledeT;
+  if(fd)fd.textContent=era?fdT.replace(/^Dots sit at a typical tempo; small print shows the usual range\./,'Dots sit at the year each genre took shape, shown in small print.'):fdT;
+  setTimeout(()=>{placePanel();moodI=-1;mood()},750);if(window.MLAY)MLAY()}
+const vw=document.createElement('div');vw.className='vw';vw.setAttribute('role','group');vw.setAttribute('aria-label','Across the bottom');
+vw.innerHTML='<button type="button" data-v="tempo">Tempo</button><button type="button" data-v="era">Era</button>';
+const famw=document.createElement('div');famw.className='opts';famw.innerHTML='<label class="fam"><input type="checkbox"> Whole family tree</label><label class="fam fx"><input type="checkbox" checked> Light effects</label>';
+// Light effects: the page brightening and darkening with each genre; off keeps the page plain
+const fxBox=famw.querySelector('.fx input');try{fxBox.checked=localStorage.getItem('fx')!=='0'}catch(e){}window.FX_OFF=!fxBox.checked;
+fxBox.addEventListener('change',()=>{window.FX_OFF=!fxBox.checked;try{localStorage.setItem('fx',fxBox.checked?'1':'0')}catch(e){}moodI=-1;mood()});
+// on phones both controls float together at the bottom, side by side
+const ctl=document.createElement('div');ctl.className='ctl';
+// unticked: a genre's parents and children; ticked: every ancestor and descendant, fading with distance
+const famBox=famw.querySelector('.fam input');try{famBox.checked=window.FAM_ALL=localStorage.getItem('tree')==='1'}catch(e){}
+famBox.addEventListener('change',()=>{window.FAM_ALL=famBox.checked;try{localStorage.setItem('tree',famBox.checked?'1':'0')}catch(e){}paint();if(window.MLAY)MLAY()});
+// on bigger screens they sit in the poster, under the legend, just above the chart
+const bar=document.createElement('div');bar.className='bar';const lg=document.querySelector('#poster .legend');let side=null;
+if(lg){side=document.createElement('div');side.className='side';lg.before(side);side.append(lg,bar)}
+// below 1200px the poster shrinks too far for the controls to be tappable, so they float at the bottom as on phones
+const BQ=matchMedia('(max-width:1199px)');
+// Tempo/Era sits under the x-axis; the two display settings live behind a cog at the right of the nav
+const axw=document.createElement('div');axw.className='axw';axw.append(vw);
+const chartEl=document.querySelector('#poster .chart'),posterEl=document.getElementById('poster');
+const cog=document.createElement('button');cog.type='button';cog.className='cog';cog.setAttribute('aria-label','Settings');cog.setAttribute('aria-expanded','false');
+cog.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
+const setp=document.createElement('div');setp.className='setp';setp.hidden=true;setp.append(famw);
+const siteNav=document.getElementById('site');if(siteNav){siteNav.append(cog,setp)}
+cog.addEventListener('click',e=>{e.stopPropagation();setp.hidden=!setp.hidden;cog.setAttribute('aria-expanded',String(!setp.hidden))});
+document.addEventListener('click',e=>{if(!setp.hidden&&!setp.contains(e.target)&&e.target!==cog){setp.hidden=true;cog.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!setp.hidden){setp.hidden=true;cog.setAttribute('aria-expanded','false');cog.focus()}});
+// phones use the vertical layout, where tempo runs down the page: there the switch floats at the bottom instead
+const PQ=matchMedia('(max-width:760px)');
+const home=()=>{if(PQ.matches){axw.classList.add('float');if(axw.parentNode!==document.body)document.body.append(axw);return}
+  axw.classList.remove('float');const t=chartEl;if(t&&axw.previousElementSibling!==t)t.after(axw);requestAnimationFrame(alignAx)};PQ.addEventListener('change',home);
+// line the switch up with the middle of the plot (the x-axis title), not the page
+function alignAx(){vw.style.marginLeft='';if(axw.classList.contains('float')||!chartEl)return;const xs=[...chartEl.querySelectorAll('.axt')];if(!xs.length)return;
+  const x=xs.reduce((a,b)=>b.getBoundingClientRect().bottom>a.getBoundingClientRect().bottom?b:a),r=x.getBoundingClientRect();axw.style.justifyContent='flex-start';
+  const c=axw.getBoundingClientRect(),k=c.width/axw.offsetWidth||1,v=vw.getBoundingClientRect();vw.style.marginLeft=Math.max(0,(r.left+r.width/2-c.left-v.width/2)/k)+'px';
+  // correct for anything the first estimate missed (padding, scaling) by measuring once more
+  const v2=vw.getBoundingClientRect(),d=(r.left+r.width/2)-(v2.left+v2.width/2);if(Math.abs(d)>1)vw.style.marginLeft=Math.max(0,parseFloat(vw.style.marginLeft)+d/k)+'px'}
+addEventListener('resize',()=>requestAnimationFrame(alignAx));addEventListener('load',alignAx);if(document.fonts)document.fonts.ready.then(alignAx);setTimeout(alignAx,900);if(window.ResizeObserver&&chartEl)new ResizeObserver(()=>requestAnimationFrame(alignAx)).observe(chartEl);
+function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply(first)}
+vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
+home();BQ.addEventListener('change',home);
+let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';
+if(v0==='era')G.innerHTML=gE;const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts)document.fonts.ready.then(go);else go();})();
+}
+</script>
+</body>
+</html>
