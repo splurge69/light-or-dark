@@ -1024,6 +1024,9 @@ def map_concept(data):
     path = ''.join('M' + 'L'.join('%g %g' % pr(lo, la) for lo, la in r) + 'Z' for r in land)
     ONLINE = (-150, -38)
     dots, seen, missing, online, spots = [], set(), [], 0, {}
+    ing = {}
+    for (name, _, _), (_, rows, _, _) in zip(PAGES, data):
+        for r in rows: ing.setdefault(r[0], []).append(name)
     for (name, title, _), (_, rows, _, _) in zip(PAGES, data):
         for r in rows:
             if r[0] in seen: continue
@@ -1033,7 +1036,7 @@ def map_concept(data):
             if ll == 'online': online += 1; lon, lat = ONLINE
             else: lat, lon = ll
             x, y = pr(lon, lat)
-            dots.append([r[0], name, r[2], YEARS.get(name, {}).get(r[0]), x, y, r[6]])
+            dots.append([r[0], name, r[2], YEARS.get(name, {}).get(r[0]), x, y, r[6], ing[r[0]]])
             if ll != 'online':
                 sp = spots.setdefault((round(lat), round(lon)), {}); sp[key] = sp.get(key, 0) + 1
     if missing: print('map: no place for', len(missing), missing[:8])
