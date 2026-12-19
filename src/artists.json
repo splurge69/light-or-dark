@@ -326,6 +326,126 @@
         "Mr C",
         "Nathan Coles"
       ]
+    },
+    "Ragga jungle": {
+      "a": [
+        "Shy FX",
+        "Congo Natty",
+        "M-Beat",
+        "Remarc",
+        "Ragga Twins",
+        "General Levy"
+      ]
+    },
+    "Techstep": {
+      "a": [
+        "Ed Rush & Optical",
+        "Trace",
+        "Nico",
+        "Bad Company",
+        "Dom & Roland",
+        "Konflict"
+      ]
+    },
+    "Atmospheric DnB": {
+      "a": [
+        "LTJ Bukem",
+        "Blame",
+        "Omni Trio",
+        "PFM",
+        "Peshay",
+        "Goldie"
+      ]
+    },
+    "Northern soul": {
+      "a": [
+        "Frank Wilson",
+        "Gloria Jones",
+        "Dobie Gray",
+        "Tobi Legend",
+        "R. Dean Taylor",
+        "The Velvelettes"
+      ]
+    },
+    "Brit-funk": {
+      "a": [
+        "Light of the World",
+        "Linx",
+        "Freeez",
+        "Level 42",
+        "Central Line",
+        "Incognito"
+      ]
+    },
+    "Rare groove": {
+      "a": [
+        "Norman Jay",
+        "Lyn Collins",
+        "Maceo & the Macks",
+        "Bobby Byrd",
+        "Lonnie Liston Smith",
+        "Roy Ayers"
+      ]
+    },
+    "Acid jazz": {
+      "a": [
+        "Galliano",
+        "The Brand New Heavies",
+        "Jamiroquai",
+        "Incognito",
+        "Young Disciples",
+        "Us3"
+      ]
+    },
+    "Nu skool breaks": {
+      "a": [
+        "Adam Freeland",
+        "Stanton Warriors",
+        "Plump DJs",
+        "Rennie Pilgrem",
+        "Freq Nasty",
+        "Hybrid"
+      ]
+    },
+    "Fidget house": {
+      "a": [
+        "Switch",
+        "Jesse Rose",
+        "Sinden",
+        "Hervé",
+        "Fake Blood",
+        "Crookers"
+      ]
+    },
+    "Bass house": {
+      "a": [
+        "Jack Beats",
+        "Chris Lorenzo",
+        "Hannah Wants",
+        "Taiki Nulight",
+        "Jauz",
+        "Malaa"
+      ]
+    },
+    "Bouncy techno": {
+      "a": [
+        "Ultra-Sonic",
+        "Q-Tex",
+        "Scooter",
+        "Bass X",
+        "Scott Brown",
+        "Marusha"
+      ]
+    },
+    "Jazzstep": {
+      "a": [
+        "Roni Size",
+        "4hero",
+        "Alex Reece",
+        "Adam F",
+        "Krust",
+        "Peshay"
+      ]
     }
   },
   "rock": {
@@ -1742,6 +1862,186 @@
         "FKA twigs",
         "Miguel"
       ]
+    },
+    "Rhythm and blues": {
+      "a": [
+        "Ruth Brown",
+        "LaVern Baker",
+        "The Clovers",
+        "Lloyd Price",
+        "Big Mama Thornton",
+        "Johnny Otis"
+      ]
+    },
+    "Deep soul": {
+      "a": [
+        "James Carr",
+        "O. V. Wright",
+        "Otis Redding",
+        "Percy Sledge",
+        "Bettye LaVette",
+        "Clarence Carter"
+      ]
+    },
+    "New Orleans R&B": {
+      "a": [
+        "Fats Domino",
+        "Professor Longhair",
+        "Dave Bartholomew",
+        "Allen Toussaint",
+        "Irma Thomas",
+        "Lee Dorsey"
+      ]
+    },
+    "Soul jazz": {
+      "a": [
+        "Jimmy Smith",
+        "Lou Donaldson",
+        "Jimmy McGriff",
+        "Lee Morgan",
+        "Horace Silver",
+        "Ramsey Lewis"
+      ]
+    },
+    "Blue-eyed soul": {
+      "a": [
+        "The Righteous Brothers",
+        "Dusty Springfield",
+        "The Rascals",
+        "Hall & Oates",
+        "The Box Tops",
+        "Boz Scaggs"
+      ]
+    },
+    "2000s R&B": {
+      "a": [
+        "Beyoncé",
+        "Usher",
+        "Destiny's Child",
+        "Alicia Keys",
+        "Ne-Yo",
+        "Ciara"
+      ]
+    },
+    "Girl groups": {
+      "a": [
+        "The Shirelles",
+        "The Ronettes",
+        "The Crystals",
+        "The Shangri-Las",
+        "The Marvelettes",
+        "The Chiffons"
+      ]
+    },
+    "Uptown soul": {
+      "a": [
+        "The Drifters",
+        "Ben E. King",
+        "Dionne Warwick",
+        "Chuck Jackson",
+        "Maxine Brown",
+        "Lou Johnson"
+      ]
+    },
+    "Hi-NRG": {
+      "a": [
+        "Patrick Cowley",
+        "Bobby O",
+        "Divine",
+        "Evelyn Thomas",
+        "Hazell Dean",
+        "Miquel Brown"
+      ]
+    },
+    "Boogaloo": {
+      "a": [
+        "Joe Cuba",
+        "Pete Rodríguez",
+        "Joe Bataan",
+        "Ray Barretto",
+        "Johnny Colón",
+        "Willie Bobo"
+      ]
+    },
+    "Deep funk": {
+      "a": [
+        "Sharon Jones & the Dap-Kings",
+        "Lee Fields",
+        "Charles Bradley",
+        "The Budos Band",
+        "Marva Whitney",
+        "Bobby Byrd"
+      ]
+    },
+    "New York garage": {
+      "a": [
+        "Larry Levan",
+        "Peech Boys",
+        "Taana Gardner",
+        "Gwen Guthrie",
+        "Jocelyn Brown",
+        "Colonel Abrams"
+      ]
+    },
+    "Funk rock": {
+      "a": [
+        "Red Hot Chili Peppers",
+        "Fishbone",
+        "Living Colour",
+        "Faith No More",
+        "Lenny Kravitz",
+        "Extreme"
+      ]
+    },
+    "UK R&B": {
+      "a": [
+        "Craig David",
+        "Mis-Teeq",
+        "Ms. Dynamite",
+        "Jamelia",
+        "Jorja Smith",
+        "Mahalia"
+      ]
+    },
+    "Freestyle": {
+      "a": [
+        "Shannon",
+        "Lisa Lisa & Cult Jam",
+        "Stevie B",
+        "Exposé",
+        "Noel",
+        "Cynthia"
+      ]
+    },
+    "Soul blues": {
+      "a": [
+        "Etta James",
+        "Little Milton",
+        "Johnnie Taylor",
+        "Bobby \"Blue\" Bland",
+        "Z. Z. Hill",
+        "Denise LaSalle"
+      ]
+    },
+    "Trap soul": {
+      "a": [
+        "Bryson Tiller",
+        "PARTYNEXTDOOR",
+        "Tory Lanez",
+        "6LACK",
+        "Summer Walker",
+        "Jhené Aiko"
+      ]
+    },
+    "Beach music": {
+      "a": [
+        "The Tams",
+        "The Embers",
+        "Chairmen of the Board",
+        "The Catalinas",
+        "Maurice Williams & the Zodiacs",
+        "Bill Deal & the Rhondels"
+      ]
     }
   },
   "jazz": {
@@ -2746,6 +3046,56 @@
         "Alpha & Omega",
         "Bush Chemists"
       ]
+    },
+    "2 Tone": {
+      "a": [
+        "The Specials",
+        "The Selecter",
+        "Madness",
+        "The Beat",
+        "Bad Manners",
+        "The Bodysnatchers"
+      ]
+    },
+    "Brazilian reggae": {
+      "a": [
+        "Cidade Negra",
+        "Natiruts",
+        "Edson Gomes",
+        "Tribo de Jah",
+        "Gilberto Gil",
+        "Armandinho"
+      ]
+    },
+    "Calypso": {
+      "a": [
+        "Lord Kitchener",
+        "Mighty Sparrow",
+        "Roaring Lion",
+        "Lord Invader",
+        "Lord Melody",
+        "Calypso Rose"
+      ]
+    },
+    "Afro-dancehall": {
+      "a": [
+        "Shatta Wale",
+        "Stonebwoy",
+        "Samini",
+        "Patoranking",
+        "Timaya",
+        "Ebony Reigns"
+      ]
+    },
+    "Early dubstep": {
+      "a": [
+        "Skream",
+        "Benga",
+        "Digital Mystikz",
+        "Mala",
+        "Loefah",
+        "Burial"
+      ]
     }
   },
   "country": {
@@ -3107,6 +3457,146 @@
         "Sam Lee",
         "Brìghde Chaimbeul",
         "Shovel Dance Collective"
+      ]
+    },
+    "Hillbilly boogie": {
+      "a": [
+        "Arthur Smith",
+        "The Delmore Brothers",
+        "Tennessee Ernie Ford",
+        "Moon Mullican",
+        "Merrill Moore",
+        "Hank Snow"
+      ]
+    },
+    "Rockabilly": {
+      "a": [
+        "Elvis Presley",
+        "Carl Perkins",
+        "Johnny Burnette",
+        "Wanda Jackson",
+        "Gene Vincent",
+        "Charlie Feathers"
+      ]
+    },
+    "Brother duets": {
+      "a": [
+        "The Louvin Brothers",
+        "The Monroe Brothers",
+        "The Blue Sky Boys",
+        "The Delmore Brothers",
+        "The Everly Brothers",
+        "Jim & Jesse"
+      ]
+    },
+    "Cajun": {
+      "a": [
+        "Joe Falcon",
+        "Iry LeJeune",
+        "Nathan Abshire",
+        "The Balfa Brothers",
+        "Harry Choates",
+        "BeauSoleil"
+      ]
+    },
+    "Truck-driving country": {
+      "a": [
+        "Dave Dudley",
+        "Red Sovine",
+        "Del Reeves",
+        "Red Simpson",
+        "C. W. McCall",
+        "Dick Curless"
+      ]
+    },
+    "Southern rock": {
+      "a": [
+        "The Allman Brothers Band",
+        "Lynyrd Skynyrd",
+        "The Marshall Tucker Band",
+        "The Charlie Daniels Band",
+        "The Outlaws",
+        "Molly Hatchet"
+      ]
+    },
+    "Cowpunk": {
+      "a": [
+        "Jason & the Scorchers",
+        "Rank and File",
+        "The Blasters",
+        "The Long Ryders",
+        "Lone Justice",
+        "The Knitters"
+      ]
+    },
+    "Progressive country": {
+      "a": [
+        "Jerry Jeff Walker",
+        "Michael Martin Murphey",
+        "Guy Clark",
+        "Willis Alan Ramsey",
+        "Asleep at the Wheel",
+        "Doug Sahm"
+      ]
+    },
+    "Skiffle": {
+      "a": [
+        "Lonnie Donegan",
+        "Chas McDevitt",
+        "The Vipers",
+        "Johnny Duncan",
+        "Dickie Bishop",
+        "Ken Colyer"
+      ]
+    },
+    "Stomp and holler": {
+      "a": [
+        "The Lumineers",
+        "Of Monsters and Men",
+        "Edward Sharpe and the Magnetic Zeros",
+        "The Avett Brothers",
+        "The Head and the Heart",
+        "Lord Huron"
+      ]
+    },
+    "Country rap": {
+      "a": [
+        "Cowboy Troy",
+        "Big & Rich",
+        "Colt Ford",
+        "Lil Nas X",
+        "Bubba Sparxxx",
+        "Breland"
+      ]
+    },
+    "Red dirt": {
+      "a": [
+        "Bob Childers",
+        "Cross Canadian Ragweed",
+        "Jason Boland & the Stragglers",
+        "Stoney LaRue",
+        "Turnpike Troubadours",
+        "Reckless Kelly"
+      ]
+    },
+    "Folk punk": {
+      "a": [
+        "Violent Femmes",
+        "Against Me!",
+        "AJJ",
+        "Billy Bragg",
+        "Frank Turner",
+        "Ramshackle Glory"
+      ]
+    },
+    "Country soul": {
+      "a": [
+        "Arthur Alexander",
+        "Charley Pride",
+        "Tony Joe White",
+        "Stoney Edwards",
+        "Dobie Gray",
+        "Swamp Dogg"
       ]
     }
   },
@@ -4434,6 +4924,116 @@
         "Eslabon Armado",
         "Grupo Frontera"
       ]
+    },
+    "Timba": {
+      "a": [
+        "NG La Banda",
+        "Los Van Van",
+        "Charanga Habanera",
+        "Issac Delgado",
+        "Manolito y su Trabuco",
+        "Bamboleo"
+      ]
+    },
+    "Latin jazz": {
+      "a": [
+        "Tito Puente",
+        "Cal Tjader",
+        "Mongo Santamaría",
+        "Eddie Palmieri",
+        "Ray Barretto",
+        "Irakere"
+      ]
+    },
+    "Nueva trova": {
+      "a": [
+        "Silvio Rodríguez",
+        "Pablo Milanés",
+        "Sara González",
+        "Noel Nicola",
+        "Amaury Pérez",
+        "Carlos Varela"
+      ]
+    },
+    "Balada": {
+      "a": [
+        "Raphael",
+        "José José",
+        "Camilo Sesto",
+        "Nino Bravo",
+        "Sandro",
+        "Juan Gabriel"
+      ]
+    },
+    "Rock nacional": {
+      "a": [
+        "Los Gatos",
+        "Almendra",
+        "Sui Generis",
+        "Serú Girán",
+        "Charly García",
+        "Luis Alberto Spinetta"
+      ]
+    },
+    "Latin rock": {
+      "a": [
+        "Santana",
+        "Malo",
+        "El Chicano",
+        "War",
+        "Azteca",
+        "Los Lobos"
+      ]
+    },
+    "Latin alternative": {
+      "a": [
+        "Café Tacvba",
+        "Aterciopelados",
+        "Los Fabulosos Cadillacs",
+        "Julieta Venegas",
+        "Manu Chao",
+        "Calle 13"
+      ]
+    },
+    "Freestyle": {
+      "a": [
+        "Lisa Lisa and Cult Jam",
+        "Stevie B",
+        "TKA",
+        "Exposé",
+        "Noel",
+        "Cynthia"
+      ]
+    },
+    "Grupero": {
+      "a": [
+        "Los Bukis",
+        "Los Temerarios",
+        "Bronco",
+        "Marco Antonio Solís",
+        "Grupo Bryndis",
+        "Los Caminantes"
+      ]
+    },
+    "Funk carioca": {
+      "a": [
+        "DJ Marlboro",
+        "Cidinho & Doca",
+        "Bonde do Tigrão",
+        "Tati Quebra Barraco",
+        "MC Kevinho",
+        "Anitta"
+      ]
+    },
+    "Afro-Cuban jazz": {
+      "a": [
+        "Machito",
+        "Mario Bauzá",
+        "Dizzy Gillespie",
+        "Chano Pozo",
+        "Chico O’Farrill",
+        "Bebo Valdés"
+      ]
     }
   },
   "pop": {
@@ -5317,6 +5917,146 @@
         "Buddy Guy",
         "Joe Bonamassa"
       ]
+    },
+    "Memphis blues": {
+      "a": [
+        "Frank Stokes",
+        "Furry Lewis",
+        "Memphis Minnie",
+        "Sleepy John Estes",
+        "Robert Wilkins",
+        "Jim Jackson"
+      ]
+    },
+    "Boogie-woogie": {
+      "a": [
+        "Pinetop Smith",
+        "Meade Lux Lewis",
+        "Albert Ammons",
+        "Pete Johnson",
+        "Jimmy Yancey",
+        "Cow Cow Davenport"
+      ]
+    },
+    "Rhythm and blues": {
+      "a": [
+        "Ruth Brown",
+        "LaVern Baker",
+        "The Clovers",
+        "Lloyd Price",
+        "Big Mama Thornton",
+        "Johnny Otis"
+      ]
+    },
+    "Texas electric blues": {
+      "a": [
+        "Clarence \"Gatemouth\" Brown",
+        "Freddie King",
+        "Albert Collins",
+        "Lightnin' Hopkins",
+        "Johnny \"Guitar\" Watson",
+        "Goree Carter"
+      ]
+    },
+    "Songsters": {
+      "a": [
+        "Henry Thomas",
+        "Lead Belly",
+        "Mance Lipscomb",
+        "Mississippi John Hurt",
+        "Papa Charlie Jackson",
+        "Peg Leg Howell"
+      ]
+    },
+    "Swamp pop": {
+      "a": [
+        "Phil Phillips",
+        "Cookie and the Cupcakes",
+        "Johnnie Allan",
+        "Rod Bernard",
+        "Freddy Fender",
+        "Bobby Charles"
+      ]
+    },
+    "Blues rock": {
+      "a": [
+        "Cream",
+        "The Paul Butterfield Blues Band",
+        "Jimi Hendrix",
+        "Johnny Winter",
+        "Rory Gallagher",
+        "Gary Moore"
+      ]
+    },
+    "Black string bands": {
+      "a": [
+        "Mississippi Sheiks",
+        "Dallas String Band",
+        "Peg Leg Howell & His Gang",
+        "Andrew & Jim Baxter",
+        "Carolina Chocolate Drops",
+        "Rhiannon Giddens"
+      ]
+    },
+    "Bluebird beat": {
+      "a": [
+        "Big Bill Broonzy",
+        "Tampa Red",
+        "Washboard Sam",
+        "John Lee \"Sonny Boy\" Williamson",
+        "Jazz Gillum",
+        "Big Maceo"
+      ]
+    },
+    "Boogie rock": {
+      "a": [
+        "Canned Heat",
+        "ZZ Top",
+        "Status Quo",
+        "Foghat",
+        "George Thorogood & the Destroyers",
+        "Hound Dog Taylor"
+      ]
+    },
+    "New Orleans R&B": {
+      "a": [
+        "Fats Domino",
+        "Professor Longhair",
+        "Dave Bartholomew",
+        "Allen Toussaint",
+        "Irma Thomas",
+        "Lee Dorsey"
+      ]
+    },
+    "Desert blues": {
+      "a": [
+        "Tinariwen",
+        "Ali Farka Touré",
+        "Bombino",
+        "Mdou Moctar",
+        "Songhoy Blues",
+        "Toumani Diabaté"
+      ]
+    },
+    "Rock and roll": {
+      "a": [
+        "Chuck Berry",
+        "Little Richard",
+        "Bo Diddley",
+        "Fats Domino",
+        "Bill Haley & His Comets",
+        "Buddy Holly"
+      ]
+    },
+    "Doo-wop": {
+      "a": [
+        "The Orioles",
+        "The Moonglows",
+        "The Platters",
+        "The Spaniels",
+        "The Penguins",
+        "The Flamingos"
+      ]
     }
   },
   "african": {
@@ -5729,6 +6469,96 @@
         "Amaarae",
         "Prettyboy D-O"
       ]
+    },
+    "Amapiano": {
+      "a": [
+        "Kabza De Small",
+        "DJ Maphorisa",
+        "Focalistic",
+        "Young Stunna",
+        "Uncle Waffles",
+        "Tyla"
+      ]
+    },
+    "Nigerian highlife": {
+      "a": [
+        "Bobby Benson",
+        "Victor Olaiya",
+        "Rex Lawson",
+        "Celestine Ukwu",
+        "Stephen Osita Osadebe",
+        "Prince Nico Mbarga"
+      ]
+    },
+    "Zamrock": {
+      "a": [
+        "WITCH",
+        "Amanaz",
+        "Paul Ngozi",
+        "Musi-O-Tunya",
+        "Rikki Ililonga",
+        "Chrissy Zebby Tembo"
+      ]
+    },
+    "Zouglou": {
+      "a": [
+        "Les Parents du Campus",
+        "Magic System",
+        "Espoir 2000",
+        "Yodé & Siro",
+        "Soum Bill",
+        "Les Garagistes"
+      ]
+    },
+    "Azonto": {
+      "a": [
+        "Sarkodie",
+        "Fuse ODG",
+        "R2Bees",
+        "E.L",
+        "Gasmilla",
+        "Guru"
+      ]
+    },
+    "Gengetone": {
+      "a": [
+        "Ethic",
+        "Sailors",
+        "Mejja",
+        "Boondocks Gang",
+        "Ochungulo Family",
+        "Trio Mio"
+      ]
+    },
+    "Ethio-jazz": {
+      "a": [
+        "Mulatu Astatke",
+        "Hailu Mergia",
+        "Walias Band",
+        "Getatchew Mekurya",
+        "The Heliocentrics",
+        "Samuel Yirga"
+      ]
+    },
+    "Algerian chaabi": {
+      "a": [
+        "El Hadj M’Hamed El Anka",
+        "Dahmane El Harrachi",
+        "El Hachemi Guerouabi",
+        "Amar Ezzahi",
+        "Boudjemaa El Ankis",
+        "Abdelkader Chaou"
+      ]
+    },
+    "Burger-highlife": {
+      "a": [
+        "George Darko",
+        "Charles Amoah",
+        "Daddy Lumba",
+        "Nana Acheampong",
+        "Pat Thomas",
+        "Rex Gyamfi"
+      ]
     }
   },
   "indian": {
@@ -6140,6 +6970,96 @@
         "Shubh",
         "Imran Khan",
         "Bohemia"
+      ]
+    },
+    "Raga rock": {
+      "a": [
+        "The Beatles",
+        "The Byrds",
+        "The Rolling Stones",
+        "The Kinks",
+        "Donovan",
+        "Kula Shaker"
+      ]
+    },
+    "Pakistani pop": {
+      "a": [
+        "Vital Signs",
+        "Nazia Hassan",
+        "Strings",
+        "Abrar-ul-Haq",
+        "Ali Haider",
+        "Atif Aslam"
+      ]
+    },
+    "Bengali adhunik": {
+      "a": [
+        "Hemanta Mukherjee",
+        "Sandhya Mukherjee",
+        "Manna Dey",
+        "Shyamal Mitra",
+        "Manabendra Mukherjee",
+        "Kishore Kumar"
+      ]
+    },
+    "Indian electronic": {
+      "a": [
+        "Nucleya",
+        "Ritviz",
+        "Lifafa",
+        "Karsh Kale",
+        "Midival Punditz",
+        "Dualist Inquiry"
+      ]
+    },
+    "Tamil hip hop": {
+      "a": [
+        "Yogi B & Natchatra",
+        "Hiphop Tamizha",
+        "Arivu",
+        "Dhee",
+        "Paal Dabba",
+        "Asal Kolaar"
+      ]
+    },
+    "Bangla rock": {
+      "a": [
+        "Moheener Ghoraguli",
+        "Feedback",
+        "Miles",
+        "LRB",
+        "Souls",
+        "Chandrabindoo"
+      ]
+    },
+    "Goa trance": {
+      "a": [
+        "Goa Gil",
+        "Juno Reactor",
+        "Hallucinogen",
+        "Astral Projection",
+        "Man With No Name",
+        "Eat Static"
+      ]
+    },
+    "Indian metal": {
+      "a": [
+        "Demonic Resurrection",
+        "Kryptos",
+        "Bloodywood",
+        "Skyharbor",
+        "Thaikkudam Bridge",
+        "Motherjane"
+      ]
+    },
+    "Shabad kirtan": {
+      "a": [
+        "Bhai Harjinder Singh Srinagar Wale",
+        "Bhai Nirmal Singh Khalsa",
+        "Bhai Davinder Singh Sodhi",
+        "Bhai Joginder Singh Riar",
+        "Bhai Guriqbal Singh",
+        "Snatam Kaur"
       ]
     }
   },
@@ -7075,6 +7995,76 @@
         "Bright Vachirawit",
         "Billkin"
       ]
+    },
+    "Indonesian pop rock": {
+      "a": [
+        "Sheila on 7",
+        "Dewa 19",
+        "Padi",
+        "Peterpan",
+        "Slank",
+        "Ungu"
+      ]
+    },
+    "Indonesian reggae": {
+      "a": [
+        "Tony Q Rastafara",
+        "Imanez",
+        "Steven & Coconuttreez",
+        "Shaggydog",
+        "Mbah Surip",
+        "Ras Muhamad"
+      ]
+    },
+    "Indonesian metal": {
+      "a": [
+        "Rotor",
+        "Burgerkill",
+        "Seringai",
+        "Deadsquad",
+        "Jasad",
+        "Voice of Baceprot"
+      ]
+    },
+    "Qasidah modern": {
+      "a": [
+        "Nasida Ria",
+        "Bimbo",
+        "Rofiqoh Darto Wahab",
+        "Haddad Alwi",
+        "Opick",
+        "Sabyan Gambus"
+      ]
+    },
+    "Vietnamese rock": {
+      "a": [
+        "Bức Tường",
+        "Microwave",
+        "Ngũ Cung",
+        "Trần Lập",
+        "Unlimited",
+        "Black Infinity"
+      ]
+    },
+    "Nhạc tiền chiến": {
+      "a": [
+        "Văn Cao",
+        "Đặng Thế Phong",
+        "Đoàn Chuẩn",
+        "Phạm Duy",
+        "Thái Thanh",
+        "Ánh Tuyết"
+      ]
+    },
+    "Pinoy reggae": {
+      "a": [
+        "Tropical Depression",
+        "Brownman Revival",
+        "Blakdyak",
+        "Junior Kilat",
+        "Kokoi Baldo",
+        "Chocolate Factory"
+      ]
     }
   },
   "mideast": {
@@ -7506,6 +8496,76 @@
         "Derya Yıldırım",
         "Lalalar",
         "Kalandar"
+      ]
+    },
+    "Turkish rock": {
+      "a": [
+        "Duman",
+        "Şebnem Ferah",
+        "Teoman",
+        "Mor ve Ötesi",
+        "maNga",
+        "Athena"
+      ]
+    },
+    "Karadeniz": {
+      "a": [
+        "Kazım Koyuncu",
+        "Volkan Konak",
+        "Fuat Saka",
+        "Birol Topaloğlu",
+        "Erkan Ocaklı",
+        "Gökhan Birben"
+      ]
+    },
+    "Özgün müzik": {
+      "a": [
+        "Zülfü Livaneli",
+        "Ahmet Kaya",
+        "Grup Yorum",
+        "Selda Bağcan",
+        "Edip Akbayram",
+        "Fikret Kızılok"
+      ]
+    },
+    "Jazz mugham": {
+      "a": [
+        "Vagif Mustafazadeh",
+        "Aziza Mustafa Zadeh",
+        "Shahin Novrasli",
+        "Isfar Sarabski",
+        "Rain Sultanov",
+        "Salman Gambarov"
+      ]
+    },
+    "Iranian psych": {
+      "a": [
+        "Kourosh Yaghmaei",
+        "Farhad",
+        "Googoosh",
+        "Fereydoun Foroughi",
+        "Zia Atabay",
+        "Ramesh"
+      ]
+    },
+    "Nubian song": {
+      "a": [
+        "Hamza El Din",
+        "Ali Hassan Kuban",
+        "Mohamed Mounir",
+        "Ahmed Mounib",
+        "Mohammed Wardi",
+        "Alsarah & the Nubatones"
+      ]
+    },
+    "Iraqi oud school": {
+      "a": [
+        "Munir Bashir",
+        "Jamil Bashir",
+        "Naseer Shamma",
+        "Rahim AlHaj",
+        "Ahmed Mukhtar",
+        "Omar Bashir"
       ]
     }
   },
@@ -8311,6 +9371,106 @@
         "Keiichi Okabe",
         "Yasunori Mitsuda"
       ]
+    },
+    "Gothic metroidvania": {
+      "a": [
+        "Michiru Yamane",
+        "Kinuyo Yamashita",
+        "Satoe Terashima",
+        "Konami Kukeiha Club",
+        "Carlos Viola",
+        "Mili"
+      ]
+    },
+    "Dark fantasy": {
+      "a": [
+        "Matt Uelmen",
+        "Motoi Sakuraba",
+        "Yuka Kitamura",
+        "Ryan Amon",
+        "Tsukasa Saitoh",
+        "Inon Zur"
+      ]
+    },
+    "JRPG theme ballad": {
+      "a": [
+        "Faye Wong",
+        "Utada Hikaru",
+        "Emiko Shiratori",
+        "RIKKI",
+        "Angela Aki",
+        "Joanne Hogg"
+      ]
+    },
+    "Space opera": {
+      "a": [
+        "Jack Wall",
+        "Sam Hulick",
+        "Clint Mansell",
+        "65daysofstatic",
+        "Inon Zur",
+        "Martin O’Donnell"
+      ]
+    },
+    "Exploration ambient": {
+      "a": [
+        "Robyn Miller",
+        "Jessica Curry",
+        "Chris Remo",
+        "Andrew Prahlow",
+        "Disasterpeace",
+        "Jack Wall"
+      ]
+    },
+    "Stealth and spy": {
+      "a": [
+        "Graeme Norgate",
+        "Jesper Kyd",
+        "Amon Tobin",
+        "Harry Gregson-Williams",
+        "Norihiko Hibino",
+        "Eric Brosius"
+      ]
+    },
+    "3D platformer": {
+      "a": [
+        "Koji Kondo",
+        "Grant Kirkhope",
+        "Stewart Copeland",
+        "Josh Mancell",
+        "Mahito Yokota",
+        "David Wise"
+      ]
+    },
+    "Cyberpunk electronica": {
+      "a": [
+        "Alexander Brandon",
+        "Michael McCann",
+        "Marcin Przybyłowicz",
+        "Daniel Deluxe",
+        "Olivier Deriviere",
+        "Arkadiusz Reikowski"
+      ]
+    },
+    "Synaesthesia games": {
+      "a": [
+        "Ken Ishii",
+        "Adam Freeland",
+        "Mist",
+        "Mondo Grosso",
+        "Genki Rockets",
+        "Hydelic"
+      ]
+    },
+    "Slavic folk fantasy": {
+      "a": [
+        "Marcin Przybyłowicz",
+        "Percival",
+        "Mikolai Stroinski",
+        "Adam Skorupa",
+        "Jan Valta",
+        "Paweł Błaszczak"
+      ]
     }
   },
   "christmas": {
@@ -8692,6 +9852,126 @@
         "Justin Bieber",
         "Sia",
         "Sabrina Carpenter"
+      ]
+    },
+    "Motown Christmas": {
+      "a": [
+        "Stevie Wonder",
+        "The Jackson 5",
+        "The Supremes",
+        "The Temptations",
+        "Smokey Robinson & The Miracles",
+        "Marvin Gaye"
+      ]
+    },
+    "R&B Christmas": {
+      "a": [
+        "Boyz II Men",
+        "Luther Vandross",
+        "Babyface",
+        "Brian McKnight",
+        "Toni Braxton",
+        "Mary J. Blige"
+      ]
+    },
+    "Easy listening Christmas": {
+      "a": [
+        "Johnny Mathis",
+        "Andy Williams",
+        "Ray Conniff",
+        "Percy Faith",
+        "Burl Ives",
+        "The Carpenters"
+      ]
+    },
+    "Christmas film and TV": {
+      "a": [
+        "John Williams",
+        "Howard Blake",
+        "Danny Elfman",
+        "Alan Silvestri",
+        "Josh Groban",
+        "Thurl Ravenscroft"
+      ]
+    },
+    "Lutheran chorale": {
+      "a": [
+        "Martin Luther",
+        "Michael Praetorius",
+        "Thomanerchor Leipzig",
+        "Dresdner Kreuzchor",
+        "Gabrieli Consort",
+        "King’s College Choir"
+      ]
+    },
+    "Folk carols": {
+      "a": [
+        "The Watersons",
+        "Steeleye Span",
+        "Kate Rusby",
+        "Maddy Prior",
+        "Waterson:Carthy",
+        "Jethro Tull"
+      ]
+    },
+    "A cappella Christmas": {
+      "a": [
+        "Pentatonix",
+        "Straight No Chaser",
+        "Take 6",
+        "Home Free",
+        "The Swingle Singers",
+        "The Real Group"
+      ]
+    },
+    "Celtic Christmas": {
+      "a": [
+        "Loreena McKennitt",
+        "Enya",
+        "The Chieftains",
+        "Celtic Woman",
+        "The Clancy Brothers",
+        "Moya Brennan"
+      ]
+    },
+    "Christmas Schlager": {
+      "a": [
+        "Peter Alexander",
+        "Rolf Zuckowski",
+        "Frank Schöbel",
+        "Roger Whittaker",
+        "Helene Fischer",
+        "Heintje"
+      ]
+    },
+    "Christian pop Christmas": {
+      "a": [
+        "Amy Grant",
+        "Michael W. Smith",
+        "Casting Crowns",
+        "for KING & COUNTRY",
+        "MercyMe",
+        "Lauren Daigle"
+      ]
+    },
+    "New age Christmas": {
+      "a": [
+        "George Winston",
+        "Mannheim Steamroller",
+        "Jim Brickman",
+        "David Lanz",
+        "Liz Story",
+        "Enya"
+      ]
+    },
+    "K-pop Christmas": {
+      "a": [
+        "IU",
+        "Taeyeon",
+        "EXO",
+        "TWICE",
+        "Red Velvet",
+        "Girls’ Generation"
       ]
     }
   },
@@ -9104,6 +10384,96 @@
         "King Gnu",
         "Yorushika",
         "ZUTOMAYO"
+      ]
+    },
+    "Japanese heavy metal": {
+      "a": [
+        "Loudness",
+        "Bow Wow",
+        "Anthem",
+        "Earthshaker",
+        "Show-Ya",
+        "Galneryus"
+      ]
+    },
+    "Melocore": {
+      "a": [
+        "Hi-Standard",
+        "Mongol800",
+        "Ellegarden",
+        "10-Feet",
+        "Ken Yokoyama",
+        "Wanima"
+      ]
+    },
+    "Wa-jazz": {
+      "a": [
+        "Sadao Watanabe",
+        "Terumasa Hino",
+        "Masabumi Kikuchi",
+        "Ryo Fukui",
+        "Isao Suzuki",
+        "Toshiko Akiyoshi"
+      ]
+    },
+    "Japanese house": {
+      "a": [
+        "Soichi Terada",
+        "Shinichiro Yokota",
+        "Satoshi Tomiie",
+        "Mondo Grosso",
+        "Towa Tei",
+        "Kuniyuki Takahashi"
+      ]
+    },
+    "Kawaii future bass": {
+      "a": [
+        "Tomggg",
+        "Snail’s House",
+        "Moe Shop",
+        "Yunomi",
+        "TORIENA",
+        "Kizuna AI"
+      ]
+    },
+    "Japanese club jazz": {
+      "a": [
+        "United Future Organization",
+        "Kyoto Jazz Massive",
+        "Jazztronik",
+        "Soil & Pimp Sessions",
+        "Sleep Walker",
+        "Monday Michiru"
+      ]
+    },
+    "Japanese ska": {
+      "a": [
+        "Tokyo Ska Paradise Orchestra",
+        "The Ska Flames",
+        "Kemuri",
+        "Oreskaband",
+        "Potshot",
+        "Ego-Wrappin’"
+      ]
+    },
+    "Eleki": {
+      "a": [
+        "Takeshi Terauchi",
+        "Yuzo Kayama",
+        "The Launchers",
+        "The Ventures",
+        "The Spacemen",
+        "The Astronauts"
+      ]
+    },
+    "Japanese dub": {
+      "a": [
+        "Mute Beat",
+        "Fishmans",
+        "Dry & Heavy",
+        "Little Tempo",
+        "Kazufumi Kodama",
+        "Audio Active"
       ]
     }
   },
@@ -9557,6 +10927,56 @@
         "KSLV Noh",
         "Ariis"
       ]
+    },
+    "Pagode baiano": {
+      "a": [
+        "É o Tchan",
+        "Gera Samba",
+        "Harmonia do Samba",
+        "Psirico",
+        "Parangolé",
+        "Léo Santana"
+      ]
+    },
+    "Nu-bossa": {
+      "a": [
+        "Bebel Gilberto",
+        "Suba",
+        "Smoke City",
+        "Celso Fonseca",
+        "Fernanda Porto",
+        "Thievery Corporation"
+      ]
+    },
+    "Partido alto": {
+      "a": [
+        "Candeia",
+        "Martinho da Vila",
+        "Bezerra da Silva",
+        "Jovelina Pérola Negra",
+        "Almir Guineto",
+        "Zeca Pagodinho"
+      ]
+    },
+    "Brazilian punk": {
+      "a": [
+        "Inocentes",
+        "Cólera",
+        "Ratos de Porão",
+        "Garotos Podres",
+        "Olho Seco",
+        "Plebe Rude"
+      ]
+    },
+    "Vanguarda Paulista": {
+      "a": [
+        "Itamar Assumpção",
+        "Arrigo Barnabé",
+        "Grupo Rumo",
+        "Premeditando o Breque",
+        "Ná Ozzetti",
+        "Tetê Espíndola"
+      ]
     }
   },
   "celtic": {
@@ -9988,6 +11408,76 @@
         "Home Free",
         "Jonny Stewart",
         "The Wellermen"
+      ]
+    },
+    "Celtic punk": {
+      "a": [
+        "The Pogues",
+        "The Men They Couldn’t Hang",
+        "The Levellers",
+        "Dropkick Murphys",
+        "Flogging Molly",
+        "The Mahones"
+      ]
+    },
+    "Folk baroque": {
+      "a": [
+        "Davy Graham",
+        "Bert Jansch",
+        "John Renbourn",
+        "Pentangle",
+        "Nick Drake",
+        "John Martyn"
+      ]
+    },
+    "Nu-folk": {
+      "a": [
+        "Laura Marling",
+        "Noah and the Whale",
+        "Mumford & Sons",
+        "Johnny Flynn",
+        "Stornoway",
+        "Bellowhead"
+      ]
+    },
+    "Showbands": {
+      "a": [
+        "Brendan Bowyer",
+        "Dickie Rock",
+        "Joe Dolan",
+        "Butch Moore",
+        "Eileen Reid",
+        "Sean Dunphy"
+      ]
+    },
+    "Country and Irish": {
+      "a": [
+        "Big Tom",
+        "Larry Cunningham",
+        "Philomena Begley",
+        "Susan McCann",
+        "Daniel O’Donnell",
+        "Nathan Carter"
+      ]
+    },
+    "Welsh-language rock": {
+      "a": [
+        "Edward H Dafis",
+        "Geraint Jarman",
+        "Datblygu",
+        "Super Furry Animals",
+        "Gwenno",
+        "Adwaith"
+      ]
+    },
+    "Irish tenors": {
+      "a": [
+        "John McCormack",
+        "Josef Locke",
+        "Frank Patterson",
+        "Ronan Tynan",
+        "The Irish Tenors",
+        "Finbar Wright"
       ]
     }
   },
@@ -10862,6 +12352,36 @@
         "Elbow",
         "Stereophonics"
       ]
+    },
+    "Post-hardcore": {
+      "a": [
+        "Fugazi",
+        "Rites of Spring",
+        "Jawbox",
+        "Drive Like Jehu",
+        "At the Drive-In",
+        "Quicksand"
+      ]
+    },
+    "Space rock": {
+      "a": [
+        "Hawkwind",
+        "Spacemen 3",
+        "Spiritualized",
+        "Loop",
+        "The Telescopes",
+        "Flying Saucer Attack"
+      ]
+    },
+    "Dunedin sound": {
+      "a": [
+        "The Clean",
+        "The Chills",
+        "The Verlaines",
+        "The Bats",
+        "Straitjacket Fits",
+        "Tall Dwarfs"
+      ]
     }
   },
   "balkans": {
@@ -11283,6 +12803,86 @@
         "Motorama",
         "Super Besse",
         "Utro"
+      ]
+    },
+    "Polish rock": {
+      "a": [
+        "Lady Pank",
+        "Perfect",
+        "Republika",
+        "Maanam",
+        "Kult",
+        "Lombard"
+      ]
+    },
+    "Polish hip hop": {
+      "a": [
+        "Kaliber 44",
+        "Paktofonika",
+        "Molesta",
+        "Peja",
+        "Taco Hemingway",
+        "Quebonafide"
+      ]
+    },
+    "Eastern Bloc beat": {
+      "a": [
+        "Olympic",
+        "Czerwone Gitary",
+        "Czesław Niemen",
+        "Illés",
+        "Omega",
+        "Skaldowie"
+      ]
+    },
+    "Polish sung poetry": {
+      "a": [
+        "Ewa Demarczyk",
+        "Marek Grechuta",
+        "Jacek Kaczmarski",
+        "Stare Dobre Małżeństwo",
+        "Grzegorz Turnau",
+        "Magda Umer"
+      ]
+    },
+    "Georgian polyphony": {
+      "a": [
+        "Rustavi Choir",
+        "Hamlet Gonashvili",
+        "Trio Mandili",
+        "Anchiskhati Choir",
+        "Basiani",
+        "Erisioni"
+      ]
+    },
+    "Sephardic song": {
+      "a": [
+        "Flory Jagoda",
+        "Savina Yannatou",
+        "Yasmin Levy",
+        "Françoise Atlan",
+        "Mor Karbasi",
+        "Sarah Aroeste"
+      ]
+    },
+    "Oberkrainer": {
+      "a": [
+        "Avsenik",
+        "Lojze Slak",
+        "Alpski kvintet",
+        "Modrijani",
+        "Ansambel Saša Avsenik",
+        "Ansambel Lojzeta Hledeta"
+      ]
+    },
+    "Russian rap": {
+      "a": [
+        "Kasta",
+        "Bad Balance",
+        "Basta",
+        "Guf",
+        "Noize MC",
+        "Oxxxymiron"
       ]
     }
   },

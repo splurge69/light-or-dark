@@ -568,5 +568,215 @@
   "light": 7.2,
   "year": 1950,
   "range": "90–130 BPM"
+ },
+ "Ragga jungle": {
+  "bpm": 162,
+  "light": 5.0,
+  "year": 1993,
+  "range": "160–175 BPM"
+ },
+ "Northern soul": {
+  "bpm": 120,
+  "light": 8.8,
+  "year": 1970,
+  "range": "110–135 BPM"
+ },
+ "Brit-funk": {
+  "bpm": 115,
+  "light": 8.2,
+  "year": 1978,
+  "range": "105–125 BPM"
+ },
+ "Rare groove": {
+  "bpm": 100,
+  "light": 7.2,
+  "year": 1985,
+  "range": "90–115 BPM"
+ },
+ "Acid jazz": {
+  "bpm": 111,
+  "light": 7.0,
+  "year": 1987,
+  "range": "90–115 BPM"
+ },
+ "Bass house": {
+  "bpm": 126,
+  "light": 4.5,
+  "year": 2014,
+  "range": "124–128 BPM"
+ },
+ "Post-hardcore": {
+  "bpm": 146,
+  "light": 3.0,
+  "year": 1984,
+  "range": "120–170 BPM"
+ },
+ "Dunedin sound": {
+  "bpm": 136,
+  "light": 5.8,
+  "year": 1981,
+  "range": "120–150 BPM"
+ },
+ "Soul jazz": {
+  "bpm": 115,
+  "light": 7.4,
+  "year": 1958,
+  "range": "90–130 BPM"
+ },
+ "Girl groups": {
+  "bpm": 137,
+  "light": 7.3,
+  "year": 1961,
+  "range": "120–145 BPM"
+ },
+ "Hi-NRG": {
+  "bpm": 128,
+  "light": 9.0,
+  "year": 1983,
+  "range": "120–135 BPM"
+ },
+ "Boogaloo": {
+  "bpm": 126,
+  "light": 8.8,
+  "year": 1966,
+  "range": "115–135 BPM"
+ },
+ "Funk rock": {
+  "bpm": 107,
+  "light": 7.0,
+  "year": 1984,
+  "range": "95–120 BPM"
+ },
+ "Freestyle": {
+  "bpm": 113,
+  "light": 6.3,
+  "year": 1984,
+  "range": "110–125 BPM"
+ },
+ "Soul blues": {
+  "bpm": 82,
+  "light": 5.4,
+  "year": 1965,
+  "range": "70–95 BPM"
+ },
+ "Boogie-woogie": {
+  "bpm": 156,
+  "light": 9.0,
+  "year": 1928,
+  "range": "130–180 BPM"
+ },
+ "Rhythm and blues": {
+  "bpm": 110,
+  "light": 7.9,
+  "year": 1949,
+  "range": "80–140 BPM"
+ },
+ "Blues rock": {
+  "bpm": 90,
+  "light": 5.4,
+  "year": 1964,
+  "range": "80–110 BPM"
+ },
+ "New Orleans R&B": {
+  "bpm": 116,
+  "light": 8.6,
+  "year": 1949,
+  "range": "90–130 BPM"
+ },
+ "Desert blues": {
+  "bpm": 104,
+  "light": 4.0,
+  "year": 1985,
+  "range": "85–120 BPM"
+ },
+ "Rock and roll": {
+  "bpm": 169,
+  "light": 9.2,
+  "year": 1954,
+  "range": "150–190 BPM"
+ },
+ "Doo-wop": {
+  "bpm": 76,
+  "light": 8.3,
+  "year": 1952,
+  "range": "60–130 BPM"
+ },
+ "Rockabilly": {
+  "bpm": 182,
+  "light": 8.6,
+  "year": 1954,
+  "range": "160–200 BPM"
+ },
+ "Southern rock": {
+  "bpm": 94,
+  "light": 6.6,
+  "year": 1971,
+  "range": "85–130 BPM"
+ },
+ "Skiffle": {
+  "bpm": 150,
+  "light": 8.4,
+  "year": 1955,
+  "range": "130–180 BPM"
+ },
+ "Celtic punk": {
+  "bpm": 164,
+  "light": 6.4,
+  "year": 1984,
+  "range": "140–190 BPM"
+ },
+ "Folk baroque": {
+  "bpm": 114,
+  "light": 5.4,
+  "year": 1965,
+  "range": "90–125 BPM"
+ },
+ "Nu-folk": {
+  "bpm": 112,
+  "light": 7.0,
+  "year": 2008,
+  "range": "95–130 BPM"
+ },
+ "Latin jazz": {
+  "bpm": 180,
+  "light": 8.2,
+  "year": 1950,
+  "range": "150–210 BPM"
+ },
+ "Funk carioca": {
+  "bpm": 130,
+  "light": 6.2,
+  "year": 1989,
+  "range": "125–150 BPM"
+ },
+ "Afro-Cuban jazz": {
+  "bpm": 190,
+  "light": 7.6,
+  "year": 1947,
+  "range": "160–220 BPM"
+ },
+ "2 Tone": {
+  "bpm": 156,
+  "light": 6.2,
+  "year": 1979,
+  "range": "140–170 BPM"
+ },
+ "Early dubstep": {
+  "bpm": 140,
+  "light": 2.8,
+  "year": 2002,
+  "range": "138–142 BPM"
+ },
+ "Ethio-jazz": {
+  "bpm": 116,
+  "light": 4.6,
+  "year": 1969,
+  "range": "100–130 BPM"
+ },
+ "Goa trance": {
+  "bpm": 145,
+  "light": 5.6,
+  "year": 1994,
+  "range": "140–150 BPM"
  }
 }

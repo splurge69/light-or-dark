@@ -111,7 +111,19 @@
 "Bleep techno": 1989,
 "Ambient house": 1990,
 "Drum and bass": 1995,
-"Tech house": 1997
+"Tech house": 1997,
+"Ragga jungle": 1993,
+"Techstep": 1996,
+"Atmospheric DnB": 1994,
+"Northern soul": 1970,
+"Brit-funk": 1978,
+"Rare groove": 1985,
+"Acid jazz": 1987,
+"Nu skool breaks": 1998,
+"Fidget house": 2006,
+"Bass house": 2014,
+"Bouncy techno": 1993,
+"Jazzstep": 1995
 },
 "hiphop": {
 "Chopped and screwed": 1991,
@@ -201,7 +213,25 @@
 "90s R&B": 1992,
 "Neo-soul": 1995,
 "Modern funk": 2009,
-"Alternative R&B": 2011
+"Alternative R&B": 2011,
+"Rhythm and blues": 1949,
+"Deep soul": 1964,
+"New Orleans R&B": 1949,
+"Soul jazz": 1958,
+"Blue-eyed soul": 1964,
+"2000s R&B": 2000,
+"Girl groups": 1961,
+"Uptown soul": 1959,
+"Hi-NRG": 1983,
+"Boogaloo": 1966,
+"Deep funk": 1995,
+"New York garage": 1983,
+"Funk rock": 1984,
+"UK R&B": 2000,
+"Freestyle": 1984,
+"Soul blues": 1965,
+"Trap soul": 2015,
+"Beach music": 1965
 },
 "jazz": {
 "Ragtime": 1897,
@@ -305,7 +335,12 @@
 "Pacific reggae": 1980,
 "European reggae": 1998,
 "Latin American reggae": 1986,
-"Digital roots": 1990
+"Digital roots": 1990,
+"2 Tone": 1979,
+"Brazilian reggae": 1988,
+"Calypso": 1934,
+"Afro-dancehall": 2006,
+"Early dubstep": 2002
 },
 "country": {
 "Old-time": 1923,
@@ -343,7 +378,21 @@
 "Indie folk": 2002,
 "Nu-folk": 2008,
 "Bro-country": 2012,
-"New trad": 2017
+"New trad": 2017,
+"Hillbilly boogie": 1945,
+"Rockabilly": 1954,
+"Brother duets": 1936,
+"Cajun": 1928,
+"Truck-driving country": 1963,
+"Southern rock": 1971,
+"Cowpunk": 1982,
+"Progressive country": 1972,
+"Skiffle": 1955,
+"Stomp and holler": 2012,
+"Country rap": 2004,
+"Red dirt": 1979,
+"Folk punk": 1983,
+"Country soul": 1962
 },
 "classical": {
 "Gregorian chant": 900,
@@ -481,7 +530,18 @@
 "Dembow": 2010,
 "Latin trap": 2016,
 "Urbano pop": 2017,
-"Corridos tumbados": 2019
+"Corridos tumbados": 2019,
+"Timba": 1989,
+"Latin jazz": 1950,
+"Nueva trova": 1972,
+"Balada": 1966,
+"Rock nacional": 1967,
+"Latin rock": 1969,
+"Latin alternative": 1994,
+"Freestyle": 1984,
+"Grupero": 1982,
+"Funk carioca": 1989,
+"Afro-Cuban jazz": 1947
 },
 "pop": {
 "Tin Pan Alley": 1905,
@@ -572,7 +632,21 @@
 "Texas blues revival": 1983,
 "Urban gospel": 1993,
 "Sacred steel": 1996,
-"Contemporary blues": 2010
+"Contemporary blues": 2010,
+"Memphis blues": 1927,
+"Boogie-woogie": 1928,
+"Rhythm and blues": 1949,
+"Texas electric blues": 1947,
+"Songsters": 1927,
+"Swamp pop": 1958,
+"Blues rock": 1964,
+"Black string bands": 1930,
+"Bluebird beat": 1935,
+"Boogie rock": 1968,
+"New Orleans R&B": 1949,
+"Desert blues": 1985,
+"Rock and roll": 1954,
+"Doo-wop": 1952
 },
 "african": {
 "Palm-wine music": 1925,
@@ -615,7 +689,16 @@
 "Coupé-décalé": 2002,
 "Mahraganat": 2007,
 "Afrobeats": 2009,
-"Alté": 2016
+"Alté": 2016,
+"Amapiano": 2016,
+"Nigerian highlife": 1955,
+"Zamrock": 1972,
+"Zouglou": 1990,
+"Azonto": 2011,
+"Gengetone": 2018,
+"Ethio-jazz": 1969,
+"Algerian chaabi": 1946,
+"Burger-highlife": 1983
 },
 "indian": {
 "Qawwali": 1300,
@@ -658,7 +741,16 @@
 "Bollywood ballad": 2013,
 "Gully rap": 2014,
 "Hindi indie": 2015,
-"Punjabi rap": 2017
+"Punjabi rap": 2017,
+"Raga rock": 1965,
+"Pakistani pop": 1987,
+"Bengali adhunik": 1940,
+"Indian electronic": 2015,
+"Tamil hip hop": 2006,
+"Bangla rock": 1975,
+"Goa trance": 1994,
+"Indian metal": 2000,
+"Shabad kirtan": 1604
 },
 "metal": {
 "Proto-metal": 1968,
@@ -755,7 +847,14 @@
 "Thai indie": 2016,
 "Vietnamese indie": 2017,
 "P-pop": 2019,
-"T-pop": 2020
+"T-pop": 2020,
+"Indonesian pop rock": 1999,
+"Indonesian reggae": 1990,
+"Indonesian metal": 1993,
+"Qasidah modern": 1975,
+"Vietnamese rock": 1995,
+"Nhạc tiền chiến": 1938,
+"Pinoy reggae": 1995
 },
 "mideast": {
 "Mevlevi Sufi music": 1273,
@@ -800,7 +899,14 @@
 "Arabic rap": 2005,
 "Mahraganat": 2007,
 "Arab indie": 2008,
-"Anatolian revival": 2016
+"Anatolian revival": 2016,
+"Turkish rock": 1996,
+"Karadeniz": 1975,
+"Özgün müzik": 1980,
+"Jazz mugham": 1965,
+"Iranian psych": 1971,
+"Nubian song": 1964,
+"Iraqi oud school": 1936
 },
 "ambient": {
 "Futurist noise": 1913,
@@ -884,7 +990,17 @@
 "Synthwave": 2010,
 "Indie orchestral": 2012,
 "Indie RPG and platformer": 2015,
-"Anime RPG": 2020
+"Anime RPG": 2020,
+"Gothic metroidvania": 1986,
+"Dark fantasy": 1996,
+"JRPG theme ballad": 1998,
+"Space opera": 2003,
+"Exploration ambient": 1993,
+"Stealth and spy": 1997,
+"3D platformer": 1996,
+"Cyberpunk electronica": 2000,
+"Synaesthesia games": 2001,
+"Slavic folk fantasy": 2007
 },
 "christmas": {
 "Advent plainchant": 900,
@@ -924,7 +1040,19 @@
 "Nineties diva Christmas": 1994,
 "Christmas metal": 1996,
 "Indie Christmas": 1999,
-"Modern pop Christmas": 2011
+"Modern pop Christmas": 2011,
+"Motown Christmas": 1964,
+"R&B Christmas": 1993,
+"Easy listening Christmas": 1958,
+"Christmas film and TV": 1966,
+"Lutheran chorale": 1535,
+"Folk carols": 1965,
+"A cappella Christmas": 1991,
+"Celtic Christmas": 1987,
+"Christmas Schlager": 1966,
+"Christian pop Christmas": 1983,
+"New age Christmas": 1982,
+"K-pop Christmas": 2002
 },
 "japan": {
 "Gagaku": 701,
@@ -967,7 +1095,16 @@
 "Vocaloid": 2007,
 "Kawaii metal": 2011,
 "Future funk": 2013,
-"Streaming-era J-pop": 2019
+"Streaming-era J-pop": 2019,
+"Japanese heavy metal": 1981,
+"Melocore": 1991,
+"Wa-jazz": 1961,
+"Japanese house": 1989,
+"Kawaii future bass": 2015,
+"Japanese club jazz": 1992,
+"Japanese ska": 1989,
+"Eleki": 1965,
+"Japanese dub": 1985
 },
 "brazil": {
 "Capoeira": 1850,
@@ -1014,7 +1151,12 @@
 "Trap BR": 2016,
 "Brega funk": 2017,
 "Piseiro": 2019,
-"Brazilian phonk": 2022
+"Brazilian phonk": 2022,
+"Pagode baiano": 1995,
+"Nu-bossa": 1999,
+"Partido alto": 1935,
+"Brazilian punk": 1979,
+"Vanguarda Paulista": 1980
 },
 "celtic": {
 "Sean-nós singing": 1700,
@@ -1059,7 +1201,14 @@
 "Riverdance": 1994,
 "Folk big bands": 2004,
 "Dark trad": 2014,
-"TikTok shanties": 2021
+"TikTok shanties": 2021,
+"Celtic punk": 1984,
+"Folk baroque": 1965,
+"Nu-folk": 2008,
+"Showbands": 1955,
+"Country and Irish": 1965,
+"Welsh-language rock": 1974,
+"Irish tenors": 1906
 },
 "pacific": {
 "Yidaki and song cycles": 1500,
@@ -1149,7 +1298,10 @@
 "Coldwave": 1979,
 "Hypnagogic pop": 2009,
 "New rave": 2006,
-"Post-Britpop": 1997
+"Post-Britpop": 1997,
+"Post-hardcore": 1984,
+"Space rock": 1970,
+"Dunedin sound": 1981
 },
 "balkans": {
 "Byzantine chant": 900,
@@ -1193,7 +1345,15 @@
 "Soviet rock underground": 1981,
 "Siberian punk": 1984,
 "Ukrainian folk revival": 2004,
-"Doomer post-punk": 2017
+"Doomer post-punk": 2017,
+"Polish rock": 1980,
+"Polish hip hop": 1995,
+"Eastern Bloc beat": 1964,
+"Polish sung poetry": 1965,
+"Georgian polyphony": 1100,
+"Sephardic song": 1500,
+"Oberkrainer": 1953,
+"Russian rap": 1999
 },
 "film": {
 "Silent film accompaniment": 1910,
