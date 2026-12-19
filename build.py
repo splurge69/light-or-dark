@@ -1140,7 +1140,7 @@ HOW_CSS = """
 .steps svg{flex:none;width:74px;height:74px;border-radius:12px;background:#0B0B0D;border:1px solid #26262B}
 .steps b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:17px;text-transform:uppercase;margin:2px 0 4px}
 .steps b::before{counter-increment:st;content:counter(st);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:99px;background:#E3FF4A;color:#0E0E10;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;vertical-align:2px}
-.steps p{margin:0 0 6px;font-size:15px;line-height:1.4;color:#B9B7AE}
+.steps p{margin:0;font-size:15px;line-height:1.4;color:#B9B7AE}
 .steps a,.steps button.lk{font:inherit;font-size:14px;font-weight:600;color:#E3FF4A;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .steps a:hover,.steps button.lk:hover{text-decoration:underline}
 .howo{display:block;font:inherit;font-size:14px;font-weight:600;color:#77756E;background:none;border:0;padding:0;margin:-6px 0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -1161,17 +1161,16 @@ HOW_HTML = """<section class="how" id="how" aria-labelledby="howh" hidden>
 <h2 id="howh">How it works</h2><button class="x" type="button" aria-label="Close how it works">×</button>
 <ol class="steps">
 <li class="s1"><svg viewBox="0 0 74 74" aria-hidden="true"><rect x="10" y="27" width="54" height="20" rx="10" fill="none" stroke="#77756E" stroke-width="2"/><circle cx="21" cy="37" r="4" fill="none" stroke="#E3FF4A" stroke-width="2"/><path d="M24 40l3 3" stroke="#E3FF4A" stroke-width="2"/><svg x="30" y="32" width="30" height="10" overflow="hidden"><rect class="typ" x="0" y="2" height="6" rx="3" fill="#F2F0EA" width="30"/></svg><rect class="cur" x="60" y="31" width="2" height="12" fill="#E3FF4A"/></svg>
-<div><b>Search</b><p>Type an artist or a genre to find the guide and style it lives in.</p><button class="lk" type="button" data-go="q">Try a search →</button></div></li>
+<div><b>Search</b><p>Type an artist or a genre to find the guide and style it lives in.</p></div></li>
 <li class="s2"><svg viewBox="0 0 74 74" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F0EA"/><stop offset="1" stop-color="#2A2A30"/></linearGradient></defs><rect x="12" y="12" width="4" height="50" rx="2" fill="url(#hg)"/><path d="M22 62h42" stroke="#34343A" stroke-width="2"/><circle class="d1" cx="30" cy="22" r="5" fill="#FFC233"/><circle class="d2" cx="46" cy="38" r="5" fill="#5CC8FF"/><circle class="d3" cx="58" cy="52" r="5" fill="#B98CFF"/></svg>
-<div><b>Explore</b><p>Light styles float to the top, dark ones sink. Lay them out by tempo or by era.</p><a href="../pop/">Open the Pop chart →</a></div></li>
+<div><b>Explore</b><p>Light styles float to the top, dark ones sink. Lay them out by tempo or by era.</p></div></li>
 <li class="s3"><svg viewBox="0 0 74 74" aria-hidden="true"><circle class="w2" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle class="w1" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle cx="37" cy="37" r="11" fill="#FF7A52"/><path d="M34 32v10l8-5z" fill="#0E0E10"/></svg>
-<div><b>Discover</b><p>Tap a dot to hear real records, then follow the ones you love on Deezer.</p><a href="../soul/">Start with Soul →</a></div></li>
+<div><b>Discover</b><p>Tap a dot to hear real records, then follow the ones you love on Deezer.</p></div></li>
 </ol></section>"""
 HOW_JS = """<script>(()=>{const h=document.getElementById('how'),o=document.getElementById('howo');let seen=0;try{seen=localStorage.getItem('lod-how')==='0'}catch(e){}
 const show=v=>{h.hidden=!v;o.hidden=v};show(!seen);
 h.querySelector('.x').addEventListener('click',()=>{show(false);try{localStorage.setItem('lod-how','0')}catch(e){}o.focus()});
-o.addEventListener('click',()=>{show(true);try{localStorage.removeItem('lod-how')}catch(e){}h.querySelector('.x').focus()});
-h.querySelector('[data-go=q]').addEventListener('click',()=>{const q=document.getElementById('q');q.scrollIntoView({block:'center',behavior:'smooth'});q.focus({preventScroll:true})});})();</script>"""
+o.addEventListener('click',()=>{show(true);try{localStorage.removeItem('lod-how')}catch(e){}h.querySelector('.x').focus()});})();</script>"""
 
 
 def menu_page(data, up='../'):
