@@ -6,6 +6,11 @@ import json, math, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
 PAGES = [
+    ('techno', 'Techno', 'Techno worldwide from electro, Detroit techno, Chicago acid and Underground Resistance to bleep, Tresor, dub techno, Birmingham techno, acid techno, minimal, schranz, Berlin techno, hypnotic, industrial, peak-time, melodic, Afro tech, Georgian and hard techno, plotted by tempo and light or dark, with real records from Deezer.'),
+    ('eurosong', 'European song', 'An interactive infographic of European popular song, from music hall, bal-musette, chanson réaliste, Weimar cabaret and canzone napoletana to fado, copla, Sanremo, cantautori, nova cançó, Schlager, levenslied, Swedish visa, dansband, Finnish tango and Eurovision, plotted by tempo and light or dark, with real records from Deezer.'),
+    ('lounge', 'Easy listening and lounge', 'An interactive field guide to easy listening and lounge, from British light music, mood music, Mantovani, exotica, space age pop, bachelor pad, Bert Kaempfert, the Tijuana Brass, Hammond lounge, library music, middle of the road, soft rock and smooth jazz to the lounge revival, tiki revival, Café del Mar chill, nu-lounge, hotel lounge and vaporwave, plotted by tempo and light or dark, with real records from Deezer.'),
+    ('opera', 'Opera and musical theatre', 'An interactive infographic of opera and musical theatre, from Monteverdi, opera seria, The Beggar’s Opera, Singspiel and bel canto to grand opera, Wagner’s music drama, verismo, operetta, Gilbert and Sullivan, zarzuela, Peking and Cantonese opera, Show Boat, West Side Story, rock opera, the megamusical, Philip Glass and Hamilton, plotted by tempo and light or dark, with real records from Deezer.'),
+    ('trance', 'Trance and hard dance', 'An interactive infographic of trance and hard dance worldwide, from Frankfurt trance, acid trance, uplifting trance and Eurotrance to Goa, full-on and dark psytrance, hard house, makina, jumpstyle, hardstyle, rawstyle, gabber, happy hardcore, UK hardcore, frenchcore, terrorcore and speedcore, plotted by tempo and light or dark, with real records from Deezer.'),
     ('dance', 'UK dance', 'From acid house to the jungle revival: the story of British club music.'),
     ('rock', 'Rock', 'From doom metal to surf rock: rock and its children, worldwide.'),
     ('hiphop', 'Hip hop', 'From Memphis rap to Miami bass: old school to drill.'),
@@ -82,12 +87,12 @@ def label(p, t):
 
 
 # the top bar groups the guides into short menus; the current guide shows beside its group
-GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'ambient']),
+GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'ambient', 'trance', 'techno']),
           ('Rock and roots', 'Roots', ['rock', 'indie', 'metal', 'country', 'celtic', 'blues']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil', 'pacific', 'balkans']),
-          ('Concert hall', 'Concert', ['jazz', 'classical']),
-          ('Pop', 'Pop', ['pop']),
+          ('Concert hall', 'Concert', ['jazz', 'classical', 'opera']),
+          ('Pop', 'Pop', ['pop', 'lounge', 'eurosong']),
           ('Miscellaneous', 'Misc', ['film', 'videogame', 'christmas'])]
 # Miscellaneous (scores, games, Christmas) is music made for a purpose rather than a genre family:
 # it keeps its guides and menu place but stays out of the style-level charts (map, fusion, light/time chart)
@@ -753,7 +758,7 @@ def build_page(name, title):
     return read_data(src)
 
 
-TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and all its children',
+TAG = {'techno': 'Detroit and Tresor to hypnotic and hard techno', 'eurosong': 'Piaf and Sanremo to schlager and Eurovision', 'lounge': 'Mantovani and Martin Denny to Café del Mar', 'opera': 'Monteverdi and Mozart to Sondheim and Hamilton', 'trance': 'Dream trance and Goa to hardstyle and speedcore', 'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and all its children',
        'hiphop': 'Old school to drill', 'soul': 'Doo-wop, Motown, P-Funk and Studio 54',
        'jazz': 'Ragtime to the London scene', 'reggae': 'Mento and ska to dancehall',
        'country': 'Old-time string bands to indie folk', 'classical': 'Gregorian chant to minimalism, by year',
@@ -776,7 +781,7 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
 
 # The home page map: one bubble per guide inside a big copy of the logo, light on the cream half, dark on the black half.
 GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8', 'Misc': '#B5AE9E'}
-MAPLAB = {'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
+MAPLAB = {'techno': 'Techno', 'eurosong': 'Euro song', 'lounge': 'Lounge', 'opera': 'Opera', 'trance': 'Trance', 'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
           'indian': 'Indian', 'seasia': 'SE Asia', 'mideast': 'Mid East', 'ambient': 'Ambient', 'videogame': 'Games', 'christmas': 'Christmas',
           'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'pacific': 'Pacific', 'balkans': 'Balkans', 'film': 'Film', 'house': 'House', 'indie': 'Indie', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
 

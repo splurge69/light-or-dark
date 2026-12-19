@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://lightordark.co.uk/opera/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#22060E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Light or dark?">
+<meta property="og:title" content="Light or dark? Opera and musical theatre">
+<meta property="og:description" content="An interactive infographic of opera and musical theatre, from Monteverdi, opera seria, The Beggar’s Opera, Singspiel and bel canto to grand opera, Wagner’s music drama, verismo, operetta, Gilbert and Sullivan, zarzuela, Peking and Cantonese opera, Show Boat, West Side Story, rock opera, the megamusical, Philip Glass and Hamilton, plotted by tempo and light or dark, with real records from Deezer.">
+<meta property="og:url" content="https://lightordark.co.uk/opera/">
+<meta property="og:image" content="https://lightordark.co.uk/og/opera.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Light or dark? Opera and musical theatre: genres plotted by tempo against how light or dark they feel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Light or dark? Opera and musical theatre">
+<meta name="twitter:description" content="An interactive infographic of opera and musical theatre, from Monteverdi, opera seria, The Beggar’s Opera, Singspiel and bel canto to grand opera, Wagner’s music drama, verismo, operetta, Gilbert and Sullivan, zarzuela, Peking and Cantonese opera, Show Boat, West Side Story, rock opera, the megamusical, Philip Glass and Hamilton, plotted by tempo and light or dark, with real records from Deezer.">
+<meta name="twitter:image" content="https://lightordark.co.uk/og/opera.png">
+<title>Light or dark? Opera and musical theatre</title>
+<meta name="description" content="An interactive infographic of opera and musical theatre, from Monteverdi, opera seria, The Beggar’s Opera, Singspiel and bel canto to grand opera, Wagner’s music drama, verismo, operetta, Gilbert and Sullivan, zarzuela, Peking and Cantonese opera, Show Boat, West Side Story, rock opera, the megamusical, Philip Glass and Hamilton, plotted by tempo and light or dark, with real records from Deezer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night-out field guide, playful but accurate
+   IDEA: a theatre programme that doubles as a family tree
+   PICTURE: the BPM x light/dark chart itself, with lineage lines
+   COLOUR and TYPE: club black, four family neons; Archivo Black + Space Grotesk
+   LAYOUT: one fixed 1600x1200 poster, scaled to the window */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#22060E;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
+body{overflow-x:auto}
+#wrap{position:relative;margin:0 auto}
+#poster{width:1600px;height:1200px;padding:56px 56px 40px;display:flex;flex-direction:column;gap:28px;transform-origin:0 0;position:absolute;left:0;top:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.kick{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#F2A7C3;font-weight:600}
+h1{margin:12px 0;font-family:'Archivo Black',sans-serif;font-size:72px;line-height:.95;text-transform:uppercase}
+.roots{margin:8px 0 0;max-width:900px;font-size:14px;line-height:1.45;color:#E2C9CF}.roots b{color:#F2F0EA;font-weight:600;margin-right:6px}
+.lede{margin:0;font-size:18px;line-height:1.45;color:#B9B7AE;max-width:900px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;font-size:15px;font-weight:500;flex-shrink:0}
+.legend div{display:flex;align-items:center;gap:10px}
+.sw{width:14px;height:14px;border-radius:50%}
+.chart{position:relative;height:840px}
+#plot{position:absolute;left:230px;top:30px;width:1300px;height:740px;border-left:2px solid #F2F0EA;border-bottom:2px solid #F2F0EA}
+.ab{position:absolute}
+.axt{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.g{position:absolute;width:0;height:0;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.g:focus{outline:none}
+.g:focus-visible .lab{outline:2px solid #F2A7C3;outline-offset:4px;border-radius:4px}
+.g:hover .nm{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.dot{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.lab{position:absolute;top:0;white-space:nowrap;line-height:1.15;display:block;padding:4px 0;text-shadow:0 0 4px #22060E,0 0 4px #22060E,0 0 8px #22060E}
+.nm{display:block;font-size:15px;font-weight:600;color:#F2F0EA}
+.rg{display:block;font-size:12px}
+#panel{position:absolute;left:24px;top:20px;width:340px;padding:18px 20px;border:1px solid #52192A;border-radius:12px;background:#2C0A14;display:flex;flex-direction:column;gap:10px;z-index:2}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#snd{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #F2A7C3;background:transparent;color:#F2A7C3;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#snd.on{background:#F2A7C3;color:#22060E}
+#snd:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.foot{display:flex;justify-content:space-between;gap:40px;font-size:13px;color:#E2C9CF;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#site .key{margin-left:auto;display:flex;align-items:center;gap:9px;color:#E2C9CF;font-size:13px;white-space:nowrap}
+#site .key i{width:9px;height:9px;border-radius:50%;background:#55534D;outline:1.5px dashed #E2C9CF;outline-offset:3px}
+#site .key+.jump{margin-left:0}
+@media(max-width:820px){#site .key{display:none}#site .key+.jump{margin-left:auto}}
+#site{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(14,14,16,.94);border-bottom:1px solid #26262B;backdrop-filter:blur(6px);font-family:'Space Grotesk',system-ui,sans-serif}
+#site a{color:#E2C9CF;text-decoration:none;font-weight:600;font-size:15px}
+#site a{white-space:nowrap}#site .ls{display:none}
+@media(max-width:1300px){#site .lf{display:none}#site .ls{display:inline}}
+#site a:hover,#site a.on{color:#F2F0EA}
+#site a.on{box-shadow:inset 0 -2px 0 #F2A7C3;padding-bottom:4px}
+#site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#F2A7C3;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
+#site .lg{width:30px;height:auto;flex:none;display:block}
+#site .tabs{display:flex;gap:22px}
+#site .grp{position:relative}
+#site .gb{display:inline-flex;align-items:center;gap:7px}
+#site .gb .cur{font-weight:500;opacity:.75}
+#site .gb .cur::before{content:'· ';opacity:.6}
+#site .gb::after{content:'';width:5px;height:5px;margin-left:1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6}
+#site .gm{position:absolute;top:calc(100% + 16px);left:-12px;min-width:210px;display:none;flex-direction:column;gap:2px;padding:8px;background:#17171A;border:1px solid #303036;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:60}
+#site .gm::before{content:'';position:absolute;left:0;right:0;top:-18px;height:18px}
+#site .gm a{padding:9px 12px;border-radius:6px;box-shadow:none!important;font-size:15px}
+#site .gm a:hover{background:rgba(255,255,255,.06)}
+#site .gm a.on{background:rgba(255,255,255,.09)}
+#site .grp.open .gm{display:flex}
+@media(max-width:760px){#site .tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}#site .tabs::-webkit-scrollbar{display:none}#site .home,#site .cog{flex:none}}
+@media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
+@media(max-width:1180px){#site .gb .cur{display:none}}
+@media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
+@media(max-width:340px){#site{gap:7px!important;padding:0 8px!important}#site .tabs{gap:8px!important}#site .lg{width:24px!important}#site a{font-size:13px!important}}
+@media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
+#site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#E2C9CF;font-size:14px}
+#panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#22060E;font-weight:700;font-size:14px;text-decoration:none}
+#panel a.sp:hover{background:#3BE477}
+#panel a.sp svg{flex:none}
+#panel a.ar{color:#F2F0EA;text-decoration:underline;text-decoration-color:#55555C;text-underline-offset:3px}
+#panel a.ar:hover{text-decoration-color:#1DB954}
+#panel .pin{margin-top:10px;font-size:12px;color:#77756E}
+#site select{background:#18181B;color:#F2F0EA;border:1px solid #34343A;border-radius:6px;padding:6px 8px;font:inherit;font-size:14px}
+body{padding-top:52px}
+
+@property --nx{syntax:'<length>';inherits:false;initial-value:800px}
+@property --ny{syntax:'<length>';inherits:false;initial-value:600px}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease;
+ background:radial-gradient(ellipse 110% 75% at 50% -8%,rgba(255,246,222,.62),rgba(255,236,200,.22) 50%,transparent 80%),linear-gradient(#8a857b,#66625a)}
+#wrap{z-index:1}
+body.lift #poster .lede,body.lift #poster .foot,body.lift #poster .axt,body.lift #poster .kick,body.lift #poster :not(#panel *)[style*="color:#E2C9CF"],body.lift #grid div{text-shadow:0 0 2px rgba(14,14,16,.85),0 0 7px rgba(14,14,16,.75)}
+body.lift #poster .lede,body.lift #poster .foot,body.lift #poster :not(#panel *)[style*="color:#E2C9CF"]{color:#EDEAE1!important}
+#dusk{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
+ background:radial-gradient(circle calc(1100px*var(--k,1)) at calc(var(--px,0px) + var(--nx)*var(--k,1)) calc(var(--py,0px) + var(--ny)*var(--k,1)),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc((80px - 30px*var(--deep,0))*var(--k,1)),rgba(3,2,7,calc(.6 + .15*var(--deep,0))) calc((330px - 60px*var(--deep,0))*var(--k,1)),rgba(3,2,7,.9) calc((1100px - 200px*var(--deep,0))*var(--k,1)))}
+body.phone #dusk{display:none}
+#night{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease,--nx .5s ease,--ny .5s ease;
+ background:radial-gradient(circle 1100px at var(--nx) var(--ny),rgba(3,2,7,0) 0,rgba(3,2,7,0) calc(80px - 30px*var(--deep,0)),rgba(3,2,7,calc(.6 + .15*var(--deep,0))) calc(330px - 60px*var(--deep,0)),rgba(3,2,7,.9) calc(1100px - 200px*var(--deep,0)))}
+
+#panel.tag{width:auto;max-width:260px;padding:8px 12px;gap:0;pointer-events:none;border-radius:8px}
+#panel.tag .ph,#panel.tag #pb>:nth-child(n+3){display:none}
+#panel.tag #pb>:first-child{font-size:16px!important;margin:0!important;line-height:1.2!important}
+#panel.tag #pb>:nth-child(2){margin-top:2px!important}
+
+#m{display:none;position:relative;z-index:1;padding:76px 16px 46vh}
+body.phone #m{display:block}body.phone #wrap{display:none}
+#m .top{display:block}
+#m h1{font-size:clamp(44px,14vw,64px)!important;line-height:1!important;margin:10px 0 14px!important}
+#m .lede{font-size:17px;max-width:none}
+#m .legend{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:13px}
+.mband{position:sticky;top:52px;z-index:3;display:flex;align-items:center;gap:10px;margin:14px -16px 0;padding:9px 16px;font-size:12px;font-weight:700;color:#E2C9CF;background:#22060E;border-bottom:1px solid #52192A}
+#mplot{position:relative;margin-top:18px}
+.mband i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#050506,#3A3A40 30%,#8A877E 62%,#FFF6D8);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.mt{position:absolute;left:0;right:0;border-top:1px dashed #330C18}
+.mt span{position:absolute;left:0;top:-9px;font-size:12px;line-height:18px;color:#E2C9CF;background:#22060E;padding-right:6px}
+.ml{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#mplot .g{position:absolute}
+#mplot .lab{top:0}
+#m .foot{display:block;margin-top:28px;font-size:13px}
+#m .foot>*{margin-bottom:8px}
+.mx{display:none}
+body.phone #panel{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-width:none!important;max-height:62vh;overflow:auto;z-index:60;
+ transform:translateY(calc(100% + 24px));transition:transform .25s ease!important;pointer-events:auto!important}
+body.phone.sheet #panel{transform:none}
+body.phone .mx{display:block;min-height:44px;padding:0 14px;border:1px solid #52192A;border-radius:22px;background:none;color:#F2F0EA;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+body.phone #panel .ph{gap:10px}body.phone #panel #pk{margin-right:auto}
+@media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home{font-size:15px!important;background:none!important;padding:0!important}#site .home span{display:none}#site .lg{width:34px}}
+@media (prefers-reduced-motion:reduce){body.phone #panel{transition:none!important}}
+
+.vw{display:flex;border:1px solid #34343A;border-radius:18px;overflow:hidden;flex-shrink:0}
+#site .vw button,.ctl .vw button,.bar .vw button{background:none;border:0;color:#E2C9CF;font:600 13px 'Space Grotesk',system-ui,sans-serif;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
+#site .vw button[aria-pressed=true],.ctl .vw button[aria-pressed=true],.bar .vw button[aria-pressed=true]{background:#F2A7C3;color:#22060E}
+.opts{display:flex;align-items:center;border:1px solid #34343A;border-radius:18px;min-height:34px;flex-shrink:0;margin-left:10px}
+.opts .fx{border-left:1px solid #34343A}
+.fam{display:flex;align-items:center;gap:6px;padding:0 12px;align-self:stretch;color:#E2C9CF;font:600 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.fam input{accent-color:#F2A7C3;width:15px;height:15px;margin:0;cursor:pointer}
+.ctl{display:none!important;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:flex;gap:8px;transition:opacity .2s}
+.axw{display:flex;justify-content:center;margin:14px 0 6px;width:100%;box-sizing:border-box;align-self:stretch;position:relative;z-index:5}.axw.float{width:auto}.axw.float{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);margin:0;z-index:55;transition:opacity .2s}.axw.float .vw{box-shadow:0 6px 20px rgba(0,0,0,.45)}body.sheet>.axw{opacity:0;pointer-events:none}
+@media(max-width:760px){#site .cog{width:30px;height:30px;margin-left:auto}#site .cog svg{width:17px;height:17px}}@media(max-width:440px){#site{gap:7px!important;padding:0 7px!important}#site .tabs{gap:8px!important}#site .cog{width:28px;height:28px}}
+.axw .vw{background:#18181B;border-radius:22px}.axw .vw button{background:none;border:0;color:#E2C9CF;font:600 14px 'Space Grotesk',system-ui,sans-serif;padding:8px 16px;min-height:36px;cursor:pointer}
+.axw .vw button[aria-pressed=true]{background:#F2A7C3;color:#22060E}
+#site .cog{margin-left:auto;flex:none;background:none;border:1px solid #34343A;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:#C9C7BF;cursor:pointer;padding:0}
+#site .cog:hover,#site .cog[aria-expanded=true]{color:#22060E;background:#F2A7C3;border-color:#F2A7C3}
+#site .setp,#site .setp *{color:#E9E7E0!important}#site .setp .opts,#site .setp .fam{background:none!important}
+#site .setp{position:absolute;top:50px;right:12px;background:#18181B!important;border:1px solid #34343A!important;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:60}
+#site .setp .opts{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;border:0;border-radius:0;min-height:0;align-items:flex-start;max-width:none}#site .setp .fx{border:0}#site .setp .fam{padding:0;align-self:auto;font:600 14px 'Space Grotesk',system-ui,sans-serif}#site .setp .fam input{width:16px;height:16px;margin:0}#site .setp .fam{font-size:14px;color:#E9E7E0;display:flex;gap:8px;align-items:center;white-space:nowrap;cursor:pointer}
+.ctl>*{background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.ctl{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px)}
+.ctl .opts{margin:0;min-height:38px}.ctl .fam{font-size:13px}
+body.sheet>.ctl{opacity:0;pointer-events:none}
+.ctl .vw button{padding:8px 14px;font-size:14px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:22px;flex-shrink:0}
+.bar{display:flex;gap:10px;align-items:center}
+.bar .vw{border-radius:22px}.bar .vw button{padding:9px 18px;font-size:15px;min-height:42px}
+.bar .opts{margin:0;min-height:42px;border-radius:22px}.bar .fam{font-size:15px;padding:0 16px;gap:8px}.bar .fam input{width:17px;height:17px}
+.vw .vl{color:#77756E;font:600 12px 'Space Grotesk',system-ui,sans-serif;padding:0 4px 0 12px;align-self:center}
+body>.vw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;background:#18181B;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .2s}
+body.sheet>.vw{opacity:0;pointer-events:none}
+body>.vw button{padding:8px 14px;font-size:14px}
+#pts .g{transition:left .7s cubic-bezier(.4,0,.2,1)}
+#pts .lab{transition:left .35s ease,top .35s ease,transform .35s ease}
+#pts .lead{position:absolute;left:0;top:0;height:0;border-top:1.5px solid currentColor;opacity:.85;transform-origin:0 0;pointer-events:none;transition:opacity .35s ease}
+.lk{transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),width .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+#grid{transition:opacity .25s ease}
+body.era #pts .rg{display:none}
+.mgold{position:absolute;left:40px;right:0;background:rgba(194,120,0,.07);border-top:1px solid rgba(194,120,0,.22);border-bottom:1px solid rgba(194,120,0,.22);pointer-events:none}
+.mzone{background:none;border-bottom:0;border-top:1px solid rgba(46,46,51,.45)}.mzone span{color:#E2C9CF!important}
+.mgold span{position:absolute;left:0;top:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;line-height:10px;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700;white-space:nowrap}
+#mplot .g{transition:left .5s ease,top .5s ease}
+/* phones held sideways and small tablets: keep the top bar on one line */
+@media(min-width:761px) and (max-width:1000px){#site{gap:10px!important;padding:0 10px!important}#site .tabs{gap:10px!important}#site a,#site .home{white-space:nowrap}#site .tabs a{font-size:14px}#site .home{font-size:15px!important}#site .vw button{padding:6px 9px;font-size:12px}.opts{margin-left:6px}.fam{padding:0 8px;font-size:12px;gap:5px}}
+@media (prefers-reduced-motion:reduce){#pts .g,#pts .lab,.lk,#grid,#mplot .g{transition:none}}
+
+#panel .rec[hidden]{display:none}
+#panel .rec{position:relative}
+#panel .rec.box{margin-top:10px;padding-top:9px;border-top:1px dashed #3A3355}
+#panel .rec .rn{font-size:12px;color:#E2C9CF;margin-top:6px}
+#panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#F2A7C3;color:#22060E;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+#panel .rec iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:0;bottom:0}
+#panel .ph .rnx{flex:none;min-height:32px;padding:0 12px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:700 12px 'Space Grotesk',sans-serif;cursor:pointer;white-space:nowrap}
+#panel .ph .rnx[hidden],#panel .ph.hasrec #snd{display:none!important}
+#panel #pk.rpk{display:flex!important;flex-direction:column;gap:2px;min-width:0;text-transform:none!important;letter-spacing:0!important}
+#panel #pk.rpk .rk{display:block;font-size:9px!important;letter-spacing:.18em!important;text-transform:uppercase!important;opacity:.7}
+#panel #pk.rpk .rt{display:block;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;font-size:13px!important;line-height:1.25;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:440px){.ctl .opts{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}.ctl .fam{padding:0 7px;font-size:12px;gap:4px}}
+#snd,.foot{display:none!important}
+html,body{background:radial-gradient(ellipse at 50% -15%,rgba(242,167,195,.16),transparent 50%),linear-gradient(90deg,rgba(150,10,40,.30),transparent 14%,transparent 86%,rgba(150,10,40,.30)),#22060E fixed}
+h1,#site .home{font-family:'Cinzel Decorative',serif;font-weight:700;letter-spacing:.01em}
+h1{margin:8px 0 14px;font-size:52px;line-height:1.05;color:#FBF1DE;text-shadow:0 3px 0 #000,0 0 26px rgba(242,167,195,.28)}
+.kick{display:table;color:#22060E;background:#F2A7C3;padding:5px 11px;letter-spacing:.16em;font-weight:700}
+.legend{font-size:13px;font-weight:600}
+#site{background:rgba(28,4,11,.96);border-bottom:7px solid transparent;border-image:repeating-linear-gradient(90deg,#8E1430 0 10px,#B21E3E 10px 14px,#6E0E24 14px 22px) 7;box-shadow:0 2px 10px rgba(242,167,195,.20)}
+#site .home{font-size:18px;color:#FBF1DE;text-transform:none}
+#site a.on{box-shadow:inset 0 -3px 0 #F2A7C3}
+#panel{border:2px solid #F2A7C3;border-radius:6px;background:#FBF1DE;padding:0 0 14px;gap:0;overflow:hidden;box-shadow:0 0 0 4px #22060E,0 0 0 6px #8E1430}
+#panel .ph{background:#6E0E24;padding:9px 12px 9px 16px;margin:0;border-bottom:4px solid transparent;border-image:repeating-linear-gradient(90deg,#F2A7C3 0 4px,#6E0E24 4px 10px) 4}
+#panel #pk{color:#F2A7C3!important;font-weight:700!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#pb{padding:12px 16px 0;color:#22060E!important;font-size:15px!important}
+#pb>div:first-child{font-family:'Cinzel Decorative',serif!important;font-weight:700;font-size:28px!important;line-height:1.1!important;color:#7A1028!important;margin:0 0 8px!important}
+#pb>div:nth-child(2){display:inline-block;color:#FBF1DE!important;background:#7A1028;font-weight:700;font-size:12px!important;padding:3px 9px;margin:0 0 6px!important}
+#pb>div{color:#22060E!important;font-size:15px!important;line-height:1.45!important}
+#pb>div:nth-child(n+3):not(.pin){border-top:1px solid #E7D5BC;padding-top:8px;margin-top:9px!important}
+#pb>div>span{color:#9C1B36!important;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#panel a.ar{color:#22060E;text-decoration-color:#D9709B;text-underline-offset:3px}
+#panel a.ar:hover{color:#7A1028}
+#panel a.sp{border-radius:3px;background:#22060E;color:#FBF1DE;font-weight:700;font-size:12px;padding:9px 14px}
+#panel a.sp:hover{background:#7A1028}
+#panel .pin{color:#85705F!important;font-size:12px!important}
+#panel .rec .rp{background:#7A1028;color:#FBF1DE}
+#panel .rec .rn{color:#6E5E50}
+#panel .rec.box{border-top-color:#E7D5BC}
+#panel.tag{padding:0;box-shadow:0 0 0 3px #8E1430}
+#panel.tag .ph{display:none}
+#panel.tag #pb{padding:7px 11px 8px;border-top:4px solid #F2A7C3}
+#panel.tag #pb>:first-child{font-size:17px!important}
+#panel.tag #pb>:nth-child(2){font-size:10px!important;margin-top:4px!important}
+</style>
+</head>
+<body>
+<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides"><svg class="lg" viewBox="5 9.5 54 46" aria-hidden="true"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></svg><span>Light or dark?</span></a><div class="tabs"><div class="grp"><a class="gb" href="../dance/" aria-haspopup="true" aria-expanded="false"><span class="lf">Dance and electronic</span><span class="ls">Dance</span></a><div class="gm"><a href="../dance/">UK dance</a><a href="../electronic/">Electronic</a><a href="../house/">House worldwide</a><a href="../ambient/">Ambient and experimental</a><a href="../trance/">Trance and hard dance</a><a href="../techno/">Techno</a></div></div><div class="grp"><a class="gb" href="../rock/" aria-haspopup="true" aria-expanded="false"><span class="lf">Rock and roots</span><span class="ls">Roots</span></a><div class="gm"><a href="../rock/">Rock</a><a href="../indie/">Indie and alternative</a><a href="../metal/">Metal</a><a href="../country/">Country and folk</a><a href="../celtic/">Celtic and British folk</a><a href="../blues/">Blues and gospel</a></div></div><div class="grp"><a class="gb" href="../soul/" aria-haspopup="true" aria-expanded="false"><span class="lf">Groove</span><span class="ls">Groove</span></a><div class="gm"><a href="../soul/">Soul, funk and disco</a><a href="../hiphop/">Hip hop</a><a href="../reggae/">Reggae</a></div></div><div class="grp"><a class="gb" href="../latin/" aria-haspopup="true" aria-expanded="false"><span class="lf">World</span><span class="ls">World</span></a><div class="gm"><a href="../latin/">Latin</a><a href="../african/">African music</a><a href="../indian/">Indian and South Asian</a><a href="../seasia/">South East Asian</a><a href="../mideast/">Middle Eastern</a><a href="../japan/">Japanese music</a><a href="../brazil/">Brazilian music</a><a href="../pacific/">Pacific and Oceania</a><a href="../balkans/">Balkans and Eastern Europe</a></div></div><div class="grp"><a class="gb on" href="../jazz/" aria-haspopup="true" aria-expanded="false"><span class="lf">Concert hall</span><span class="ls">Concert</span><span class="cur">Opera and musical theatre</span></a><div class="gm"><a href="../jazz/">Jazz</a><a href="../classical/">Classical</a><a href="../opera/" class=on>Opera and musical theatre</a></div></div><div class="grp"><a class="gb" href="../pop/" aria-haspopup="true" aria-expanded="false"><span class="lf">Pop</span><span class="ls">Pop</span></a><div class="gm"><a href="../pop/">Pop</a><a href="../lounge/">Easy listening and lounge</a><a href="../eurosong/">European song</a></div></div><div class="grp"><a class="gb" href="../film/" aria-haspopup="true" aria-expanded="false"><span class="lf">Miscellaneous</span><span class="ls">Misc</span></a><div class="gm"><a href="../film/">Film and TV scores</a><a href="../videogame/">Video game music</a><a href="../christmas/">Christmas music</a></div></div><div class="grp"><a class="gb" href="../chart/" aria-haspopup="true" aria-expanded="false"><span class="lf">Charts</span><span class="ls">Charts</span></a><div class="gm"><a href="../chart/">Every genre on one chart</a><a href="../map/">Where every style was born</a><a href="../fusion/">Where styles fuse</a><a href="../scale/">How light and dark are scored</a></div></div></div></nav><script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
+const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
+gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('#site .grp'))gs.forEach(shut)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});
+addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script>
+<div id="sky"></div>
+<div id="dusk"></div>
+<div id="wrap">
+<div id="poster">
+<div id="night"></div>
+  <div class="top">
+    <div>
+      <div class="kick">A field guide to opera and musical theatre</div>
+      <h1>Light or dark?</h1>
+      <p class="roots"><b>Roots</b> Greek tragedy as Renaissance scholars imagined it, court masques and intermedi, church drama, and in China the zaju plays of the Yuan dynasty.</p>
+    </div>
+    <div class="legend">
+      <div><span class="sw" style="background:#F2B544"></span>Opera to 1850</div>
+      <div><span class="sw" style="background:#C58BFF"></span>Opera from Wagner to today</div>
+      <div><span class="sw" style="background:#5FD68A"></span>Operetta, zarzuela and Chinese opera</div>
+      <div><span class="sw" style="background:#5CC8FF"></span>Broadway and the West End</div>
+    </div>
+  </div>
+  <div class="chart">
+    <div class="ab axt" style="left:0;top:0">Dark to light</div>
+    <div id="plot">
+      <div id="grid"></div>
+      <div id="links"></div>
+      <div id="panel">
+        <div class="ph"><div id="pk" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E2C9CF;font-weight:600">Listen</div><button type="button" id="snd">Sound on</button></div>
+        <div id="pb" style="font-size:15px;line-height:1.45;color:#B9B7AE">Click any genre to hear 30-second previews of real records from Deezer. After that first click, hovering plays them too. On a touch screen, tap a genre.</div>
+      </div>
+      <div id="pts"></div>
+    </div>
+    <div class="ab axt" style="left:230px;width:1300px;top:806px;text-align:center">Tempo (BPM): slow to fast</div>
+  </div>
+  <div class="foot">
+    <div>Dots sit at a typical tempo; small print shows the usual range. Lines show which genre grew out of which; hover one to light up its family. Music hall, vaudeville and cabaret sit in the European song guide; film musicals sit in the film guide.</div>
+    <div style="white-space:nowrap">Real records: 30-second previews from Deezer.</div>
+  </div>
+</div>
+</div>
+<script>
+{
+let PIN=null;const EX={"Kunqu": {"a": ["Yu Bin", "Zhang Jun", "Zhao Qun", "Hua Wenyi", "Cai Zhengren", "Liang Guyin"]}, "Early opera": {"a": ["Claudio Monteverdi", "Jacopo Peri", "Giulio Caccini", "Emilio de’ Cavalieri", "Stefano Landi", "Francesca Caccini"]}, "Venetian opera": {"a": ["Claudio Monteverdi", "Francesco Cavalli", "Antonio Cesti", "Barbara Strozzi", "Antonio Sartorio", "Giovanni Legrenzi"]}, "Tragédie en musique": {"a": ["Jean-Baptiste Lully", "Jean-Philippe Rameau", "Marc-Antoine Charpentier", "Marin Marais", "André Campra", "Jean-Marie Leclair"]}, "English Baroque opera": {"a": ["Henry Purcell", "John Blow", "Matthew Locke", "Thomas Arne", "John Eccles", "Daniel Purcell"]}, "Opera seria": {"a": ["George Frideric Handel", "Antonio Vivaldi", "Nicola Porpora", "Johann Adolf Hasse", "Alessandro Scarlatti", "Farinelli"]}, "Ballad opera": {"a": ["John Gay", "Johann Christoph Pepusch", "Charles Coffey", "Henry Fielding", "Thomas Arne", "Isaac Bickerstaff"]}, "Opera buffa": {"a": ["Giovanni Battista Pergolesi", "Wolfgang Amadeus Mozart", "Domenico Cimarosa", "Giovanni Paisiello", "Baldassare Galuppi", "Gioachino Rossini"]}, "Opéra comique": {"a": ["Jean-Jacques Rousseau", "André Grétry", "François-Adrien Boieldieu", "Daniel Auber", "Adolphe Adam", "Léo Delibes"]}, "Reform opera": {"a": ["Christoph Willibald Gluck", "Ranieri de’ Calzabigi", "Niccolò Jommelli", "Tommaso Traetta", "Antonio Salieri", "Gaspare Spontini"]}, "Singspiel": {"a": ["Wolfgang Amadeus Mozart", "Johann Adam Hiller", "Carl Ditters von Dittersdorf", "Emanuel Schikaneder", "Ludwig van Beethoven", "Albert Lortzing"]}, "Peking opera": {"a": ["Mei Lanfang", "Cheng Yanqiu", "Ma Lianliang", "Li Shengsu", "Yu Kuizhi", "Zhao Qun"]}, "Bel canto opera": {"a": ["Gioachino Rossini", "Vincenzo Bellini", "Gaetano Donizetti", "Maria Callas", "Joan Sutherland", "Cecilia Bartoli"]}, "German Romantic opera": {"a": ["Carl Maria von Weber", "Heinrich Marschner", "Louis Spohr", "Otto Nicolai", "Albert Lortzing", "Richard Wagner"]}, "Grand opera": {"a": ["Giacomo Meyerbeer", "Fromental Halévy", "Daniel Auber", "Gioachino Rossini", "Hector Berlioz", "Giuseppe Verdi"]}, "Russian opera": {"a": ["Mikhail Glinka", "Modest Mussorgsky", "Alexander Borodin", "Nikolai Rimsky-Korsakov", "Pyotr Ilyich Tchaikovsky", "Feodor Chaliapin"]}, "Italian Romantic opera": {"a": ["Giuseppe Verdi", "Amilcare Ponchielli", "Arrigo Boito", "Luciano Pavarotti", "Maria Callas", "Plácido Domingo"]}, "Zarzuela": {"a": ["Francisco Asenjo Barbieri", "Emilio Arrieta", "Ruperto Chapí", "Pablo Sorozábal", "Plácido Domingo", "Teresa Berganza"]}, "Operetta": {"a": ["Jacques Offenbach", "Johann Strauss II", "Franz von Suppé", "Arthur Sullivan", "Franz Lehár", "Hervé"]}, "French Romantic opera": {"a": ["Charles Gounod", "Georges Bizet", "Jules Massenet", "Camille Saint-Saëns", "Léo Delibes", "Ambroise Thomas"]}, "Music drama": {"a": ["Richard Wagner", "Kirsten Flagstad", "Birgit Nilsson", "Lauritz Melchior", "Jonas Kaufmann", "Georg Solti"]}, "Czech opera": {"a": ["Bedřich Smetana", "Antonín Dvořák", "Leoš Janáček", "Bohuslav Martinů", "Lucia Popp", "Gabriela Beňačková"]}, "Viennese operetta": {"a": ["Johann Strauss II", "Franz von Suppé", "Carl Millöcker", "Carl Zeller", "Elisabeth Schwarzkopf", "Fritz Wunderlich"]}, "Savoy opera": {"a": ["Arthur Sullivan", "W. S. Gilbert", "D’Oyly Carte Opera Company", "George Grossmith", "Martyn Green", "John Reed"]}, "Género chico": {"a": ["Federico Chueca", "Tomás Bretón", "Ruperto Chapí", "Manuel Fernández Caballero", "Gerónimo Giménez", "Plácido Domingo"]}, "Verismo": {"a": ["Pietro Mascagni", "Ruggero Leoncavallo", "Giacomo Puccini", "Umberto Giordano", "Francesco Cilea", "Enrico Caruso"]}, "American operetta": {"a": ["Victor Herbert", "Sigmund Romberg", "Rudolf Friml", "Jeanette MacDonald", "Nelson Eddy", "Oscar Hammerstein II"]}, "Silver age operetta": {"a": ["Franz Lehár", "Emmerich Kálmán", "Oscar Straus", "Richard Tauber", "Elisabeth Schwarzkopf", "Anneliese Rothenberger"]}, "Expressionist opera": {"a": ["Richard Strauss", "Alban Berg", "Arnold Schoenberg", "Paul Hindemith", "Birgit Nilsson", "Teresa Stratas"]}, "Jazz age musical comedy": {"a": ["George Gershwin", "Cole Porter", "Rodgers and Hart", "Fred Astaire", "Ethel Merman", "Gertrude Lawrence"]}, "Zeitoper": {"a": ["Ernst Krenek", "Kurt Weill", "Bertolt Brecht", "Paul Hindemith", "Lotte Lenya", "Ludwig Hofmann"]}, "Book musical": {"a": ["Jerome Kern", "Oscar Hammerstein II", "Paul Robeson", "Helen Morgan", "Rodgers and Hammerstein", "Frank Loesser"]}, "Cantonese opera": {"a": ["Yam Kim-fai", "Bak Suet-sin", "Sun Ma Sze Tsang", "Hung Sin-nui", "Sit Gok-sin", "Lam Kar-sing"]}, "Folk opera": {"a": ["George Gershwin", "DuBose Heyward", "Ira Gershwin", "Leontyne Price", "William Warfield", "Kurt Weill"]}, "Show tunes": {"a": ["Rodgers and Hammerstein", "Ethel Merman", "Julie Andrews", "Mary Martin", "Frank Loesser", "Jerry Herman"]}, "English opera revival": {"a": ["Benjamin Britten", "Peter Pears", "Michael Tippett", "William Walton", "Ralph Vaughan Williams", "Jon Vickers"]}, "Dance musical": {"a": ["Leonard Bernstein", "Stephen Sondheim", "Jerome Robbins", "Chita Rivera", "Bob Fosse", "Gwen Verdon"]}, "West End musical": {"a": ["Lionel Bart", "Ron Moody", "Georgia Brown", "Tommy Steele", "Sandy Wilson", "Leslie Bricusse"]}, "Rock musical": {"a": ["Galt MacDermot", "James Rado", "Gerome Ragni", "Stephen Schwartz", "Richard O’Brien", "Jonathan Larson"]}, "Rock opera": {"a": ["The Who", "Andrew Lloyd Webber", "Tim Rice", "Murray Head", "Ian Gillan", "Yvonne Elliman"]}, "Concept musical": {"a": ["Stephen Sondheim", "Kander and Ebb", "Joel Grey", "Michael Bennett", "Elaine Stritch", "Liza Minnelli"]}, "Soul musical": {"a": ["Charlie Smalls", "Stephanie Mills", "Henry Krieger", "Jennifer Holliday", "Sheryl Lee Ralph", "Cleavant Derricks"]}, "Minimalist opera": {"a": ["Philip Glass", "John Adams", "Anthony Roth Costanzo", "Gerald Finley", "James Maddalena", "Michael Nyman"]}, "Megamusical": {"a": ["Andrew Lloyd Webber", "Claude-Michel Schönberg", "Patti LuPone", "Elaine Paige", "Michael Crawford", "Colm Wilkinson"]}, "Disney stage musical": {"a": ["Alan Menken", "Elton John", "Tim Rice", "Julie Taymor", "Lebo M", "Heather Headley"]}, "Jukebox musical": {"a": ["Björn Ulvaeus", "Benny Andersson", "Siobhan McCarthy", "John Lloyd Young", "Max Martin", "Miriam-Teak Lee"]}, "Contemporary opera": {"a": ["Thomas Adès", "Kaija Saariaho", "George Benjamin", "Jake Heggie", "Missy Mazzoli", "Mark-Anthony Turnage"]}, "Pop musical": {"a": ["Stephen Schwartz", "Idina Menzel", "Kristin Chenoweth", "Pasek and Paul", "Jason Robert Brown", "Tom Kitt"]}, "Hip hop musical": {"a": ["Lin-Manuel Miranda", "Leslie Odom Jr.", "Phillipa Soo", "Renée Elise Goldsberry", "Daveed Diggs", "Alex Lacamoire"]}, "Pop concert musical": {"a": ["Toby Marlow", "Lucy Moss", "Jarnéia Richard-Noel", "Aimie Atkinson", "Millie O’Connell", "Natalie Paris"]}};
+const C={early:'#F2B544',late:'#C58BFF',stage:'#5FD68A',broad:'#5CC8FF'};
+// name, plotBpm, light, family, side, range, origin, ledTo, drums, bass, lead, playBpm
+const D=[
+['Kunqu',56,5.0,'stage','R','40–80 BPM','Kunshan, near Suzhou, 1560s, Wei Liangfu refines a slow, flute-led singing style for scholars’ plays','Peking opera and every later Chinese stage form','rock16','funkbass','organ',56],
+['English Baroque opera',63,5.4,'early','L','55–100 BPM','London, 1689, Purcell’s Dido and Aeneas, first sung at a girls’ school in Chelsea','Handel’s London operas and the ballad opera','rock16','funkbass','organ',66],
+['Reform opera',65,6.1,'early','L','55–90 BPM','Vienna, 1762, Gluck’s Orfeo ed Euridice strips opera back to drama and plain, noble melody','Mozart’s serious operas and Berlioz','rock16','funkbass','organ',66],
+['Music drama',66,3.2,'late','L','50–90 BPM','Munich and Bayreuth, 1865, Wagner’s Tristan und Isolde and the Ring: endless melody and leitmotifs','Strauss, expressionist opera and the film score','rock16','funkbass','organ',66],
+['Contemporary opera',66,2.7,'late','R','45–120 BPM','Salzburg and London, 2000, Saariaho’s L’amour de loin and Adès’s The Tempest: new opera for a new century','opera on screen and in small theatres','rock16','funkbass','organ',66],
+['Czech opera',73,5.6,'late','R','55–140 BPM','Prague, 1866, Smetana’s The Bartered Bride, then Dvořák’s Rusalka and Janáček’s Jenůfa','modern opera in central Europe','rock16','funkbass','organ',70],
+['Folk opera',70,6.2,'late','R','55–120 BPM','Boston and New York, 1935, Gershwin’s Porgy and Bess sets Black Southern life to blues, spirituals and jazz','American opera and Broadway’s serious musicals','rock16','funkbass','organ',70],
+['Early opera',72,5.6,'early','L','60–90 BPM','Florence and Mantua, 1600s, Peri and Monteverdi set Greek myths to sung speech','public opera houses in Venice','rock16','funkbass','organ',72],
+['Venetian opera',74,5.0,'early','L','60–100 BPM','Venice, 1637, the first public opera house opens and Monteverdi and Cavalli write for paying crowds','opera seria and opera across Europe','rock16','funkbass','organ',72],
+['Opera seria',76,5.0,'early','R','55–140 BPM','Naples and London, 1720, Handel and the castrati sing Metastasio’s heroic plots in da capo arias','bel canto and Gluck’s reforms','rock16','funkbass','organ',76],
+['Verismo',76,3.4,'late','L','60–100 BPM','Rome and Milan, 1890, Mascagni’s Cavalleria rusticana, then Leoncavallo and Puccini: real life, real knives','film melodrama and the megamusical','rock16','funkbass','organ',76],
+['English opera revival',80,3.2,'late','R','55–120 BPM','London, 1945, Britten’s Peter Grimes reopens Sadler’s Wells and English opera finds its voice again','modern opera worldwide','rock16','funkbass','organ',80],
+['Bel canto opera',84,7.2,'early','L','60–120 BPM','Milan, Naples and Paris, 1810s, Rossini, Bellini and Donizetti build opera around beautiful singing','Verdi and the Romantic opera','rock16','funkbass','organ',84],
+['Russian opera',84,3.8,'early','R','60–110 BPM','St Petersburg, 1836, Glinka’s A Life for the Tsar, then Mussorgsky’s Boris Godunov and Tchaikovsky','the Soviet and Czech national schools','rock16','funkbass','organ',84],
+['Cantonese opera',84,4.4,'stage','L','60–120 BPM','Guangzhou and Hong Kong, 1930s, troupes switch to Cantonese speech and add violins and saxophones','Hong Kong opera films and Cantopop','rock16','funkbass','organ',84],
+['Tragédie en musique',87,6.0,'early','R','70–110 BPM','Paris, 1673, Lully writes stately sung tragedies with ballets for Louis XIV','Rameau, Gluck’s reforms and French grand opera','rock16','funkbass','organ',88],
+['Megamusical',87,4.4,'broad','R','65–130 BPM','London, 1981, Lloyd Webber’s Cats, then Les Misérables and The Phantom of the Opera: sung through, spectacle and power ballads','Disney on Broadway and the global touring show','rock16','funkbass','organ',88],
+['Expressionist opera',90,1.8,'late','L','60–130 BPM','Dresden, 1905, Strauss’s Salome, then Berg’s Wozzeck in Berlin: dissonance, madness and murder','modern opera and Britten','rock16','funkbass','organ',90],
+['Book musical',92,6.6,'broad','L','70–120 BPM','New York, 1927, Kern and Hammerstein’s Show Boat lets the songs tell a serious story','Rodgers and Hammerstein and the golden age','rock16','funkbass','organ',92],
+['Peking opera',96,5.4,'stage','R','70–140 BPM','Beijing, 1790, four Anhui troupes arrive for the emperor’s birthday and merge their tunes with Hubei styles','Cantonese opera and the opera films of Mao’s China','rock16','funkbass','organ',96],
+['Grand opera',98,4.6,'early','R','70–130 BPM','Paris Opéra, 1831, Meyerbeer’s Robert le diable: five acts, big choruses, ballets and spectacle','Verdi, Wagner and the megamusical','rock16','funkbass','organ',96],
+['French Romantic opera',96,6.6,'late','R','70–120 BPM','Paris, 1859, Gounod’s Faust, then Bizet’s Carmen and Massenet’s Manon','verismo and the Paris stage of the 1890s','rock16','funkbass','organ',96],
+['American operetta',96,7.8,'stage','L','70–130 BPM','New York, 1903, Victor Herbert’s Babes in Toyland, then Romberg and Friml’s romantic hits','the Broadway book musical','rock16','funkbass','organ',96],
+['Zeitoper',104,3.6,'late','L','80–130 BPM','Leipzig and Berlin, 1927, Krenek’s jazz opera Jonny spielt auf, then Weill and Brecht’s Threepenny Opera and Mahagonny','Brecht–Weill theatre songs and the concept musical','rock16','funkbass','organ',104],
+['Pop musical',103,6.0,'broad','R','80–130 BPM','New York, 2003, Wicked: pop-rock power ballads and teenage feelings, then Dear Evan Hansen','the streaming-age cast album','rock16','funkbass','organ',104],
+['Opéra comique',108,7.8,'early','L','90–130 BPM','Paris, 1752, the quarrel over Italian comic opera leads to French plays with songs and spoken dialogue','operetta, French Romantic opera and Carmen','rock16','funkbass','organ',108],
+['Italian Romantic opera',108,5.4,'early','R','80–140 BPM','Milan, 1842, Verdi’s Nabucco, then Rigoletto, La traviata and Aida','verismo and Puccini','rock16','funkbass','organ',108],
+['Soul musical',104,7.2,'broad','L','90–130 BPM','New York, 1975, The Wiz brings Motown and gospel to Broadway, then Dreamgirls in 1981','Black Broadway and the hip hop musical','rock16','funkbass','organ',108],
+['Zarzuela',113,7.2,'stage','L','90–130 BPM','Madrid, 1851, Barbieri and friends revive Spanish sung plays with spoken scenes on a grand scale','género chico and Spanish song','rock16','funkbass','organ',110],
+['Ballad opera',111,8.4,'early','L','90–130 BPM','Lincoln’s Inn Fields, London, 1728, John Gay’s The Beggar’s Opera sets thieves’ talk to popular tunes','Singspiel, Gilbert and Sullivan and The Threepenny Opera','rock16','funkbass','organ',112],
+['German Romantic opera',110,4.8,'early','R','90–140 BPM','Berlin, 1821, Weber’s Der Freischütz brings forests, huntsmen and the devil to the German stage','Wagner’s music drama','rock16','funkbass','organ',112],
+['Concept musical',113,6.0,'broad','R','80–140 BPM','New York, 1970, Sondheim and Prince’s Company: a theme instead of a plot, songs that comment','Sondheim’s later shows and today’s chamber musicals','rock16','funkbass','organ',112],
+['West End musical',116,7.3,'broad','R','90–140 BPM','London, 1960, Lionel Bart’s Oliver! proves Britain can write a hit musical of its own','the London megamusical','rock16','funkbass','organ',116],
+['Disney stage musical',113,9.0,'broad','L','90–140 BPM','New York, 1994, Beauty and the Beast opens on Broadway, then Julie Taymor’s The Lion King','the family musical of the 2000s','rock16','funkbass','organ',116],
+['Singspiel',120,7.9,'early','L','90–140 BPM','Vienna, 1778, Joseph II’s National Singspiel, then Mozart’s Die Entführung and Die Zauberflöte','German Romantic opera and Viennese operetta','rock16','funkbass','organ',120],
+['Rock musical',120,6.7,'broad','R','100–140 BPM','New York, 1968, Hair moves from the Public Theater to Broadway with hippies, a rock band and nudity','rock opera and the jukebox musical','rock16','funkbass','organ',120],
+['Jukebox musical',126,9.6,'broad','R','110–140 BPM','London, 1999, Mamma Mia! strings ABBA’s hits into a story, then Jersey Boys and & Juliet','the pop concert musical','rock16','funkbass','organ',124],
+['Género chico',122,8.5,'stage','L','100–140 BPM','Madrid, 1886, La Gran Vía: one-act zarzuelas about city streets, sung to chotis and jotas','the revista and Spanish popular song','rock16','funkbass','organ',126],
+['Silver age operetta',127,7.8,'stage','R','100–160 BPM','Vienna, 1905, Lehár’s The Merry Widow, then Kálmán’s Csárdásfürstin: sentiment and Hungarian fire','the Broadway book musical','rock16','funkbass','organ',126],
+['Rock opera',127,4.5,'broad','R','100–150 BPM','London, 1969, the Who’s Tommy, then Lloyd Webber and Rice’s Jesus Christ Superstar','the megamusical','rock16','funkbass','organ',126],
+['Minimalist opera',126,6.0,'late','R','100–160 BPM','Avignon and New York, 1976, Philip Glass and Robert Wilson’s Einstein on the Beach, then Adams’s Nixon in China','opera of the 2000s','rock16','funkbass','organ',126],
+['Dance musical',128,5.4,'broad','R','100–170 BPM','New York, 1957, Bernstein, Sondheim and Jerome Robbins tell West Side Story in dance','the concept musical and A Chorus Line','rock16','funkbass','organ',128],
+['Pop concert musical',132,8.4,'broad','R','110–140 BPM','Edinburgh and London, 2017, Six turns Henry VIII’s wives into a girl group singing a pop concert','today’s West End and Broadway','rock16','funkbass','organ',128],
+['Opera buffa',132,8.6,'early','L','110–150 BPM','Naples, 1730s, comic operas about servants and masters, then Pergolesi’s La serva padrona','Mozart, Rossini and opéra comique','rock16','funkbass','organ',132],
+['Jazz age musical comedy',131,9.1,'broad','L','110–160 BPM','New York, 1924, Gershwin’s Lady, Be Good! and Cole Porter’s wit put jazz rhythm into the Broadway song','the book musical and the standards','rock16','funkbass','organ',132],
+['Hip hop musical',136,6.8,'broad','R','90–170 BPM','New York, 2008, Lin-Manuel Miranda’s In the Heights, then Hamilton in 2015','the pop concert musical','rock16','funkbass','organ',136],
+['Operetta',138,9.0,'stage','R','110–160 BPM','Paris, 1858, Offenbach’s Orpheus in the Underworld sends up the gods with cancans','Viennese operetta, Gilbert and Sullivan and the musical','rock16','funkbass','organ',138],
+['Savoy opera',145,9.5,'stage','R','100–180 BPM','London, 1878, Gilbert and Sullivan’s HMS Pinafore for Richard D’Oyly Carte, patter songs and all','the West End and Broadway musical comedy','rock16','funkbass','organ',144],
+['Show tunes',148,7.8,'broad','R','70–150 BPM','New York, 1943, Rodgers and Hammerstein’s Oklahoma! and the golden age of the Broadway showstopper','pop standards and the cast album','rock16','funkbass','organ',148],
+['Viennese operetta',149,8.8,'stage','R','120–180 BPM','Vienna, 1874, Johann Strauss II’s Die Fledermaus: waltzes, champagne and mistaken identity','the silver age of Lehár and Kálmán','rock16','funkbass','organ',150]
+];
+const TREE=[['Kunqu','Peking opera'],['Peking opera','Cantonese opera'],['Early opera','Venetian opera'],['Venetian opera','Tragédie en musique'],['Venetian opera','English Baroque opera'],['Venetian opera','Opera seria'],['Opera seria','Ballad opera'],['English Baroque opera','Ballad opera'],['Opera seria','Opera buffa'],['Opera buffa','Opéra comique'],['Opera seria','Reform opera'],['Tragédie en musique','Reform opera'],['Ballad opera','Singspiel'],['Opéra comique','Singspiel'],['Opera buffa','Bel canto opera'],['Singspiel','German Romantic opera'],['Reform opera','Grand opera'],['Bel canto opera','Grand opera'],['Bel canto opera','Russian opera'],['Bel canto opera','Italian Romantic opera'],['Grand opera','Italian Romantic opera'],['Opéra comique','Zarzuela'],['Opéra comique','Operetta'],['Grand opera','French Romantic opera'],['Opéra comique','French Romantic opera'],['German Romantic opera','Music drama'],['Singspiel','Czech opera'],['Operetta','Viennese operetta'],['Operetta','Savoy opera'],['Zarzuela','Género chico'],['Italian Romantic opera','Verismo'],['Viennese operetta','American operetta'],['Viennese operetta','Silver age operetta'],['Music drama','Expressionist opera'],['Savoy opera','Jazz age musical comedy'],['Expressionist opera','Zeitoper'],['Ballad opera','Zeitoper'],['American operetta','Book musical'],['Silver age operetta','Book musical'],['Jazz age musical comedy','Book musical'],['Book musical','Folk opera'],['Book musical','Show tunes'],['Verismo','English opera revival'],['Expressionist opera','English opera revival'],['Show tunes','Dance musical'],['Show tunes','West End musical'],['Show tunes','Rock musical'],['Rock musical','Rock opera'],['Show tunes','Concept musical'],['Dance musical','Concept musical'],['Show tunes','Soul musical'],['Rock opera','Megamusical'],['Rock musical','Minimalist opera'],['West End musical','Megamusical'],['Megamusical','Disney stage musical'],['Megamusical','Jukebox musical'],['Minimalist opera','Contemporary opera'],['English opera revival','Contemporary opera'],['Megamusical','Pop musical'],['Concept musical','Hip hop musical'],['Soul musical','Hip hop musical'],['Hip hop musical','Pop concert musical'],['Jukebox musical','Pop concert musical']];
+const W=1300,H=740,X=b=>Math.round((b-48)/110*W),Y=v=>Math.round((10-v)/9*H);
+const $=id=>document.getElementById(id);
+const idx={};D.forEach((d,i)=>idx[d[0]]=i);
+
+// grid
+const ylab=['Everybody dies in Act Three', 'Curse, storm and a knife', 'Grand tier tears', 'Interval ice cream', 'Matinee with your nan', 'Jazz hands and a kick line'];
+let g='';
+ylab.forEach((l,i)=>{if(i*2<1||i*2>10)return;const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #52192A"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#E2C9CF">${i*2} / 10</div></div>`});
+for(let b=60;b<=150;b+=15){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #330C18"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#E2C9CF;font-weight:500">${b}</div>`}
+// tempo zones: named bands across the top, split by faint lines (the shaded zone above has its own label)
+const TZ=[[48,85,'Arias and laments'],[85,120,'Walking pace'],[120,158,'Patter and showstoppers']];window.TEMPO_ZONES=TZ;window.ERA_TICKS=[1600,1700,1800,1850,1900,1950,2000];window.ERA_STEP=50;const _EW=[[1550,0],[1600,.05],[1750,.24],[1850,.46],[1950,.76],[2020,1]];window.ERA_WARP=y=>{for(let k=1;k<_EW.length;k++)if(y<=_EW[k][0]||k===_EW.length-1){const[a,p]=_EW[k-1],[b,q]=_EW[k];return p+(y-a)/(b-a)*(q-p)}};
+TZ.forEach(([a,b,n],k)=>{if(k)g+=`<div class="ab" style="top:-30px;bottom:0;left:${X(a)}px;border-left:1px solid #52192A;opacity:.6"></div>`;g+=`<div class="ab" style="top:-26px;left:${Math.round((X(a)+X(b))/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#E2C9CF;white-space:nowrap;font-weight:600">${n}</div>`});
+$('grid').innerHTML=g;
+
+// points
+$('pts').innerHTML=D.map((d,i)=>{const L=d[4]==='L',c=C[d[3]];return `<button type="button" class="g" data-i="${i}" aria-label="${d[0]}, ${d[5]}. Play a loop and show its origin." style="left:${X(d[1])}px;top:${Y(d[2])}px"><span class="dot" style="background:${c};box-shadow:0 0 0 4px #22060E"></span><span class="lab" style="left:${L?-16:16}px;transform:${L?'translate(-100%,-50%)':'translateY(-50%)'};text-align:${L?'right':'left'}"><span class="nm">${d[0]}</span><span class="rg" style="color:${c}">${d[5]}</span></span></button>`}).join('');
+
+// links
+const LK=TREE.map(e=>{const a=idx[e[0]],b=idx[e[1]];return{a,b}});
+$('links').innerHTML=LK.map(l=>{const A=D[l.a],B=D[l.b],ax=X(A[1]),ay=Y(A[2]),dx=X(B[1])-ax,dy=Y(B[2])-ay;return `<div class="ab lk" style="left:${ax}px;top:${ay}px;width:${Math.round(Math.hypot(dx,dy))}px;height:0;transform-origin:0 0;transform:rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)"></div>`}).join('');
+const lkEls=[...document.querySelectorAll('.lk')],dots=[...document.querySelectorAll('.dot')];
+
+let cur=null,sound=false;
+function paint(){
+  lkEls.forEach((el,k)=>{const l=LK[k],lit=cur===l.a||cur===l.b;el.style.borderTop=lit?'2px solid '+C[D[cur===l.a?l.b:l.a][3]]:'1px dashed #5A5A62';el.style.opacity=lit?1:(cur==null?.55:.18)});
+  dots.forEach((el,i)=>el.style.boxShadow=i===cur?`0 0 0 4px #22060E,0 0 0 7px ${C[D[i][3]]}`:'0 0 0 4px #22060E');
+  const snd=$('snd');snd.textContent=sound?'Sound off':'Sound on';snd.classList.toggle('on',sound);
+  if(cur==null){$('pk').textContent='Listen';return}
+  const d=D[cur];$('pk').textContent=sound?'Now playing':'Sound is off';
+  const pb=$('pb');pb.style.color='#F2F0EA';pb.innerHTML='';
+  const t=document.createElement('div');t.style.cssText=`font-family:'Archivo Black',sans-serif;font-size:26px;line-height:1.05;color:${C[d[3]]};margin-bottom:8px`;t.textContent=d[0];pb.append(t);
+  [['',d[5]],['From ',d[6]],['Led to ',d[7]]].forEach(([k,v],j)=>{const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.4;margin-top:6px;color:'+(j?'#F2F0EA':'#E2C9CF');if(k){const s=document.createElement('span');s.style.color='#E2C9CF';s.textContent=k;r.append(s)}r.append(v);pb.append(r)});
+}
+
+// audio engine: breakbeats, 808s, trap hats, dusty samples, 4-bar harmony
+let ctx=null,OUT=null,REV=null,DLY=null,noise=null,loop=null,timer=null;const CURVES={};
+// per-genre character: kick and snare type, swing, room, echo, vinyl, scratches, drunk timing, dusty filter
+const FX={
+'Kunqu':{kick:'soft',snare:'soft',rev:.3},
+'Early opera':{kick:'soft',snare:'soft',rev:.3},
+'Venetian opera':{kick:'soft',snare:'soft',rev:.3},
+'Tragédie en musique':{kick:'soft',snare:'soft',rev:.3},
+'English Baroque opera':{kick:'soft',snare:'soft',rev:.3},
+'Opera seria':{kick:'soft',snare:'soft',rev:.3},
+'Ballad opera':{kick:'soft',snare:'soft',rev:.3},
+'Opera buffa':{kick:'soft',snare:'soft',rev:.3},
+'Opéra comique':{kick:'soft',snare:'soft',rev:.3},
+'Reform opera':{kick:'soft',snare:'soft',rev:.3},
+'Singspiel':{kick:'soft',snare:'soft',rev:.3},
+'Peking opera':{kick:'soft',snare:'soft',rev:.3},
+'Bel canto opera':{kick:'soft',snare:'soft',rev:.3},
+'German Romantic opera':{kick:'soft',snare:'soft',rev:.3},
+'Grand opera':{kick:'soft',snare:'soft',rev:.3},
+'Russian opera':{kick:'soft',snare:'soft',rev:.3},
+'Italian Romantic opera':{kick:'soft',snare:'soft',rev:.3},
+'Zarzuela':{kick:'soft',snare:'soft',rev:.3},
+'Operetta':{kick:'soft',snare:'soft',rev:.3},
+'French Romantic opera':{kick:'soft',snare:'soft',rev:.3},
+'Music drama':{kick:'soft',snare:'soft',rev:.3},
+'Czech opera':{kick:'soft',snare:'soft',rev:.3},
+'Viennese operetta':{kick:'soft',snare:'soft',rev:.3},
+'Savoy opera':{kick:'soft',snare:'soft',rev:.3},
+'Género chico':{kick:'soft',snare:'soft',rev:.3},
+'Verismo':{kick:'soft',snare:'soft',rev:.3},
+'American operetta':{kick:'soft',snare:'soft',rev:.3},
+'Silver age operetta':{kick:'soft',snare:'soft',rev:.3},
+'Expressionist opera':{kick:'soft',snare:'soft',rev:.3},
+'Jazz age musical comedy':{kick:'soft',snare:'soft',rev:.3},
+'Zeitoper':{kick:'soft',snare:'soft',rev:.3},
+'Book musical':{kick:'soft',snare:'soft',rev:.3},
+'Cantonese opera':{kick:'soft',snare:'soft',rev:.3},
+'Folk opera':{kick:'soft',snare:'soft',rev:.3},
+'Show tunes':{kick:'soft',snare:'soft',rev:.3},
+'English opera revival':{kick:'soft',snare:'soft',rev:.3},
+'Dance musical':{kick:'soft',snare:'soft',rev:.3},
+'West End musical':{kick:'soft',snare:'soft',rev:.3},
+'Rock musical':{kick:'soft',snare:'soft',rev:.3},
+'Rock opera':{kick:'soft',snare:'soft',rev:.3},
+'Concept musical':{kick:'soft',snare:'soft',rev:.3},
+'Soul musical':{kick:'soft',snare:'soft',rev:.3},
+'Minimalist opera':{kick:'soft',snare:'soft',rev:.3},
+'Megamusical':{kick:'soft',snare:'soft',rev:.3},
+'Disney stage musical':{kick:'soft',snare:'soft',rev:.3},
+'Jukebox musical':{kick:'soft',snare:'soft',rev:.3},
+'Contemporary opera':{kick:'soft',snare:'soft',rev:.3},
+'Pop musical':{kick:'soft',snare:'soft',rev:.3},
+'Hip hop musical':{kick:'soft',snare:'soft',rev:.3},
+'Pop concert musical':{kick:'soft',snare:'soft',rev:.3}
+};
+// drums: one character per 16th; digit = velocity; hats can roll: t = triplet, f = two 32nds, q = four 64ths
+// k kick, s snare, c clap, h hat, o open hat, ri ride, rm rim, cb cowbell, sh shaker
+const DR={
+none:{k:'................'},
+twobeat:{k:'9.......8.......',s:'....7.......7...',ri:'7...7...7...7...'},
+shuffle:{k:'7...6...7...6...',s:'....8.......8...',h:'8.6.8.6.8.6.8.6.'},
+swing:{k:'4...4...4...4...',h:'....8.......8...',ri:'9...9.79...9.7.',s:'..........4.....'},
+bigswing:{k:'7...6...7...6...',h:'....8.......8...',ri:'9...9.79...9.7.',s:'....5.......5...'},
+brushes:{k:'4.......4.......',sh:'7.5.7.5.7.5.7.5.',h:'....6.......6...'},
+bop:{k:'.......5.....6..',h:'....8.......8...',ri:'9...9.79...9.7.',s:'..4...5....4..5.'},
+afro:{k:'9.....8.9.......',cb:'9..9...9..9.9...',rm:'....9.......9...',sh:'7777777777777777'},
+bossa:{k:'9..79..79..79..7',rm:'9..9..9...9..9..',sh:'6464646464646464'},
+free:{k:'9..6.....7..5...',s:'.6..7.5...8.6.79',ri:'9.7..8.69..7.8.6',cb:'......5.........'},
+spirit:{k:'9.....7...8.....',ri:'9.7.9.7.9.7.9.7.',sh:'6.6.6.6.6.6.6.6.',h:'....7.......7...'},
+ethio:{k:'9.....9...9.....',s:'....9.......9...',h:'7.7.7.7.7.7.7.7.',cb:'9...9..9..9.9...'},
+dark:{k:'9...............',s:'........6.......',sh:'5.......5.......'},
+rock16:{k:'9.....9.9.....7.',s:'....9.......9...',h:'7676767676767676'},
+ecm:{k:'6...........5...',ri:'7.......6...5...',sh:'4...4...4...4...'},
+smooth:{k:'9.....8...9.....',s:'....9.......9...',h:'6.5.6.5.6.5.6.5.'},
+break:{k:'9.8.......89....',s:'....9..6.6..9..6',h:'7.6.7.6.7.6.7.6.',o:'..........7.....'},
+afrobeat:{k:'9.....8...9..7..',s:'....9..5....9...',h:'7.7.7.7.7.7.7.7.',o:'..6.......6.....',cb:'9..9..9...9.9...'}
+};
+// basses that follow the kick, and their note moves
+const FOLLOW={sub:1,'808':1,slide808:1,dist808:1,boom808:1};
+const BN={'808':[0,0,0,0,0,0,0,0,0,0,7,7,7,7,5,5],slide808:[0,0,0,0,0,0,12,12,12,10,10,10,10,10,7,7],dist808:[0,0,0,0,0,0,0,0,0,0,-2,-2,-2,3,3,3]};
+// basses with their own line
+const BL={
+funkbass:{p:'9..7.79...9.7.9.',len:1.2,n:[0,0,0,12,0,12,0,0,0,0,0,0,12,0,10,0]},
+synth:{p:'9.79.79.9.79.79.',len:.9,n:[0,0,12,0,0,12,0,0,0,0,12,0,0,12,0,0]},
+upright:{p:'9...8...9...8...',len:3.6},
+moog:{p:'9.....7.9...7.9.',len:2.4,n:[0,0,0,0,0,0,-2,0,0,0,0,0,3,0,5,0]},
+slap:{p:'9..9..9...9..9..',len:1.5,n:[0,0,0,0,0,0,12,0,0,0,0,0,0,0,10,0]},
+oompah:{p:'9...7...9...7...',len:2,n:[0,0,0,0,7,0,0,0,12,0,0,0,7,0,0,0]},
+boogie:{p:'9.9.9.9.9.9.9.9.',len:1.6,n:[0,0,4,0,7,0,9,0,10,0,9,0,7,0,4,0]},
+octave:{p:'9.9.9.9.9.9.9.9.',len:.9,n:[0,0,12,0,0,0,12,0,0,0,12,0,0,0,12,0]},
+motown:{p:'9..7.7..9.7..7..',len:1.5,n:[0,0,0,7,0,12,0,0,0,0,10,0,0,7,0,0]}
+};
+// leads: rhythm and melody (semitones above the chord root; 'c' plays the chord)
+const LD={
+funkgtr:{p:'..9.7.9...9.7.9.',m:'c'},
+robot:{p:'9797979797979797',m:[12,24,19,24,15,24,19,24,12,24,19,24,15,22,19,22]},
+horns:{p:'9.....9.......7.',m:'c'},
+piano:{p:'9..7..9.7..9..7.',m:'c'},
+vibes:{p:'9...7...9..7....',m:'c'},
+soul:{p:'..9.......9.7...',m:[24,24,24,24,24,24,24,24,24,24,22,22,19,19,19,19]},
+strings:{p:'9.......9.......',m:'c'},
+grimpiano:{p:'9...9...9...9..7',m:[24,24,24,24,25,25,25,25,24,24,24,24,20,20,19,19]},
+rhodes:{p:'9.........7.....',m:'c'},
+tapekeys:{p:'9.......7.......',m:'c'},
+stab:{p:'9.......9..9....',m:'c'},
+whine:{p:'9.......7...9...',m:[24,24,24,24,24,24,24,24,22,22,22,22,19,19,19,19]},
+musicbox:{p:'9.7.9.7.9.7.9.7.',m:[24,24,27,27,31,31,30,30,24,24,27,27,25,25,24,24]},
+squeal:{p:'..9...9...9.7.9.',m:[24,24,24,24,24,24,27,27,27,27,24,24,22,22,24,24]},
+zap:{p:'..9.......9.9...',m:[24,24,24,24,24,24,24,24,24,24,24,24,19,19,19,19]},
+chant:{p:'....9.......9.9.',m:[12,12,12,12,12,12,12,12,12,12,12,12,12,12,15,15]},
+triangle:{p:'9.......9...9...',m:[12,12,12,12,12,12,12,12,15,15,15,15,13,13,13,13]},
+screw:{p:'9...............',m:'c'},
+synthstab:{p:'9..9..9...9..9..',m:'c'},
+cowbell:{p:'9797979797979797',m:[12,15,19,15,12,15,19,22,12,15,19,15,24,22,19,15]},
+flute:{p:'9...7.9...9.7...',m:[24,24,24,24,27,27,29,29,27,27,24,24,22,22,24,24]},
+bells:{p:'9.7.9.7.9.7.9.7.',m:[24,27,31,27,24,27,32,27,24,27,31,27,26,27,24,22]},
+darkstr:{p:'9..9..9.9..9..9.',m:'c'},
+choir:{p:'9...............',m:'c'},
+dreampad:{p:'9.7.9.7.9.7.9.7.',m:[24,28,31,35,24,28,31,35,24,28,31,35,26,28,31,33]},
+guitar:{p:'9.7.9.7.9.7.9.7.',m:[12,19,24,27,12,19,24,27,12,19,24,27,12,19,22,27]},
+pluggbell:{p:'9.7..7.9..7.9.7.',m:[24,24,26,26,28,28,31,31,28,28,26,26,24,24,21,21]},
+organ:{p:'9.....7.9.......',m:'c'},
+ragpiano:{p:'9.79..9.7.9..7.9',m:[24,24,28,28,31,31,28,28,26,26,29,29,31,31,28,28]},
+comp:{p:'...7.....9......',m:'c'},
+sax:{p:'9..7..9.7...9.7.',m:[24,27,29,31,34,31,29,27,24,22,24,27,29,27,24,22]},
+riff:{p:'9.....9.....9...',m:'c'},
+pompe:{p:'9...9...9...9...',m:'c'},
+modal:{p:'9.........7.....',m:'c'},
+italo:{p:'9.7.9.7.9.7.9.7.',m:[24,31,36,31,24,31,36,31,24,31,36,31,22,29,34,29]},
+ragesaw:{p:'9..9..9.9..9..9.',m:[24,24,24,24,24,24,27,27,24,24,24,24,22,22,19,19]}
+};
+// 4-bar progressions (semitones from A): light I vi ii V, dark i i VI v
+const PROG={light:{r:[0,9,2,7],q:['M','m','m','M']},dark:{r:[0,0,-4,-5],q:['m','m','M','m']}};
+const TONES={M:[0,4,7,11],m:[0,3,7,10]};
+function curve(k){if(CURVES[k])return CURVES[k];const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=(1+k)*x/(1+k*Math.abs(x))}return CURVES[k]=c}
+function shaper(k){const s=ctx.createWaveShaper();s.curve=curve(k);s.oversample='2x';return s}
+function osc(type,f,t){const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);return o}
+function filt(type,f,q){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b}
+function gain(v){const g=ctx.createGain();g.gain.value=v;return g}
+function env(g,t,peak,att,dec){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec)}
+function hold(g,t,peak,att,len,rel){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setValueAtTime(peak,t+Math.max(att,len));g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(att,len)+rel)}
+function nsrc(t,len){const n=ctx.createBufferSource();n.buffer=noise;n.start(t,Math.random()*1.5);n.stop(t+len+.05);return n}
+function run(o,t,len){o.start(t);o.stop(t+len+.1)}
+function rim(t,v,L){const o=osc('triangle',1700,t),g=gain(0);env(g,t,v*.3,.001,.025);o.connect(g);g.connect(L.drums);run(o,t,.04);
+  const n=nsrc(t,.03),bp=filt('bandpass',2600,2),ng=gain(0);env(ng,t,v*.3,.001,.02);n.connect(bp);bp.connect(ng);ng.connect(L.drums)}
+function shaker(t,v,L){const n=nsrc(t,.1),bp=filt('bandpass',7000,1.5),g=gain(0);env(g,t,v*.22,.008,.05);n.connect(bp);bp.connect(g);
+  if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=-.3;g.connect(pn);pn.connect(L.drums)}else g.connect(L.drums)}
+function conga(t,v,f,L){const o=osc('sine',f*1.35,t);o.frequency.exponentialRampToValueAtTime(f,t+.025);const g=gain(0);env(g,t,v*.45,.002,.22);o.connect(g);g.connect(L.drums);run(o,t,.26)}
+function crackle(t,L){const n=nsrc(t,.004),hp=filt('highpass',2000),g=gain(0);env(g,t,.04+Math.random()*.18,.0005,.003);n.connect(hp);hp.connect(g);g.connect(L.bus)}
+
+// hard house hoover: detuned saws swooping up into the note
+function hoover(t,f,len,v,L){const lp=filt('lowpass',3800,1),g=gain(0);hold(g,t,v*.05,.01,len,.15);
+  [-25,-9,0,9,25].forEach(c=>{const o=osc('sawtooth',f/2,t);o.detune.setValueAtTime(c-1200,t);o.detune.linearRampToValueAtTime(c,t+.14);o.connect(lp);run(o,t,len+.2)});
+  const pw=osc('square',f,t);pw.detune.setValueAtTime(-1200,t);pw.detune.linearRampToValueAtTime(0,t+.14);const pg=gain(.5);pw.connect(pg);pg.connect(lp);run(pw,t,len+.2);
+  lp.connect(g);toMusic(g,L)}
+// makina lead: bright square riff with a little glide
+function sqlead(t,f,len,v,L){const o=osc('square',f,t),o2=osc('square',f*2.004,t),lp=filt('lowpass',4500,2),g=gain(0),g2=gain(.25);o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);hold(g,t,v*.05,.003,len,.04);toMusic(g,L);run(o,t,len+.05);run(o2,t,len+.05)}
+// 2-step vocal chop: a sung 'ah' made from formant filters, cut short
+function vox(t,f,len,v,L){const o=osc('sawtooth',f,t),vib=osc('sine',5.5,t),vg=gain(f*.012);vib.connect(vg);vg.connect(o.frequency);o.frequency.setValueAtTime(f*.97,t);o.frequency.linearRampToValueAtTime(f,t+.04);
+  const g=gain(0);hold(g,t,v*.11,.01,len,.06);[[800,1,6],[1150,.6,8],[2900,.25,10]].forEach(([fq,a,q])=>{const bp=filt('bandpass',fq,q),ag=gain(a);o.connect(bp);bp.connect(ag);ag.connect(g)});
+  toMusic(g,L);run(o,t,len+.1);run(vib,t,len+.1)}
+
+// chords and leads
+function toMusic(g,L,send){g.connect(L.music);if(send!==false){g.connect(L.rs);g.connect(L.ds)}}
+function organ(t,f,len,v,L){const g=gain(0);hold(g,t,v*.06,.003,len,.08);[[1,1],[2,.5],[3,.28],[4,.12]].forEach(([m,a])=>{const o=osc('sine',f*m,t),ag=gain(a);o.connect(ag);ag.connect(g);run(o,t,len+.1)});toMusic(g,L)}
+function saws(t,f,len,v,L,thin){
+  const lp=filt('lowpass',6000,.7),hp=filt('highpass',180),g=gain(0);lp.frequency.setValueAtTime(6500,t);lp.frequency.exponentialRampToValueAtTime(2400,t+len+.1);
+  (thin?[-9,0,9]:[-16,-8,0,8,16]).forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.15)});
+  lp.connect(hp);hp.connect(g);hold(g,t,v*(thin?.06:.04),.004,len,.12);toMusic(g,L)}
+function eski(t,f,v,L){const o=osc('square',f,t),o2=osc('square',f*2,t),lp=filt('lowpass',3200),g=gain(0),g2=gain(.3);o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);env(g,t,v*.08,.002,.14);toMusic(g,L);run(o,t,.2);run(o2,t,.2)}
+function piano(t,f,v,L){
+  const g=gain(0);env(g,t,v*.11,.002,1.3);
+  [[f,1],[f*2.002,.35]].forEach(([fc,a])=>{const c=osc('sine',fc,t),m=osc('sine',fc,t),mg=gain(0);mg.gain.setValueAtTime(fc*4,t);mg.gain.exponentialRampToValueAtTime(fc*.3,t+.5);m.connect(mg);mg.connect(c.frequency);const ag=gain(a);c.connect(ag);ag.connect(g);run(c,t,1.4);run(m,t,1.4)});
+  toMusic(g,L)}
+function rhodes(t,f,len,v,L){
+  const L2=Math.min(2.6,len+.6),g=gain(0);env(g,t,v*.09,.004,L2);
+  const c=osc('sine',f,t),m=osc('sine',f,t),mg=gain(0);mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.15,t+.8);m.connect(mg);mg.connect(c.frequency);c.connect(g);
+  const tine=osc('sine',f*4,t),tm=osc('sine',f*14,t),tmg=gain(0),tg=gain(0);tmg.gain.setValueAtTime(f*3,t);tmg.gain.exponentialRampToValueAtTime(1,t+.06);tm.connect(tmg);tmg.connect(tine.frequency);env(tg,t,v*.025,.001,.18);tine.connect(tg);tg.connect(L.music);
+  const trem=osc('sine',4.5,t),trg=gain(.012);trem.connect(trg);trg.connect(g.gain);
+  [c,m,tine,tm,trem].forEach(o=>run(o,t,L2));toMusic(g,L)}
+function pad(t,f,len,L){
+  const lp=filt('lowpass',800,.8),g=gain(0);lp.frequency.setValueAtTime(700,t);lp.frequency.linearRampToValueAtTime(1700,t+len*.6);lp.frequency.linearRampToValueAtTime(900,t+len);
+  [-8,7].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.8)});
+  lp.connect(g);hold(g,t,.035,len*.35,len,.6);toMusic(g,L)}
+
+function panTo(g,p,dest){if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=p;g.connect(pn);pn.connect(dest)}else g.connect(dest)}
+function ensure(){
+  if(ctx)return ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.2;
+  const sat=shaper(1.3),master=gain(.5);
+  OUT=gain(1);OUT.connect(sat);sat.connect(comp);comp.connect(master);master.connect(ctx.destination);
+  noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  REV=ctx.createConvolver();const len=Math.floor(ctx.sampleRate*2.2),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++){const tt=i/ctx.sampleRate;d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)*Math.min(1,tt/.01)}}
+  REV.buffer=ir;const rlp=filt('lowpass',5500),rhp=filt('highpass',250);REV.connect(rlp);rlp.connect(rhp);rhp.connect(OUT);
+  DLY=ctx.createDelay(2);const fb=gain(.38),dlp=filt('lowpass',2800),dhp=filt('highpass',300);DLY.connect(dlp);dlp.connect(dhp);dhp.connect(fb);fb.connect(DLY);dhp.connect(OUT);
+  return ctx}
+
+function start(i){
+  if(!ensure())return;stop();
+  const row=D[i],fx=FX[row[0]]||{},t0=ctx.currentTime;
+  const bus=gain(1);
+  if(fx.lp){const lp=filt('lowpass',fx.lp,.5);bus.connect(lp);lp.connect(OUT)}else bus.connect(OUT);
+  const drums=gain(.9);drums.connect(bus);const music=gain(1);music.connect(bus);
+  const rs=gain(fx.rev||.15);rs.connect(REV);const ds=gain(fx.dly||0);ds.connect(DLY);
+  DLY.delayTime.setValueAtTime(60/row[11]*.75,t0);
+  loop={row,fx,bus,drums,music,rs,ds,step:0,next:t0+.06,mode:row[2]>=5?'light':'dark',hiss:null,lastF:0,leadF:0};
+  if(fx.crackle){const h=ctx.createBufferSource();h.buffer=noise;h.loop=true;const hp=filt('highpass',3500),g=gain(.012);h.connect(hp);hp.connect(g);g.connect(bus);h.start(t0);loop.hiss=h}
+  timer=setInterval(tick,25);tick()}
+
+function stop(){
+  if(timer){clearInterval(timer);timer=null}
+  if(loop&&ctx){const L=loop,t=ctx.currentTime;[L.bus,L.rs,L.ds].forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.12)});
+    setTimeout(()=>{if(L.hiss){try{L.hiss.stop()}catch(e){}}[L.bus,L.rs,L.ds].forEach(g=>{try{g.disconnect()}catch(e){}})},400)}
+  loop=null}
+
+function tick(){
+  if(!loop)return;const L=loop,dur=60/L.row[11]/4,sw=(L.fx.swing||0)*dur*.66;
+  while(L.next<ctx.currentTime+.15){const t=L.next+(L.step%2?sw:0)+(L.fx.trip&&L.step%4===2?dur*.67:0);step(L,L.step,t,dur);L.next+=dur;L.step=(L.step+1)%64}}
+
+function gap(str,s){for(let k=1;k<16;k++){const c=str[(s+k)%16];if(c&&c!=='.')return k}return 16}
+
+function step(L,st,t,dur){
+  const row=L.row,fx=L.fx,s=st%16,bar=Math.floor(st/16),p=DR[row[8]];
+  const at=str=>{const c=str&&str[s];return c&&c>='1'&&c<='9'?(+c)/9:0};
+  const dr=fx.drunk?.022:0;
+  const hum=()=>t+(Math.random()-.5)*.008,vj=v=>v*(.85+Math.random()*.25);
+  let v;
+  if((v=at(p.k)))kick(t-Math.random()*dr*.5,v,fx.kick||'boom',L);
+  if((v=at(p.s)))snare(hum(),vj(v),fx.snare||'fat',L);
+  if((v=at(p.c)))clap(hum(),vj(v),L);
+  const hc=p.h&&p.h[s];
+  if(hc&&hc!=='.'){
+    if(hc>='1'&&hc<='9')hat(hum()+Math.random()*dr,vj(+hc/9),false,L);
+    else{const n={t:3,f:2,q:4}[hc]||1;for(let k=0;k<n;k++)hat(t+k*dur/n,.55+.1*k,false,L)}}
+  if((v=at(p.o)))hat(hum(),vj(v),true,L);
+  if((v=at(p.ri)))ride(hum(),vj(v),L);
+  if((v=at(p.rm)))rim(hum(),vj(v),L);
+  if((v=at(p.sh)))shaker(hum(),vj(v),L);
+  if((v=at(p.cb)))cowbell(hum(),vj(v),540,L);
+  if(fx.scratch&&bar===3&&s>=8&&s%4===0)scratch(t,dur*3.5,L);
+  if(fx.crackle&&Math.random()<.5)crackle(t+Math.random()*dur,L);
+
+  const pr=PROG[L.mode],r0=pr.r[bar],r=r0>6?r0-12:r0,tones=TONES[pr.q[bar]];
+  const bassHz=55*Math.pow(2,r/12),root=220*Math.pow(2,r/12);
+  const chord=tones.map(x=>{let n=r0+x;while(n<-3)n+=12;while(n>=10)n-=12;return 220*Math.pow(2,n/12)}).sort((a,b)=>a-b);
+  const bk=row[9];
+  if(FOLLOW[bk]&&(v=at(p.k))){
+    const n=BN[bk]?BN[bk][s]:0,len=Math.min(gap(p.k,s),bk==='sub'?3:8)*dur;
+    b808(bk,t,bassHz*Math.pow(2,n/12),len,v,L)}
+  else if(BL[bk]&&(v=at(BL[bk].p))){
+    const B=BL[bk];let n=B.n?B.n[s]:0;
+    if(bk==='upright'){const w=L.mode==='light'?[0,4,7,9]:[0,3,7,10];n=w[Math.floor(s/4)]}
+    bassLine(bk,t,bassHz*Math.pow(2,n/12),B.len*dur,v,L)}
+  const ld=row[10],Q=LD[ld];
+  if(Q&&(v=at(Q.p))){
+    const f=Q.m==='c'?0:root*Math.pow(2,(Q.m[s]-12)/12);
+    lead(ld,t,f,chord,v,dur,s,L)}
+}
+
+// drums
+function kick(t,v,kind,L){
+  const K={boom:[140,46,.1,.42,1.8],k808:[120,44,.09,1.1,0],trap:[190,50,.035,.26,2.4],soft:[110,46,.08,.3,0]}[kind];
+  const o=osc('sine',K[0],t);o.frequency.exponentialRampToValueAtTime(K[1],t+K[2]);
+  const g=gain(0);env(g,t,v*.95,.002,K[3]);
+  if(K[4]){const sh=shaper(K[4]);o.connect(sh);sh.connect(g)}else o.connect(g);
+  g.connect(L.drums);run(o,t,K[3]+.05);
+  const n=nsrc(t,.015),lp=filt(kind==='trap'?'highpass':'bandpass',kind==='trap'?3000:1800),cg=gain(0);env(cg,t,v*(kind==='soft'?.15:.4),.001,.012);n.connect(lp);lp.connect(cg);cg.connect(L.drums)}
+function snare(t,v,kind,L){
+  const S={fat:[180,1000,.24,.5,1.6],tight:[220,1800,.15,.35,0],trap:[240,2200,.12,.3,0],soft:[170,1400,.16,.18,0]}[kind];
+  const o=osc('triangle',S[0],t),og=gain(0);o.frequency.exponentialRampToValueAtTime(S[0]*.8,t+.05);env(og,t,v*S[3],.001,.1);o.connect(og);og.connect(L.drums);run(o,t,.14);
+  const n=nsrc(t,.35),hp=filt('highpass',S[1]),lp=filt('lowpass',kind==='soft'?4500:9000),g=gain(0);env(g,t,v*(kind==='soft'?.4:.75),kind==='soft'?.006:.001,S[2]);
+  n.connect(hp);hp.connect(lp);
+  if(S[4]){const sh=shaper(S[4]);lp.connect(sh);sh.connect(g)}else lp.connect(g);
+  g.connect(L.drums);const sg=gain(.55);g.connect(sg);sg.connect(L.rs)}
+function clap(t,v,L){
+  const n=nsrc(t,.3),bp=filt('bandpass',1150,.9),g=gain(0);
+  g.gain.setValueAtTime(.0001,t);[0,.011,.022].forEach(d=>{g.gain.setValueAtTime(v*.8,t+d);g.gain.exponentialRampToValueAtTime(v*.15,t+d+.009)});
+  g.gain.setValueAtTime(v*.7,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+  n.connect(bp);bp.connect(g);g.connect(L.drums);const sg=gain(.6);g.connect(sg);sg.connect(L.rs)}
+function hat(t,v,open,L){
+  const bp=filt('bandpass',10000,.8),hp=filt('highpass',7000),g=gain(0);env(g,t,v*.3,.001,open?.3:.04);
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=osc('square',40*r,t);o.connect(bp);run(o,t,open?.32:.05)});
+  bp.connect(hp);hp.connect(g);panTo(g,.25,L.drums)}
+function ride(t,v,L){
+  const bp=filt('bandpass',6000,.6),hp=filt('highpass',3000),g=gain(0);env(g,t,v*.12,.001,.8);
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=osc('square',68*r,t);o.connect(bp);run(o,t,.85)});
+  bp.connect(hp);hp.connect(g);panTo(g,.3,L.drums)}
+function cowbell(t,v,f,L){
+  const bp=filt('bandpass',f*1.5,1.2),g=gain(0);env(g,t,v*.16,.001,.22);
+  [f,f*1.48].forEach(fr=>{const o=osc('square',fr,t);o.connect(bp);run(o,t,.28)});bp.connect(g);panTo(g,-.2,L.drums);const sg=gain(.3);g.connect(sg);sg.connect(L.rs)}
+function scratch(t,len,L){
+  const o=osc('sawtooth',300,t),bp=filt('bandpass',1400,2),g=gain(0);
+  [[0,300],[.3,950],[.45,250],[.7,900],[1,280]].forEach(([k,f])=>o.frequency.linearRampToValueAtTime(f,t+k*len));
+  g.gain.setValueAtTime(.0001,t);[0,.3,.45,.7].forEach((k,j)=>{g.gain.linearRampToValueAtTime(.09,t+k*len+.01);g.gain.linearRampToValueAtTime(j===1?.0001:.03,t+k*len+.12*len)});
+  g.gain.linearRampToValueAtTime(.0001,t+len);
+  const n=nsrc(t,len),nb=filt('bandpass',2500,1.5),ng=gain(.25);n.connect(nb);nb.connect(ng);ng.connect(bp);
+  o.connect(bp);bp.connect(g);panTo(g,-.15,L.music);run(o,t,len)}
+
+// bass
+function b808(kind,t,f,len,v,L){
+  const o=osc('sine',kind==='sub'?f:f*1.3,t);
+  if(kind==='slide808'&&L.lastF&&L.lastF!==f){o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(L.lastF,t);o.frequency.exponentialRampToValueAtTime(f,t+.09)}
+  else o.frequency.exponentialRampToValueAtTime(f,t+.04);
+  L.lastF=f;
+  const D2={sub:[1.5,260,.55,.05],'808':[3,900,.5,.12],slide808:[4,1100,.5,.12],dist808:[14,1800,.35,.08],boom808:[2,500,.6,.25]}[kind];
+  const sh=shaper(D2[0]),lp=filt('lowpass',D2[1]),g=gain(0);hold(g,t,v*D2[2],.004,len,D2[3]);
+  o.connect(sh);sh.connect(lp);lp.connect(g);g.connect(L.music);run(o,t,len+D2[3]+.05)}
+function bassLine(kind,t,f,len,v,L){
+  const g=gain(0);
+  if(kind==='upright'||kind==='oompah'||kind==='boogie'){const a=osc('sine',f,t),b=osc('triangle',f*2,t),bg=gain(.25),lp=filt('lowpass',700);a.connect(lp);b.connect(bg);bg.connect(lp);lp.connect(g);env(g,t,v*.55,.008,Math.max(.4,len));run(a,t,len+.5);run(b,t,len+.5)}
+  else if(kind==='moog'){const a=osc('sawtooth',f,t),lp=filt('lowpass',500,6),sub=osc('sine',f,t),sg=gain(.6);
+    if(L.lastF){a.frequency.setValueAtTime(L.lastF,t);a.frequency.exponentialRampToValueAtTime(f,t+.08);sub.frequency.setValueAtTime(L.lastF,t);sub.frequency.exponentialRampToValueAtTime(f,t+.08)}L.lastF=f;
+    lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(320,t+.25);a.connect(lp);lp.connect(g);sub.connect(sg);sg.connect(g);hold(g,t,v*.3,.005,len,.06);run(a,t,len+.1);run(sub,t,len+.1)}
+  else{const ty=kind==='synth'?'square':'sawtooth',a=osc(ty,f*2,t),lp=filt('lowpass',1300,kind==='synth'?6:2);lp.frequency.setValueAtTime(kind==='slap'?2400:1500,t);lp.frequency.exponentialRampToValueAtTime(280,t+.14);
+    const sub=osc('sine',f,t),sg=gain(.5);a.connect(lp);lp.connect(g);sub.connect(sg);sg.connect(g);hold(g,t,v*.3,.003,len,.04);run(a,t,len+.1);run(sub,t,len+.1)}
+  g.connect(L.music)}
+
+// leads
+function send(g,L,r,d){g.connect(L.music);if(r!==0){const rg=gain(r==null?1:r);g.connect(rg);rg.connect(L.rs)}if(d){const dg=gain(d);g.connect(dg);dg.connect(L.ds)}}
+function pluck(t,f,len,v,L,bright,p){const a=osc('sawtooth',f,t),b=osc('triangle',f*1.003,t),lp=filt('lowpass',bright?4500:3000,1),g=gain(0),ag=gain(.35);
+  lp.frequency.setValueAtTime(bright?4500:3000,t);lp.frequency.exponentialRampToValueAtTime(900,t+.3);a.connect(ag);ag.connect(lp);b.connect(lp);lp.connect(g);env(g,t,v*.1,.002,len);panTo(g,p||0,L.music);const rg=gain(.6);g.connect(rg);rg.connect(L.rs);g.connect(L.ds);run(a,t,len+.1);run(b,t,len+.1)}
+function brass(t,f,len,v,L){const lp=filt('lowpass',600,2),g=gain(0);lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2600,t+.04);lp.frequency.exponentialRampToValueAtTime(1100,t+len);
+  [-7,0,7].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.1)});lp.connect(g);hold(g,t,v*.05,.02,len,.08);send(g,L,.6)}
+function strs(t,f,len,v,L,att){const lp=filt('lowpass',2200,.7),g=gain(0);[-11,0,10].forEach(c=>{const o=osc('sawtooth',f,t);o.detune.value=c;o.connect(lp);run(o,t,len+.4)});
+  const vib=osc('sine',5,t),vg=gain(6);vib.connect(vg);run(vib,t,len+.4);lp.connect(g);hold(g,t,v*.035,att,len,att>.05?.35:.05);send(g,L,.8)}
+function bell(t,f,v,L,ratio,dec,amp){const c=osc('sine',f,t),m=osc('sine',f*ratio,t),mg=gain(0),g=gain(0);mg.gain.setValueAtTime(f*2.5,t);mg.gain.exponentialRampToValueAtTime(f*.1,t+dec*.6);
+  m.connect(mg);mg.connect(c.frequency);c.connect(g);env(g,t,v*(amp||.09),.002,dec);send(g,L,.7,.4);run(c,t,dec+.1);run(m,t,dec+.1)}
+function choirNote(t,f,len,v,L,att,fm){const o=osc('sawtooth',f,t),vib=osc('sine',5,t),vg=gain(f*.01);vib.connect(vg);vg.connect(o.frequency);const g=gain(0);hold(g,t,v*.06,att,len,.3);
+  (fm||[[700,1,7],[1100,.5,9],[2600,.2,10]]).forEach(([fq,a,q])=>{const bp=filt('bandpass',fq,q),ag=gain(a);o.connect(bp);bp.connect(ag);ag.connect(g)});send(g,L,.9);run(o,t,len+.4);run(vib,t,len+.4)}
+
+function lead(kind,t,f,chord,v,dur,s,L){
+  const c3=chord.slice(0,3);
+  switch(kind){
+  case 'funkgtr':c3.forEach((fr,k)=>pluck(t+k*.004,fr*2,dur*.9,v*.8,L,true,.35));break;
+  case 'robot':{const o=osc('square',f,t),lp=filt('lowpass',2500,4),g=gain(0);o.connect(lp);lp.connect(g);env(g,t,v*.05,.002,dur*.9);send(g,L,.4,.3);run(o,t,dur+.1);break}
+  case 'horns':c3.forEach(fr=>brass(t,fr*2,dur*(s?1.5:3),v,L));break;
+  case 'piano':c3.forEach(fr=>piano(t,fr*2,v*.8,L));break;
+  case 'vibes':c3.forEach(fr=>{const o=osc('sine',fr*2,t),o4=osc('sine',fr*8,t),g=gain(0),g4=gain(0),tr=osc('sine',5.5,t),tg=gain(.025);env(g,t,v*.07,.002,1.6);env(g4,t,v*.02,.001,.2);tr.connect(tg);tg.connect(g.gain);o.connect(g);o4.connect(g4);g4.connect(g);send(g,L,.7);[o,o4,tr].forEach(x=>run(x,t,1.7))});break;
+  case 'soul':vox(t,f,dur*(s===2?6:2),v,L);if(s===2)chord.forEach((fr,k)=>rhodes(t+k*.012,fr,dur*12,v*.6,L));break;
+  case 'strings':c3.forEach(fr=>strs(t,fr*2,dur*7.5,v,L,.15));break;
+  case 'grimpiano':piano(t,f,v,L);piano(t,f/2,v*.5,L);break;
+  case 'rhodes':chord.forEach((fr,k)=>rhodes(t+k*.015,fr,dur*(s?5:9),v*.9,L));break;
+  case 'tapekeys':chord.forEach((fr,k)=>rhodes(t+k*.02,fr*(1+(Math.random()-.5)*.006),dur*7,v*.85,L));if(s===0)c3.forEach(fr=>pad(t,fr,dur*16,L));break;
+  case 'stab':{c3.concat([c3[0]/2]).forEach(fr=>{[-12,0,12].forEach(cd=>{const o=osc('sawtooth',fr*2,t);o.detune.value=cd;const lp=filt('lowpass',3000),g=gain(0);env(g,t,v*.04,.003,.35);o.connect(lp);lp.connect(g);send(g,L,1);run(o,t,.4)})});
+    const n=nsrc(t,.2),bp=filt('bandpass',3000,.8),ng=gain(0);env(ng,t,v*.08,.001,.12);n.connect(bp);bp.connect(ng);send(ng,L,1);break}
+  case 'whine':{const len=dur*(s===0?8:4),o=osc('sine',L.leadF||f,t),o2=osc('sawtooth',L.leadF||f,t),lp=filt('lowpass',1800),g=gain(0),g2=gain(.12);
+    o.frequency.exponentialRampToValueAtTime(f,t+.12);o2.frequency.exponentialRampToValueAtTime(f,t+.12);L.leadF=f;
+    const vib=osc('sine',6,t),vg=gain(0);vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.02,t+.35);vib.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
+    o.connect(g);o2.connect(g2);g2.connect(lp);lp.connect(g);hold(g,t,v*.08,.03,len,.1);send(g,L,.7,.3);[o,o2,vib].forEach(x=>run(x,t,len+.15));break}
+  case 'musicbox':{const g=gain(0),o=osc('sine',f*2,t),o2=osc('sine',f*8.02,t),g2=gain(.2);o2.connect(g2);g2.connect(g);o.connect(g);env(g,t,v*.06,.001,.9);send(g,L,1,.5);run(o,t,1);run(o2,t,1);break}
+  case 'squeal':{const o=osc('square',f*2*.8,t),lp=filt('lowpass',4000),g=gain(0);o.frequency.exponentialRampToValueAtTime(f*2,t+.06);o.connect(lp);lp.connect(g);env(g,t,v*.045,.003,dur*1.5);send(g,L,.4,.3);run(o,t,dur*1.6);break}
+  case 'zap':{const o=osc('sine',f*4,t),g=gain(0);o.frequency.exponentialRampToValueAtTime(f/2,t+.18);o.connect(g);env(g,t,v*.12,.001,.2);send(g,L,.4,.4);run(o,t,.25);break}
+  case 'chant':choirNote(t,f,dur*1.3,v*1.4,L,.01,[[750,1,6],[1800,.5,8],[2700,.2,10]]);break;
+  case 'triangle':{const len=dur*(s===0?7:3.5),o=osc('triangle',f,t),w=osc('sine',.6,t),wg=gain(14),lp=filt('lowpass',1500),g=gain(0);w.connect(wg);wg.connect(o.detune);o.connect(lp);lp.connect(g);hold(g,t,v*.12,.04,len,.2);send(g,L,.8,.2);run(o,t,len+.3);run(w,t,len+.3);break}
+  case 'screw':chord.forEach((fr,k)=>{const len=dur*15,c=osc('sine',fr*.94,t),m=osc('sine',fr*.94,t),mg=gain(0),g=gain(0);c.detune.setValueAtTime(0,t);c.detune.linearRampToValueAtTime(-40,t+len);mg.gain.setValueAtTime(fr*1.5,t);mg.gain.exponentialRampToValueAtTime(fr*.1,t+1);m.connect(mg);mg.connect(c.frequency);c.connect(g);hold(g,t+k*.03,v*.07,.02,len*.7,len*.3);send(g,L,1,.8);run(c,t,len+.1);run(m,t,len+.1)});break;
+  case 'synthstab':c3.forEach(fr=>{const g=gain(0),lp=filt('lowpass',3500,1);[-10,10].forEach(cd=>{const o=osc('sawtooth',fr*2,t);o.detune.value=cd;o.connect(lp);run(o,t,.25)});const sh=shaper(3);lp.connect(sh);sh.connect(g);env(g,t,v*.035,.002,.18);send(g,L,.5)});break;
+  case 'cowbell':cowbell(t,v*1.3,f*2,L);break;
+  case 'flute':{const len=dur*(s%8===0?3.5:1.8),o=osc('sine',f*2,t),o2=osc('triangle',f*4,t),g2=gain(.06),vib=osc('sine',5,t),vg=gain(f*.012),g=gain(0);vib.connect(vg);vg.connect(o.frequency);o2.connect(g2);g2.connect(g);o.connect(g);
+    const n=nsrc(t,len),bp=filt('bandpass',f*4,3),ng=gain(.15);n.connect(bp);bp.connect(ng);ng.connect(g);hold(g,t,v*.09,.04,len,.08);send(g,L,.7,.3);[o,o2,vib].forEach(x=>run(x,t,len+.1));break}
+  case 'ragpiano':piano(t,f*2,v*.8,L);break;
+  case 'comp':c3.forEach(fr=>piano(t,fr*2,v*.6,L));break;
+  case 'sax':brass(t,f*2,dur*1.8,v*.8,L);break;
+  case 'riff':c3.forEach(fr=>brass(t,fr*2,dur*1.5,v,L));break;
+  case 'pompe':c3.forEach((fr,k)=>pluck(t+k*.006,fr*2,dur*.8,v*(s%8===4?.9:.6),L,true,.3));break;
+  case 'modal':[0,5,10,15].forEach(x=>piano(t,c3[0]*2*Math.pow(2,x/12),v*.6,L));break;
+  case 'organ':c3.forEach(fr=>organ(t,fr,dur*(s?2:5),v,L));break;
+  case 'italo':sqlead(t,f,dur*1.2,v,L);break;
+  case 'bells':bell(t,f*2,v,L,3.5,1.1);break;
+  case 'darkstr':c3.forEach(fr=>strs(t,fr,dur*1.6,v*1.3,L,.01));if(s===0)piano(t,c3[0],v*.8,L);break;
+  case 'choir':c3.forEach(fr=>choirNote(t,fr,dur*15,v*.9,L,.4));break;
+  case 'dreampad':{if(s===0)c3.forEach(fr=>pad(t,fr,dur*16,L));const o=osc('sine',f*2,t),g=gain(0);o.connect(g);env(g,t,v*.05,.004,.6);send(g,L,1,.8);run(o,t,.7);break}
+  case 'guitar':pluck(t,f,dur*6,v,L,false,.2);break;
+  case 'pluggbell':{bell(t,f*2,v,L,2,.9,.07);const o=osc('sine',f*4,t),g=gain(0);o.connect(g);env(g,t,v*.025,.001,.25);send(g,L,.5,.4);run(o,t,.3);break}
+  case 'ragesaw':{const g=gain(0),lp=filt('lowpass',5200,.7),sh=shaper(6);[-22,-11,0,11,22].forEach(cd=>{const o=osc('sawtooth',f*2,t);o.detune.value=cd;o.connect(sh);run(o,t,dur*2.4)});sh.connect(lp);lp.connect(g);hold(g,t,v*.028,.004,dur*2,.08);send(g,L,.5,.3);break}
+  }
+}
+
+function soundOn(){const c=ensure();if(c&&c.state==='suspended')c.resume().catch(()=>{});sound=true}
+$('snd').addEventListener('click',()=>{if(sound){stop();sound=false}else{soundOn();if(cur!=null)start(cur)}paint()});
+const pts=$('pts');
+const pick=(e,clicked)=>{const b=e.target.closest('.g');if(!b)return;const i=+b.dataset.i;if(!clicked&&PIN!=null)return;if(clicked){if(PIN===i){PIN=null;paint();return}PIN=i}if(clicked&&!sound)soundOn();if(cur===i&&loop&&!clicked)return;cur=i;if(sound)start(i);paint()};
+pts.addEventListener('mouseover',e=>pick(e,false));
+pts.addEventListener('focusin',e=>pick(e,false));
+pts.addEventListener('click',e=>pick(e,true));
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false);else if(loop&&PIN==null&&!e.target.closest('#panel'))stop()});
+document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('.g');if(b)pick(e,false)});
+pts.addEventListener('focusout',e=>{if(PIN==null&&!pts.contains(e.relatedTarget))stop()});
+paint();
+
+// fit the poster to the window
+const wrap=$('wrap'),poster=$('poster');
+function fit(){const k=Math.min(1.25,window.innerWidth/1600,Math.max(.55,(window.innerHeight-52)/1200));poster.style.transform=`scale(${k})`;wrap.style.width=1600*k+'px';wrap.style.height=1200*k+'px'}
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
+
+// site: jump list and #genre links
+(()=>{const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const jump=document.createElement('select');
+D.map((r,i)=>[r[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,i])=>{const o=document.createElement('option');o.value=sl(n);o.textContent=n;jump.appendChild(o)});
+const show=h=>{const i=D.findIndex(r=>sl(r[0])===h);if(i<0)return;cur=i;PIN=i;if(sound)start(i);paint();jump.value=h;const el=document.querySelectorAll('.g')[i];if(el)el.focus({preventScroll:true})};
+jump.addEventListener('change',()=>{if(jump.value){history.replaceState(null,'','#'+jump.value);show(jump.value)}});
+document.getElementById('pts').addEventListener('click',e=>{const b=e.target.closest('.g');if(b){const h=sl(D[+b.dataset.i][0]);history.replaceState(null,'','#'+h);jump.value=h}});
+// panel extras: notable artists and Spotify
+const sp=(q,kind)=>'https://open.spotify.com/search/'+encodeURIComponent(q)+'/'+kind;
+const base=paint;paint=function(){base();if(cur==null)return;const d=D[cur],x=EX[d[0]]||{},pb=$('pb');
+  if(PIN!==cur){const h=document.createElement('div');h.className='pin';h.textContent='Click the dot for key artists and Spotify playlists.';pb.append(h);return}
+  if(x.a&&x.a.length){const r=document.createElement('div');r.style.cssText='font-size:14px;line-height:1.5;margin-top:6px';const k=document.createElement('span');k.style.color='#E2C9CF';k.textContent='Key artists ';r.append(k);
+    x.a.forEach((n,j)=>{if(j)r.append(', ');const a=document.createElement('a');a.className='ar';a.href=sp(n,'artists');a.target='_blank';a.rel='noopener';a.textContent=n;r.append(a)});pb.append(r)}
+  const b=document.createElement('a');b.className='sp';b.href=x.pl||sp(x.q||d[0],'playlists');b.target='_blank';b.rel='noopener';b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';b.append(x.pl?'Play the playlist on Spotify':'Find '+d[0]+' playlists on Spotify');pb.append(b);
+};
+$('plot').addEventListener('click',e=>{if(PIN!=null&&!e.target.closest('.g')&&!e.target.closest('#panel')){PIN=null;paint()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PIN!=null){PIN=null;paint()}});
+jump.addEventListener('change',()=>{if(jump.value)PIN=cur});
+paint();
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+if(location.hash.length>1)show(location.hash.slice(1));})();
+
+const AUD=new Set([]),ABUF={},_start=start,_stop=stop;
+document.querySelectorAll('#pts .g').forEach(b=>b.classList.toggle('todo',!AUD.has(D[+b.dataset.i][0])));
+const slugOf=n=>n.toLowerCase().replace(/\u2019/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function getBuf(n){return ABUF[n]||(ABUF[n]=fetch('/audio/'+slugOf(n)+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).catch(e=>{delete ABUF[n];throw e}))}
+stop=function(){const L=loop;_stop();if(L&&L.src&&ctx){try{L.src.stop(ctx.currentTime+.15)}catch(e){}}};
+start=function(i){const row=D[i];if(!AUD.has(row[0])){_start(i);return}
+  if(!ensure())return;stop();
+  const bus=ctx.createGain();bus.gain.value=0;bus.connect(ctx.destination);
+  const L={row,fx:{},bus,rs:bus,ds:bus,file:1,src:null};loop=L;
+  getBuf(row[0]).then(b=>{if(loop!==L)return;
+    const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(b.duration,32*60/row[row.length-1]);
+    s.connect(bus);const t=ctx.currentTime+.02;s.start(t);bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(.9,t+.04);L.src=s})
+  .catch(()=>{if(loop===L){loop=null;bus.disconnect();_start(i)}})};
+window.REC_ONLY=1;
+
+const REC={"Kunqu": [{"dz": 1441141322, "a": "Yu Bin", "t": "Peony Pavilion - Visiting Garden - Zao Luo Pao", "y": 2008}, {"dz": 1441141312, "a": "Yu Bin", "t": "Peony Pavilion - Visiting Garden - Bu Bu Jiao", "y": 2008}, {"dz": 1441141402, "a": "Yu Bin", "t": "Legend of the White Snake - The Broken Bridge", "y": 2008}, {"dz": 1441141332, "a": "Yu Bin", "t": "Palace of Longevity", "y": 2008}, {"dz": 1441141382, "a": "Yu Bin", "t": "The Injustice to Dou E", "y": 2008}, {"dz": 1441141362, "a": "Yu Bin", "t": "Iron Crown", "y": 2008}, {"dz": 1432486502, "a": "Zhao Qun", "t": "Kunqu Opera Peony Pavilion", "y": 2010}], "Early opera": [{"dz": 68254694, "a": "Anne Sofie von Otter", "t": "Lamento d'Arianna", "y": 2002}, {"dz": 13405106, "a": "Emma Kirkby", "t": "Lamento d'Arianna", "y": 1983}, {"dz": 3588292831, "a": "Rolando Villazón", "t": "Possente spirto", "y": 2011}, {"dz": 3588292771, "a": "Rolando Villazón", "t": "Rosa del ciel", "y": 2011}, {"dz": 785566992, "a": "Philippe Jaroussky", "t": "Rosa del ciel", "y": 2017}, {"dz": 65340642, "a": "English Baroque Soloists", "t": "Toccata", "y": 1987}], "Venetian opera": [{"dz": 3142115, "a": "Christina Pluhar", "t": "Pur ti miro", "y": 2009}, {"dz": 65773675, "a": "Cecilia Bartoli", "t": "Intorno all'idol mio", "y": 1992}, {"dz": 66618721, "a": "Anne Sofie von Otter", "t": "Disprezzata regina", "y": 2003}, {"dz": 643689872, "a": "Philippe Jaroussky", "t": "Delizie contente", "y": 2010}, {"dz": 396793172, "a": "René Jacobs", "t": "Pur ti miro", "y": 1990}, {"dz": 2243904207, "a": "Richard Hickox", "t": "Pur ti miro", "y": 1988}, {"dz": 2652069572, "a": "Anna Lucia Richter", "t": "Pur ti miro", "y": 2017}], "Tragédie en musique": [{"dz": 3213146, "a": "Véronique Gens", "t": "Tristes apprêts", "y": 2006}, {"dz": 3213158, "a": "Véronique Gens", "t": "Enfin il est en ma puissance", "y": 2006}, {"dz": 396675112, "a": "Les Arts Florissants", "t": "Forêts paisibles", "y": 1991}, {"dz": 396675102, "a": "Les Arts Florissants", "t": "Danse du Grand Calumet de la Paix", "y": 1991}, {"dz": 67936904, "a": "Les Arts Florissants", "t": "Quel prix de mon amour", "y": 1995}, {"dz": 67936941, "a": "Les Arts Florissants", "t": "Ah funestes regrets", "y": 1995}], "English Baroque opera": [{"dz": 66242746, "a": "Jessye Norman", "t": "When I Am Laid in Earth", "y": 1985}, {"dz": 6960978, "a": "Janet Baker", "t": "When I Am Laid in Earth", "y": 1962}, {"dz": 72342659, "a": "Kirsten Flagstad", "t": "When I Am Laid in Earth", "y": 1951}, {"dz": 68592532, "a": "Tatiana Troyanos", "t": "When I Am Laid in Earth", "y": 1968}, {"dz": 66167059, "a": "Andreas Scholl", "t": "What Power Art Thou", "y": 2003}, {"dz": 6980218, "a": "Anne Sofie von Otter", "t": "When I Am Laid in Earth", "y": 1989}, {"dz": 132462172, "a": "Joyce DiDonato", "t": "When I Am Laid in Earth", "y": 2023}], "Opera seria": [{"dz": 4050786811, "a": "Cecilia Bartoli", "t": "Agitata da due venti", "y": 1999}, {"dz": 775205972, "a": "Cecilia Bartoli", "t": "Alto Giove", "y": 2009}, {"dz": 115600844, "a": "Cecilia Bartoli", "t": "Son qual nave", "y": 2009}, {"dz": 2375341595, "a": "Andreas Scholl", "t": "Ombra mai fu", "y": 1999}, {"dz": 3115907, "a": "Philippe Jaroussky", "t": "Vedrò con mio diletto", "y": 2007}, {"dz": 66149146, "a": "Renée Fleming", "t": "Lascia ch'io pianga", "y": 2003}, {"dz": 714172, "a": "Sumi Jo", "t": "Lascia ch'io pianga", "y": 2000}], "Ballad opera": [{"dz": 1511771022, "a": "The Broadside Band", "t": "Over the hills and far away", "y": 1990}, {"dz": 1511771062, "a": "The Broadside Band", "t": "Fill ev'ry glass", "y": 1990}, {"dz": 2780803661, "a": "Bronwen Mills", "t": "Now Ponder Well", "y": 1991}, {"dz": 2780803621, "a": "Bronwen Mills", "t": "Thomas, I Cannot", "y": 1991}, {"dz": 2780803731, "a": "The Broadside Band", "t": "Gin Thou Wert Mine", "y": 1991}, {"dz": 2780803591, "a": "Sarah Walker", "t": "Oh London Is a Fine Town", "y": 1991}, {"dz": 2780803801, "a": "Adrian Thompson", "t": "Would You Have a Young Virgin", "y": 1991}], "Opera buffa": [{"dz": 66146958, "a": "Cecilia Bartoli", "t": "Una voce poco fa", "y": 1989}, {"dz": 1120198, "a": "Maria Callas", "t": "Una voce poco fa", "y": 1954}, {"dz": 66316362, "a": "Leo Nucci", "t": "Largo al factotum", "y": 1988}, {"dz": 66685161, "a": "Juan Diego Flórez", "t": "Una furtiva lagrima", "y": 2002}, {"dz": 86483649, "a": "Luciano Pavarotti", "t": "Una furtiva lagrima", "y": 1970}, {"dz": 66630983, "a": "Kiri Te Kanawa", "t": "Porgi, amor", "y": 1977}, {"dz": 65853928, "a": "Renée Fleming", "t": "Dove sono", "y": 1996}], "Opéra comique": [{"dz": 66145618, "a": "Joan Sutherland", "t": "Où va la jeune Indoue", "y": 1967}, {"dz": 111779528, "a": "Juan Diego Flórez", "t": "Ah! mes amis", "y": 2008}, {"dz": 86483663, "a": "Luciano Pavarotti", "t": "Ah! mes amis", "y": 1967}, {"dz": 1456051802, "a": "Michael Spyres", "t": "Mes amis, écoutez l'histoire", "y": 2021}, {"dz": 2788915352, "a": "Nicolai Gedda", "t": "Mes amis, écoutez l'histoire", "y": 1960}, {"dz": 518488102, "a": "Anna Netrebko", "t": "Viens, Mallika", "y": 2008}, {"dz": 413283462, "a": "Sabine Devieilhe", "t": "Viens, Mallika", "y": 2017}], "Reform opera": [{"dz": 78335970, "a": "Janet Baker", "t": "Che farò senza Euridice", "y": 1982}, {"dz": 65726623, "a": "Marilyn Horne", "t": "Che farò senza Euridice", "y": 1969}, {"dz": 5626417, "a": "Juan Diego Flórez", "t": "J'ai perdu mon Eurydice", "y": 2008}, {"dz": 3383711, "a": "Anne Sofie von Otter", "t": "J'ai perdu mon Eurydice", "y": 1989}, {"dz": 2466281615, "a": "Maria Callas", "t": "Divinités du Styx", "y": 1961}, {"dz": 8176410, "a": "John Eliot Gardiner", "t": "Iphigénie en Aulide", "y": 1987}, {"dz": 4667753, "a": "Karlheinz Zöller", "t": "Dance of the Blessed Spirits", "y": 1970}], "Singspiel": [{"dz": 3146510, "a": "Diana Damrau", "t": "Der Hölle Rache", "y": 2008}, {"dz": 5518145, "a": "Edita Gruberová", "t": "Der Hölle Rache", "y": 1987}, {"dz": 14599482, "a": "Natalie Dessay", "t": "Der Hölle Rache", "y": 1991}, {"dz": 66602658, "a": "Sumi Jo", "t": "Der Hölle Rache", "y": 1991}, {"dz": 121597620, "a": "Hermann Prey", "t": "Der Vogelfänger bin ich ja", "y": 1972}, {"dz": 140073465, "a": "Fritz Wunderlich", "t": "Dies Bildnis ist bezaubernd schön", "y": 1964}, {"dz": 1174493472, "a": "Jonas Kaufmann", "t": "Dies Bildnis ist bezaubernd schön", "y": 2009}], "Peking opera": [{"dz": 64527002, "a": "Mei Lanfang", "t": "Farewell My Concubine: Aria A", "y": 1955}, {"dz": 64527004, "a": "Mei Lanfang", "t": "Farewell My Concubine: Aria C", "y": 1955}, {"dz": 64526993, "a": "Mei Lanfang", "t": "Attacking Pu Pass", "y": 1955}, {"dz": 64527013, "a": "Mei Lanfang", "t": "Mu Lan Joiningthe Army", "y": 1955}, {"dz": 64527017, "a": "Mei Lanfang", "t": "Snowfall In June", "y": 1955}, {"dz": 11711523, "a": "Cheng Yanqiu", "t": "Jade Mirror", "y": 1950}, {"dz": 11711488, "a": "Cheng Yanqiu", "t": "Fury of the Queen: Aria A", "y": 1950}], "Bel canto opera": [{"dz": 1120200, "a": "Maria Callas", "t": "Casta diva", "y": 1954}, {"dz": 6801008, "a": "Joan Sutherland", "t": "Casta diva", "y": 1964}, {"dz": 4050786801, "a": "Cecilia Bartoli", "t": "Casta diva", "y": 2007}, {"dz": 518488112, "a": "Anna Netrebko", "t": "Casta diva", "y": 2003}, {"dz": 86110095, "a": "Maria Callas", "t": "Il dolce suono", "y": 1953}, {"dz": 2805514272, "a": "Joan Sutherland", "t": "Il dolce suono", "y": 1961}, {"dz": 3325647, "a": "Natalie Dessay", "t": "Il dolce suono", "y": 1997}], "German Romantic opera": [{"dz": 5120497, "a": "Jonas Kaufmann", "t": "Durch die Wälder", "y": 2009}, {"dz": 351447251, "a": "Elisabeth Schwarzkopf", "t": "Leise, leise", "y": 1959}, {"dz": 672216062, "a": "Gundula Janowitz", "t": "Leise, leise", "y": 1973}, {"dz": 67229420, "a": "Bryn Terfel", "t": "Die Frist ist um", "y": 2005}, {"dz": 65363486, "a": "Hans Hotter", "t": "Die Frist ist um", "y": 1951}, {"dz": 524673542, "a": "Birgit Nilsson", "t": "Senta's Ballad", "y": 1961}, {"dz": 685827182, "a": "Lise Davidsen", "t": "Dich, teure Halle", "y": 2019}], "Grand opera": [{"dz": 1032314, "a": "Plácido Domingo", "t": "O paradis", "y": 1986}, {"dz": 347138891, "a": "Diana Damrau", "t": "Robert, toi que j'aime", "y": 2011}, {"dz": 67231849, "a": "Marilyn Horne", "t": "Ah! mon fils", "y": 1975}, {"dz": 394000372, "a": "Jonas Kaufmann", "t": "Inutiles regrets", "y": 2017}, {"dz": 141369141, "a": "Riccardo Muti", "t": "Guillaume Tell: Overture", "y": 1980}, {"dz": 95524144, "a": "Bryan Hymel", "t": "Asile héréditaire", "y": 2015}], "Russian opera": [{"dz": 523372582, "a": "Feodor Chaliapin", "t": "Death of Boris", "y": 1927}, {"dz": 63560738, "a": "Boris Christoff", "t": "Boris's Monologue", "y": 1952}, {"dz": 2799320032, "a": "Ildar Abdrazakov", "t": "Prince Igor's Aria", "y": 2012}, {"dz": 71427248, "a": "Dmitri Hvorostovsky", "t": "Yeletsky's Aria", "y": 1993}, {"dz": 64173602, "a": "Feodor Chaliapin", "t": "Song of the Viking Guest", "y": 1929}, {"dz": 669654322, "a": "Lucia Popp", "t": "Tatiana's letter scene", "y": 1990}, {"dz": 951295522, "a": "Tamara Milashkina", "t": "Tatiana's Letter Scene", "y": 1979}], "Italian Romantic opera": [{"dz": 65527269, "a": "Luciano Pavarotti", "t": "La donna è mobile", "y": 1971}, {"dz": 4668174, "a": "Plácido Domingo", "t": "La donna è mobile", "y": 1980}, {"dz": 3058992121, "a": "Maria Callas", "t": "Sempre libera", "y": 1955}, {"dz": 2543353, "a": "Anna Netrebko", "t": "Sempre libera", "y": 2005}, {"dz": 50507541, "a": "Joan Sutherland", "t": "Caro nome", "y": 1971}, {"dz": 65726442, "a": "Renata Tebaldi", "t": "Ritorna vincitor", "y": 1959}, {"dz": 1512030212, "a": "Leontyne Price", "t": "O patria mia", "y": 1962}], "Zarzuela": [{"dz": 59463021, "a": "Plácido Domingo", "t": "No puede ser", "y": 1987}, {"dz": 14685833, "a": "José Carreras", "t": "No puede ser", "y": 1990}, {"dz": 95429776, "a": "Alfredo Kraus", "t": "No puede ser", "y": 1984}, {"dz": 3544491701, "a": "Teresa Berganza", "t": "Carceleras", "y": 1976}, {"dz": 2416521515, "a": "Victoria de los Ángeles", "t": "Carceleras", "y": 1960}, {"dz": 59462911, "a": "Plácido Domingo", "t": "Bella enamorada", "y": 1987}, {"dz": 92775044, "a": "Montserrat Caballé", "t": "De España vengo", "y": 1972}], "Operetta": [{"dz": 66633593, "a": "Anne Sofie von Otter", "t": "Dites-lui", "y": 2002}, {"dz": 5544718, "a": "Marc Minkowski", "t": "Galop infernal", "y": 1997}, {"dz": 1401765972, "a": "Jodie Devos", "t": "La mort m'apparaît souriante", "y": 2019}, {"dz": 3508584431, "a": "Véronique Gens", "t": "Un rêve, mon dieu", "y": 2021}, {"dz": 1400706622, "a": "Les Musiciens du Louvre", "t": "Couplets de la lettre", "y": 2019}, {"dz": 1400706602, "a": "Les Musiciens du Louvre", "t": "Séguedille", "y": 2019}, {"dz": 2871543352, "a": "Pierre Derhet", "t": "Rondeau du Brésilien", "y": 2022}], "French Romantic opera": [{"dz": 92422342, "a": "Maria Callas", "t": "Habanera", "y": 1964}, {"dz": 4588659, "a": "Diana Damrau", "t": "Je veux vivre", "y": 2009}, {"dz": 5120493, "a": "Jonas Kaufmann", "t": "La fleur que tu m'avais jetée", "y": 2008}, {"dz": 1973829, "a": "Plácido Domingo", "t": "La fleur que tu m'avais jetée", "y": 1975}, {"dz": 75297101, "a": "Juan Diego Flórez", "t": "Ah! lève-toi, soleil", "y": 2008}, {"dz": 3381749, "a": "Roberto Alagna", "t": "Pourquoi me réveiller", "y": 1996}, {"dz": 1174493462, "a": "Jonas Kaufmann", "t": "Pourquoi me réveiller", "y": 2010}], "Music drama": [{"dz": 103391880, "a": "Kirsten Flagstad", "t": "Mild und leise", "y": 1952}, {"dz": 3400580, "a": "Birgit Nilsson", "t": "Mild und leise", "y": 1966}, {"dz": 3505860, "a": "Jessye Norman", "t": "Mild und leise", "y": 1987}, {"dz": 990957, "a": "Waltraud Meier", "t": "Mild und leise", "y": 1999}, {"dz": 65650671, "a": "Jonas Kaufmann", "t": "Winterstürme wichen dem Wonnemond", "y": 2013}, {"dz": 65686933, "a": "Jonas Kaufmann", "t": "In fernem Land", "y": 2009}, {"dz": 3133002281, "a": "Lauritz Melchior", "t": "Winterstürme", "y": 1940}], "Czech opera": [{"dz": 3543238, "a": "Lucia Popp", "t": "Song to the Moon", "y": 1985}, {"dz": 118189568, "a": "Gabriela Beňačková", "t": "Song to the Moon", "y": 1983}, {"dz": 2631883812, "a": "Gabriela Beňačková", "t": "Jenůfa", "y": 1982}, {"dz": 66243184, "a": "Elisabeth Söderström", "t": "Jenůfa", "y": 1983}, {"dz": 2898644591, "a": "Charles Mackerras", "t": "The Bartered Bride: Overture", "y": 1983}, {"dz": 3738555792, "a": "Charles Mackerras", "t": "Furiant", "y": 1983}, {"dz": 3039404411, "a": "Karel Ančerl", "t": "The Bartered Bride: Overture", "y": 1959}], "Viennese operetta": [{"dz": 129719044, "a": "Edita Gruberová", "t": "Mein Herr Marquis", "y": 1986}, {"dz": 71485933, "a": "Diana Damrau", "t": "Mein Herr Marquis", "y": 2008}, {"dz": 2371876075, "a": "Kathleen Battle", "t": "Mein Herr Marquis", "y": 1987}, {"dz": 129719048, "a": "Kiri Te Kanawa", "t": "Klänge der Heimat", "y": 1990}, {"dz": 140073457, "a": "Fritz Wunderlich", "t": "Komm in die Gondel", "y": 1960}, {"dz": 523845672, "a": "Herbert von Karajan", "t": "Die Fledermaus: Overture", "y": 1960}, {"dz": 563908, "a": "Carlos Kleiber", "t": "Die Fledermaus: Overture", "y": 1976}], "Savoy opera": [{"dz": 524163562, "a": "George Baker", "t": "I Am the Very Model of a Modern Major-General", "y": 1961}, {"dz": 65726331, "a": "John Reed", "t": "I Am the Very Model of a Modern Major-General", "y": 1968}, {"dz": 4713538, "a": "Martyn Green", "t": "I Am the Very Model of a Modern Major-General", "y": 1950}, {"dz": 2090963, "a": "D'Oyly Carte Opera Company", "t": "I Am the Very Model of a Modern Major-General", "y": 1968}, {"dz": 2050560, "a": "D'Oyly Carte Opera Company", "t": "I Am the Monarch of the Sea", "y": 1971}, {"dz": 2050568, "a": "D'Oyly Carte Opera Company", "t": "When I Was a Lad", "y": 1960}, {"dz": 2069075, "a": "D'Oyly Carte Opera Company", "t": "Three Little Maids from School", "y": 1965}], "Género chico": [{"dz": 616184832, "a": "Ataulfo Argenta", "t": "La verbena de la Paloma", "y": 1957}, {"dz": 616184992, "a": "Ataulfo Argenta", "t": "La Gran Vía", "y": 1957}, {"dz": 616184932, "a": "Ataulfo Argenta", "t": "La boda de Luis Alonso", "y": 1957}, {"dz": 2788280712, "a": "Teresa Berganza", "t": "La tempranica", "y": 1976}, {"dz": 832375562, "a": "Ataulfo Argenta", "t": "Agua, azucarillos y aguardiente", "y": 1957}, {"dz": 616184962, "a": "Ataulfo Argenta", "t": "La revoltosa", "y": 1957}], "Verismo": [{"dz": 1938921, "a": "Luciano Pavarotti", "t": "Vesti la giubba", "y": 1977}, {"dz": 910460802, "a": "Enrico Caruso", "t": "Vesti la giubba", "y": 1907}, {"dz": 867490782, "a": "Plácido Domingo", "t": "Vesti la giubba", "y": 1976}, {"dz": 65477517, "a": "Jonas Kaufmann", "t": "Vesti la giubba", "y": 2010}, {"dz": 4124348, "a": "Luciano Pavarotti", "t": "Nessun dorma", "y": 1972}, {"dz": 3058992211, "a": "Maria Callas", "t": "Vissi d'arte", "y": 1953}, {"dz": 65726438, "a": "Renata Tebaldi", "t": "Un bel dì vedremo", "y": 1958}], "American operetta": [{"dz": 514455162, "a": "Jeanette MacDonald", "t": "Indian Love Call", "y": 1936}, {"dz": 1006630272, "a": "Nelson Eddy", "t": "Indian Love Call", "y": 1936}, {"dz": 3999391, "a": "Jeanette MacDonald", "t": "Italian Street Song", "y": 1935}, {"dz": 3999407, "a": "Nelson Eddy", "t": "Stout-Hearted Men", "y": 1935}, {"dz": 3999392, "a": "Jeanette MacDonald", "t": "Ah! Sweet Mystery of Life", "y": 1935}, {"dz": 71860055, "a": "Nelson Eddy", "t": "Ah! Sweet Mystery of Life", "y": 1935}, {"dz": 74885559, "a": "Mario Lanza", "t": "Serenade", "y": 1952}], "Silver age operetta": [{"dz": 63963817, "a": "Elisabeth Schwarzkopf", "t": "Vilja-Lied", "y": 1953}, {"dz": 93135654, "a": "Renée Fleming", "t": "Vilja", "y": 1998}, {"dz": 83740028, "a": "Jonas Kaufmann", "t": "Dein ist mein ganzes Herz", "y": 2014}, {"dz": 15097224, "a": "Richard Tauber", "t": "Dein ist mein ganzes Herz", "y": 1929}, {"dz": 6664522, "a": "Fritz Wunderlich", "t": "Dein ist mein ganzes Herz", "y": 1965}, {"dz": 1999789537, "a": "Rudolf Schock", "t": "Dein ist mein ganzes Herz", "y": 1958}, {"dz": 2547035, "a": "Anna Netrebko", "t": "Heia, in den Bergen", "y": 2008}], "Expressionist opera": [{"dz": 66111626, "a": "Montserrat Caballé", "t": "Ah! Du wolltest mich nicht deinen Mund", "y": 1968}, {"dz": 523786972, "a": "Ljuba Welitsch", "t": "Ah! Du wolltest mich nicht", "y": 1949}, {"dz": 950704672, "a": "Georg Solti", "t": "Dance of the Seven Veils", "y": 1961}, {"dz": 496742772, "a": "Birgit Nilsson", "t": "Allein! Weh, ganz allein", "y": 1967}, {"dz": 65341824, "a": "Inge Borkh", "t": "Allein! Weh, ganz allein", "y": 1955}, {"dz": 65443595, "a": "Teresa Stratas", "t": "Lulu", "y": 1979}, {"dz": 548127942, "a": "Karl Böhm", "t": "Salomes Tanz", "y": 1970}], "Jazz age musical comedy": [{"dz": 2697651, "a": "Fred Astaire", "t": "Fascinating Rhythm", "y": 1926}, {"dz": 14050312, "a": "Fred Astaire", "t": "Night and Day", "y": 1932}, {"dz": 124191942, "a": "Ethel Merman", "t": "I Get a Kick out of You", "y": 1934}, {"dz": 553864352, "a": "Ethel Merman", "t": "Anything Goes", "y": 1934}, {"dz": 124191950, "a": "Ethel Merman", "t": "I Got Rhythm", "y": 1930}, {"dz": 4275384, "a": "Gertrude Lawrence", "t": "Someone to Watch over Me", "y": 1926}, {"dz": 610865362, "a": "Fred Astaire", "t": "Lady Be Good", "y": 1926}], "Zeitoper": [{"dz": 63802556, "a": "Ludwig Hoffmann", "t": "Jonny spielt auf: Leb wohl, mein Schatz", "y": 1928}, {"dz": 66186031, "a": "Heinz Kruse", "t": "Du schöner Berg", "y": 1993}, {"dz": 66186032, "a": "Alessandra Marc", "t": "Von dem Wege kam ich", "y": 1993}, {"dz": 2786199342, "a": "Lotte Lenya", "t": "Die Moritat von Mackie Messer", "y": 1930}, {"dz": 2777582841, "a": "Lotte Lenya", "t": "Seeräuber-Jenny", "y": 1930}, {"dz": 2768347211, "a": "Gisela May", "t": "Wie man sich bettet", "y": 1966}, {"dz": 65726876, "a": "Ute Lemper", "t": "Alabama Song", "y": 1988}], "Book musical": [{"dz": 540311012, "a": "Paul Robeson", "t": "Ol' Man River", "y": 1928}, {"dz": 920457992, "a": "Helen Morgan", "t": "Can't Help Lovin' Dat Man", "y": 1932}, {"dz": 853725, "a": "William Warfield", "t": "Ol' Man River", "y": 1951}, {"dz": 2592439732, "a": "Kathryn Grayson", "t": "Make Believe", "y": 1951}, {"dz": 1709031917, "a": "Helen Morgan", "t": "Bill", "y": 1932}, {"dz": 10789957, "a": "Ava Gardner", "t": "Can't Help Lovin' Dat Man", "y": 1951}], "Cantonese opera": [{"dz": 3577818411, "a": "Yam Kim Fai", "t": "Xiang Yao", "y": 1957}, {"dz": 3577818381, "a": "Yam Kim Fai", "t": "Xiang Ren", "y": 1957}, {"dz": 3577818351, "a": "Yam Kim Fai", "t": "An Yu", "y": 1957}, {"dz": 3578147541, "a": "Yam Kim Fai", "t": "Jiao Lin Hun He", "y": 1959}, {"dz": 3578147491, "a": "Yam Kim Fai", "t": "Zhe Mei Qiao Yu", "y": 1959}, {"dz": 3578147521, "a": "Yam Kim Fai", "t": "Tuo Jing Jiu Pei", "y": 1959}, {"dz": 3578147481, "a": "Yam Kim Fai", "t": "Yu Yun Xiang Xiao", "y": 1959}], "Folk opera": [{"dz": 71886206, "a": "Leontyne Price", "t": "Summertime", "y": 1963}, {"dz": 540203402, "a": "Ella Fitzgerald", "t": "Summertime", "y": 1957}, {"dz": 5644463, "a": "Kiri Te Kanawa", "t": "Summertime", "y": 1990}, {"dz": 421609832, "a": "William Warfield", "t": "I Got Plenty o' Nuttin'", "y": 1963}, {"dz": 71725646, "a": "Leontyne Price", "t": "I Loves You, Porgy", "y": 1963}, {"dz": 5820546, "a": "Lawrence Tibbett", "t": "It Ain't Necessarily So", "y": 1935}, {"dz": 3133126891, "a": "Anne Brown", "t": "Summertime", "y": 1942}], "Show tunes": [{"dz": 502771512, "a": "Alfred Drake", "t": "Oh, What a Beautiful Mornin'", "y": 1943}, {"dz": 123820338, "a": "Ethel Merman", "t": "There's No Business Like Show Business", "y": 1946}, {"dz": 124191940, "a": "Ethel Merman", "t": "Everything's Coming Up Roses", "y": 1959}, {"dz": 832379, "a": "Mary Martin", "t": "I'm Gonna Wash That Man Right Outa My Hair", "y": 1949}, {"dz": 853909, "a": "Julie Andrews", "t": "I Could Have Danced All Night", "y": 1956}, {"dz": 857124, "a": "Rex Harrison", "t": "Why Can't the English?", "y": 1956}, {"dz": 640199792, "a": "Mary Martin", "t": "The Sound of Music", "y": 1959}], "English opera revival": [{"dz": 66315490, "a": "Peter Pears", "t": "Now the Great Bear and Pleiades", "y": 1959}, {"dz": 65373970, "a": "Jon Vickers", "t": "Now the Great Bear and Pleiades", "y": 1978}, {"dz": 568370392, "a": "Leonard Bernstein", "t": "Four Sea Interludes", "y": 1973}, {"dz": 625541172, "a": "André Previn", "t": "Four Sea Interludes", "y": 1974}, {"dz": 732858602, "a": "Benjamin Britten", "t": "Dawn", "y": 1959}, {"dz": 2899279731, "a": "Edward Gardner", "t": "Four Sea Interludes", "y": 2020}, {"dz": 65726149, "a": "Peter Pears", "t": "The Turn of the Screw", "y": 1955}], "Dance musical": [{"dz": 640199512, "a": "Carol Lawrence", "t": "Tonight", "y": 1957}, {"dz": 37958601, "a": "Larry Kert", "t": "Maria", "y": 1957}, {"dz": 16144522, "a": "Chita Rivera", "t": "America", "y": 1957}, {"dz": 640199442, "a": "Larry Kert", "t": "Something's Coming", "y": 1957}, {"dz": 67054357, "a": "Chita Rivera", "t": "A Boy Like That", "y": 1957}, {"dz": 71930675, "a": "Gwen Verdon", "t": "If My Friends Could See Me Now", "y": 1966}, {"dz": 76187887, "a": "Gwen Verdon", "t": "Whatever Lola Wants", "y": 1955}], "West End musical": [{"dz": 2754526, "a": "Ron Moody", "t": "Reviewing the Situation", "y": 1960}, {"dz": 1042163, "a": "Georgia Brown", "t": "As Long as He Needs Me", "y": 1960}, {"dz": 2754521, "a": "Georgia Brown", "t": "Oom-Pah-Pah", "y": 1960}, {"dz": 2754517, "a": "Martin Horsey", "t": "Consider Yourself", "y": 1960}, {"dz": 920506862, "a": "Keith Hampshire", "t": "Where Is Love?", "y": 1963}, {"dz": 40843401, "a": "Ron Moody", "t": "You've Got to Pick a Pocket or Two", "y": 1960}, {"dz": 561540812, "a": "Tommy Steele", "t": "Half a Sixpence", "y": 1963}], "Rock musical": [{"dz": 628569, "a": "Ronald Dyson", "t": "Aquarius", "y": 1968}, {"dz": 15715606, "a": "James Rado", "t": "Hair", "y": 1968}, {"dz": 15715624, "a": "Lynn Kellogg", "t": "Good Morning Starshine", "y": 1968}, {"dz": 4184461282, "a": "Tim Curry", "t": "Sweet Transvestite", "y": 1975}, {"dz": 4184461242, "a": "Richard O'Brien", "t": "Science Fiction / Double Feature", "y": 1975}, {"dz": 3664294, "a": "Adam Pascal", "t": "One Song Glory", "y": 1996}, {"dz": 3412434721, "a": "Anthony Rapp", "t": "What You Own", "y": 1996}], "Rock opera": [{"dz": 670997552, "a": "The Who", "t": "Pinball Wizard", "y": 1969}, {"dz": 670997662, "a": "The Who", "t": "We're Not Gonna Take It", "y": 1969}, {"dz": 670997432, "a": "The Who", "t": "Overture", "y": 1969}, {"dz": 670997632, "a": "The Who", "t": "I'm Free", "y": 1969}, {"dz": 670997462, "a": "The Who", "t": "Amazing Journey", "y": 1969}, {"dz": 670997572, "a": "The Who", "t": "Go to the Mirror!", "y": 1969}, {"dz": 1490342242, "a": "Murray Head", "t": "Superstar", "y": 1970}], "Concept musical": [{"dz": 1032984, "a": "Dean Jones", "t": "Being Alive", "y": 1970}, {"dz": 66001351, "a": "Elaine Stritch", "t": "The Ladies Who Lunch", "y": 1970}, {"dz": 66001348, "a": "Elaine Stritch", "t": "I'm Still Here", "y": 1985}, {"dz": 3142235, "a": "Dorothy Collins", "t": "Losing My Mind", "y": 1971}, {"dz": 3142228, "a": "Yvonne De Carlo", "t": "I'm Still Here", "y": 1971}, {"dz": 729599322, "a": "Joel Grey", "t": "Willkommen", "y": 1966}, {"dz": 71888736, "a": "Jill Haworth", "t": "Cabaret", "y": 1966}], "Soul musical": [{"dz": 7377416, "a": "Stephanie Mills", "t": "Home", "y": 1975}, {"dz": 62780770, "a": "Stephanie Mills", "t": "Ease on Down the Road", "y": 1975}, {"dz": 2523788, "a": "Mabel King", "t": "Don't Nobody Bring Me No Bad News", "y": 1975}, {"dz": 1110776, "a": "Jennifer Holliday", "t": "And I Am Telling You I'm Not Going", "y": 1982}, {"dz": 1110772, "a": "Sheryl Lee Ralph", "t": "Dreamgirls", "y": 1982}, {"dz": 1110779, "a": "Jennifer Holliday", "t": "I Am Changing", "y": 1982}], "Minimalist opera": [{"dz": 2139864, "a": "Philip Glass", "t": "Knee Play 1", "y": 1979}, {"dz": 733900, "a": "Philip Glass", "t": "Knee 1", "y": 1979}, {"dz": 1359083072, "a": "Philip Glass", "t": "Evening Song", "y": 1985}, {"dz": 1433411752, "a": "Philip Glass", "t": "Akhnaten: Prelude", "y": 1987}, {"dz": 1382038292, "a": "Philip Glass", "t": "Hymn to the Sun", "y": 1987}, {"dz": 733960, "a": "Philip Glass", "t": "Trial 1", "y": 1979}, {"dz": 733926, "a": "Philip Glass", "t": "Train 1", "y": 1979}], "Megamusical": [{"dz": 69534917, "a": "Elaine Paige", "t": "Memory", "y": 1981}, {"dz": 1188148, "a": "Patti LuPone", "t": "I Dreamed a Dream", "y": 1985}, {"dz": 1188168, "a": "Colm Wilkinson", "t": "Bring Him Home", "y": 1985}, {"dz": 1188172, "a": "Michael Ball", "t": "Empty Chairs at Empty Tables", "y": 1985}, {"dz": 1188164, "a": "Frances Ruffelle", "t": "On My Own", "y": 1985}, {"dz": 3582508691, "a": "Michael Crawford", "t": "The Music of the Night", "y": 1986}, {"dz": 4634639, "a": "Lea Salonga", "t": "I'd Give My Life for You", "y": 1989}], "Disney stage musical": [{"dz": 5323217, "a": "Tsidii Le Loka", "t": "Circle of Life", "y": 1997}, {"dz": 5323230, "a": "Heather Headley", "t": "Shadowland", "y": 1997}, {"dz": 7520826, "a": "Heather Headley", "t": "Elaborate Lives", "y": 2000}, {"dz": 3239647931, "a": "Susan Egan", "t": "A Change in Me", "y": 1994}, {"dz": 5323249, "a": "Terrence Mann", "t": "If I Can't Love Her", "y": 1994}, {"dz": 5323248, "a": "Gary Beach", "t": "Be Our Guest", "y": 1994}, {"dz": 3110659, "a": "Beth Fowler", "t": "Beauty and the Beast", "y": 1994}], "Jukebox musical": [{"dz": 1582501, "a": "Siobhan McCarthy", "t": "Mamma Mia", "y": 1999}, {"dz": 79572030, "a": "John Lloyd Young", "t": "Sherry", "y": 2005}, {"dz": 79572032, "a": "John Lloyd Young", "t": "Big Girls Don't Cry", "y": 2005}, {"dz": 749055252, "a": "Miriam-Teak Lee", "t": "Roar", "y": 2019}, {"dz": 797452672, "a": "Miriam-Teak Lee", "t": "Since U Been Gone", "y": 2019}, {"dz": 392424702, "a": "Jessie Mueller", "t": "I Feel the Earth Move", "y": 2014}, {"dz": 392424692, "a": "Jessie Mueller", "t": "Beautiful", "y": 2014}], "Contemporary opera": [{"dz": 3171868, "a": "Thomas Adès", "t": "The Tempest", "y": 2013}, {"dz": 3217179321, "a": "Thomas Adès", "t": "Powder Her Face", "y": 1998}, {"dz": 69819438, "a": "Joyce DiDonato", "t": "Dead Man Walking", "y": 2003}, {"dz": 2899314761, "a": "Gerald Finley", "t": "Batter My Heart", "y": 2008}, {"dz": 3217179411, "a": "Thomas Adès", "t": "Five Spells from The Tempest", "y": 2013}, {"dz": 112316760, "a": "Christopher Purves", "t": "Agnès and the Boy", "y": 2013}, {"dz": 112316762, "a": "Christopher Purves", "t": "The Protector's Bad Dream", "y": 2013}], "Pop musical": [{"dz": 2124211, "a": "Kristin Chenoweth", "t": "Defying Gravity", "y": 2003}, {"dz": 716754, "a": "Idina Menzel", "t": "Defying Gravity", "y": 2003}, {"dz": 2123747, "a": "Kristin Chenoweth", "t": "Popular", "y": 2003}, {"dz": 2123758, "a": "Kristin Chenoweth", "t": "For Good", "y": 2003}, {"dz": 2123756, "a": "Idina Menzel", "t": "No Good Deed", "y": 2003}, {"dz": 137207128, "a": "Ben Platt", "t": "Waving Through a Window", "y": 2017}, {"dz": 576950722, "a": "Ben Platt", "t": "For Forever", "y": 2017}], "Hip hop musical": [{"dz": 107832268, "a": "Leslie Odom Jr.", "t": "Alexander Hamilton", "y": 2015}, {"dz": 107832272, "a": "Lin-Manuel Miranda", "t": "My Shot", "y": 2015}, {"dz": 107832286, "a": "Phillipa Soo", "t": "Helpless", "y": 2015}, {"dz": 107832288, "a": "Renee Elise Goldsberry", "t": "Satisfied", "y": 2015}, {"dz": 107832280, "a": "Jonathan Groff", "t": "You'll Be Back", "y": 2015}, {"dz": 107832322, "a": "Leslie Odom Jr.", "t": "The Room Where It Happens", "y": 2015}, {"dz": 107832342, "a": "Phillipa Soo", "t": "Burn", "y": 2015}], "Pop concert musical": [{"dz": 685308322, "a": "Six", "t": "Ex-Wives", "y": 2018}, {"dz": 685308402, "a": "Six", "t": "Six", "y": 2018}, {"dz": 685308332, "a": "Six", "t": "No Way", "y": 2018}, {"dz": 685308342, "a": "Six", "t": "Don't Lose Ur Head", "y": 2018}, {"dz": 685308352, "a": "Six", "t": "Heart of Stone", "y": 2018}, {"dz": 685308362, "a": "Six", "t": "Haus of Holbein", "y": 2018}, {"dz": 685308372, "a": "Six", "t": "Get Down", "y": 2018}]};let REAL=false;try{const q=/[?&]rec=([01])/.exec(location.search);if(q)localStorage.setItem('rec',q[1]);REAL=localStorage.getItem('rec')==='1'}catch(e){}
+const footEl=[...document.querySelectorAll('div,p')].find(e=>!e.children.length&&e.textContent.trim()==='Real records: 30-second previews from Deezer.'),footT=footEl&&footEl.textContent;
+function recFoot(){if(footEl)footEl.textContent=REAL?'Real records: 30-second previews from Deezer.':footT}recFoot();
+if(window.REC_ONLY)REAL=true;
+window.isReal=()=>REAL;window.setReal=v=>{if(window.REC_ONLY)return;REAL=v;try{localStorage.setItem('rec',v?'1':'0')}catch(e){}stop();recFoot();paint()};
+// The record lives in its own box under the card text, which paint() leaves alone while the same genre is showing,
+// so the player is not torn down and reloaded on every mouse movement.
+const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb').after(RH);{const cs=getComputedStyle($('pb'));RH.style.marginLeft=cs.paddingLeft;RH.style.marginRight=cs.paddingRight}let recT=null;
+// several records per genre: Next in the top bar, and the card moves on by itself when a 30-second clip ends
+const IDX={};let advT=null;const NX=document.createElement('button');NX.type='button';NX.className='rnx';NX.hidden=true;NX.textContent='Next ›';
+$('pk').after(NX);NX.addEventListener('click',e=>{e.stopPropagation();recNext()});
+function recNext(){if(cur==null)return;const L=REC[D[cur][0]];if(!L||L.length<2)return;IDX[D[cur][0]]=((IDX[D[cur][0]]||0)+1)%L.length;RH.dataset.k='';paint()}
+function recClear(){$('pk').parentNode.classList.remove('hasrec');clearTimeout(recT);clearTimeout(advT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true;RH.classList.remove('box');$('pk').classList.remove('rpk');NX.hidden=true}
+const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
+// moving onto empty page space lets go of a record that was only hovered, as it does for the loops
+document.addEventListener('mouseover',e=>{if(REAL&&PIN==null&&RH.dataset.k&&!e.target.closest('#pts .g')&&!e.target.closest('#panel'))recClear()});
+const _rs=start;start=function(i){const L=REC[D[i][0]];if(window.REC_ONLY||(REAL&&L&&L.length)){_rst();return}_rs(i)};
+const player=r=>{clearTimeout(advT);advT=setTimeout(recNext,31500);const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
+  f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
+  f.setAttribute('frameborder','0');f.width='100%';f.height='152';return f};
+const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
+  // Chrome lets a page start sound by itself once the visitor has clicked or tapped anywhere on it
+  const name=D[cur][0],L=REC[name]||[],ix=(IDX[name]||0)%(L.length||1),r=L[ix],base=name+'#'+ix,held=PIN===cur,live=held||!navigator.userActivation||navigator.userActivation.hasBeenActive,k=base+(held?'|held':live?'':'|wait');
+  // the record goes in the card's top bar; the Deezer player itself is hidden (George's call, 16 Dec)
+  const pk=$('pk');pk.classList.add('rpk');const of=L.length>1?' '+(ix+1)+'/'+L.length:'',kick=r?(held||live?'Now playing'+of+' · Deezer':'Real record'+of+' · Deezer'):'No real record yet';
+  pk.innerHTML='';const a=document.createElement('span');a.className='rk';a.textContent=kick;const t=document.createElement('span');t.className='rt';t.textContent=r?r.a+' – '+r.t+(r.y?' ('+r.y+')':''):'Playing the generated loop';pk.append(a,t);pk.parentNode.classList.toggle('hasrec',!!r);NX.style.color=getComputedStyle($('pk')).color;NX.hidden=!(r&&L.length>1&&(held||live));
+  if(RH.dataset.k===k||(RH.dataset.k===base+'|held'&&!held))return;
+  if(RH.dataset.k===base&&held&&RH.querySelector('iframe'))return void(RH.dataset.k=k);
+  recClear();pk.classList.add('rpk');pk.parentNode.classList.toggle('hasrec',!!r);NX.hidden=!(r&&L.length>1&&(held||live));RH.dataset.k=k;if(!r)return;
+  if(held){RH.append(player(r));return}
+  if(live){recT=setTimeout(()=>{if(RH.dataset.k===k)RH.append(player(r))},250);return}
+  RH.hidden=false;RH.classList.add('box');
+  const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';RH.append(b);
+  const n=document.createElement('div');n.className='rn';n.textContent='Click once anywhere and records will then play as you hover.';RH.append(n);
+  b.addEventListener('click',e=>{e.stopPropagation();RH.classList.remove('box');RH.hidden=true;RH.innerHTML='';RH.append(player(r));
+    if(pk.firstChild)pk.firstChild.textContent='Now playing'+of+' · Deezer';NX.hidden=L.length<2;try{placePanel()}catch(x){}})};
+
+let famFor=-2,famUp=new Map(),famDown=new Map();
+function famLit(k){if(cur==null)return 0;if(famFor!==cur){famFor=cur;famUp=new Map();famDown=new Map();
+    const walk=(m,from,to)=>{let q=[cur],d=0;while(q.length){d++;const nx=[];for(const n of q)LK.forEach(l=>{if(l[from]===n&&!m.has(l[to])&&l[to]!==cur){m.set(l[to],d);nx.push(l[to])}});q=nx}};
+    walk(famUp,'b','a');walk(famDown,'a','b')}
+  const l=LK[k];if(!window.FAM_ALL)return l.a===cur||l.b===cur?1:0;if((l.b===cur||famUp.has(l.b))&&famUp.has(l.a)&&(l.b===cur||famUp.get(l.a)>famUp.get(l.b)))return famUp.get(l.a);
+  if((l.a===cur||famDown.has(l.a))&&famDown.has(l.b)&&(l.a===cur||famDown.get(l.b)>famDown.get(l.a)))return famDown.get(l.b);return 0}
+// the far end of a lit link gives its colour
+function famEnd(k){const l=LK[k];return famUp.has(l.a)&&(l.b===cur||famUp.has(l.b))?l.a:l.b}
+// each lit line fades along its length, from its generation nearer the selected genre to the one further out
+const famOp=d=>Math.pow(.7,d),famA=(hex,o)=>hex+Math.round(Math.min(1,o)*255).toString(16).padStart(2,'0');
+// the near end of a lit link, as 'a' or 'b' (lines are drawn from a to b)
+const famNear=k=>{const l=LK[k];return famUp.has(l.a)&&(l.b===cur||famUp.has(l.b))?'b':'a'};
+const _fp=paint;paint=function(){_fp();lkEls.forEach((el,k)=>{const d=famLit(k);
+  if(!d){el.style.background='';el.style.height='0';el.style.marginTop='';return}
+  const c=C[D[famEnd(k)][3]],n=famA(c,famOp(d-1)),f=famA(c,famOp(d)),w=d===1?2:1.5;
+  el.style.borderTop='0';el.style.height=w+'px';el.style.marginTop=(-w/2)+'px';el.style.opacity=1;
+  el.style.background=`linear-gradient(to right,${famNear(k)==='a'?n:f},${famNear(k)==='a'?f:n})`})};
+
+const sky=$('sky'),night=$('night'),dusk=$('dusk'),mpost=$('poster');let hov=null,moodI=-1;
+// the dark mood reaches past the poster: #dusk carries the same spotlight across the page, with a hole where the poster (and #night) sits
+function duskPlace(){const p=mpost.getBoundingClientRect();if(!p.width)return;const k=p.width/1600,W=innerWidth,H=innerHeight;
+  dusk.style.setProperty('--px',p.left+'px');dusk.style.setProperty('--py',p.top+'px');dusk.style.setProperty('--k',k);
+  dusk.style.clipPath=`path(evenodd,'M0 0H${W}V${H}H0Z M${p.left} ${p.top}H${p.right}V${p.bottom}H${p.left}Z')`}
+addEventListener('scroll',duskPlace,{passive:true});addEventListener('resize',duskPlace);
+function mood(){const i=window.FX_OFF?null:(hov!=null?hov:PIN);if(i===moodI)return;moodI=i;
+  if(i==null){sky.style.opacity=0;night.style.opacity=0;dusk.style.opacity=0;document.body.classList.remove('lift');return}
+  const L=D[i][2],C=window.MOOD_CURVE,m=(L-5)/5,lerp=t=>{for(let j=1;j<t.length;j++)if(L<=t[j][0]){const[a,x]=t[j-1],[b,y]=t[j];return x+(y-x)*(L-a)/(b-a)}return t[t.length-1][1]};
+  const sk=C?lerp(C.sky):Math.max(0,m),nt=C?lerp(C.night):Math.max(0,-m),dp=C?Math.max(0,Math.min(1,(C.deep-L)/C.deep)):0;
+  sky.style.opacity=sk.toFixed(2);document.body.classList.toggle('lift',sk>=.4);night.style.opacity=nt.toFixed(2);dusk.style.opacity=mpost.offsetWidth?night.style.opacity:0;
+  for(const el of [night,dusk])el.style.setProperty('--deep',dp.toFixed(2));
+  const dot=document.querySelectorAll('#pts .g')[i],r=dot.getBoundingClientRect(),p=mpost.getBoundingClientRect(),k=p.width/1600;
+  const nx=((r.left-p.left)/k+60)+'px',ny=((r.top-p.top)/k)+'px';
+  for(const el of [night,dusk]){el.style.setProperty('--nx',nx);el.style.setProperty('--ny',ny)}duskPlace()}
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#pts .g');const h=b?+b.dataset.i:null;if(h!==hov){hov=h;mood()}});
+document.addEventListener('pointerleave',()=>{hov=null;mood()});
+const _mp=paint;paint=function(){_mp();mood()};
+
+const PNL=$('panel'),PLOT=$('plot');let pxy=null,wasTag=false;
+function placePanel(){if(!PLOT.offsetWidth)return;const tag=cur!=null&&PIN!==cur;PNL.classList.toggle('tag',tag);PNL.style.transition=(tag||wasTag)?'none':'left .3s ease,top .3s ease';wasTag=tag;const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=16;
+  const boxes=[...document.querySelectorAll('#pts .g')].map((g,i)=>{const r=[g.querySelector('.dot'),g.querySelector('.lab')].map(e=>e.getBoundingClientRect());
+    return{i,l:(Math.min(r[0].left,r[1].left)-pr.left)/k,t:(Math.min(r[0].top,r[1].top)-pr.top)/k,r:(Math.max(r[0].right,r[1].right)-pr.left)/k,b:(Math.max(r[0].bottom,r[1].bottom)-pr.top)/k}});
+  const me=cur!=null?boxes[cur]:null,cx=me?(me.l+me.r)/2:PW/2,cy=me?(me.t+me.b)/2:PH/2;
+  const score=(x,y)=>{let sc=0;boxes.forEach(b=>{const pad=b===me?14:6;if(b.r>x-pad&&b.l<x+w+pad&&b.b>y-pad&&b.t<y+h+pad)sc+=b===me?1e4:10});
+    const dx=Math.max(x-cx,0,cx-(x+w)),dy=Math.max(y-cy,0,cy-(y+h));return sc+Math.hypot(dx,dy)/(tag?3:25)};
+  let best=null,bs=1e9;const st=tag?8:20;for(let x=m;x<=PW-w-m;x+=st)for(let y=m;y<=PH-h-m;y+=st){const sc=score(x,y);if(sc<bs){bs=sc;best=[x,y]}}
+  if(!tag&&pxy&&pxy[0]<=PW-w-m&&pxy[1]<=PH-h-m&&score(pxy[0],pxy[1])<=bs+.8)best=pxy;
+  if(!tag)pxy=best;PNL.style.left=best[0]+'px';PNL.style.top=best[1]+'px'}
+const _pp=paint;paint=function(){_pp();placePanel()};
+addEventListener('resize',placePanel);let lastSz='';new ResizeObserver(()=>{const z=PNL.offsetWidth+'x'+PNL.offsetHeight;if(z!==lastSz){lastSz=z;placePanel()}}).observe(PNL);placePanel();if(document.fonts)document.fonts.ready.then(placePanel);
+
+// phones: tempo down the page, dark to light across, panel as a bottom sheet
+(()=>{const PHQ=matchMedia('(max-width:760px)'),MP=document.createElement('div');MP.id='m';
+const real=[...document.querySelectorAll('#pts .g')];let built=false,mg=[],mlines=[],mleads=[],MPL=null,b0=0,PX=20;
+const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.textContent='Close';PNL.querySelector('.ph').append(mx);
+mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
+// Close takes the colour of the bar's own label, so it shows on any bar colour
+const mxc=()=>{const k=document.getElementById('pk');if(k)mx.style.color=getComputedStyle(k).color};
+// swipe the sheet down to close it: from the top bar, or from anywhere once its text is scrolled to the top
+{let sy=null,dy=0;const T=v=>{PNL.style.setProperty('transition',v?'none':'','important');PNL.style.transform=v?'translateY('+v+'px)':''};
+ PNL.addEventListener('touchstart',e=>{sy=null;dy=0;if(!document.body.classList.contains('sheet')||e.touches.length>1||e.target.closest('button,a,label,input'))return;
+   if(e.target.closest('.ph')||PNL.scrollTop<=0)sy=e.touches[0].clientY},{passive:true});
+ PNL.addEventListener('touchmove',e=>{if(sy==null)return;dy=e.touches[0].clientY-sy;if(dy>0){T(dy);if(e.cancelable)e.preventDefault()}else if(!e.target.closest('.ph')){sy=null;T(0)}},{passive:false});
+ PNL.addEventListener('touchend',()=>{if(sy==null)return;sy=null;T(0);if(dy>70)mx.click()});
+ PNL.addEventListener('touchcancel',()=>{sy=null;T(0)})}
+function build(){built=true;
+  const top=document.querySelector('#poster .top').cloneNode(true);
+  const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear real records and see where it came from.';
+  MP.append(top);
+  const band=document.createElement('div');band.className='mband';const a=document.createElement('span'),z=document.createElement('span');
+  a.textContent='Dark';z.textContent='Light';band.append(a,document.createElement('i'),z);MP.append(band);
+  MPL=document.createElement('div');MPL.id='mplot';MPL.innerHTML='<svg class="ml" width="100%"></svg>';
+  const svg=MPL.querySelector('svg');
+  mlines=LK.map(()=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');svg.append(l);return l});
+  mleads=D.map(d=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke',C[d[3]]);l.setAttribute('stroke-width','1.5');svg.append(l);return l});
+  mg=real.map(b=>{const c=b.cloneNode(true);c.removeAttribute('style');MPL.append(c);return c});
+  MP.append(MPL);
+  const ft=document.querySelector('#poster .foot');if(ft)MP.append(ft.cloneNode(true));
+  MP.addEventListener('click',e=>{const b=e.target.closest('.g');
+    if(b){e.preventDefault();real[+b.dataset.i].click();requestAnimationFrame(()=>{const r=b.querySelector('.dot').getBoundingClientRect(),room=innerHeight-PNL.offsetHeight-24;if(document.body.classList.contains('sheet')&&r.bottom>room-20)scrollBy({top:r.bottom-room+60,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});return}
+    if(e.target.closest('#mplot')&&PIN!=null){PIN=null;stop();paint()}});
+  new ResizeObserver(()=>{if(document.body.classList.contains('phone'))lay()}).observe(MP)}
+const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
+// a zone name too long for its strip drops a leading 'The', then shrinks
+function fitZone(t){const sp=t.firstChild,room=t.offsetHeight-12;if(sp.offsetHeight<=room)return;sp.textContent=sp.textContent.replace(/^The /,'');if(sp.offsetHeight>room)sp.style.fontSize=Math.max(7,9*room/sp.offsetHeight)+'px'}
+window.MSTEP=window.MSTEP||[16,22];
+function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=PX,vs=D.map((d,i)=>val(i));
+  // era: a year with genres gets a full step, an empty year a thin slice, so long quiet stretches close up
+  const lo=Math.min(...vs),hi=Math.max(...vs),cnt={},cum=[0];vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);for(let y=lo;y<=hi;y++)cum.push(cum[cum.length-1]+(cnt[y]?window.MSTEP[0]+window.MSTEP[1]*cnt[y]:era?(window.ERA_EMPTY||7):4));
+  const EY=y=>{y=Math.max(lo,Math.min(hi+1,y));const k=Math.min(Math.floor(y)-lo,cum.length-2);return 30+cum[k]+(y-lo-k)*(cum[k+1]-cum[k])};
+  b0=lo;const b1=hi+1,Hm=EY(hi+1)+30;
+  mg.forEach((c,i)=>{const r=c.querySelector('.rg');if(!r)return;if(!r.dataset.t)r.dataset.t=r.textContent;r.textContent=era?String(vs[i]):r.dataset.t});
+  MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
+  MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{if(c<=lo||a>hi)return;const t=document.createElement('div');t.className='mgold mzone';const ta=a<=lo?0:EY(a);t.style.top=ta+'px';t.style.height=(EY(c)-ta)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t);fitZone(t)});
+  if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{if(c<lo||a>hi)return;const t=document.createElement('div');t.className='mgold';t.style.top=EY(a)+'px';t.style.height=(EY(c+1)-EY(a))+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
+  if(era){const st=window.ERA_STEP||10,d0=Math.floor(lo/st)*st;for(let b=d0;b<=hi;b+=st){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b}${window.ERA_STEP?'':'s'}</span>`;MPL.prepend(t)}}
+  else{const d0=Math.floor(lo/10)*10;for(let b=d0;b<=hi;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b===d0?b+' BPM':b}</span>`;MPL.prepend(t)}}
+  const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear real records and see where it came from.';
+  const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,EY(val(i)+.5)]);
+  pos.forEach((p,i)=>{while(pos.slice(0,i).some(q=>Math.abs(q[0]-p[0])<18&&Math.abs(q[1]-p[1])<18))p[1]+=18});// dots that would sit on top of each other step down
+  mg.forEach((c,i)=>{c.style.left=pos[i][0]+'px';c.style.top=pos[i][1]+'px'});
+  mlines.forEach((l,k)=>{const A=pos[LK[k].a],B=pos[LK[k].b];l.setAttribute('x1',A[0]);l.setAttribute('y1',A[1]);l.setAttribute('x2',B[0]);l.setAttribute('y2',B[1])});
+  // labels: right of the dot unless that runs off screen, then left; shifted down past any label already placed
+  // labels that find no room go first on the next try, up to four tries
+  let first=[];for(let t=0;t<4;t++){const fail=[];
+  const placed=pos.map(([x,y],i)=>({l:x-10,r:x+24,t:y-10,b:y+10,d:i}));/* the space just right of a dot is kept for its own label */
+  [...first,...[...mg.keys()].filter(i=>!first.includes(i)).sort((a,b)=>pos[a][1]-pos[b][1])].forEach(i=>{const lab=mg[i].querySelector('.lab');lab.style.cssText='';
+    const w=lab.offsetWidth,h=lab.offsetHeight,[x,y]=pos[i];
+    const sides=x+14+w<=W?['r','l']:['l','r'];let best=null;
+    for(const sh of [0,24,48,72,96,120,144,168,192])for(const dy of DYS)for(const sd of sides){if(best)break;if(sh&&Math.abs(dy)>90)continue;
+      const L=sd==='r'?x+14+sh:x-14-w-sh;if(sd==='l'&&L<gl-4)continue;if(sd==='r'&&L+w>W)continue;const T=y-h/2+dy;
+      if(!placed.some(p=>p.d!==i&&L<p.r+4&&L+w>p.l-4&&T<p.b&&T+h>p.t)){best={sd,L,T,dy,sh}}}
+    if(!best){fail.push(i);best={sd:sides[0],L:sides[0]==='r'?x+14:x-14-w,T:y-h/2,dy:0,sh:0}}
+    lab.style.left=(best.L-x)+'px';lab.style.top=(best.T-y)+'px';lab.style.textAlign=best.sd==='r'?'left':'right';
+    placed.push({l:best.L,r:best.L+w,t:best.T,b:best.T+h});
+    const ld=mleads[i],far=Math.abs(best.dy)>10||best.sh>0;ld.style.display=far?'':'none';
+    if(far){const ax=best.sd==='r'?best.L-2:best.L+w+2,ay=best.T+Math.min(h/2,11);ld.setAttribute('x1',x);ld.setAttribute('y1',y);ld.setAttribute('x2',ax);ld.setAttribute('y2',ay)}});
+  if(!fail.length)break;first=[...new Set([...fail,...first])]}
+  sync()}
+function sync(){if(!built)return;
+  mg.forEach((c,i)=>{c.querySelector('.dot').style.boxShadow=dots[i].style.boxShadow});
+  mlines.forEach((l,k)=>{const d=famLit(k),lit=d>0;let st='#5A5A62';
+    if(lit){const c=C[D[famEnd(k)][3]],id='fg'+k,svg=l.ownerSVGElement;let g=svg.querySelector('#'+id);
+      if(!g){let defs=svg.querySelector('defs');if(!defs){defs=document.createElementNS(svg.namespaceURI,'defs');svg.prepend(defs)}
+        g=document.createElementNS(svg.namespaceURI,'linearGradient');g.id=id;g.setAttribute('gradientUnits','userSpaceOnUse');g.innerHTML='<stop offset="0"/><stop offset="1"/>';defs.append(g)}
+      const near=famNear(k)==='a',[s0,s1]=g.children;['x1','y1','x2','y2'].forEach(a=>g.setAttribute(a,l.getAttribute(a)));
+      s0.setAttribute('stop-color',c);s1.setAttribute('stop-color',c);s0.setAttribute('stop-opacity',famOp(near?d-1:d));s1.setAttribute('stop-opacity',famOp(near?d:d-1));st=`url(#${id})`}
+    l.setAttribute('stroke',st);l.setAttribute('stroke-width',lit?(d===1?2:1.5):1);l.setAttribute('stroke-dasharray',lit?'':'4 4');l.setAttribute('opacity',lit?1:(cur==null?.3:.12))});
+  document.body.classList.toggle('sheet',PIN!=null&&PIN===cur);mxc();
+}
+const _mp2=paint;paint=function(){_mp2();if(document.body.classList.contains('phone'))sync()};
+window.MLAY=()=>{if(document.body.classList.contains('phone'))lay()};
+// a finger scrolling over a dot should not start it playing
+addEventListener('pointermove',e=>{if(document.body.classList.contains('phone')&&e.pointerType!=='mouse')e.stopPropagation()},true);
+function set(){const on=PHQ.matches;document.body.classList.toggle('phone',on);
+  if(on){if(!built)build();if(!MP.isConnected)$('wrap').after(MP);if(PNL.parentNode!==document.body)document.body.append(PNL);lay()}
+  else{document.body.classList.remove('sheet');if(PNL.parentNode!==PLOT)PLOT.insertBefore(PNL,$('pts'));placePanel()}}
+PHQ.addEventListener('change',set);set();if(document.fonts)document.fonts.ready.then(()=>{if(PHQ.matches)lay()});})();
+
+// x axis: tempo or era (see ERA_CSS)
+(()=>{const YR={"Kunqu": 1560, "Early opera": 1607, "Venetian opera": 1637, "Tragédie en musique": 1673, "English Baroque opera": 1689, "Opera seria": 1720, "Ballad opera": 1728, "Opera buffa": 1733, "Opéra comique": 1752, "Reform opera": 1762, "Singspiel": 1778, "Peking opera": 1790, "Bel canto opera": 1816, "German Romantic opera": 1821, "Grand opera": 1831, "Russian opera": 1836, "Italian Romantic opera": 1842, "Zarzuela": 1851, "Operetta": 1858, "French Romantic opera": 1859, "Music drama": 1865, "Czech opera": 1866, "Viennese operetta": 1874, "Savoy opera": 1878, "Género chico": 1886, "Verismo": 1890, "American operetta": 1903, "Silver age operetta": 1905, "Expressionist opera": 1905, "Jazz age musical comedy": 1924, "Zeitoper": 1927, "Book musical": 1927, "Cantonese opera": 1930, "Folk opera": 1935, "Show tunes": 1943, "English opera revival": 1945, "Dance musical": 1957, "West End musical": 1960, "Rock musical": 1968, "Rock opera": 1969, "Concept musical": 1970, "Soul musical": 1975, "Minimalist opera": 1976, "Megamusical": 1981, "Disney stage musical": 1994, "Jukebox musical": 1999, "Contemporary opera": 2000, "Pop musical": 2003, "Hip hop musical": 2008, "Pop concert musical": 2017},GOLD=[[1813, 1853, "Bel canto and young Verdi"], [1943, 1964, "Broadway golden age"], [1981, 1991, "Megamusicals"]],PHQ=matchMedia('(max-width:760px)');
+const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XE=y=>Math.round((window.ERA_WARP?ERA_WARP(y):(y-E0)/(E1-E0))*W);
+// dots that would sit on each other are nudged sideways, the smallest move either way, earliest year first; a nudge may never put a genre before its parent or after its child
+const EX=[],done=[],yr=i=>YR[D[i][0]];[...D.keys()].sort((a,b)=>yr(a)-yr(b)||a-b).forEach(i=>{const x0=XE(yr(i)),y=Y(D[i][2]);let x=x0;for(let k=0;k<60;k++){const c=x0+(k%2?1:-1)*Math.ceil(k/2)*8;if(done.some(j=>Math.abs(EX[j]-c)<26&&Math.abs(Y(D[j][2])-y)<20))continue;if(TREE.some(([p,q])=>(q===D[i][0]&&idx[p]!=null&&EX[idx[p]]!=null&&yr(idx[p])<yr(i)&&EX[idx[p]]>=c)||(p===D[i][0]&&idx[q]!=null&&EX[idx[q]]!=null&&yr(idx[q])>yr(i)&&EX[idx[q]]<=c)))continue;x=c;break}EX[i]=x;done.push(i)});
+let era=false;window.ERA_ON=()=>era;window.ERA_Y=i=>YR[D[i][0]];
+const G=$('grid'),gT=G.innerHTML,tmp=document.createElement('div');tmp.innerHTML=gT;
+let gE=[...tmp.children].filter(e=>/left:0;right:0|left:-22px/.test(e.getAttribute('style'))).map(e=>e.outerHTML).join('');
+// golden eras: faint bands behind the dots, named along the top
+window.ERA_GOLD=GOLD;
+GOLD.forEach(([a,b,n])=>{const l=XE(a),r=XE(b+1);gE+=`<div class="ab" style="top:0;bottom:0;left:${l}px;width:${r-l}px;background:rgba(194,120,0,.07);border-left:1px solid rgba(194,120,0,.22);border-right:1px solid rgba(194,120,0,.22)"></div><div class="ab" style="bottom:calc(100% + 6px);left:${l}px;width:${r-l}px;text-align:center;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700">${n}</div>`});
+(window.ERA_TICKS||[...Array(Math.round((E1-E0)/10)+1).keys()].map(k=>E0+k*10)).forEach(y=>{const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #330C18"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#E2C9CF;font-weight:500">${y}${window.ERA_TICKS?'':'s'}</div>`:'')})
+const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e.textContent)),axT=axt&&axt.textContent;
+const lede=document.querySelector('#poster .lede'),ledeT=lede&&lede.textContent;
+const fd=document.querySelector('#poster .foot>div'),fdT=fd&&fd.textContent;
+const gs=[...document.querySelectorAll('#pts .g')],labs=gs.map(g=>g.querySelector('.lab')),rgs=gs.map(g=>g.querySelector('.rg')),rgT=rgs.map(r=>r&&r.textContent);
+let sideT=null,sideE=null;
+function placeEra(xf,pref){xf=xf||(i=>EX[i]);// labels go right or left of the dot, nudged up or down, or just above or below it; never over a dot or a label.
+  // Greedy placement depends on the order, so many orders are tried and the layout whose furthest label is closest wins.
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const base=[...D.keys()].sort((a,b)=>YR[D[a][0]]-YR[D[b][0]]||D[b][2]-D[a][2]);let best=null;
+  for(let t=0;t<160;t++){let ord=base.slice();if(t){for(let k=ord.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}}
+    if(best&&best.fail.length)ord=[...best.fail,...ord.filter(i=>!best.fail.includes(i))];
+    const r=tryEra(ord,xf,pref);if(!best||r.fail.length<best.fail.length||(r.fail.length===best.fail.length&&(r.max<best.max||(r.max===best.max&&r.sum<best.sum))))best=r}
+  best.fail.forEach(i=>console.warn('label: no room for',D[i][0]));return best.out}
+function tryEra(ord,xf,pref){
+  const boxes=D.map((d,i)=>{const x=xf(i),y=Y(d[2]);return{l:x-9,r:x+9,t:y-9,b:y+9}}),placed=[...boxes],out=[],fail=[];let max=0,sum=0;
+  ord.forEach(i=>{const x=xf(i),y=Y(D[i][2]),w=labs[i].offsetWidth,h=labs[i].offsetHeight;const C=[];
+    for(const dy of [0,-10,10,-18,18,-26,26,-34,34,-44,44,-54,54,-64,64,-76,76])for(const s of ['R','L'])C.push({s,dy,c:Math.abs(dy)+(pref?(s===pref(i)?0:3):(s==='L'?2:0)),L:s==='R'?x+16:x-16-w,T:y-h/2+dy});
+    for(const s of ['T','B'])for(const dx of [0,-12,12,-24,24])C.push({s,dy:0,dx,c:12+Math.abs(dx),L:x-w/2+dx,T:s==='T'?y-11-h:y+11});
+    C.sort((a,b)=>a.c-b.c);let best=null;
+    for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
+      if(!placed.some(p=>p!==boxes[i]&&bx.l<p.r+4&&bx.r>p.l-4&&bx.t<p.b&&bx.b>p.t)){best={...k,bx};break}}
+    if(!best){fail.push(i);let lo=1e9;for(const k of C){const bx={l:k.L,r:k.L+w,t:k.T,b:k.T+h};if(bx.l<-4||bx.r>W+60||bx.t<-8||bx.b>H+40)continue;
+      let o=0;for(const p of placed){if(p===boxes[i])continue;const ox=Math.min(bx.r,p.r+4)-Math.max(bx.l,p.l-4),oy=Math.min(bx.b,p.b)-Math.max(bx.t,p.t);if(ox>0&&oy>0)o+=ox*oy}
+      o+=k.c*4;if(o<lo){lo=o;best={...k,bx}}}if(!best)best={s:'R',dy:0,c:0,bx:null}}if(best.bx)placed.push(best.bx);max=Math.max(max,best.c);sum+=best.c;
+    let lead=null;if(best.bx&&best.c>11){const px=Math.max(best.bx.l,Math.min(x,best.bx.r)),py=Math.max(best.bx.t,Math.min(y,best.bx.b)),dx=px-x,dy=py-y,len=Math.hypot(dx,dy);if(len>12)lead={len:len-9,ang:Math.atan2(dy,dx)*180/Math.PI}}
+    out[i]=best.s==='T'||best.s==='B'?{left:best.dx+'px',top:(best.s==='T'?-11:11)+'px',transform:best.s==='T'?'translate(-50%,-100%)':'translate(-50%,0)',textAlign:'center'}
+      :{left:(best.s==='L'?-16:16)+'px',top:best.dy+'px',transform:best.s==='L'?'translate(-100%,-50%)':'translateY(-50%)',textAlign:best.s==='L'?'right':''};out[i].lead=lead});
+  return {out,fail,max,sum}}
+function links(){LK.forEach((l,k)=>{const A=D[l.a],B=D[l.b],xa=era?EX[l.a]:X(A[1]),xb=era?EX[l.b]:X(B[1]),ay=Y(A[2]),dx=xb-xa,dy=Y(B[2])-ay,e=lkEls[k];
+  e.style.left=xa+'px';e.style.top=ay+'px';e.style.width=Math.round(Math.hypot(dx,dy))+'px';e.style.transform=`rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)`})}
+function apply(){
+  rgs.forEach((r,i)=>{if(r)r.textContent=era?String(YR[D[i][0]]):rgT[i]});
+  document.body.classList.toggle('era',era);if(era&&!sideE)sideE=placeEra();if(!era&&!sideT)sideT=placeEra(i=>X(D[i][1]),i=>D[i][4]);
+  gs.forEach((g,i)=>{g.style.left=(era?EX[i]:X(D[i][1]))+'px';const st=era?sideE[i]:sideT[i];Object.assign(labs[i].style,{left:st.left,top:st.top,transform:st.transform,textAlign:st.textAlign});
+    let ld=g.querySelector('.lead');const L=(era?sideE:sideT)[i].lead;if(L&&!ld){ld=document.createElement('span');ld.className='lead';g.prepend(ld)}
+    if(ld){ld.style.width=L?L.len+'px':'0';ld.style.transform=L?'rotate('+L.ang.toFixed(1)+'deg) translateX(9px)':'none';ld.style.opacity=L?'':'0'}});
+  links();G.style.opacity=0;setTimeout(()=>{G.innerHTML=era?gE:gT;G.style.opacity=1},250);
+  if(axt)axt.textContent=era?'Era: the year each genre took shape':axT;
+  if(lede)lede.textContent=era?ledeT.replace(/^Tempo across the bottom/,'Era across the bottom'):ledeT;
+  if(fd)fd.textContent=era?fdT.replace(/^Dots sit at a typical tempo; small print shows the usual range\./,'Dots sit at the year each genre took shape, shown in small print.'):fdT;
+  setTimeout(()=>{placePanel();moodI=-1;mood()},750);if(window.MLAY)MLAY()}
+const vw=document.createElement('div');vw.className='vw';vw.setAttribute('role','group');vw.setAttribute('aria-label','Across the bottom');
+vw.innerHTML='<button type="button" data-v="tempo">Tempo</button><button type="button" data-v="era">Era</button>';
+const famw=document.createElement('div');famw.className='opts';famw.innerHTML='<label class="fam"><input type="checkbox"> Whole family tree</label><label class="fam fx"><input type="checkbox" checked> Light effects</label>';
+// Light effects: the page brightening and darkening with each genre; off keeps the page plain
+const fxBox=famw.querySelector('.fx input');try{fxBox.checked=localStorage.getItem('fx')!=='0'}catch(e){}window.FX_OFF=!fxBox.checked;
+fxBox.addEventListener('change',()=>{window.FX_OFF=!fxBox.checked;try{localStorage.setItem('fx',fxBox.checked?'1':'0')}catch(e){}moodI=-1;mood()});
+// on phones both controls float together at the bottom, side by side
+const ctl=document.createElement('div');ctl.className='ctl';
+// unticked: a genre's parents and children; ticked: every ancestor and descendant, fading with distance
+const famBox=famw.querySelector('.fam input');try{famBox.checked=window.FAM_ALL=localStorage.getItem('tree')==='1'}catch(e){}
+famBox.addEventListener('change',()=>{window.FAM_ALL=famBox.checked;try{localStorage.setItem('tree',famBox.checked?'1':'0')}catch(e){}paint();if(window.MLAY)MLAY()});
+// on bigger screens they sit in the poster, under the legend, just above the chart
+const bar=document.createElement('div');bar.className='bar';const lg=document.querySelector('#poster .legend');let side=null;
+if(lg){side=document.createElement('div');side.className='side';lg.before(side);side.append(lg,bar)}
+// below 1200px the poster shrinks too far for the controls to be tappable, so they float at the bottom as on phones
+const BQ=matchMedia('(max-width:1199px)');
+// Tempo/Era sits under the x-axis; the two display settings live behind a cog at the right of the nav
+const axw=document.createElement('div');axw.className='axw';axw.append(vw);
+const chartEl=document.querySelector('#poster .chart'),posterEl=document.getElementById('poster');
+const cog=document.createElement('button');cog.type='button';cog.className='cog';cog.setAttribute('aria-label','Settings');cog.setAttribute('aria-expanded','false');
+cog.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
+const setp=document.createElement('div');setp.className='setp';setp.hidden=true;setp.append(famw);
+const siteNav=document.getElementById('site');if(siteNav){siteNav.append(cog,setp)}
+cog.addEventListener('click',e=>{e.stopPropagation();setp.hidden=!setp.hidden;cog.setAttribute('aria-expanded',String(!setp.hidden))});
+document.addEventListener('click',e=>{if(!setp.hidden&&!setp.contains(e.target)&&e.target!==cog){setp.hidden=true;cog.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!setp.hidden){setp.hidden=true;cog.setAttribute('aria-expanded','false');cog.focus()}});
+// phones use the vertical layout, where tempo runs down the page: there the switch floats at the bottom instead
+const PQ=matchMedia('(max-width:760px)');
+const home=()=>{if(PQ.matches){axw.classList.add('float');if(axw.parentNode!==document.body)document.body.append(axw);return}
+  axw.classList.remove('float');const t=chartEl;if(t&&axw.previousElementSibling!==t)t.after(axw);requestAnimationFrame(alignAx)};PQ.addEventListener('change',home);
+// line the switch up with the middle of the plot (the x-axis title), not the page
+function alignAx(){vw.style.marginLeft='';if(axw.classList.contains('float')||!chartEl)return;const xs=[...chartEl.querySelectorAll('.axt')];if(!xs.length)return;
+  const x=xs.reduce((a,b)=>b.getBoundingClientRect().bottom>a.getBoundingClientRect().bottom?b:a),r=x.getBoundingClientRect();axw.style.justifyContent='flex-start';
+  const c=axw.getBoundingClientRect(),k=c.width/axw.offsetWidth||1,v=vw.getBoundingClientRect();vw.style.marginLeft=Math.max(0,(r.left+r.width/2-c.left-v.width/2)/k)+'px';
+  // correct for anything the first estimate missed (padding, scaling) by measuring once more
+  const v2=vw.getBoundingClientRect(),d=(r.left+r.width/2)-(v2.left+v2.width/2);if(Math.abs(d)>1)vw.style.marginLeft=Math.max(0,parseFloat(vw.style.marginLeft)+d/k)+'px'}
+addEventListener('resize',()=>requestAnimationFrame(alignAx));addEventListener('load',alignAx);if(document.fonts)document.fonts.ready.then(alignAx);setTimeout(alignAx,900);if(window.ResizeObserver&&chartEl)new ResizeObserver(()=>requestAnimationFrame(alignAx)).observe(chartEl);
+function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
+vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
+home();BQ.addEventListener('change',home);
+let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';
+const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts)document.fonts.ready.then(go);else go();})();
+}
+</script>
+</body>
+</html>

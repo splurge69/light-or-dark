@@ -844,5 +844,275 @@
   "light": 3.6,
   "year": 1991,
   "range": "80–100 BPM"
+ },
+ "Frankfurt trance": {
+  "bpm": 139,
+  "light": 7.0,
+  "year": 1991,
+  "range": "130–145 BPM"
+ },
+ "Trance": {
+  "bpm": 138,
+  "light": 7.4,
+  "year": 1993,
+  "range": "135–142 BPM"
+ },
+ "Dream house": {
+  "bpm": 136,
+  "light": 7.4,
+  "year": 1995,
+  "range": "130–140 BPM"
+ },
+ "Psytrance": {
+  "bpm": 142,
+  "light": 4.6,
+  "year": 1998,
+  "range": "138–148 BPM"
+ },
+ "Bouncy techno": {
+  "bpm": 155,
+  "light": 8.4,
+  "year": 1993,
+  "range": "150–170 BPM"
+ },
+ "Makina": {
+  "bpm": 166,
+  "light": 7.4,
+  "year": 1997,
+  "range": "160–170 BPM"
+ },
+ "Hardstyle": {
+  "bpm": 150,
+  "light": 5.4,
+  "year": 2000,
+  "range": "145–155 BPM"
+ },
+ "Hardcore ’92": {
+  "bpm": 148,
+  "light": 7.6,
+  "year": 1991,
+  "range": "140–155 BPM"
+ },
+ "Gabber": {
+  "bpm": 185,
+  "light": 1.8,
+  "year": 1992,
+  "range": "160–200 BPM"
+ },
+ "Happy hardcore": {
+  "bpm": 176,
+  "light": 9.5,
+  "year": 1994,
+  "range": "165–180 BPM"
+ },
+ "UK hardcore": {
+  "bpm": 177,
+  "light": 6.8,
+  "year": 1999,
+  "range": "170–180 BPM"
+ },
+ "Early opera": {
+  "bpm": 72,
+  "light": 5.6,
+  "year": 1607,
+  "range": "1600–1680"
+ },
+ "Opera buffa": {
+  "bpm": 132,
+  "light": 8.6,
+  "year": 1733,
+  "range": "1730–1800"
+ },
+ "Bel canto opera": {
+  "bpm": 84,
+  "light": 7.2,
+  "year": 1816,
+  "range": "1813–1850"
+ },
+ "Italian Romantic opera": {
+  "bpm": 108,
+  "light": 5.4,
+  "year": 1842,
+  "range": "1840–1890"
+ },
+ "Operetta": {
+  "bpm": 138,
+  "light": 9.0,
+  "year": 1858,
+  "range": "1858–1930"
+ },
+ "French Romantic opera": {
+  "bpm": 96,
+  "light": 6.6,
+  "year": 1859,
+  "range": "1859–1900"
+ },
+ "Music drama": {
+  "bpm": 66,
+  "light": 3.2,
+  "year": 1865,
+  "range": "1850–1882"
+ },
+ "Verismo": {
+  "bpm": 76,
+  "light": 3.4,
+  "year": 1890,
+  "range": "1890–1920"
+ },
+ "Show tunes": {
+  "bpm": 148,
+  "light": 7.8,
+  "year": 1943,
+  "range": "70–150 BPM"
+ },
+ "Traditional pop": {
+  "bpm": 89,
+  "light": 7.0,
+  "year": 1945,
+  "range": "80–110 BPM"
+ },
+ "Exotica": {
+  "bpm": 98,
+  "light": 7.6,
+  "year": 1957,
+  "range": "80–115 BPM"
+ },
+ "Easy listening": {
+  "bpm": 94,
+  "light": 7.4,
+  "year": 1963,
+  "range": "85–110 BPM"
+ },
+ "Library music": {
+  "bpm": 106,
+  "light": 7.0,
+  "year": 1966,
+  "range": "90–130 BPM"
+ },
+ "Space age electronic": {
+  "bpm": 110,
+  "light": 8.4,
+  "year": 1968,
+  "range": "90–130 BPM"
+ },
+ "Soft rock": {
+  "bpm": 82,
+  "light": 7.6,
+  "year": 1970,
+  "range": "70–110 BPM"
+ },
+ "Yacht rock": {
+  "bpm": 101,
+  "light": 6.9,
+  "year": 1977,
+  "range": "90–120 BPM"
+ },
+ "Smooth jazz": {
+  "bpm": 92,
+  "light": 7.8,
+  "year": 1980,
+  "range": "80–110 BPM"
+ },
+ "Chill-out": {
+  "bpm": 98,
+  "light": 7.8,
+  "year": 1990,
+  "range": "85–110 BPM"
+ },
+ "Chanson": {
+  "bpm": 90,
+  "light": 4.8,
+  "year": 1935,
+  "range": "70–110 BPM"
+ },
+ "Yé-yé": {
+  "bpm": 141,
+  "light": 8.2,
+  "year": 1963,
+  "range": "125–150 BPM"
+ },
+ "Canzone italiana": {
+  "bpm": 106,
+  "light": 7.6,
+  "year": 1958,
+  "range": "95–125 BPM"
+ },
+ "Schlager": {
+  "bpm": 130,
+  "light": 9.2,
+  "year": 1968,
+  "range": "110–135 BPM"
+ },
+ "Europop": {
+  "bpm": 121,
+  "light": 8.6,
+  "year": 1974,
+  "range": "110–130 BPM"
+ },
+ "Electropop": {
+  "bpm": 118,
+  "light": 6.2,
+  "year": 1977,
+  "range": "105–130 BPM"
+ },
+ "EBM": {
+  "bpm": 124,
+  "light": 2.4,
+  "year": 1981,
+  "range": "110–130 BPM"
+ },
+ "Electro": {
+  "bpm": 116,
+  "light": 6.6,
+  "year": 1982,
+  "range": "105–130 BPM"
+ },
+ "Detroit techno": {
+  "bpm": 128,
+  "light": 4.8,
+  "year": 1985,
+  "range": "120–135 BPM"
+ },
+ "Chicago acid": {
+  "bpm": 126,
+  "light": 4.4,
+  "year": 1987,
+  "range": "118–130 BPM"
+ },
+ "New beat": {
+  "bpm": 108,
+  "light": 3.0,
+  "year": 1987,
+  "range": "100–115 BPM"
+ },
+ "Bleep techno": {
+  "bpm": 122,
+  "light": 3.8,
+  "year": 1989,
+  "range": "118–126 BPM"
+ },
+ "Ambient techno": {
+  "bpm": 112,
+  "light": 5.2,
+  "year": 1992,
+  "range": "95–125 BPM"
+ },
+ "UK techno": {
+  "bpm": 135,
+  "light": 3.2,
+  "year": 1993,
+  "range": "130–140 BPM"
+ },
+ "Minimal techno": {
+  "bpm": 128,
+  "light": 3.6,
+  "year": 1994,
+  "range": "120–135 BPM"
+ },
+ "Berlin techno": {
+  "bpm": 134,
+  "light": 2.4,
+  "year": 2005,
+  "range": "128–140 BPM"
  }
 }
