@@ -44,7 +44,7 @@ li a:focus-visible{outline:2px solid #E3FF4A;outline-offset:2px;border-radius:6p
 <script>
 (()=>{
 const IX=__IX__,GROUPS=__GROUPS__;
-const COL=['#B98CFF','#FF7A52','#FFC233','#2EE6A8','#5CC8FF','#FF5FC8'];const gcol={};GROUPS.forEach(([,,gs],i)=>gs.forEach(g=>gcol[g]=COL[i]));
+const COL=['#B98CFF','#FF7A52','#FFC233','#2EE6A8','#5CC8FF','#FF5FC8','#B5AE9E'];const gcol={};GROUPS.forEach(([,,gs],i)=>gs.forEach(g=>gcol[g]=COL[i]));
 const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,lo=Math.floor(i);return s[lo]+(s[Math.ceil(i)]-s[lo])*(i-lo)};
 const pct=l=>((10-l)*10).toFixed(1)+'%';  // light 10 at the left
 const rows=IX.map(([g,title,tag,st])=>{const L=st.map(s=>s[2]);return{g,title,tag,n:st.length,m:q(L,.5),a:q(L,.75),b:q(L,.25)}}).sort((x,y)=>y.m-x.m);

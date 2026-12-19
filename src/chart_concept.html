@@ -56,7 +56,7 @@ svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulat
 <script>
 (()=>{
 const IX=__IX__,GROUPS=__GROUPS__;
-const COL=['#B98CFF','#FF7A52','#FFC233','#2EE6A8','#5CC8FF','#FF5FC8'];
+const COL=['#B98CFF','#FF7A52','#FFC233','#2EE6A8','#5CC8FF','#FF5FC8','#B5AE9E'];
 const gcol={},gname={};GROUPS.forEach(([n,s,gs],i)=>gs.forEach(g=>{gcol[g]=COL[i];gname[g]=i}));
 const PH=innerWidth<700,W=PH?640:1200,H=PH?940:660,L=PH?54:70,R=PH?624:1170,T=40,B=H-60,SL=PH?318:250,FH=PH?26:15,DR=PH?4.5:3,NS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('ch'),card=document.getElementById('card');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);

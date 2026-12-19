@@ -86,8 +86,13 @@ GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'am
           ('Rock and roots', 'Roots', ['rock', 'indie', 'metal', 'country', 'celtic', 'blues']),
           ('Groove', 'Groove', ['soul', 'hiphop', 'reggae']),
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil', 'pacific', 'balkans']),
-          ('Concert hall', 'Concert', ['jazz', 'classical', 'film']),
-          ('Pop, games and Christmas', 'Pop', ['pop', 'videogame', 'christmas'])]
+          ('Concert hall', 'Concert', ['jazz', 'classical']),
+          ('Pop', 'Pop', ['pop']),
+          ('Miscellaneous', 'Misc', ['film', 'videogame', 'christmas'])]
+# Miscellaneous (scores, games, Christmas) is music made for a purpose rather than a genre family:
+# it keeps its guides and menu place but stays out of the style-level charts (map, fusion, light/time chart)
+CHART_GROUPS = [g for g in GROUPS if g[1] != 'Misc']
+CHART_GUIDES = {n for _, _, gs in CHART_GROUPS for n in gs}
 NAV_JS = """<script>(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
 const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
 gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
@@ -749,7 +754,7 @@ TAG = {'dance': 'Acid house to the jungle revival', 'rock': 'Rock and roll and a
 
 
 # The home page map: one bubble per guide inside a big copy of the logo, light on the cream half, dark on the black half.
-GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8'}
+GROUP_COL = {'Dance': '#B98CFF', 'Roots': '#FF5A4E', 'Groove': '#FFB13B', 'World': '#2EC4B6', 'Concert': '#5C9BFF', 'Pop': '#FF77C8', 'Misc': '#B5AE9E'}
 MAPLAB = {'dance': 'UK dance', 'hiphop': 'Hip hop', 'soul': 'Soul', 'country': 'Country', 'blues': 'Blues', 'african': 'African',
           'indian': 'Indian', 'seasia': 'SE Asia', 'mideast': 'Mid East', 'ambient': 'Ambient', 'videogame': 'Games', 'christmas': 'Christmas',
           'japan': 'Japan', 'brazil': 'Brazil', 'celtic': 'Celtic', 'pacific': 'Pacific', 'balkans': 'Balkans', 'film': 'Film', 'house': 'House', 'indie': 'Indie', 'electronic': 'Electronic', 'latin': 'Latin', 'classical': 'Classical'}
@@ -897,7 +902,7 @@ def scale_page(data):
     def q(a, f):
         a = sorted(a); i = (len(a) - 1) * f; lo = math.floor(i)
         return a[lo] + (a[math.ceil(i)] - a[lo]) * (i - lo)
-    gcol = {g: c for (_, _, gs), c in zip(GROUPS, ['#B98CFF', '#FF7A52', '#FFC233', '#2EE6A8', '#5CC8FF', '#FF5FC8']) for g in gs}
+    gcol = {g: c for (_, _, gs), c in zip(GROUPS, ['#B98CFF', '#FF7A52', '#FFC233', '#2EE6A8', '#5CC8FF', '#FF5FC8', '#B5AE9E']) for g in gs}
     spec = []
     for (name, title, _), (_, rows, _, _) in zip(PAGES, data):
         L = [r[2] for r in rows]
@@ -915,8 +920,8 @@ def scale_page(data):
     c = (ROOT / 'src' / 'chart_concept.html').read_text()
     c_css = c[c.index('<style>') + 7:c.index('</style>')]
     c_html = c[c.index('<div class="bar">'):c.index('<p class="note">')]
-    c_js = c[c.index('<script>') + 8:c.rindex('</script>')].replace('__IX__', menu_page.idx_js).replace(
-        '__GROUPS__', json.dumps([[n, s, g] for n, s, g in GROUPS]))
+    c_js = c[c.index('<script>') + 8:c.rindex('</script>')].replace('__IX__', menu_page.chart_idx_js).replace(
+        '__GROUPS__', json.dumps([[n, s, g] for n, s, g in CHART_GROUPS]))
     start = "svg.getBoundingClientRect();requestAnimationFrame(()=>{svg.classList.remove('pre');layout()});"
     assert c_js.count(start) == 1
     # bloom in when it scrolls into view, after the fonts (labels are measured)
@@ -1025,9 +1030,10 @@ def map_concept(data):
     ONLINE = (-150, -38)
     dots, seen, missing, online, spots = [], set(), [], 0, {}
     ing = {}
-    for (name, _, _), (_, rows, _, _) in zip(PAGES, data):
+    chart = [(p_, d_) for p_, d_ in zip(PAGES, data) if p_[0] in CHART_GUIDES]
+    for (name, _, _), (_, rows, _, _) in chart:
         for r in rows: ing.setdefault(r[0], []).append(name)
-    for (name, title, _), (_, rows, _, _) in zip(PAGES, data):
+    for (name, title, _), (_, rows, _, _) in chart:
         for r in rows:
             if r[0] in seen: continue
             seen.add(r[0])
@@ -1050,13 +1056,13 @@ def map_concept(data):
         if any(abs(x - lx) < (len(best[0]) + len(t)) * 3.6 + 8 and abs(y - ly) < 24 for t, lx, ly in labels): continue
         labels.append([best[0], x, y])
     labels.append(['Online', *pr(*ONLINE)])
-    guides = {n: [t, next(i for i, (_, _, gs) in enumerate(GROUPS) if n in gs)] for n, t, _ in PAGES}
+    guides = {n: [t, next(i for i, (_, _, gs) in enumerate(CHART_GROUPS) if n in gs)] for n, t, _ in PAGES if n in CHART_GUIDES}
     note = (f'{len(dots)} styles, each pinned to the first place its origin line names; where that is a country or region, its middle. '
             f'{online} styles born online sit in the Online circle in the Pacific. Land outline from Natural Earth.')
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = ((ROOT / 'src' / 'map_concept.html').read_text().replace('__LAND__', path).replace('__DOTS__', js(dots))
             .replace('__GUIDES__', js(guides)).replace('__LABELS__', js(labels)).replace('__W__', str(W)).replace('__H__', str(H))
-            .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in GROUPS])).replace('__NOTE__', html.escape(note)))
+            .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in CHART_GROUPS])).replace('__NOTE__', html.escape(note)))
     (ROOT / 'concepts' / 'map').mkdir(parents=True, exist_ok=True)
     (ROOT / 'concepts' / 'map' / 'index.html').write_text(page)
 
@@ -1064,7 +1070,7 @@ def map_concept(data):
 def fusion_concept(data):
     """/concepts/fusion/: styles whose parents (from each guide's TREE) live in more than one guide."""
     ing, row, par = {}, {}, {}
-    for (name, _, _), (_, rows, _, _) in zip(PAGES, data):
+    for (name, _, _), (_, rows, _, _) in ((p_, d_) for p_, d_ in zip(PAGES, data) if p_[0] in CHART_GUIDES):
         for r in rows:
             ing.setdefault(r[0], []).append(name); row.setdefault(r[0], (name, r))
         src = (ROOT / 'src' / f'{name}.html').read_text()
@@ -1081,12 +1087,12 @@ def fusion_concept(data):
         seen_a = set(); arts = [x for x in arts if not (x.lower() in seen_a or seen_a.add(x.lower()))][:10]
         fus.append([child, g, r[2], YEARS.get(g, {}).get(child), [[p_, ing.get(p_, [])] for p_ in sorted(ps)],
                     [[x['dz'], x['a'], x['t'], x.get('y')] for x in recs[:7]], arts])
-    guides = {n: [t, next(i for i, (_, _, gs) in enumerate(GROUPS) if n in gs)] for n, t, _ in PAGES}
+    guides = {n: [t, next(i for i, (_, _, gs) in enumerate(CHART_GROUPS) if n in gs)] for n, t, _ in PAGES if n in CHART_GUIDES}
     note = (f'{len(fus)} styles with two or more parents in the guides\' family trees, where those parents between them appear in more than one guide. '
-            'Across genres keeps the ones whose parents span two or more of the menu\'s six groups. A parent shared by several guides pulls toward each of them.')
+            'Across genres keeps the ones whose parents span two or more of the menu\'s guide groups (Miscellaneous, which holds scores, games and Christmas, is left out). A parent shared by several guides pulls toward each of them.')
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = ((ROOT / 'src' / 'fusion_concept.html').read_text().replace('__FUSION__', js(fus)).replace('__GUIDES__', js(guides))
-            .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in GROUPS])).replace('__NOTE__', html.escape(note)))
+            .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in CHART_GROUPS])).replace('__NOTE__', html.escape(note)))
     (ROOT / 'concepts' / 'fusion').mkdir(parents=True, exist_ok=True)
     (ROOT / 'concepts' / 'fusion' / 'index.html').write_text(page)
 
@@ -1117,7 +1123,8 @@ def menu_page(data, up='../'):
             st.append([r[0], r[1], r[2], YEARS.get(name, {}).get(r[0]), arts])
         idx.append([name, title, TAG[name], st])
     idx_js = json.dumps(idx, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    menu_page.idx_js = idx_js  # reused by the chart concept
+    menu_page.idx_js = idx_js
+    menu_page.chart_idx_js = json.dumps([x for x in idx if x[0] in CHART_GUIDES], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')  # the charts leave out Miscellaneous
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? All the guides</title>
@@ -1396,6 +1403,7 @@ if __name__ == '__main__':
     for slug, src in (('chart', 'chart_concept.html'), ('spectrum', 'spectrum_concept.html')):
         (ROOT / 'concepts' / slug).mkdir(parents=True, exist_ok=True)
         (ROOT / 'concepts' / slug / 'index.html').write_text((ROOT / 'src' / src).read_text()
-            .replace('__IX__', menu_page.idx_js).replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in GROUPS])))
+            .replace('__IX__', menu_page.chart_idx_js if slug == 'chart' else menu_page.idx_js)
+            .replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in (CHART_GROUPS if slug == 'chart' else GROUPS)])))
     (ROOT / '.nojekyll').write_text('')
     print('built', ', '.join(f'{n} ({len(d[1])})' for (n, _, _), d in zip(PAGES, data)))
