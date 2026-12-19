@@ -5,6 +5,9 @@ const cut = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : null) || n
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // the map and fusion charts started as concepts; keep their first addresses working
+    const moved = /^\/concepts\/(map|fusion)\/?$/.exec(url.pathname);
+    if (moved) return Response.redirect(url.origin + '/' + moved[1] + '/' + url.search, 301);
     if (url.pathname !== '/e') return env.ASSETS.fetch(req);
     if (req.method !== 'POST') return new Response(null, { status: 405 });
     try {

@@ -1017,7 +1017,7 @@ def natural_earth(lon, lat):
 
 
 def map_concept(data):
-    """/concepts/map/: every style on the spot it was born, from src/places.json (origin place → lat, lon or "online")."""
+    """/map/: every style on the spot it was born, from src/places.json (origin place → lat, lon or "online")."""
     places = json.loads((ROOT / 'src' / 'places.json').read_text())
     land = json.loads((ROOT / 'src' / 'land.json').read_text())
     W = 1200
@@ -1064,12 +1064,13 @@ def map_concept(data):
     page = ((ROOT / 'src' / 'map_concept.html').read_text().replace('__LAND__', path).replace('__DOTS__', js(dots))
             .replace('__GUIDES__', js(guides)).replace('__LABELS__', js(labels)).replace('__W__', str(W)).replace('__H__', str(H))
             .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in CHART_GROUPS])).replace('__NOTE__', html.escape(note)))
-    (ROOT / 'concepts' / 'map').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'concepts' / 'map' / 'index.html').write_text(page)
+    page = page.replace('__META__', head_meta('Light or dark? Where every style was born', 'Every style from the Light or dark? guides on a world map, coloured light to dark, playing out year by year.', '/map/', 'home'))
+    (ROOT / 'map').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'map' / 'index.html').write_text(page)
 
 
 def fusion_concept(data):
-    """/concepts/fusion/: styles whose parents (from each guide's TREE) live in more than one guide."""
+    """/fusion/: styles whose parents (from each guide's TREE) live in more than one guide."""
     ing, row, par = {}, {}, {}
     for (name, _, _), (_, rows, _, _) in ((p_, d_) for p_, d_ in zip(PAGES, data) if p_[0] in CHART_GUIDES):
         for r in rows:
@@ -1094,8 +1095,9 @@ def fusion_concept(data):
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = ((ROOT / 'src' / 'fusion_concept.html').read_text().replace('__FUSION__', js(fus)).replace('__GUIDES__', js(guides))
             .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in CHART_GROUPS])).replace('__NOTE__', html.escape(note)))
-    (ROOT / 'concepts' / 'fusion').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'concepts' / 'fusion' / 'index.html').write_text(page)
+    page = page.replace('__META__', head_meta('Light or dark? Where styles fuse', 'The styles whose parents come from different corners of music, on a wheel of every Light or dark? guide. Point at one to hear it.', '/fusion/', 'home'))
+    (ROOT / 'fusion').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'fusion' / 'index.html').write_text(page)
 
 
 def menu_page(data, up='../'):
@@ -1216,8 +1218,8 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
 <div id="all">{cards}<section class="grp" id="charts"><h3>Every style at once<span>3 charts</span></h3><div class="xp">
-<a href="../concepts/map/"><b>Where every style was born</b><span>A world map of every style, coloured light to dark, playing out year by year.</span><i>Open the map →</i></a>
-<a href="../concepts/fusion/"><b>Where styles fuse</b><span>The styles whose parents come from different corners of music, from Trip hop to Latin trap.</span><i>Open the fusions →</i></a>
+<a href="../map/"><b>Where every style was born</b><span>A world map of every style, coloured light to dark, playing out year by year.</span><i>Open the map →</i></a>
+<a href="../fusion/"><b>Where styles fuse</b><span>The styles whose parents come from different corners of music, from Trip hop to Latin trap.</span><i>Open the fusions →</i></a>
 <a href="../scale/"><b>How light and dark are scored</b><span>One 0 to 10 scale shared by every guide, with every guide and style plotted on it.</span><i>Open the scale →</i></a>
 </div></section></div>
 <p class="foot">Every chart plays 30-second previews of real records from Deezer. Tempos and moods are a typical reading, not a rule; <a href="../scale/">here is how light and dark are scored</a>. Best on a computer with headphones.</p>
