@@ -1,5 +1,5 @@
 /* Light or dark? shared sound kit for the concept pages and the homepages.
-   Web Audio only, no files. Nothing sounds until the visitor presses the Play button.
+   Web Audio only, no files. Music is set up on load and sounds as soon as the browser allows: at once if it already permits sound, otherwise on the first real tap or key anywhere. A visitor's mute is remembered (localStorage lod-mute).
    LODSound.button({start, mute})  draws the small play / mute control (top right).
    LODSound.kit()                  makes the AudioContext (call inside start) and returns synth helpers.
    LODSound.state()                test hook: {on, muted, ctx, rms}. */
@@ -143,13 +143,33 @@ font:500 11px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-trans
     btn = document.createElement('button'); btn.type = 'button'; paint('idle');
     // keep presses from reaching the page's own click / drag handlers (they navigate)
     ['pointerdown', 'pointerup', 'touchstart', 'mousedown'].forEach(t => btn.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+    const go = () => { if (on) return; on = true; try { start && start() } catch (err) { console.error(err) } if (A && A.state !== 'running') A.resume() };
     btn.addEventListener('click', e => {
       e.preventDefault(); e.stopPropagation();
-      if (!on) { on = true; try { start && start() } catch (err) { console.error(err) } if (A && A.state !== 'running') A.resume(); paint('on'); return }
+      if (!on || waiting) { go(); waiting = false; paint('on'); store(false); return }
       if (A && A.state === 'suspended' && !document.hidden) A.resume();
-      setMute(!muted);
+      setMute(!muted); store(muted);
     });
     document.body.appendChild(btn);
+    // Autoplay: browsers only let sound start after a real tap, click or key press, and a script cannot fake one.
+    // So the music is set up straight away; if the browser already allows sound (a returning visitor in Chrome)
+    // it plays at once, otherwise the first real tap or key anywhere on the page starts it. Visitors who muted stay muted.
+    let waiting = false;
+    const store = m => { try { localStorage.setItem('lod-mute', m ? '1' : '0') } catch (e) {} };
+    let pref = null; try { pref = localStorage.getItem('lod-mute') } catch (e) {}
+    if (pref !== '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      go();
+      if (A && A.state === 'running') paint('on');
+      else {
+        waiting = true;
+        const wake = () => {
+          ['pointerdown', 'keydown', 'touchend'].forEach(t => document.removeEventListener(t, wake, true));
+          if (!waiting) return; waiting = false; unlockIOS();
+          if (A) A.resume(); paint('on');
+        };
+        ['pointerdown', 'keydown', 'touchend'].forEach(t => document.addEventListener(t, wake, true));
+      }
+    }
     return btn;
   };
 
