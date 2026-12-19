@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Light or dark? Where styles fuse (concept)</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:40px 28px 60px}
+.kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}
+.kick a{color:#77756E;text-decoration:none;margin-right:14px}.kick a:hover{color:#F2F0EA}
+h1{margin:10px 0 6px;font-family:'Archivo Black',sans-serif;font-size:clamp(34px,5.4vw,64px);line-height:.95;text-transform:uppercase}
+.lede{margin:0 0 14px;font-size:17px;line-height:1.5;color:#B9B7AE;max-width:760px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 8px}
+.seg{display:flex;padding:3px;border:1px solid #34343A;border-radius:99px}
+.seg button{border:0;border-radius:99px;padding:7px 14px;background:none;color:#9A988F;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#F2F0EA;color:#0E0E10}
+#gsel{border:1px solid #34343A;border-radius:99px;padding:8px 12px;background:#0E0E10;color:#F2F0EA;font:600 13px 'Space Grotesk',sans-serif}
+#count{font-weight:700;font-size:14px;margin-left:auto;color:#9A988F}
+.stage{position:relative;max-width:900px;margin:0 auto}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.arc{fill:none;stroke-width:10;stroke-linecap:butt;cursor:pointer;transition:opacity .25s}
+.gl{font:600 13px 'Space Grotesk',sans-serif;fill:#B9B7AE;cursor:pointer;transition:opacity .25s,fill .2s}
+.gl.on{fill:#F2F0EA;font-weight:700}
+.ln{fill:none;stroke-width:1;opacity:.1;transition:opacity .25s,stroke-width .25s;pointer-events:none}
+.fd{cursor:pointer;transition:opacity .25s,r .2s;stroke:#0E0E10;stroke-width:1.2}
+.dim .ln{opacity:.025}.dim .fd{opacity:.15}.dim .arc,.dim .gl{opacity:.3}
+.dim .ln.on{opacity:.75;stroke-width:1.6}.dim .fd.on{opacity:1}.dim .arc.on,.dim .gl.on{opacity:1}
+.fd.gone,.ln.gone{display:none}.fd.hot{stroke:#E3FF4A;stroke-width:2.5}
+#card{position:absolute;width:270px;padding:14px 16px;border:1px solid #34343A;border-radius:12px;background:#151518;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;pointer-events:none;color:inherit;text-decoration:none;display:block}
+#card.show{opacity:1;transform:none}#card.tap{pointer-events:auto}
+#card b{display:block;font-family:'Archivo Black',sans-serif;font-size:18px;font-weight:400;text-transform:uppercase;line-height:1.05}
+#card .m{font-size:13px;color:#9A988F;margin-top:4px}#card ul{margin:8px 0 10px;padding:0;list-style:none;font-size:14px;color:#B9B7AE;line-height:1.4}
+#card li span{color:#77756E}#card .go{font-weight:700;font-size:14px}
+.note{font-size:14px;color:#77756E;margin-top:14px;line-height:1.5;max-width:820px}
+html.light{color-scheme:light}html.light body{background:#F3F1EA;color:#141416}html.light .lede{color:#4A4943}html.light .kick{color:#5F6B00}
+html.light .gl{fill:#4A4943}html.light .gl.on{fill:#141416}html.light .fd{stroke:#F3F1EA}
+html.light .seg,html.light #gsel{border-color:#C9C5BA}html.light .seg button{color:#6A6860}html.light .seg button[aria-pressed=true]{background:#141416;color:#F3F1EA}
+html.light #gsel{background:#F3F1EA;color:#141416}html.light #card{background:#FFFDF7;border-color:#D8D4C9;box-shadow:0 12px 40px rgba(0,0,0,.12)}
+html.light #card ul,html.light #card .m{color:#4A4943}html.light .ln{opacity:.16}html.light .dim .ln{opacity:.04}html.light .dim .ln.on{opacity:.8}
+@media (max-width:700px){main{padding:28px 16px 48px}.gl{font-size:22px}#card{width:230px}#count{margin-left:0}}
+</style></head>
+<body><main>
+<div class="kick"><a href="/menu/">← All the guides</a>Concept</div>
+<h1>Where styles fuse</h1>
+<p class="lede">Every guide sits round the ring. Each dot inside is a style born from parents that live in different corners of music, pulled toward the guides it borrows from. Point at a dot to see what it mixes; pick a guide to see what it fed into.</p>
+<div class="bar">
+  <div class="seg" role="group" aria-label="Colour"><button type="button" data-c="group" aria-pressed="true">Guide groups</button><button type="button" data-c="light" aria-pressed="false">Light to dark</button></div>
+  <div class="seg" id="scope" role="group" aria-label="Which fusions"><button type="button" data-s="x" aria-pressed="true">Across genres</button><button type="button" data-s="a" aria-pressed="false">All</button></div>
+  <select id="gsel" aria-label="Guide"><option value="">All guides</option></select>
+  <span id="count"></span>
+</div>
+<div class="stage" id="stage"><svg id="f" viewBox="0 0 1000 1000" role="img" aria-label="Fusion wheel: styles that mix guides"></svg><a id="card" href="#"></a></div>
+<p class="note">__NOTE__</p>
+</main>
+<script>
+(()=>{
+const F=__FUSION__,G=__GUIDES__,GROUPS=__GROUPS__;
+const COL=['#B98CFF','#FF7A52','#FFC233','#2EE6A8','#5CC8FF','#FF5FC8'];
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('f'),card=document.getElementById('card'),stage=document.getElementById('stage');
+const PH=innerWidth<700,C=500,R=PH?300:360,mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).append(e);return e};
+const grey=l=>{const g=Math.round(239-229*(1-l/10));return`rgb(${g},${g-2},${Math.max(0,g-8)})`};
+// ring: guides in menu order, a gap between groups
+const order=GROUPS.flatMap(([,,gs],i)=>gs.map(g=>[g,i])),gap=.05,slot=(2*Math.PI-gap*GROUPS.length)/order.length;
+const ang={};let a=-Math.PI/2+gap/2;GROUPS.forEach(([,,gs])=>{gs.forEach(g=>{ang[g]=[a,a+slot];a+=slot});a+=gap});
+const mid=g=>(ang[g][0]+ang[g][1])/2,pt=(t,r)=>[C+Math.cos(t)*r,C+Math.sin(t)*r];
+const lnG=mk('g',{}),arcG=mk('g',{}),dotG=mk('g',{}),labG=mk('g',{});
+const arcs={},labs={};
+order.forEach(([g,gi])=>{const[a0,a1]=ang[g],p0=pt(a0+.006,R),p1=pt(a1-.006,R);
+  arcs[g]=mk('path',{class:'arc',d:`M${p0[0]} ${p0[1]}A${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}`,stroke:COL[gi]},arcG);
+  const t=mid(g),[x,y]=pt(t,R+(PH?20:16)),deg=t*180/Math.PI,flip=Math.cos(t)<0;
+  const l=mk('text',{class:'gl',x,y,'dominant-baseline':'middle','text-anchor':flip?'end':'start',transform:`rotate(${flip?deg+180:deg} ${x} ${y})`},labG);
+  l.textContent=G[g][0].replace(/ (worldwide|and alternative|and experimental|scores|music)$/i,'').replace(PH?/ and .*$/:/^$/,'').replace(/,$/,'');labs[g]=l;
+  for(const el of [arcs[g],l]){el.addEventListener('click',()=>pick(sel===g?'':g));el.addEventListener('pointerenter',()=>{if(!sel)light(g)});el.addEventListener('pointerleave',()=>{if(!sel)light(sel)})}});
+// fusions: [name, guide, light, year, [[parent, [guides]], ...]]; each sits at the pull of its parents' guides
+const fs=F.map(([n,g,l,y,ps])=>{const w={};ps.forEach(([,gs])=>gs.forEach(x=>w[x]=(w[x]||0)+1/gs.length));
+  let vx=0,vy=0,s=0;for(const x in w){vx+=Math.cos(mid(x))*w[x];vy+=Math.sin(mid(x))*w[x];s+=w[x]}
+  const hx=C+vx/s*R*.86,hy=C+vy/s*R*.86,src=Object.keys(w);
+  const lines=src.map((x,i)=>{const[ex,ey]=pt(mid(x)+((i%3)-1)*slot*.18,R-6);return mk('path',{class:'ln',stroke:COL[G[x][1]]},lnG)});
+  const d=mk('circle',{class:'fd',r:PH?8:6},dotG),xg=new Set(src.map(x=>G[x][1])).size>1;return{n,g,l,y,ps,src,hx,hy,x:hx,yy:hy,lines,d,xg}});
+// keep dots from sitting on each other
+let scope='x';const vis=()=>fs.filter(f=>scope==='a'||f.xg);
+function pack(){const V=vis();V.forEach(f=>{f.x=f.hx;f.yy=f.hy});const rr=PH?17:13.5;for(let it=0;it<240;it++){for(const a of V){for(const b of V){if(a===b)continue;let dx=a.x-b.x,dy=a.yy-b.yy,q=Math.hypot(dx,dy);if(q>=rr)continue;if(q<.01){dx=Math.random()-.5;dy=Math.random()-.5;q=Math.hypot(dx,dy)}const m=(rr-q)/q*.25;a.x+=dx*m;a.yy+=dy*m}
+  a.x+=(a.hx-a.x)*.02;a.yy+=(a.hy-a.yy)*.02;const q=Math.hypot(a.x-C,a.yy-C),lim=R-22;if(q>lim){a.x=C+(a.x-C)*lim/q;a.yy=C+(a.yy-C)*lim/q}}}
+  fs.forEach(f=>{const on=scope==='a'||f.xg;f.d.classList.toggle('gone',!on);f.lines.forEach(l=>l.classList.toggle('gone',!on));f.d.setAttribute('cx',f.x);f.d.setAttribute('cy',f.yy);
+  f.src.forEach((x,i)=>{const[ex,ey]=pt(mid(x)+((i%3)-1)*slot*.18,R-6),[qx,qy]=[(f.x+ex)/2*.8+C*.2,(f.yy+ey)/2*.8+C*.2];f.lines[i].setAttribute('d',`M${f.x} ${f.yy}Q${qx} ${qy} ${ex} ${ey}`)})})}
+pack();
+fs.forEach(f=>{f.d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')focus(f,e)});f.d.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')focus(null)});
+  f.d.addEventListener('click',e=>{if(e.pointerType==='touch'||e.pointerType==='pen'){if(cur!==f){focus(f,e);card.classList.add('tap');return}}location.href='/'+f.g+'/'})});
+let mode='group',sel='',cur=null;
+function paint(){fs.forEach(f=>f.d.setAttribute('fill',mode==='light'?grey(f.l):COL[G[f.g][1]]))}
+// a guide: light up the fusions that borrow from it
+function light(g){svg.classList.toggle('dim',!!g);for(const k in arcs){arcs[k].classList.toggle('on',k===g);labs[k].classList.toggle('on',k===g)}
+  let n=0;fs.forEach(f=>{const on=!!g&&f.src.includes(g)&&(scope==='a'||f.xg);n+=on;f.d.classList.toggle('on',on);f.lines.forEach((l,i)=>l.classList.toggle('on',on))});
+  document.getElementById('count').textContent=g?n+' fusions draw on '+G[g][0]:vis().length+' fusions'}
+function pick(g){sel=g;gsel.value=g;focus(null);light(g)}
+function focus(f,e){if(cur)cur.d.classList.remove('hot');cur=f;if(!f){card.classList.remove('show','tap');light(sel);return}
+  svg.classList.add('dim');fs.forEach(o=>{const on=o===f;o.d.classList.toggle('on',on);o.lines.forEach(l=>l.classList.toggle('on',on))});
+  for(const k in arcs){const on=f.src.includes(k);arcs[k].classList.toggle('on',on);labs[k].classList.toggle('on',on)}
+  f.d.classList.add('hot');
+  card.href='/'+f.g+'/';card.innerHTML='';const b=document.createElement('b');b.textContent=f.n;b.style.color=COL[G[f.g][1]];
+  const m=document.createElement('div');m.className='m';m.textContent=G[f.g][0]+(f.y?' · '+f.y:'')+' · light '+f.l+'/10';
+  const ul=document.createElement('ul');f.ps.forEach(([p,gs])=>{const li=document.createElement('li');li.append(p+' ');const s=document.createElement('span');s.textContent=gs.map(x=>G[x][0]).join(', ');li.append(s);ul.append(li)});
+  const go=document.createElement('div');go.className='go';go.textContent='Open the guide →';card.append(b,m,ul,go);
+  const sb=stage.getBoundingClientRect(),db=f.d.getBoundingClientRect(),x=db.left+db.width/2-sb.left,y=db.top-sb.top,cw=card.offsetWidth,ch=card.offsetHeight;
+  card.style.left=Math.max(0,Math.min(sb.width-cw,x+(x>sb.width/2?-cw-16:16)))+'px';card.style.top=Math.max(0,Math.min(sb.height-ch,y-ch/2))+'px';card.classList.add('show')}
+svg.addEventListener('click',e=>{if(e.target===svg){pick('');}});
+const gsel=document.getElementById('gsel');GROUPS.forEach(([n,,gs])=>{const og=document.createElement('optgroup');og.label=n;gs.forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=G[g][0];og.append(o)});gsel.append(og)});
+gsel.addEventListener('change',()=>pick(gsel.value));
+document.querySelectorAll('#scope button').forEach(b=>b.addEventListener('click',()=>{scope=b.dataset.s;document.querySelectorAll('#scope button').forEach(x=>x.setAttribute('aria-pressed',x===b));pack();light(sel)}));
+document.querySelectorAll('.seg button[data-c]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.c;document.querySelectorAll('.seg button[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()}));
+paint();light('');
+})();
+</script>
+</body></html>

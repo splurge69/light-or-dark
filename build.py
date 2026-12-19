@@ -1061,6 +1061,32 @@ def map_concept(data):
     (ROOT / 'concepts' / 'map' / 'index.html').write_text(page)
 
 
+def fusion_concept(data):
+    """/concepts/fusion/: styles whose parents (from each guide's TREE) live in more than one guide."""
+    ing, row, par = {}, {}, {}
+    for (name, _, _), (_, rows, _, _) in zip(PAGES, data):
+        for r in rows:
+            ing.setdefault(r[0], []).append(name); row.setdefault(r[0], (name, r))
+        src = (ROOT / 'src' / f'{name}.html').read_text()
+        m = re.search(r'const TREE=(\[.*?\]);', src, re.S)
+        for a, b in (json.loads(m.group(1).replace("'", '"')) if m else []):
+            par.setdefault(b, set()).add(a)
+    fus = []
+    for child, ps in par.items():
+        if len(ps) < 2 or child not in row: continue
+        if len({g for p_ in ps for g in ing.get(p_, [])}) < 2: continue
+        g, r = row[child]
+        fus.append([child, g, r[2], YEARS.get(g, {}).get(child), [[p_, ing.get(p_, [])] for p_ in sorted(ps)]])
+    guides = {n: [t, next(i for i, (_, _, gs) in enumerate(GROUPS) if n in gs)] for n, t, _ in PAGES}
+    note = (f'{len(fus)} styles with two or more parents in the guides\' family trees, where those parents between them appear in more than one guide. '
+            'Across genres keeps the ones whose parents span two or more of the menu\'s six groups. A parent shared by several guides pulls toward each of them.')
+    js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    page = ((ROOT / 'src' / 'fusion_concept.html').read_text().replace('__FUSION__', js(fus)).replace('__GUIDES__', js(guides))
+            .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in GROUPS])).replace('__NOTE__', html.escape(note)))
+    (ROOT / 'concepts' / 'fusion').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'concepts' / 'fusion' / 'index.html').write_text(page)
+
+
 def menu_page(data, up='../'):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
     total = sum(len(r) for _, _, r in info.values())
@@ -1362,6 +1388,7 @@ if __name__ == '__main__':
     # concept: every guide on one chart, as a way into the guides (not linked from the site yet)
     scale_page(data)
     map_concept(data)
+    fusion_concept(data)
     for slug, src in (('chart', 'chart_concept.html'), ('spectrum', 'spectrum_concept.html')):
         (ROOT / 'concepts' / slug).mkdir(parents=True, exist_ok=True)
         (ROOT / 'concepts' / slug / 'index.html').write_text((ROOT / 'src' / src).read_text()
