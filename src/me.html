@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+__META__
+<title>Light or dark? Your music on the chart</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:40px 28px 60px}
+.kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}
+h1{margin:10px 0 6px;font-family:'Archivo Black',sans-serif;font-size:clamp(34px,5.4vw,64px);line-height:.95;text-transform:uppercase}
+.lede{margin:0 0 22px;font-size:17px;line-height:1.5;color:#B9B7AE;max-width:720px}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+form label{font-size:14px;color:#9A988F;font-weight:600}
+input{background:#17171A;border:1px solid #34343A;border-radius:99px;padding:10px 16px;color:#F2F0EA;font:500 16px 'Space Grotesk',sans-serif;width:220px}
+input:focus{outline:none;border-color:#E3FF4A}
+.seg{display:flex;padding:3px;border:1px solid #34343A;border-radius:99px}
+.seg button{border:0;border-radius:99px;padding:7px 13px;background:none;color:#9A988F;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#F2F0EA;color:#0E0E10}
+.go{border:0;border-radius:99px;padding:10px 20px;background:#E3FF4A;color:#0E0E10;font:700 15px 'Space Grotesk',sans-serif;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+#status{min-height:22px;font-size:15px;color:#B9B7AE;margin:0 0 18px}
+#status.err{color:#FF8A6B}
+#out[hidden]{display:none}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:22px 24px;border:1px solid #26262B;border-radius:16px;background:#141417;margin:0 0 22px}
+.score b{display:block;font-family:'Archivo Black',sans-serif;font-size:clamp(40px,6vw,68px);line-height:.9;text-transform:uppercase}
+.score span{display:block;margin-top:6px;color:#9A988F;font-size:14px}
+.meter{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);border:1px solid #34343A}
+.meter i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#E3FF4A;border:3px solid #0E0E10;box-shadow:0 0 0 1px #E3FF4A}
+.ml{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#77756E;font-weight:600}
+.facts{margin:14px 0 0;font-size:15px;color:#B9B7AE;line-height:1.55}
+.facts b{color:#F2F0EA}
+.stage{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ax text{fill:#77756E;font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ax line{stroke:#26262B}.ax .yr{letter-spacing:0;font-weight:500}
+.a{cursor:pointer;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .3s}
+.a circle{transition:r .2s,stroke-width .2s}
+.a text{font:600 12px 'Space Grotesk',sans-serif;fill:#D9D7CF;paint-order:stroke;stroke:#0E0E10;stroke-width:4px;stroke-linejoin:round;pointer-events:none;transition:opacity .2s}
+.a.nolab text{opacity:0}.a.on text{opacity:1;fill:#F2F0EA;font-weight:700}
+.dim .a:not(.on){opacity:.2}.a.on circle{stroke-width:3}
+.a.guess circle{stroke-dasharray:3 3}
+.pre .a{transition:none!important}
+#card{position:absolute;pointer-events:none;width:260px;padding:14px 16px;border:1px solid #34343A;border-radius:12px;background:#151518;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;z-index:5}
+#card.show{opacity:1;transform:none}
+#card b{display:block;font-family:'Archivo Black',sans-serif;font-size:19px;font-weight:400;text-transform:uppercase;line-height:1.05}
+#card .m{margin:6px 0 8px;font-size:14px;color:#B9B7AE}
+#card .s{font-size:13px;color:#9A988F;line-height:1.45}
+.list{margin:30px 0 0}
+.list h2,.miss h2{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:28px minmax(140px,1.2fr) 2fr minmax(160px,1.6fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid #1F1F23;font-size:15px}
+.row .n{color:#55534D;font-size:13px;text-align:right}
+.row .nm b{display:block}.row .nm span{font-size:13px;color:#77756E}
+.row .bar{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);opacity:.55}
+.row .bar i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #0E0E10}
+.row .st{font-size:13px;color:#9A988F;line-height:1.5}
+.row .st a{color:#D9D7CF;text-decoration:underline;text-decoration-color:#44444A;text-underline-offset:3px}
+.row .st a:hover{text-decoration-color:#E3FF4A}
+.row .st em{font-style:normal;color:#77756E}
+.row.hi{background:rgba(227,255,74,.06)}
+.miss{margin:28px 0 0;color:#9A988F;font-size:15px;line-height:1.6}
+.note{font-size:14px;color:#77756E;margin-top:22px;line-height:1.5;max-width:760px}
+.note a{color:#B9B7AE}
+.share{margin-left:auto;border:1px solid #34343A;border-radius:99px;padding:8px 14px;background:none;color:#F2F0EA;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
+@media (max-width:700px){main{padding:28px 16px 48px}input{width:100%}.sum{grid-template-columns:1fr;gap:16px}.a text{font-size:22px;stroke-width:6px}.ax text{font-size:17px}#card{width:220px}
+  .row{grid-template-columns:22px 1fr 90px;gap:10px}.row .st{grid-column:2/4}.share{margin-left:0}}
+</style></head>
+<body><main>
+<div class="kick">Charts</div>
+<h1>Your music, light to dark</h1>
+<p class="lede">Type your Last.fm username to put your top 50 artists on the chart: how light or dark each one sounds, and when their sound took shape. Bigger dots are the artists you play most.</p>
+<form id="f" autocomplete="off">
+  <label for="u">Last.fm username</label><input id="u" name="u" required maxlength="15" spellcheck="false" autocapitalize="off" placeholder="e.g. stellar4eva">
+  <div class="seg" role="group" aria-label="Period" id="per"><button type="button" data-p="1month">Month</button><button type="button" data-p="6month">6 months</button><button type="button" data-p="12month">Year</button><button type="button" data-p="overall">All time</button></div>
+  <button class="go" id="go">Chart it</button>
+</form>
+<p id="status" role="status"></p>
+<div id="out" hidden>
+  <div class="sum"><div class="score"><b id="word"></b><span id="num"></span></div>
+    <div><div class="meter"><i id="pin"></i></div><div class="ml"><span>Light</span><span>Dark</span></div><p class="facts" id="facts"></p></div></div>
+  <div class="stage"><svg id="ch" viewBox="0 0 1200 660" role="img" aria-label="Your top artists plotted from light to dark"></svg><div id="card"></div></div>
+  <section class="list"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2>Lightest to darkest</h2><button class="share" id="share" type="button">Copy link to this chart</button></div><div id="rows"></div></section>
+  <p class="miss" id="miss" hidden></p>
+</div>
+<p class="note">Artists named in the guides sit exactly where their styles sit. Everyone else is placed by the artists Deezer says sound like them; dashed dots have only a few of those in the guides, so treat them as a rough guess. Light is scored on <a href="/scale/">one scale across every guide</a>. Your username is only used to fetch your chart; it isn't stored.</p>
+</main>
+<script>
+(()=>{
+const IX=__IX__,GROUPS=__GROUPS__;
+const COL=['#B98CFF','#FF7A52','#FFC233','#2EE6A8','#5CC8FF','#FF5FC8','#B5AE9E'];
+const gcol={};GROUPS.forEach(([n,s,gs],i)=>gs.forEach(g=>{gcol[g]=COL[i]}));
+const nm=t=>t.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// every artist in the charted guides
+const AM=new Map();IX.forEach(([g,t,,st],gi)=>st.forEach((s,si)=>s[4].forEach(a=>{const k=nm(a);if(!AM.has(k))AM.set(k,[]);const L=AM.get(k);if(!L.some(([x,y])=>x===gi&&y===si))L.push([gi,si])})));
+const word=a=>a>=7.5?'Light':a>=5.5?'Light side':a>=4.5?'Middle':a>=2.5?'Dark side':'Dark';
+const fmt=n=>n.toLocaleString('en-GB');
+
+// ---- form and URL ----
+let per='6month';
+const setPer=p=>{per=p;document.querySelectorAll('#per button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))};
+document.querySelectorAll('#per button').forEach(b=>b.addEventListener('click',()=>{setPer(b.dataset.p);if($('u').value.trim()&&!$('out').hidden)go()}));
+const qs=new URLSearchParams(location.search);setPer(['1month','6month','12month','overall'].includes(qs.get('p'))?qs.get('p'):'6month');
+if(qs.get('u'))$('u').value=qs.get('u');
+$('f').addEventListener('submit',e=>{e.preventDefault();go()});
+$('share').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$('share').textContent='Link copied';setTimeout(()=>$('share').textContent='Copy link to this chart',1800)})});
+const say=(t,err)=>{$('status').textContent=t;$('status').classList.toggle('err',!!err)};
+
+// ---- placing one artist ----
+const simCache=new Map();
+async function similar(name){if(simCache.has(name))return simCache.get(name);
+  const p=fetch('/api/similar?q='+encodeURIComponent(name)).then(r=>r.ok?r.json():null).catch(()=>null);simCache.set(name,p);return p}
+async function place(a){
+  const direct=AM.get(nm(a.name));
+  if(direct){return{...a,how:'named',styles:direct.map(([gi,si])=>({gi,si,w:1})),via:[]}}
+  const S=await similar(a.name);if(!S||!S.id)return{...a,how:'none'};
+  let rl=S.rel||[];const k0=rl.filter(n=>AM.has(nm(n))).length;if(k0<3)rl=rl.concat(S.radio||[]);
+  const va=new Map(),via=[];
+  rl.forEach((n,k)=>{const hits=AM.get(nm(n));if(!hits)return;if(!via.includes(n))via.push(n);
+    hits.forEach(([gi,si])=>{const key=gi+'|'+si,o=va.get(key)||{gi,si,w:0};o.w+=Math.max(2,40-k);va.set(key,o)})});
+  if(!va.size)return{...a,how:'none'};
+  const vs=[...va.values()].sort((x,y)=>y.w-x.w),top=vs.filter(o=>o.w>=vs[0].w*.3).slice(0,6);
+  return{...a,how:via.length>=3?'similar':'guess',styles:top,via}}
+function settle(p){
+  // the same style in several guides (Indie folk in Rock, Indie and Country) counts once, under the guide that votes for it most
+  const by=new Map();p.styles.forEach(o=>{const s=IX[o.gi][3][o.si],k=nm(s[0]),c=by.get(k);if(!c||o.w>c.w)by.set(k,{...o,s,g:IX[o.gi][0],gt:IX[o.gi][1],w:(c?c.w:0)+o.w});else c.w+=o.w});
+  const S=[...by.values()],W=S.reduce((n,o)=>n+o.w,0);
+  p.S=S.sort((x,y)=>y.w-x.w);p.l=S.reduce((n,o)=>n+o.s[2]*o.w,0)/W;
+  const ys=S.filter(o=>o.s[3]).sort((x,y)=>x.s[3]-y.s[3]);let acc=0;const half=ys.reduce((n,o)=>n+o.w,0)/2;p.y=null;for(const o of ys){acc+=o.w;if(acc>=half){p.y=o.s[3];break}}
+  p.col=gcol[p.S[0].g]||'#999';return p}
+
+// ---- run ----
+let runId=0;
+async function go(){const u=$('u').value.trim();if(!u)return;const my=++runId;
+  history.replaceState(null,'','?u='+encodeURIComponent(u)+'&p='+per);
+  $('go').disabled=true;say('Fetching '+u+'’s top artists from Last.fm…');
+  let d;try{const r=await fetch('/api/lastfm?u='+encodeURIComponent(u)+'&p='+per);d=await r.json();if(!r.ok)throw d}
+  catch(e){if(my!==runId)return;$('go').disabled=false;const k=e&&e.error;
+    say(k==='nouser'?'There’s no Last.fm user called “'+u+'”.':k==='private'?'That Last.fm profile hides its listening.':k==='bad'?'That doesn’t look like a Last.fm username.':k==='nokey'?'Personal charts aren’t switched on yet. Check back soon.':'Last.fm didn’t answer. Try again in a moment.',true);return}
+  if(my!==runId)return;
+  const arts=d.artists||[];if(!arts.length){$('go').disabled=false;say('No listening on Last.fm for that period yet. Try a longer one.',true);return}
+  let done=0;const out=new Array(arts.length);say('Placing '+arts.length+' artists…');
+  // a few at a time, so cached artists come straight back and new ones don't swamp Deezer
+  let next=0;await Promise.all([0,1,2,3,4].map(async()=>{while(next<arts.length){const i=next++;out[i]=await place(arts[i]);done++;if(my===runId)say('Placing artists… '+done+' of '+arts.length)}}));
+  if(my!==runId)return;$('go').disabled=false;
+  const per_=({'1month':'the last month','6month':'the last six months','12month':'the last year','overall':'all time'})[per];
+  draw(d.user,per_,out.filter(p=>p.how!=='none').map(settle),out.filter(p=>p.how==='none'))}
+
+// ---- summary, chart and list ----
+const PH=innerWidth<700,W=PH?640:1200,H=PH?940:660,L=PH?54:70,R=PH?624:1170,T=40,B=H-60,NS='http://www.w3.org/2000/svg';
+const svg=$('ch'),card=$('card');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).append(e);return e};
+const X=l=>L+(10-l)/10*(R-L);
+const YS=[[0,T],[1600,T+(B-T)*.0714],[1900,T+(B-T)*.2321],[1960,T+(B-T)*.5893],[2025,B]];
+let Y0=null;const Y=y=>{if(!y)y=1990;if(Y0)return T+(Math.max(Y0,Math.min(2025,y))-Y0)/(2025-Y0)*(B-T);for(let k=1;k<YS.length;k++)if(y<=YS[k][0]||k===YS.length-1){const[a,p]=YS[k-1],[c,q]=YS[k];return p+(Math.min(y,c)-a)/(c-a)*(q-p)}};
+let ps=[];
+function draw(user,period,placed,missed){
+  $('out').hidden=false;ps=placed;
+  const tot=placed.reduce((n,p)=>n+p.plays,0)||1,score=placed.reduce((n,p)=>n+p.l*p.plays,0)/tot;
+  $('word').textContent=word(score);$('num').textContent=(Math.round(score*10)/10)+' / 10 light';$('pin').style.left=Math.max(2,Math.min(98,(10-score)*10))+'%';
+  const by=[...placed].sort((a,b)=>b.l-a.l),named=placed.filter(p=>p.how==='named').length;
+  const f=$('facts');f.textContent='';
+  const add=(...xs)=>xs.forEach(x=>f.append(typeof x==='string'?x:x));
+  add(user+'’s top artists for '+period+', weighted by plays. Lightest: ',el('b',null,by[0].name),', darkest: ',el('b',null,by[by.length-1].name),'. '+placed.length+' of '+(placed.length+missed.length)+' placed, '+named+' of them named in the guides.');
+  say('');
+  // chart
+  svg.textContent='';card.classList.remove('show');
+  const ax=mk('g',{class:'ax'});
+  // zoom time to the decades this listener covers; anyone reaching back before 1900 gets the family-tree scale
+  const yrs=placed.map(p=>p.y).filter(Boolean),lo=Math.min(...yrs);Y0=lo>=1900?Math.min(1990,Math.floor(lo/10)*10-10):null;
+  const ticks=Y0?Array.from({length:Math.floor((2020-Y0)/10)+1},(_,k)=>Y0+k*10):[1600,1900,1930,1960,1980,2000,2020];
+  for(const y of ticks){mk('line',{x1:L,x2:R,y1:Y(y),y2:Y(y)},ax);mk('text',{x:L-10,y:Y(y)+4,'text-anchor':'end',class:'yr'},ax).textContent=y===1600?'Roots':y}
+  for(const[t,x,a]of [['Light',L,'start'],['Dark',R,'end']])mk('text',{x,y:B+40,'text-anchor':a},ax).textContent=t;
+  mk('text',{x:(L+R)/2,y:B+40,'text-anchor':'middle'},ax).textContent='← lighter · darker →';
+  const mx=Math.max(...placed.map(p=>p.plays))||1,lay=mk('g',{});
+  placed.forEach(p=>{p.r=(PH?8:5)+Math.sqrt(p.plays/mx)*(PH?26:20);p.tx=X(p.l);p.ty=Y(p.y);
+    const e=mk('g',{class:'a'+(p.how==='guess'?' guess':''),tabindex:0,'aria-label':p.name+', '+word(p.l)},lay);
+    mk('circle',{r:p.r,fill:p.col,'fill-opacity':p.how==='guess'?.12:.3,stroke:p.col,'stroke-width':1.5},e);
+    const t=mk('text',{'text-anchor':'middle'},e);t.textContent=p.name;p.el=e;
+    e.addEventListener('pointerenter',()=>focus(p));e.addEventListener('focus',()=>focus(p));
+    e.addEventListener('click',()=>{focus(p);const r=document.querySelector('.row[data-i="'+placed.indexOf(p)+'"]');if(r){r.scrollIntoView({behavior:'smooth',block:'center'});document.querySelectorAll('.row.hi').forEach(x=>x.classList.remove('hi'));r.classList.add('hi')}})});
+  svg.addEventListener('pointerleave',()=>focus(null));
+  relax();
+  svg.classList.add('pre');placed.forEach(p=>p.el.style.transform=`translate(${W/2}px,${H/2}px)`);svg.getBoundingClientRect();
+  requestAnimationFrame(()=>{svg.classList.remove('pre');placed.forEach(p=>p.el.style.transform=`translate(${p.px}px,${p.py}px)`)});
+  // list
+  const rows=$('rows');rows.textContent='';
+  by.forEach((p,k)=>{const r=el('div','row');r.dataset.i=placed.indexOf(p);
+    const nmb=el('div','nm');nmb.append(el('b',null,p.name),el('span',null,fmt(p.plays)+' plays'+(p.y?' · '+(p.y<1600?'ancient roots':'sound from '+p.y):'')));
+    const bar=el('div','bar'),i=el('i');i.style.left=Math.max(2,Math.min(98,(10-p.l)*10))+'%';i.style.background=p.col;bar.append(i);
+    const st=el('div','st');p.S.slice(0,3).forEach((o,j)=>{if(j)st.append(', ');const a=el('a',null,o.s[0]);a.href='/'+o.g+'/#'+sl(o.s[0]);st.append(a,el('em',null,' ('+o.gt.replace(/ (worldwide|and alternative|and experimental|scores)$/i,'')+')'))});
+    if(p.how!=='named')st.append(el('em',null,(p.how==='guess'?' · rough guess, ':' · ')+'like '+p.via.slice(0,3).join(', ')));
+    r.append(el('span','n',k+1),nmb,bar,st);rows.append(r)});
+  const m=$('miss');m.hidden=!missed.length;if(missed.length)m.textContent='Not on the chart yet: '+missed.map(p=>p.name).join(', ')+'. Nobody like them is in the guides so far.';
+  $('out').scrollIntoView({behavior:'smooth',block:'start'})}
+// keep dots off each other, pulled back to their true spot; then label the biggest ones that fit
+function relax(){ps.forEach(p=>{p.px=p.tx;p.py=p.ty});
+  for(let it=0;it<300;it++)for(const a of ps){a.px+=(a.tx-a.px)*.04;a.py+=(a.ty-a.py)*.04;
+    for(const b of ps){if(a===b)continue;const dx=a.px-b.px,dy=a.py-b.py,d=Math.hypot(dx,dy)||.01,o=a.r+b.r+2-d;if(o>0){a.px+=dx/d*o*.25;a.py+=dy/d*o*.25}}
+    a.px=Math.max(L+a.r,Math.min(R-a.r,a.px));a.py=Math.max(T+a.r,Math.min(B-a.r,a.py))}
+  const FH=PH?26:15,shown=[],hit=bx=>r2=>bx.x<r2.x+r2.w&&r2.x<bx.x+bx.w&&bx.y<r2.y+r2.h&&r2.y<bx.y+bx.h,boxes=ps.map(p=>({x:p.px-p.r,y:p.py-p.r,w:2*p.r,h:2*p.r,p}));
+  for(const p of [...ps].sort((a,b)=>b.plays-a.plays)){const t=p.el.querySelector('text'),bw=t.getBBox().width+4,r=p.r;
+    const opts=[[{x:p.px-bw/2,y:p.py-r-FH-4,w:bw,h:FH},0,-r-6,'middle'],[{x:p.px-bw/2,y:p.py+r+3,w:bw,h:FH},0,r+FH,'middle'],[{x:p.px+r+3,y:p.py-FH/2,w:bw,h:FH},r+5,FH*.3,'start'],[{x:p.px-r-3-bw,y:p.py-FH/2,w:bw,h:FH},-r-5,FH*.3,'end']];
+    const pick=opts.find(([bx])=>!shown.some(hit(bx))&&!boxes.some(b=>b.p!==p&&hit(bx)(b))&&bx.x>=L-40&&bx.x+bx.w<=R+40);
+    p.el.classList.toggle('nolab',!pick);const[bx,x,y,an]=pick||opts[0];t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',an);if(pick)shown.push(bx)}}
+function focus(p){svg.classList.toggle('dim',!!p);ps.forEach(q=>{q.el.classList.toggle('on',q===p);q.el.querySelector('circle').setAttribute('r',q===p?q.r+3:q.r)});
+  if(!p){card.classList.remove('show');return}
+  card.textContent='';const b=el('b',null,p.name);b.style.color=p.col;
+  const s=el('div','s',p.S.slice(0,3).map(o=>o.s[0]).join(' · ')+(p.how==='named'?'':'\n'+(p.how==='guess'?'A rough guess, from ':'Placed by ')+'artists like '+p.via.slice(0,3).join(', ')));s.style.whiteSpace='pre-line';
+  card.append(b,el('div','m',word(p.l)+' · '+(Math.round(p.l*10)/10)+' / 10 · '+fmt(p.plays)+' plays'),s);
+  const sr=svg.getBoundingClientRect(),k=sr.width/W,x=p.px*k,y=p.py*k,cw=card.offsetWidth;
+  card.style.left=Math.max(0,Math.min(sr.width-cw,x+(x>sr.width/2?-cw-24:24)))+'px';card.style.top=Math.max(0,y-40)+'px';card.classList.add('show')}
+if($('u').value.trim())go();
+})();
+</script>
+</body></html>
