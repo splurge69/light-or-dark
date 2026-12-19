@@ -1012,13 +1012,13 @@ function tryEra(ord,xf,pref){
   return {out,fail,max,sum}}
 function links(){LK.forEach((l,k)=>{const A=D[l.a],B=D[l.b],xa=era?EX[l.a]:X(A[1]),xb=era?EX[l.b]:X(B[1]),ay=Y(A[2]),dx=xb-xa,dy=Y(B[2])-ay,e=lkEls[k];
   e.style.left=xa+'px';e.style.top=ay+'px';e.style.width=Math.round(Math.hypot(dx,dy))+'px';e.style.transform=`rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)}deg)`})}
-function apply(){
+function apply(first){
   rgs.forEach((r,i)=>{if(r)r.textContent=era?String(YR[D[i][0]]):rgT[i]});
   document.body.classList.toggle('era',era);if(era&&!sideE)sideE=placeEra();if(!era&&!sideT)sideT=placeEra(i=>X(D[i][1]),i=>D[i][4]);
   gs.forEach((g,i)=>{g.style.left=(era?EX[i]:X(D[i][1]))+'px';const st=era?sideE[i]:sideT[i];Object.assign(labs[i].style,{left:st.left,top:st.top,transform:st.transform,textAlign:st.textAlign});
     let ld=g.querySelector('.lead');const L=(era?sideE:sideT)[i].lead;if(L&&!ld){ld=document.createElement('span');ld.className='lead';g.prepend(ld)}
     if(ld){ld.style.width=L?L.len+'px':'0';ld.style.transform=L?'rotate('+L.ang.toFixed(1)+'deg) translateX(9px)':'none';ld.style.opacity=L?'':'0'}});
-  links();G.style.opacity=0;setTimeout(()=>{G.innerHTML=era?gE:gT;G.style.opacity=1},250);
+  links();if(first)G.innerHTML=era?gE:gT;else{G.style.opacity=0;setTimeout(()=>{G.innerHTML=era?gE:gT;G.style.opacity=1},250)}
   if(axt)axt.textContent=era?'Era: the year each genre took shape':axT;
   if(lede)lede.textContent=era?ledeT.replace(/^Tempo across the bottom/,'Era across the bottom'):ledeT;
   if(fd)fd.textContent=era?fdT.replace(/^Dots sit at a typical tempo; small print shows the usual range\./,'Dots sit at the year each genre took shape, shown in small print.'):fdT;
@@ -1061,11 +1061,11 @@ function alignAx(){vw.style.marginLeft='';if(axw.classList.contains('float')||!c
   const v2=vw.getBoundingClientRect(),d=(r.left+r.width/2)-(v2.left+v2.width/2);if(Math.abs(d)>1)vw.style.marginLeft=Math.max(0,parseFloat(vw.style.marginLeft)+d/k)+'px'}
 addEventListener('resize',()=>requestAnimationFrame(alignAx));addEventListener('load',alignAx);if(document.fonts)document.fonts.ready.then(alignAx);setTimeout(alignAx,900);if(window.ResizeObserver&&chartEl)new ResizeObserver(()=>requestAnimationFrame(alignAx)).observe(chartEl);
 function set(v,first){era=v==='era';if(!first)try{localStorage.setItem('axis2',v)}catch(e){}vw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply()}
+  if(first)document.querySelectorAll('#pts .g,#pts .lab,.lk').forEach(e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transition=''))});apply(first)}
 vw.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==(era?'era':'tempo'))set(b.dataset.v)});
 home();BQ.addEventListener('change',home);
 let v0=PHQ.matches?'era':'tempo';try{v0=new URLSearchParams(location.search).get('axis')||localStorage.getItem('axis2')||v0}catch(e){}if(window.ERA_ONLY)v0='era';
-const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts)document.fonts.ready.then(go);else go();})();
+if(v0==='era')G.innerHTML=gE;const go=()=>set(v0==='era'?'era':'tempo',true);if(document.fonts)document.fonts.ready.then(go);else go();})();
 }
 </script>
 </body>

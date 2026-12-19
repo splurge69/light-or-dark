@@ -1282,7 +1282,7 @@ def theme(name, src):
 # Home page: each guide's card wears its guide's theme.
 HOME_FONTS = ('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Unbounded:wght@900&family=Anton'
               '&family=Archivo+Narrow:wght@500;600&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Shrikhand&family=Yeseva+One&family=Limelight&family=Krona+One&family=Oswald:wght@700&family=Bungee&family=Alfa+Slab+One&family=Playfair+Display:ital,wght@0,900;1,700&family=IBM+Plex+Mono:wght@700&family=Lilita+One&family=Fredoka:wght@700&family=Rye&family=Righteous&family=Rozha+One&family=Pirata+One&family=Kanit:wght@800&family=Reem+Kufi:wght@700&family=Syne:wght@700&family=Silkscreen:wght@700&family=Mountains+of+Christmas:wght@700&family=Dela+Gothic+One&family=Titan+One&family=Uncial+Antiqua&family=Paytone+One&family=Special+Elite'
-              '&family=Audiowide&family=Space+Grotesk:wght@400;500;600;700&display=swap')
+              '&family=Audiowide&family=Cinzel+Decorative:wght@700&family=Yellowtail&family=Abril+Fatface&family=Big+Shoulders+Display:wght@800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap')
 HOME_CSS = """
 .card .bg{fill:var(--plot)}.card .ax{stroke:var(--axis)}
 .card{background:var(--bg);border-color:var(--line)}
@@ -1291,22 +1291,7 @@ HOME_CSS = """
 .t-dance{--bg:radial-gradient(ellipse 55% 80% at 100% 0%,rgba(150,70,255,.22),transparent 70%),#0C0A15;--plot:#14121E;--line:#302B45;--axis:#3A3454;--acc:#E3FF4A}
 .t-dance h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:32px;text-shadow:2px 0 0 rgba(255,60,200,.55),-2px 0 0 rgba(0,220,255,.45)}
 .t-dance{border-left:3px solid #E3FF4A}
-.t-rock{--bg:.t-trance{--bg:#07091A;--plot:#0D1026;--line:#26305A;--axis:#26305A;--acc:#C6F432;border:2px solid #C6F432;border-radius:4px}
-.t-trance h2{font-family:'Audiowide',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
-.t-trance .go{font-family:'Audiowide',sans-serif;font-weight:400;font-size:15px;color:#C6F432}
-.t-opera{--bg:#22060E;--plot:#2C0A14;--line:#52192A;--axis:#52192A;--acc:#F2A7C3;border:2px solid #F2A7C3;border-radius:4px}
-.t-opera h2{font-family:'Cinzel Decorative',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
-.t-opera .go{font-family:'Cinzel Decorative',sans-serif;font-weight:400;font-size:15px;color:#F2A7C3}
-.t-lounge{--bg:#0D1A1D;--plot:#13242A;--line:#2C4A50;--axis:#2C4A50;--acc:#FF8E72;border:2px solid #FF8E72;border-radius:4px}
-.t-lounge h2{font-family:'Yellowtail',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
-.t-lounge .go{font-family:'Yellowtail',sans-serif;font-weight:400;font-size:15px;color:#FF8E72}
-.t-eurosong{--bg:#0A1130;--plot:#111A42;--line:#2C3A72;--axis:#2C3A72;--acc:#F3E6C8;border:2px solid #F3E6C8;border-radius:4px}
-.t-eurosong h2{font-family:'Abril Fatface',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
-.t-eurosong .go{font-family:'Abril Fatface',sans-serif;font-weight:400;font-size:15px;color:#F3E6C8}
-.t-techno{--bg:#111214;--plot:#17181B;--line:#34363B;--axis:#34363B;--acc:#EDEDED;border:2px solid #EDEDED;border-radius:4px}
-.t-techno h2{font-family:'Big Shoulders Display',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
-.t-techno .go{font-family:'Big Shoulders Display',sans-serif;font-weight:400;font-size:15px;color:#EDEDED}
-""" + INK_NOISE + """,#ECE7DA;--plot:#F4F0E6;--line:#141414;--axis:#141414;--acc:#E2231A;border:2px solid #141414;border-radius:0;box-shadow:7px 7px 0 #E2231A;color:#141414}
+.t-rock{--bg:""" + INK_NOISE + """,#ECE7DA;--plot:#F4F0E6;--line:#141414;--axis:#141414;--acc:#E2231A;border:2px solid #141414;border-radius:0;box-shadow:7px 7px 0 #E2231A;color:#141414}
 .t-rock h2{display:inline-block;font-family:'Anton',sans-serif;font-weight:400;font-size:40px;background:#E2231A;color:#fff;padding:0 14px;transform:rotate(-1.2deg);box-shadow:4px 4px 0 #141414}
 .t-rock .head p{font-family:'Archivo Narrow',sans-serif;font-size:18px;font-weight:600;color:#2A2724}
 .t-rock .go{font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase}
@@ -1387,4 +1372,19 @@ HOME_CSS = """
 .t-house{--bg:#120A1F;--plot:#1A1029;--line:#3A2752;--axis:#3A2752;--acc:#FFE135;border:2px solid #FF5FC8;border-radius:4px;box-shadow:inset 0 -6px 0 #FFE135}
 .t-house h2{font-family:'Krona One',sans-serif;font-weight:400;font-size:19px;color:#F7F1FF}
 .t-house .go{font-family:'Krona One',sans-serif;font-weight:400;font-size:12px;color:#FFE135}
+.t-trance{--bg:#07091A;--plot:#0D1026;--line:#26305A;--axis:#26305A;--acc:#C6F432;border:2px solid #C6F432;border-radius:4px}
+.t-trance h2{font-family:'Audiowide',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
+.t-trance .go{font-family:'Audiowide',sans-serif;font-weight:400;font-size:15px;color:#C6F432}
+.t-opera{--bg:#22060E;--plot:#2C0A14;--line:#52192A;--axis:#52192A;--acc:#F2A7C3;border:2px solid #F2A7C3;border-radius:4px}
+.t-opera h2{font-family:'Cinzel Decorative',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
+.t-opera .go{font-family:'Cinzel Decorative',sans-serif;font-weight:400;font-size:15px;color:#F2A7C3}
+.t-lounge{--bg:#0D1A1D;--plot:#13242A;--line:#2C4A50;--axis:#2C4A50;--acc:#FF8E72;border:2px solid #FF8E72;border-radius:4px}
+.t-lounge h2{font-family:'Yellowtail',sans-serif;font-weight:400;font-size:30px;text-transform:none;color:#F6F2EA}
+.t-lounge .go{font-family:'Yellowtail',sans-serif;font-weight:400;font-size:17px;text-transform:none;color:#FF8E72}
+.t-eurosong{--bg:#0A1130;--plot:#111A42;--line:#2C3A72;--axis:#2C3A72;--acc:#F3E6C8;border:2px solid #F3E6C8;border-radius:4px}
+.t-eurosong h2{font-family:'Abril Fatface',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
+.t-eurosong .go{font-family:'Abril Fatface',sans-serif;font-weight:400;font-size:15px;color:#F3E6C8}
+.t-techno{--bg:#111214;--plot:#17181B;--line:#34363B;--axis:#34363B;--acc:#EDEDED;border:2px solid #EDEDED;border-radius:4px}
+.t-techno h2{font-family:'Big Shoulders Display',sans-serif;font-weight:400;font-size:26px;color:#F6F2EA}
+.t-techno .go{font-family:'Big Shoulders Display',sans-serif;font-weight:400;font-size:15px;color:#EDEDED}
 """
