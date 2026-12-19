@@ -1196,7 +1196,7 @@ html.light .jump a,html.light .srch{{background:#FBFAF6;border-color:#CFCBBF;col
 html.light .jump a:hover{{background:#141416;border-color:#141416;color:#F3F1EA}}html.light .srch:focus-within{{border-color:#141416}}
 html.light .jump .n,html.light h3 span,html.light .foot,html.light .ml,html.light .vs,html.light .hit .pct::after{{color:#6E6B63}}
 html.light h3,html.light .row{{border-color:#D8D4C9}}
-.xp{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.xp{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .xp a{{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border:1px solid #2A2A30;border-radius:14px;background:#141418;color:#F2F0EA;text-decoration:none;transition:border-color .15s,transform .15s}}
 .xp a:hover{{border-color:#E3FF4A;transform:translateY(-2px)}}.xp b{{font:700 19px 'Space Grotesk',sans-serif;line-height:1.2}}
 .xp span{{font-size:14px;color:#9A988F;line-height:1.4;flex:1}}.xp i{{font-style:normal;font-weight:700;font-size:14px;color:#E3FF4A}}
@@ -1217,7 +1217,8 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 <p class="lede">Every artist and genre plotted by how light or dark it feels. Open a guide to hear each style, where it came from and what it led to.</p>
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
-<div id="all">{cards}<section class="grp" id="charts"><h3>Every style at once<span>3 charts</span></h3><div class="xp">
+<div id="all">{cards}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
+<a href="../chart/"><b>Every genre on one chart</b><span>Each guide as a bubble, by how light its styles feel and when they took shape. Open one to see its styles.</span><i>Open the chart →</i></a>
 <a href="../map/"><b>Where every style was born</b><span>A world map of every style, coloured light to dark, playing out year by year.</span><i>Open the map →</i></a>
 <a href="../fusion/"><b>Where styles fuse</b><span>The styles whose parents come from different corners of music, from Trip hop to Latin trap.</span><i>Open the fusions →</i></a>
 <a href="../scale/"><b>How light and dark are scored</b><span>One 0 to 10 scale shared by every guide, with every guide and style plotted on it.</span><i>Open the scale →</i></a>
@@ -1414,8 +1415,10 @@ if __name__ == '__main__':
     map_concept(data)
     fusion_concept(data)
     for slug, src in (('chart', 'chart_concept.html'), ('spectrum', 'spectrum_concept.html')):
-        (ROOT / 'concepts' / slug).mkdir(parents=True, exist_ok=True)
-        (ROOT / 'concepts' / slug / 'index.html').write_text((ROOT / 'src' / src).read_text()
+        out = ROOT / slug if slug == 'chart' else ROOT / 'concepts' / slug
+        out.mkdir(parents=True, exist_ok=True)
+        (out / 'index.html').write_text((ROOT / 'src' / src).read_text()
+            .replace('__META__', head_meta('Light or dark? Every genre on one chart', 'Every Light or dark? guide on one chart: how light its styles feel, and when they took shape. Point at a guide to see each of its styles.', '/chart/', 'home'))
             .replace('__IX__', menu_page.chart_idx_js)
             .replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in CHART_GROUPS])))
     (ROOT / '.nojekyll').write_text('')
