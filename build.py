@@ -865,7 +865,7 @@ a.addEventListener('touchstart',e=>{if(cur!==a){e.preventDefault();cur&&cur.clas
 B.forEach(b=>b.addEventListener('click',()=>{g=g===b.dataset.g?null:b.dataset.g;B.forEach(x=>x.classList.toggle('on',x.dataset.g===g));s.classList.toggle('hl',!!g);D.forEach(a=>a.classList.toggle('lit',a.dataset.g===g))}))})()</script>"""
 
 
-def scale_page():
+def scale_page(data):
     """/scale/: LIGHT_SCALE.md for readers, without the notes meant for whoever edits the guides."""
     md = (ROOT / 'LIGHT_SCALE.md').read_text()
     md = md.replace(' (from `src/shared.json`, the same in every guide)', '')
@@ -894,7 +894,24 @@ def scale_page():
         elif line.strip(): out.append(f'<p>{inl(line)}</p>')
     flush()
     intro = '<p>Every style in every guide has a light score from 0, the darkest, to 10, the lightest, on one scale shared by all the guides. A 7 in Christmas music feels as light as a 7 in Metal, so a mostly bright guide sits mostly high and a mostly dark one mostly low.</p>'
-    body = '\n'.join(out).replace('</h1>', '</h1>' + intro, 1)
+    def q(a, f):
+        a = sorted(a); i = (len(a) - 1) * f; lo = math.floor(i)
+        return a[lo] + (a[math.ceil(i)] - a[lo]) * (i - lo)
+    gcol = {g: c for (_, _, gs), c in zip(GROUPS, ['#B98CFF', '#FF7A52', '#FFC233', '#2EE6A8', '#5CC8FF', '#FF5FC8']) for g in gs}
+    spec = []
+    for (name, title, _), (_, rows, _, _) in zip(PAGES, data):
+        L = [r[2] for r in rows]
+        spec.append((q(L, .5), name, title, q(L, .75), q(L, .25)))
+    spec.sort(key=lambda r: -r[0])
+    pct = lambda l: f'{(10 - l) * 10:.1f}%'
+    lis = ''.join(f'<a href="/{n}/" style="--i:{i};--c:{gcol[n]};--m:{pct(m)};--a:{pct(a)};--w:{(a - b) * 10:.1f}%">'
+                  f'<span class="nm">{html.escape(t)}</span><span class="track"><i class="band"></i><i class="pin"></i></span></a>'
+                  for i, (m, n, t, a, b) in enumerate(spec))
+    spectrum = ('<h2>Every guide on the scale</h2><div class="spec">'
+                '<div class="sp-scale"><span></span><span><span class="bar"></span><span class="ends"><span>10 · Light</span><span>Dark · 0</span></span></span></div>'
+                f'<div class="sp-list">{lis}</div></div>'
+                '<p class="note">The dot is the middle of a guide\'s styles; the band covers the middle half of them. Open a row to go to that guide.</p>')
+    body = '\n'.join(out).replace('</h1>', '</h1>' + intro + spectrum, 1)
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
@@ -910,6 +927,23 @@ h2{{margin:36px 0 10px;font-size:22px}}p,li{{color:#C9C6BD}}b{{color:#F2F0EA}}co
 table{{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}}th{{text-align:left;color:#77756E;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px 8px 0}}
 td{{padding:10px 10px 10px 0;border-top:1px solid #26262B;vertical-align:top;color:#C9C6BD}}td:first-child{{white-space:nowrap;font-weight:600;color:#F2F0EA;padding-left:14px;position:relative}}
 td:first-child::before{{content:'';position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--sw)}}
+.spec{{margin-top:6px}}.sp-scale,.sp-list a{{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}}
+.sp-scale{{padding:4px 0 8px}}.bar{{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);box-shadow:inset 0 0 0 1px #34343A}}
+.ends{{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#77756E;font-weight:600;margin-top:6px}}
+.sp-list a{{padding:5px 0;color:inherit;text-decoration:none;border-top:1px solid #1E1E22;opacity:0;transform:translateY(8px);animation:in .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*28ms)}}
+@keyframes in{{to{{opacity:1;transform:none}}}}
+.nm{{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}}
+.track{{position:relative;height:22px;display:block}}.track::before{{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#26262B}}
+.band{{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:5px;opacity:.28;background:var(--c);left:0;width:0;transition:opacity .2s,height .2s,margin .2s;animation:grow .9s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--i)*28ms + .15s)}}
+@keyframes grow{{to{{left:var(--a);width:var(--w)}}}}
+.pin{{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #0E0E10;background:var(--c);left:0;transition:transform .2s;animation:slide .9s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--i)*28ms + .15s)}}
+@keyframes slide{{to{{left:var(--m)}}}}
+.sp-list a:hover .band,.sp-list a:focus-visible .band{{opacity:.6;height:14px;margin-top:-7px}}.sp-list a:hover .pin{{transform:scale(1.3)}}
+.sp-list a:hover .nm,.sp-list a:focus-visible .nm{{color:var(--c)}}.sp-list a:focus-visible{{outline:2px solid #E3FF4A;outline-offset:2px;border-radius:6px}}
+.note{{font-size:14px;color:#77756E;margin-top:14px}}
+@media (max-width:700px){{.sp-scale,.sp-list a{{grid-template-columns:1fr;gap:2px}}.sp-scale>span:first-child{{display:none}}.sp-list a{{padding:6px 0}}}}
+@media (prefers-reduced-motion:reduce){{.sp-list a,.band,.pin{{animation-duration:1ms;animation-delay:0s}}}}
+html.light .sp-list a{{border-color:#DDD9CE}}html.light .track::before{{background:#D3CFC4}}html.light .pin{{border-color:#F3F1EA}}html.light .bar{{box-shadow:inset 0 0 0 1px #C9C5BA}}html.light .band{{opacity:.4}}
 html.light{{color-scheme:light}}html.light body{{background:#F3F1EA;color:#141416}}html.light p,html.light li,html.light td{{color:#3A3934}}html.light b,html.light td:first-child{{color:#141416}}html.light td{{border-color:#D8D4C9}}
 </style></head><body><main>
 <div class="kick"><a href="/menu/">← All the guides</a></div>
@@ -1220,7 +1254,7 @@ if __name__ == '__main__':
     (ROOT / 'menu').mkdir(exist_ok=True)
     (ROOT / 'menu' / 'index.html').write_text(menu_page(data))
     # concept: every guide on one chart, as a way into the guides (not linked from the site yet)
-    scale_page()
+    scale_page(data)
     for slug, src in (('chart', 'chart_concept.html'), ('spectrum', 'spectrum_concept.html')):
         (ROOT / 'concepts' / slug).mkdir(parents=True, exist_ok=True)
         (ROOT / 'concepts' / slug / 'index.html').write_text((ROOT / 'src' / src).read_text()
