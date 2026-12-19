@@ -8,6 +8,7 @@ export default {
     // the map, fusion and chart pages started as concepts; keep their first addresses working
     const moved = /^\/concepts\/(map|fusion|chart)\/?$/.exec(url.pathname);
     if (moved) return Response.redirect(url.origin + '/' + moved[1] + '/' + url.search, 301);
+    if (/^\/concepts\/spectrum\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/scale/', 301);
     if (url.pathname !== '/e') return env.ASSETS.fetch(req);
     if (req.method !== 'POST') return new Response(null, { status: 405 });
     try {

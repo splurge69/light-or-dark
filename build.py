@@ -1414,10 +1414,9 @@ if __name__ == '__main__':
     scale_page(data)
     map_concept(data)
     fusion_concept(data)
-    for slug, src in (('chart', 'chart_concept.html'), ('spectrum', 'spectrum_concept.html')):
-        out = ROOT / slug if slug == 'chart' else ROOT / 'concepts' / slug
-        out.mkdir(parents=True, exist_ok=True)
-        (out / 'index.html').write_text((ROOT / 'src' / src).read_text()
+    # the spectrum concept was retired 19 Dec: the same view is on /scale/, and the worker redirects its old address
+    (ROOT / 'chart').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'chart' / 'index.html').write_text((ROOT / 'src' / 'chart_concept.html').read_text()
             .replace('__META__', head_meta('Light or dark? Every genre on one chart', 'Every Light or dark? guide on one chart: how light its styles feel, and when they took shape. Point at a guide to see each of its styles.', '/chart/', 'home'))
             .replace('__IX__', menu_page.chart_idx_js)
             .replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in CHART_GROUPS])))
