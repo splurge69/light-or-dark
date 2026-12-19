@@ -4786,6 +4786,105 @@
         "Kylie Minogue",
         "Harry Styles"
       ]
+    },
+    "Art pop": {
+      "a": [
+        "Kate Bush",
+        "Björk",
+        "Laurie Anderson",
+        "Tori Amos",
+        "Grimes",
+        "St. Vincent",
+        "FKA twigs"
+      ]
+    },
+    "Alt-pop": {
+      "a": [
+        "Lorde",
+        "Halsey",
+        "MARINA",
+        "Charli xcx",
+        "Troye Sivan",
+        "Sky Ferreira",
+        "MØ"
+      ]
+    },
+    "Cantopop": {
+      "a": [
+        "Leslie Cheung",
+        "Anita Mui",
+        "Beyond",
+        "Eason Chan",
+        "Danny Chan",
+        "Jacky Cheung",
+        "Faye Wong"
+      ]
+    },
+    "Yacht rock": {
+      "a": [
+        "The Doobie Brothers",
+        "Christopher Cross",
+        "Steely Dan",
+        "Kenny Loggins",
+        "Toto",
+        "Boz Scaggs",
+        "Michael McDonald"
+      ]
+    },
+    "Talent-show pop": {
+      "a": [
+        "Will Young",
+        "Leona Lewis",
+        "Kelly Clarkson",
+        "Girls Aloud",
+        "One Direction",
+        "Little Mix",
+        "Olly Murs"
+      ]
+    },
+    "Disney Channel pop": {
+      "a": [
+        "The High School Musical Cast",
+        "Hannah Montana",
+        "Jonas Brothers",
+        "Selena Gomez & The Scene",
+        "Demi Lovato",
+        "Hilary Duff",
+        "Olivia Rodrigo"
+      ]
+    },
+    "Classical crossover": {
+      "a": [
+        "Andrea Bocelli",
+        "Sarah Brightman",
+        "Il Divo",
+        "Josh Groban",
+        "Charlotte Church",
+        "Russell Watson",
+        "Katherine Jenkins"
+      ]
+    },
+    "New romantic": {
+      "a": [
+        "Visage",
+        "Spandau Ballet",
+        "Duran Duran",
+        "Adam & The Ants",
+        "Ultravox",
+        "ABC",
+        "Culture Club"
+      ]
+    },
+    "Show tunes": {
+      "a": [
+        "Ethel Merman",
+        "Barbra Streisand",
+        "Liza Minnelli",
+        "Elaine Paige",
+        "Michael Ball",
+        "Idina Menzel",
+        "Lin-Manuel Miranda"
+      ]
     }
   },
   "blues": {
@@ -10524,6 +10623,94 @@
         "Shame",
         "Fontaines D.C.",
         "Dry Cleaning"
+      ]
+    },
+    "Chamber pop": {
+      "a": [
+        "The Divine Comedy",
+        "The Magnetic Fields",
+        "Arcade Fire",
+        "Beirut",
+        "Andrew Bird",
+        "Belle & Sebastian",
+        "Sufjan Stevens"
+      ]
+    },
+    "Nu gaze": {
+      "a": [
+        "DIIV",
+        "Nothing",
+        "Whirr",
+        "Title Fight",
+        "Slow Crush",
+        "Wisp",
+        "Hatchie"
+      ]
+    },
+    "Noise pop": {
+      "a": [
+        "The Jesus And Mary Chain",
+        "Dinosaur Jr.",
+        "Yo La Tengo",
+        "Superchunk",
+        "Yuck",
+        "Wavves",
+        "The Pains Of Being Pure At Heart"
+      ]
+    },
+    "Grebo": {
+      "a": [
+        "Pop Will Eat Itself",
+        "The Wonder Stuff",
+        "Ned's Atomic Dustbin",
+        "Carter the Unstoppable Sex Machine",
+        "Jesus Jones",
+        "EMF",
+        "Gaye Bykers On Acid"
+      ]
+    },
+    "Coldwave": {
+      "a": [
+        "Marquis De Sade",
+        "Kas Product",
+        "Trisomie 21",
+        "Martin Dupont",
+        "Clan of Xymox",
+        "Lebanon Hanover",
+        "Opera Multi Steel"
+      ]
+    },
+    "Hypnagogic pop": {
+      "a": [
+        "Ariel Pink's Haunted Graffiti",
+        "John Maus",
+        "Nite Jewel",
+        "Ducktails",
+        "Puro Instinct",
+        "Connan Mockasin",
+        "Dirty Beaches"
+      ]
+    },
+    "New rave": {
+      "a": [
+        "Klaxons",
+        "New Young Pony Club",
+        "Hadouken!",
+        "Late Of The Pier",
+        "Shitdisco",
+        "CSS",
+        "Test Icicles"
+      ]
+    },
+    "Post-Britpop": {
+      "a": [
+        "Coldplay",
+        "Travis",
+        "Doves",
+        "Keane",
+        "Snow Patrol",
+        "Elbow",
+        "Stereophonics"
       ]
     }
   },

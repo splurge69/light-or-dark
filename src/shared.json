@@ -377,6 +377,12 @@
   "year": 1983,
   "range": "110–125 BPM"
  },
+ "New rave": {
+  "bpm": 128,
+  "light": 8.2,
+  "year": 2006,
+  "range": "120–135 BPM"
+ },
  "Nu metal": {
   "bpm": 101,
   "light": 2.8,
@@ -394,6 +400,12 @@
   "light": 8.0,
   "year": 1980,
   "range": "90–110 BPM"
+ },
+ "Post-Britpop": {
+  "bpm": 85,
+  "light": 5.6,
+  "year": 1997,
+  "range": "75–120 BPM"
  },
  "Post-punk": {
   "bpm": 135,
