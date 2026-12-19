@@ -27,6 +27,9 @@ input:focus{outline:none;border-color:#E3FF4A}
 .sum{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:22px 24px;border:1px solid #26262B;border-radius:16px;background:#141417;margin:0 0 22px}
 .score b{display:block;font-family:'Archivo Black',sans-serif;font-size:clamp(40px,6vw,68px);line-height:.9;text-transform:uppercase}
 .score span{display:block;margin-top:6px;color:#9A988F;font-size:14px}
+.split{display:flex;height:22px;border-radius:11px;overflow:hidden;border:1px solid #34343A}
+.split i{display:block;transition:width 1.2s cubic-bezier(.6,0,.2,1)}#sl{background:#EFEBE2;width:50%}#sd{background:#000;width:50%}
+.ml span b{color:#F2F0EA;font-size:15px;letter-spacing:0;margin-right:4px}
 .meter{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);border:1px solid #34343A}
 .meter i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#E3FF4A;border:3px solid #0E0E10;box-shadow:0 0 0 1px #E3FF4A}
 .ml{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#77756E;font-weight:600}
@@ -79,7 +82,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 <p id="status" role="status"></p>
 <div id="out" hidden>
   <div class="sum"><div class="score"><b id="word"></b><span id="num"></span></div>
-    <div><div class="meter"><i id="pin"></i></div><div class="ml"><span>Light</span><span>Dark</span></div><p class="facts" id="facts"></p></div></div>
+    <div><div class="split"><i id="sl"></i><i id="sd"></i></div><div class="ml"><span id="pl"></span><span id="pd"></span></div><p class="facts" id="facts"></p></div></div>
   <div class="stage"><svg id="ch" viewBox="0 0 1200 660" role="img" aria-label="Your top artists plotted from light to dark"></svg><div id="card"></div></div>
   <section class="list"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2>Lightest to darkest</h2><button class="share" id="share" type="button">Copy link to this chart</button></div><div id="rows"></div></section>
   <p class="miss" id="miss" hidden></p>
@@ -160,11 +163,16 @@ let ps=[];
 function draw(user,period,placed,missed){
   $('out').hidden=false;ps=placed;
   const tot=placed.reduce((n,p)=>n+p.plays,0)||1,score=placed.reduce((n,p)=>n+p.l*p.plays,0)/tot;
-  $('word').textContent=word(score);$('num').textContent=(Math.round(score*10)/10)+' / 10 light';$('pin').style.left=Math.max(2,Math.min(98,(10-score)*10))+'%';
+  // the split: each artist's plays go to the light side (above 5 on the scale) or the dark side; exactly 5 splits evenly
+  const lp=placed.reduce((n,p)=>n+p.plays*(p.l>5?1:p.l<5?0:.5),0),light=Math.round(lp/tot*100),dark=100-light;
+  $('word').textContent=light>dark?light+'% light':light<dark?dark+'% dark':'50 / 50';
+  $('num').textContent=(light===dark?'Exactly balanced':light>dark?dark+'% dark':light+'% light')+' · average '+(Math.round(score*10)/10)+' / 10 light, '+word(score).toLowerCase();
+  $('pl').innerHTML='<b>'+light+'%</b>Light';$('pd').innerHTML='Dark<b style="margin:0 0 0 4px">'+dark+'%</b>';
+  $('sl').style.width='50%';$('sd').style.width='50%';requestAnimationFrame(()=>requestAnimationFrame(()=>{$('sl').style.width=light+'%';$('sd').style.width=dark+'%'}));
   const by=[...placed].sort((a,b)=>b.l-a.l),named=placed.filter(p=>p.how==='named').length;
   const f=$('facts');f.textContent='';
   const add=(...xs)=>xs.forEach(x=>f.append(typeof x==='string'?x:x));
-  add(user+'’s top artists for '+period+', weighted by plays. Lightest: ',el('b',null,by[0].name),', darkest: ',el('b',null,by[by.length-1].name),'. '+placed.length+' of '+(placed.length+missed.length)+' placed, '+named+' of them named in the guides.');
+  add('Share of '+user+'’s plays from their top artists for '+period+'. Lightest: ',el('b',null,by[0].name),', darkest: ',el('b',null,by[by.length-1].name),'. '+placed.length+' of '+(placed.length+missed.length)+' placed, '+named+' of them named in the guides.');
   say('');
   // chart
   svg.textContent='';card.classList.remove('show');
