@@ -955,35 +955,9 @@ def scale_page(data):
                 f'<div class="sp-list">{lis}</div></div>'
                 '<p class="note">The dot is the middle of a guide\'s styles; the band covers the middle half of them. Open a row to go to that guide.</p>')
     body = '\n'.join(out).replace('</h1>', '</h1>' + intro, 1)  # the guide spectrum goes after The bands (George, 20 Dec)
-    c = (ROOT / 'src' / 'chart_concept.html').read_text()
-    c_css = c[c.index('<style>') + 7:c.index('</style>')]
-    c_html = c[c.index('<div class="bar">'):c.index('<p class="note">')]
-    c_js = c[c.index('<script>') + 8:c.rindex('</script>')].replace('__IX__', menu_page.chart_idx_js).replace(
-        '__GROUPS__', json.dumps([[n, s, g] for n, s, g in CHART_GROUPS]))
-    start = "svg.getBoundingClientRect();requestAnimationFrame(()=>{svg.classList.remove('pre');layout()});"
-    assert c_js.count(start) == 1
-    # bloom in when it scrolls into view, after the fonts (labels are measured)
-    c_js = c_js.replace(start, "const go=()=>{svg.getBoundingClientRect();requestAnimationFrame(()=>{svg.classList.remove('pre');layout()})},"
-        "io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();(document.fonts?document.fonts.ready:Promise.resolve()).then(go)}},{threshold:.2});io.observe(svg);")
-    def scope(css):
-        res, i = [], 0
-        while (j := css.find('{', i)) >= 0:
-            sel = css[i:j].strip()
-            if sel.startswith('@media'):
-                d, k = 1, j + 1
-                while d: d += {'{': 1, '}': -1}.get(css[k], 0); k += 1
-                res.append(sel + '{' + scope(css[j + 1:k - 1]) + '}'); i = k; continue
-            k = css.index('}', j)
-            sels = [x.strip() for x in sel.split(',') if not re.match(r'(:root|\*|body|main|h1|\.kick|\.lede|\.note)\b', x.strip())]
-            if sels: res.append(','.join('#charts ' + x for x in sels) + '{' + css[j + 1:k] + '}')
-            i = k + 1
-        return '\n'.join(res)
-    charts = ('<section id="charts"><h2>Every guide, style by style</h2>'
-              '<p>Each bubble is a guide, sitting at the middle of its styles. Point at one to see where each of its styles sits, then click to open it. '
-              '<b>Light and time</b> runs when styles took shape down the side, roots at the top; <b>Light to dark</b> lines the guides up in one column.</p>'
-              + c_html + '</section>')
+    # the style-by-style chart left this page 20 Dec (George): it lives on /chart/
     assert body.count('<h2>Rules</h2>') == 1
-    body = body.replace('<h2>Rules</h2>', spectrum + charts + '<h2>Rules</h2>')
+    body = body.replace('<h2>Rules</h2>', spectrum + '<h2>Rules</h2>')
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
@@ -1017,16 +991,10 @@ td:first-child::before{{content:'';position:absolute;left:0;top:12px;bottom:12px
 @media (prefers-reduced-motion:reduce){{.sp-list a,.band,.pin{{animation-duration:1ms;animation-delay:0s}}}}
 html.light .sp-list a{{border-color:#DDD9CE}}html.light .track::before{{background:#D3CFC4}}html.light .pin{{border-color:#F3F1EA}}html.light .sp-bar{{box-shadow:inset 0 0 0 1px #C9C5BA}}html.light .band{{opacity:.4}}
 html.light{{color-scheme:light}}html.light body{{background:#F3F1EA;color:#141416}}html.light p,html.light li,html.light td{{color:#3A3934}}html.light b,html.light td:first-child{{color:#141416}}html.light td{{border-color:#D8D4C9}}
-{scope(c_css)}
-#charts{{width:min(1180px,calc(100vw - 32px));margin-left:calc(50% - min(1180px,calc(100vw - 32px))/2)}}#charts>h2,#charts>p{{max-width:772px;margin-left:auto;margin-right:auto}}#charts .bar{{margin-top:14px}}
-html.light #charts .ax text{{fill:#8A877E}}html.light #charts .ax line{{stroke:#DDD9CE}}html.light #charts .g text{{fill:#4A4943;stroke:#F3F1EA}}html.light #charts .g.on text,html.light #charts .strip .g text{{fill:#141416}}
-html.light #charts .seg,html.light #charts .chips button{{border-color:#C9C5BA}}html.light #charts .seg button{{color:#6A6860}}html.light #charts .seg button[aria-pressed=true]{{background:#141416;color:#F3F1EA}}html.light #charts .chips button{{color:#141416}}
-html.light #charts #card{{background:#FFFDF7;border-color:#D8D4C9;box-shadow:0 12px 40px rgba(0,0,0,.12)}}html.light #charts #card p{{color:#4A4943}}html.light #charts #card .m{{color:#6A6860}}
 </style></head><body><main>
 <div class="kick"><a href="/menu/">← All the guides</a></div>
 {body}
 </main>
-<script>{c_js}</script>
 <script>document.querySelectorAll('tr').forEach((r,i)=>{{if(!i)return;const v=10-i+.5,g=Math.round(239-(239-10)*(1-v/10));r.firstElementChild.style.setProperty('--sw',`rgb(${{g}},${{g-2}},${{g-8}})`)}})</script>
 </body></html>"""
     (ROOT / 'scale').mkdir(exist_ok=True)
