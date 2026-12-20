@@ -954,7 +954,7 @@ def scale_page(data):
                 '<div class="sp-scale"><span></span><span><span class="sp-bar"></span><span class="ends"><span>10 · Light</span><span>Dark · 0</span></span></span></div>'
                 f'<div class="sp-list">{lis}</div></div>'
                 '<p class="note">The dot is the middle of a guide\'s styles; the band covers the middle half of them. Open a row to go to that guide.</p>')
-    body = '\n'.join(out).replace('</h1>', '</h1>' + intro + spectrum, 1)
+    body = '\n'.join(out).replace('</h1>', '</h1>' + intro, 1)  # the guide spectrum goes after The bands (George, 20 Dec)
     c = (ROOT / 'src' / 'chart_concept.html').read_text()
     c_css = c[c.index('<style>') + 7:c.index('</style>')]
     c_html = c[c.index('<div class="bar">'):c.index('<p class="note">')]
@@ -983,7 +983,7 @@ def scale_page(data):
               '<b>Light and time</b> runs when styles took shape down the side, roots at the top; <b>Light to dark</b> lines the guides up in one column.</p>'
               + c_html + '</section>')
     assert body.count('<h2>Rules</h2>') == 1
-    body = body.replace('<h2>Rules</h2>', charts + '<h2>Rules</h2>')
+    body = body.replace('<h2>Rules</h2>', spectrum + charts + '<h2>Rules</h2>')
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
