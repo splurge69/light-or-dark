@@ -168,7 +168,7 @@ body.phone #panel>.ph{display:none!important}
 body.phone #panel .mhd{order:-2;display:flex;justify-content:center;padding:4px 0 0;margin:0;cursor:pointer}body.phone #panel .mhd span{width:40px;height:5px;border-radius:3px;background:currentColor;opacity:.35}
 body.phone #panel #pb{order:0}body.phone #panel #pb>:first-child{padding-right:54px}
 body.phone #panel>.mx{position:absolute;top:14px;right:12px;width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;border:1.5px solid currentColor;border-radius:50%;background:none}
-body.phone #panel .mlh{order:1;display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;padding-top:12px;border-top:1.5px solid currentColor;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+body.phone #panel .mlh{order:1;display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;padding-top:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 body.phone #panel .mlh{justify-content:flex-start;align-items:baseline;gap:8px}body.phone #panel .mlh .n{display:none}body.phone #panel .rnx{color:var(--mc)!important;background:none!important}body.phone #panel .mlh .tr{flex:1;min-width:0;font-size:14px;line-height:1.35;letter-spacing:0;text-transform:none;font-weight:600}
 body.phone #panel:not(:has(.rec iframe)) .mlh{display:none}
 body.phone #panel>.rec{order:2}
@@ -844,6 +844,10 @@ const RH=document.createElement('div');RH.className='rec';RH.hidden=true;$('pb')
 // several records per genre: Next in the top bar, and the card moves on by itself when a 30-second clip ends
 const IDX={};let advT=null;const NX=document.createElement('button');NX.type='button';NX.className='rnx';NX.hidden=true;NX.textContent='Next ›';
 $('pk').after(NX);NX.addEventListener('click',e=>{e.stopPropagation();recNext()});
+// phones: a back button on the player's left, shown whenever Next is
+const PV=document.createElement('button');PV.type='button';PV.className='rnx rpv';PV.hidden=true;PV.textContent='‹';PV.setAttribute('aria-label','Previous record');
+PV.addEventListener('click',e=>{e.stopPropagation();recPrev()});new MutationObserver(()=>PV.hidden=NX.hidden).observe(NX,{attributes:true,attributeFilter:['hidden']});
+function recPrev(){if(cur==null)return;const L=REC[D[cur][0]];if(!L||L.length<2)return;IDX[D[cur][0]]=((IDX[D[cur][0]]||0)-1+L.length)%L.length;RH.dataset.k='';paint()}
 function recNext(){if(cur==null)return;const L=REC[D[cur][0]];if(!L||L.length<2)return;IDX[D[cur][0]]=((IDX[D[cur][0]]||0)+1)%L.length;RH.dataset.k='';paint()}
 function recClear(){$('pk').parentNode.classList.remove('hasrec');clearTimeout(recT);clearTimeout(advT);RH.innerHTML='';RH.dataset.k='';RH.hidden=true;RH.classList.remove('box');$('pk').classList.remove('rpk');NX.hidden=true}
 const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
@@ -855,7 +859,7 @@ const player=r=>{clearTimeout(advT);if(!TOUCH)advT=setTimeout(recNext,31500);con
   f.setAttribute('frameborder','0');f.width='100%';f.height='152';
   // phones will not start sound in a hidden cross-origin player, so on touch screens Deezer's own player shows right under the card's top bar, not autoplaying (it would show Pause while silent), and one tap on it plays;
   // the clip's end can't be seen from outside the player, so phones move on with Next only
-  if(TOUCH){f.src=f.src.replace('autoplay=1','autoplay=0');f.className='show';f.height='92';$('pb').before(RH);NX.textContent='›';NX.setAttribute('aria-label','Next record');requestAnimationFrame(()=>{RH.hidden=false;if(f.isConnected)RH.append(NX);try{placePanel()}catch(x){}})}return f};
+  if(TOUCH){f.src=f.src.replace('autoplay=1','autoplay=0');f.className='show';f.height='92';$('pb').before(RH);NX.textContent='›';NX.setAttribute('aria-label','Next record');requestAnimationFrame(()=>{RH.hidden=false;if(f.isConnected){RH.prepend(PV);RH.append(NX);PV.hidden=NX.hidden}try{placePanel()}catch(x){}})}return f};
 const TOUCH=matchMedia('(hover:none)').matches;
 const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
   // Chrome lets a page start sound by itself once the visitor has clicked or tapped anywhere on it
@@ -935,7 +939,7 @@ const MORE=document.createElement('button');MORE.type='button';MORE.className='m
 PNL.append(MHD,MLH);let mcur=null;
 function mcard(){const pb=$('pb'),sp=pb&&pb.querySelector(':scope>a.sp');PNL.querySelectorAll(':scope>a.sp').forEach(x=>{if(x!==sp)x.remove()});
   if(!document.body.classList.contains('phone'))return;if(sp)PNL.append(sp);
-  const t=pb&&pb.firstElementChild,c=getComputedStyle(t||$('pk')).color;[MHD,MLH,MORE].forEach(e=>e.style.color=c);PNL.style.setProperty('--mc',c);const nx=PNL.querySelector('.rnx');if(nx){nx.textContent='›';nx.setAttribute('aria-label','Next record')}
+  const t=pb&&pb.firstElementChild,c=getComputedStyle(t||$('pk')).color;[MHD,MLH,MORE].forEach(e=>e.style.color=c);PNL.style.setProperty('--mc',c);const nx=PNL.querySelector('.rnx:not(.rpv)');if(nx){nx.textContent='›';nx.setAttribute('aria-label','Next record')}
   if(t){const P=PNL.getBoundingClientRect(),T=t.getBoundingClientRect(),L=Math.max(0,T.left-P.left-PNL.clientLeft)+'px',R=Math.max(0,P.right-T.right-(PNL.offsetWidth-PNL.clientWidth-PNL.clientLeft))+'px';[MLH,MORE].forEach(e=>{e.style.marginLeft=L;e.style.marginRight=R});if(sp){sp.style.setProperty('margin-left',L,'important');sp.style.setProperty('width','calc(100% - '+L+' - '+R+')','important')}}
   MORE.textContent='More about '+(t?t.textContent.trim():'this style')+' ↑';const lb=pb&&pb.querySelector(':scope>div>span:first-child');if(lb){const q=getComputedStyle(lb);['fontFamily','fontSize','fontWeight','letterSpacing','textTransform','color'].forEach(k=>MLH.firstChild.style[k]=q[k])}
   const rk=document.querySelector('#pk .rk'),m=rk&&/(\d+)\/(\d+)/.exec(rk.textContent);MLH.children[1].textContent=m?'Record '+m[1]+' of '+m[2]:'';const rt=document.querySelector('#pk .rt');MLH.children[2].textContent=rt?rt.textContent.replace(/ – /,' · '):'';MLH.children[2].style.color=getComputedStyle(pb.querySelector(':scope>div:nth-child(3)')||pb).color}
