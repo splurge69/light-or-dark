@@ -171,7 +171,7 @@ body.phone #panel>.mx{position:absolute;top:14px;right:12px;width:44px;height:44
 body.phone #panel .mlh{order:1;display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;padding-top:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 body.phone #panel .mlh{justify-content:flex-start;align-items:baseline;gap:8px}body.phone #panel .mlh .n{display:none}body.phone #panel .rnx{color:var(--mc)!important;background:none!important}body.phone #panel .mlh .tr{flex:1;min-width:0;font-size:14px;line-height:1.35;letter-spacing:0;text-transform:none;font-weight:600}
 body.phone #panel:not(:has(.rec iframe)) .mlh{display:none}
-body.phone #panel>.rec{order:2}
+body.phone #panel>.rec{order:2}.mrule{display:none}body.phone #panel .mrule{order:1;display:block;height:0;margin-top:8px;margin-bottom:6px}body.phone #panel:not(:has(.rec iframe)) .mrule{display:none}
 body.phone #panel>a.sp{order:3;display:flex!important;justify-content:center;width:100%;box-sizing:border-box;min-height:48px;margin:4px 0 0!important;font-size:15px}body.phone #panel>a.sp svg{width:22px;height:22px}
 body.phone #panel .mmore{order:4;display:block;min-height:44px;border:0;background:none;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
@@ -940,7 +940,7 @@ const mx=document.createElement('button');mx.type='button';mx.className='mx';mx.
 const MHD=document.createElement('div');MHD.className='mhd';MHD.innerHTML='<span></span>';
 const MLH=document.createElement('div');MLH.className='mlh';MLH.innerHTML='<span class="t">Listen</span><span class="n"></span><span class="tr"></span>';
 const MORE=document.createElement('button');MORE.type='button';MORE.className='mmore';MORE.addEventListener('click',()=>PNL.classList.add('full'));
-PNL.append(MHD,MLH);let mcur=null;
+const MRL=document.createElement('div');MRL.className='mrule';PNL.append(MHD,MRL,MLH);let mcur=null;
 // the light label beside the tempo tag: the label scale from LIGHT_SCALE.md, light to dark
 window.LBAND=l=>l>=9?'Pure joy':l>=8?'Bright':l>=7?'Light':l>=6?'Mellow':l>=5?'In between':l>=4?'Moody':l>=3?'Dark':l>=2?'Very dark':'Extreme';
 function ltag(){const pb=$('pb'),t=pb&&pb.firstElementChild,b=t&&t.nextElementSibling;if(!b||b.dataset.lt||!/BPM/.test(b.textContent))return;
@@ -951,7 +951,7 @@ function ltag(){const pb=$('pb'),t=pb&&pb.firstElementChild,b=t&&t.nextElementSi
 function mcard(){ltag();const pb=$('pb'),sp=pb&&pb.querySelector(':scope>a.sp');PNL.querySelectorAll(':scope>a.sp').forEach(x=>{if(x!==sp)x.remove()});
   if(!document.body.classList.contains('phone'))return;if(sp)PNL.append(sp);
   const t=pb&&pb.firstElementChild,c=getComputedStyle(t||$('pk')).color;[MHD,MLH,MORE].forEach(e=>e.style.color=c);PNL.style.setProperty('--mc',c);const nx=PNL.querySelector('.rnx:not(.rpv)');if(nx){nx.textContent='›';nx.setAttribute('aria-label','Next record')}
-  if(t){const P=PNL.getBoundingClientRect(),T=t.getBoundingClientRect(),L=Math.max(0,T.left-P.left-PNL.clientLeft)+'px',R=Math.max(0,P.right-T.right-(PNL.offsetWidth-PNL.clientWidth-PNL.clientLeft))+'px';[MLH,MORE].forEach(e=>{e.style.marginLeft=L;e.style.marginRight=R});if(sp){sp.style.setProperty('margin-left',L,'important');sp.style.setProperty('width','calc(100% - '+L+' - '+R+')','important')}}
+  if(t){const P=PNL.getBoundingClientRect(),T=t.getBoundingClientRect(),L=Math.max(0,T.left-P.left-PNL.clientLeft)+'px',R=Math.max(0,P.right-T.right-(PNL.offsetWidth-PNL.clientWidth-PNL.clientLeft))+'px';[MLH,MORE,MRL].forEach(e=>{e.style.marginLeft=L;e.style.marginRight=R});{const q=getComputedStyle(t),w=parseFloat(q.borderBottomWidth);MRL.style.borderBottom=w>0&&q.borderBottomStyle!=='none'?q.borderBottom:'1px solid '+q.color;MRL.style.boxShadow=w>0?q.boxShadow:'none';MRL.style.opacity=w>0?'':'.3'}if(sp){sp.style.setProperty('margin-left',L,'important');sp.style.setProperty('width','calc(100% - '+L+' - '+R+')','important')}}
   MORE.textContent='More about '+(t?t.textContent.trim():'this style')+' ↑';const lb=pb&&pb.querySelector(':scope>div>span:first-child');if(lb){const q=getComputedStyle(lb);['fontFamily','fontSize','fontWeight','letterSpacing','textTransform','color'].forEach(k=>MLH.firstChild.style[k]=q[k])}
   const rk=document.querySelector('#pk .rk'),m=rk&&/(\d+)\/(\d+)/.exec(rk.textContent);MLH.children[1].textContent=m?'Record '+m[1]+' of '+m[2]:'';const rt=document.querySelector('#pk .rt');MLH.children[2].textContent=rt?rt.textContent.replace(/ – /,' · '):'';MLH.children[2].style.color=getComputedStyle(pb.querySelector(':scope>div:nth-child(3)')||pb).color}
 mx.addEventListener('click',()=>{PIN=null;cur=null;stop();paint()});
