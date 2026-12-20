@@ -1192,7 +1192,7 @@ main{{max-width:1180px;margin:0 auto;padding:56px 28px 80px}}
 .kick{{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#E3FF4A;font-weight:600}}
 .brand{{color:inherit;text-decoration:none;display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:20px 0 14px}}.brand .lg{{width:clamp(56px,9vw,96px);height:auto;flex:none}}
 h1{{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(40px,8vw,84px);line-height:.95;text-transform:uppercase}}
-.lede{{margin:0 0 18px;font-size:19px;line-height:1.5;color:#B9B7AE;max-width:720px}}
+.lede{{margin:0 0 18px;font-size:19px;line-height:1.5;color:#B9B7AE}}
 .jump{{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 16px;background:linear-gradient(#0E0E10 80%,rgba(14,14,16,0))}}
 .jump a{{color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #34343A;border-radius:99px;padding:7px 14px;background:#0E0E10}}
 .jump a:hover{{background:#E3FF4A;border-color:#E3FF4A;color:#0E0E10}}
