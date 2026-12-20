@@ -1037,6 +1037,9 @@ h2{{margin:36px 0 10px;font-size:22px}}p,li{{color:#C9C6BD}}b{{color:#F2F0EA}}co
 table{{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}}th{{text-align:left;color:#77756E;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px 8px 0}}
 td{{padding:10px 10px 10px 0;border-top:1px solid #26262B;vertical-align:top;color:#C9C6BD}}td:first-child{{white-space:nowrap;font-weight:600;color:#F2F0EA;padding-left:14px;position:relative}}
 td:first-child::before{{content:'';position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--sw)}}
+.lchip{{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}}
+.lscale{{display:flex;align-items:center;gap:10px;margin:14px 0 18px;flex-wrap:wrap}}.lscale .chips{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}.lscale .chips .lchip:not(:last-child)::after{{content:''}}
+.lscale .end{{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#77756E}}.lscale .end:first-child::after{{content:' ›'}}
 .spec{{margin-top:6px}}.sp-scale,.sp-list a{{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}}
 .sp-scale{{padding:4px 0 8px}}.sp-bar{{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);box-shadow:inset 0 0 0 1px #34343A}}
 .ends{{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#77756E;font-weight:600;margin-top:6px}}
@@ -1059,7 +1062,10 @@ html.light{{color-scheme:light}}html.light body{{background:#F3F1EA;color:#14141
 <div class="kick"><a href="/menu/">← All the guides</a></div>
 {body}
 </main>
-<script>document.querySelectorAll('tr').forEach((r,i)=>{{if(!i)return;const v=10-i+.5,g=Math.round(239-(239-10)*(1-v/10));r.firstElementChild.style.setProperty('--sw',`rgb(${{g}},${{g-2}},${{g-8}})`)}})</script>
+<script>{{const T=document.querySelector('table'),ls=document.createElement('div');ls.className='lscale';ls.innerHTML='<span class="end">Light</span><span class="end r">Dark</span>';const ch=document.createElement('div');ch.className='chips';
+document.querySelectorAll('tr').forEach((r,i)=>{{if(!i)return;const v=10-i+.5,g=Math.round(239-(239-10)*(1-v/10)),c=`rgb(${{g}},${{g-2}},${{g-8}})`,ink=g>120?'#141414':'#F2F0EA';r.firstElementChild.style.setProperty('--sw',c);
+  const L=r.children[1],t=L.textContent,k=document.createElement('span');k.className='lchip';k.textContent=t;k.style.background=c;k.style.color=ink;L.textContent='';L.append(k);ch.append(k.cloneNode(true))}});
+ls.insertBefore(ch,ls.lastChild);T.before(ls)}}</script>
 </body></html>"""
     (ROOT / 'scale').mkdir(exist_ok=True)
     (ROOT / 'scale' / 'index.html').write_text(with_nav(page, 'scale'))
