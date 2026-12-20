@@ -116,6 +116,9 @@ const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('a
 gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
 document.addEventListener('click',e=>{if(!e.target.closest('#site .grp'))gs.forEach(shut)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});
+const B=N.querySelector('.burger');if(B){const set=o=>{N.classList.toggle('nav-open',o);B.setAttribute('aria-expanded',String(o));if(o){const c=N.querySelector('.tabs .gb.on');gs.forEach(shut);if(c){c.parentNode.classList.add('open');c.setAttribute('aria-expanded','true')}}};
+  B.addEventListener('click',e=>{e.stopPropagation();set(!N.classList.contains('nav-open'))});
+  document.addEventListener('click',e=>{if(!e.target.closest('#site'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
 addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script>"""
 
 
@@ -137,7 +140,10 @@ def nav(current):
     charts = ''.join(f'<a href="../{u}/"{" class=on" if u == current else ""}>{t}</a>' for u, t in CHARTS)
     out += (f'<div class="grp"><a class="gb{" on" if current in cn else ""}" href="../chart/" aria-haspopup="true" aria-expanded="false">'
             f'<span class="lf">Charts</span><span class="ls">Charts</span></a><div class="gm">{charts}</div></div>')
-    return f'''<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides">{MARK}<span>Light or dark?</span></a><div class="tabs">{out}</div></nav>''' + NAV_JS
+    here = names.get(current) or cn.get(current, '')
+    burger = ('<button class="burger" type="button" aria-label="All guides" aria-expanded="false" aria-controls="site-tabs">'
+              '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>')
+    return f'''<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides">{MARK}<span>Light or dark?</span></a><span class="here">{html.escape(here)}</span><div class="tabs" id="site-tabs">{out}</div>{burger}</nav>''' + NAV_JS
 
 
 NAV_CSS = '''
@@ -171,6 +177,22 @@ NAV_CSS = '''
 @media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
 @media(max-width:340px){#site{gap:7px!important;padding:0 8px!important}#site .tabs{gap:8px!important}#site .lg{width:24px!important}#site a{font-size:13px!important}}
 @media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
+#site .burger,#site .here{display:none}
+@media(max-width:760px){
+#site .here{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#F2F0EA;font-weight:600;font-size:15px}
+#site .burger{display:grid;place-items:center;flex:none;width:36px;height:36px;margin-left:auto;padding:0;border:0;border-radius:8px;background:none;color:#F2F0EA;cursor:pointer}
+#site .burger~.cog{margin-left:0!important}
+#site.nav-open .burger{background:rgba(255,255,255,.1)}
+#site .tabs{display:none!important;position:fixed;top:52px;left:0;right:0;max-height:calc(100dvh - 52px);overflow-y:auto!important;-webkit-mask:none!important;mask:none!important;flex-direction:column;gap:0!important;padding:6px 12px 18px!important;background:#131315;border-bottom:1px solid #303036;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+#site.nav-open .tabs{display:flex!important}#site.nav-open{z-index:1000}
+#site .tabs .grp{border-top:1px solid rgba(255,255,255,.08)}#site .tabs .grp:first-child{border-top:0}
+#site .tabs .gb,#site .tabs .solo{display:flex;width:100%;justify-content:space-between;padding:14px 6px!important;font-size:17px!important;box-shadow:none!important}
+#site .tabs .gb::after{display:block!important;transform:rotate(45deg);transition:transform .2s}#site .tabs .grp.open .gb::after{transform:rotate(-135deg)}
+#site .tabs .lf{display:inline!important}#site .tabs .ls{display:none!important}#site .tabs .gb .cur{display:none!important}
+#site .tabs .gm{position:static!important;display:none;padding:0 0 10px;margin:0;background:none;border:0;box-shadow:none;min-width:0}
+#site .tabs .grp.open .gm{display:flex}
+#site .tabs .gm a{font-size:16px!important;padding:11px 12px!important}
+}
 #site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
 #panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
 #panel a.sp:hover{background:#3BE477}
