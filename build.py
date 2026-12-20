@@ -1530,7 +1530,7 @@ if __name__ == '__main__':
              '<meta property="og:type" content="website"><meta property="og:site_name" content="Light or dark?">'
              '<meta property="og:title" content="Light or dark? Field guides to music">'
              '<meta property="og:description" content="Every genre plotted by how light or dark it feels, with real records to hear.">'
-             '<meta property="og:url" content="https://lightordark.co.uk/"><meta property="og:image" content="https://lightordark.co.uk/og/home.png">'
+             '<meta property="og:url" content="https://lightordark.co.uk/"><meta property="og:image" content="https://lightordark.co.uk/og/home.png?h=' + __import__('hashlib').md5(pathlib.Path('og/home.png').read_bytes()).hexdigest()[:8] + '">'
              '<meta name="twitter:card" content="summary_large_image">')
     # on rotation: every load of / rolls the dice, a fifth each for the dots home, glitch, eclipse, split and record (/concepts/<name>/,
     # which shows / in the address bar). Crawlers, no-JS visitors and ?home=dots always get dots; ?home=<name>
