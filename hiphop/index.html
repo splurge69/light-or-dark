@@ -800,8 +800,8 @@ const _rs=start;start=function(i){const L=REC[D[i][0]];if(window.REC_ONLY||(REAL
 const player=r=>{clearTimeout(advT);advT=setTimeout(recNext,31500);const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
   f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
   f.setAttribute('frameborder','0');f.width='100%';f.height='152';
-  // phones will not start sound in a hidden cross-origin player, so on touch screens Deezer's own player shows in the card and a tap on it plays
-  if(TOUCH){f.className='show';f.height='92';requestAnimationFrame(()=>{RH.hidden=false;try{placePanel()}catch(x){}})}return f};
+  // phones will not start sound in a hidden cross-origin player, so on touch screens Deezer's own player shows in the card, not autoplaying (it would show Pause while silent), and one tap on it plays
+  if(TOUCH){f.src=f.src.replace('autoplay=1','autoplay=0');f.className='show';f.height='92';requestAnimationFrame(()=>{RH.hidden=false;try{placePanel()}catch(x){}})}return f};
 const TOUCH=matchMedia('(hover:none)').matches;
 const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
   // Chrome lets a page start sound by itself once the visitor has clicked or tapped anywhere on it
