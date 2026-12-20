@@ -214,7 +214,7 @@ body.era #pts .rg{display:none}
 #panel .rec .rn{font-size:12px;color:#A2A8B8;margin-top:6px}
 #panel .rec .rp{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#E9B44C;color:#0D1424;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
 #panel .rec iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:0;bottom:0}
-#panel .rec iframe.show{position:static;display:block;width:100%;height:92px;opacity:1;pointer-events:auto;margin-top:10px;border-radius:10px}
+#panel .rec iframe.show{position:static;display:block;width:100%;height:92px;opacity:1;pointer-events:auto;margin:2px 0 12px;border-radius:10px}
 #panel .ph .rnx{flex:none;min-height:32px;padding:0 12px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:700 12px 'Space Grotesk',sans-serif;cursor:pointer;white-space:nowrap}
 #panel .ph .rnx[hidden],#panel .ph.hasrec #snd{display:none!important}
 #panel #pk.rpk{display:flex!important;flex-direction:column;gap:2px;min-width:0;text-transform:none!important;letter-spacing:0!important}
@@ -828,17 +828,18 @@ const _rst=stop;stop=function(){_rst();if(PIN==null)recClear()};
 // moving onto empty page space lets go of a record that was only hovered, as it does for the loops
 document.addEventListener('mouseover',e=>{if(REAL&&PIN==null&&RH.dataset.k&&!e.target.closest('#pts .g')&&!e.target.closest('#panel'))recClear()});
 const _rs=start;start=function(i){const L=REC[D[i][0]];if(window.REC_ONLY||(REAL&&L&&L.length)){_rst();return}_rs(i)};
-const player=r=>{clearTimeout(advT);advT=setTimeout(recNext,31500);const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
+const player=r=>{clearTimeout(advT);if(!TOUCH)advT=setTimeout(recNext,31500);const f=document.createElement('iframe');f.title=r.a+' – '+r.t+' on Deezer';
   f.src='https://widget.deezer.com/widget/dark/track/'+r.dz+'?tracklist=false&autoplay=1&radius=true';f.allow='autoplay; encrypted-media; clipboard-write';
   f.setAttribute('frameborder','0');f.width='100%';f.height='152';
-  // phones will not start sound in a hidden cross-origin player, so on touch screens Deezer's own player shows in the card, not autoplaying (it would show Pause while silent), and one tap on it plays
-  if(TOUCH){f.src=f.src.replace('autoplay=1','autoplay=0');f.className='show';f.height='92';requestAnimationFrame(()=>{RH.hidden=false;try{placePanel()}catch(x){}})}return f};
+  // phones will not start sound in a hidden cross-origin player, so on touch screens Deezer's own player shows right under the card's top bar, not autoplaying (it would show Pause while silent), and one tap on it plays;
+  // the clip's end can't be seen from outside the player, so phones move on with Next only
+  if(TOUCH){f.src=f.src.replace('autoplay=1','autoplay=0');f.className='show';f.height='92';$('pb').before(RH);requestAnimationFrame(()=>{RH.hidden=false;try{placePanel()}catch(x){}})}return f};
 const TOUCH=matchMedia('(hover:none)').matches;
 const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
   // Chrome lets a page start sound by itself once the visitor has clicked or tapped anywhere on it
   const name=D[cur][0],L=REC[name]||[],ix=(IDX[name]||0)%(L.length||1),r=L[ix],base=name+'#'+ix,held=PIN===cur,live=held||!navigator.userActivation||navigator.userActivation.hasBeenActive,k=base+(held?'|held':live?'':'|wait');
   // the record goes in the card's top bar; the Deezer player itself is hidden (George's call, 16 Dec)
-  const pk=$('pk');pk.classList.add('rpk');const of=L.length>1?' '+(ix+1)+'/'+L.length:'',kick=r?(held||live?'Now playing'+of+' · Deezer':'Real record'+of+' · Deezer'):'No real record yet';
+  const pk=$('pk');pk.classList.add('rpk');const of=L.length>1?' '+(ix+1)+'/'+L.length:'',kick=r?(held||live?(TOUCH?'Real record':'Now playing')+of+' · Deezer':'Real record'+of+' · Deezer'):'No real record yet';
   pk.innerHTML='';const a=document.createElement('span');a.className='rk';a.textContent=kick;const t=document.createElement('span');t.className='rt';t.textContent=r?r.a+' – '+r.t+(r.y?' ('+r.y+')':''):'Playing the generated loop';pk.append(a,t);pk.parentNode.classList.toggle('hasrec',!!r);NX.style.color=getComputedStyle($('pk')).color;NX.hidden=!(r&&L.length>1&&(held||live));
   if(RH.dataset.k===k||(RH.dataset.k===base+'|held'&&!held))return;
   if(RH.dataset.k===base&&held&&RH.querySelector('iframe'))return void(RH.dataset.k=k);
@@ -849,7 +850,7 @@ const _rp=paint;paint=function(){_rp();if(!REAL||cur==null){recClear();return}
   const b=document.createElement('button');b.type='button';b.className='rp';b.textContent='▶ Play 30 seconds';RH.append(b);
   const n=document.createElement('div');n.className='rn';n.textContent='Click once anywhere and records will then play as you hover.';RH.append(n);
   b.addEventListener('click',e=>{e.stopPropagation();RH.classList.remove('box');RH.hidden=true;RH.innerHTML='';RH.append(player(r));
-    if(pk.firstChild)pk.firstChild.textContent='Now playing'+of+' · Deezer';NX.hidden=L.length<2;try{placePanel()}catch(x){}})};
+    if(pk.firstChild)pk.firstChild.textContent=(TOUCH?'Real record':'Now playing')+of+' · Deezer';NX.hidden=L.length<2;try{placePanel()}catch(x){}})};
 
 let famFor=-2,famUp=new Map(),famDown=new Map();
 function famLit(k){if(cur==null)return 0;if(famFor!==cur){famFor=cur;famUp=new Map();famDown=new Map();
