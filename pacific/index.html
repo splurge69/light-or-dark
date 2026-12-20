@@ -932,7 +932,14 @@ const MHD=document.createElement('div');MHD.className='mhd';MHD.innerHTML='<span
 const MLH=document.createElement('div');MLH.className='mlh';MLH.innerHTML='<span class="t">Listen</span><span class="n"></span><span class="tr"></span>';
 const MORE=document.createElement('button');MORE.type='button';MORE.className='mmore';MORE.addEventListener('click',()=>PNL.classList.add('full'));
 PNL.append(MHD,MLH);let mcur=null;
-function mcard(){const pb=$('pb'),sp=pb&&pb.querySelector(':scope>a.sp');PNL.querySelectorAll(':scope>a.sp').forEach(x=>{if(x!==sp)x.remove()});
+// the light label beside the tempo tag: the label scale from LIGHT_SCALE.md, light to dark
+window.LBAND=l=>l>=9?'Pure joy':l>=8?'Bright':l>=7?'Light':l>=6?'Mellow':l>=5?'In between':l>=4?'Moody':l>=3?'Dark':l>=2?'Very dark':'Extreme';
+function ltag(){const pb=$('pb'),t=pb&&pb.firstElementChild,b=t&&t.nextElementSibling;if(!b||b.dataset.lt||!/BPM/.test(b.textContent))return;
+  const i=D.findIndex(d=>d[0]===t.textContent.trim());if(i<0)return;b.dataset.lt=1;const q=getComputedStyle(b),K=['backgroundColor','color','fontFamily','fontSize','fontWeight','letterSpacing','textTransform','padding','border','borderRadius','boxShadow','lineHeight'];
+  const chip=x=>{const e=document.createElement('div');e.textContent=x;K.forEach(k=>e.style[k]=q[k]);e.style.display='inline-block';e.style.setProperty('color',q.color,'important');e.style.setProperty('margin','0','important');return e};
+  const a=chip(b.textContent),c=chip(LBAND(D[i][2]));c.style.setProperty('margin-left','8px','important');c.title='Light score '+D[i][2]+' of 10';
+  ['background','padding','border','boxShadow','borderRadius'].forEach(k=>b.style[k]='none');b.style.padding='0';b.style.backgroundColor='transparent';b.textContent='';b.append(a,c)}
+function mcard(){ltag();const pb=$('pb'),sp=pb&&pb.querySelector(':scope>a.sp');PNL.querySelectorAll(':scope>a.sp').forEach(x=>{if(x!==sp)x.remove()});
   if(!document.body.classList.contains('phone'))return;if(sp)PNL.append(sp);
   const t=pb&&pb.firstElementChild,c=getComputedStyle(t||$('pk')).color;[MHD,MLH,MORE].forEach(e=>e.style.color=c);PNL.style.setProperty('--mc',c);const nx=PNL.querySelector('.rnx:not(.rpv)');if(nx){nx.textContent='›';nx.setAttribute('aria-label','Next record')}
   if(t){const P=PNL.getBoundingClientRect(),T=t.getBoundingClientRect(),L=Math.max(0,T.left-P.left-PNL.clientLeft)+'px',R=Math.max(0,P.right-T.right-(PNL.offsetWidth-PNL.clientWidth-PNL.clientLeft))+'px';[MLH,MORE].forEach(e=>{e.style.marginLeft=L;e.style.marginRight=R});if(sp){sp.style.setProperty('margin-left',L,'important');sp.style.setProperty('width','calc(100% - '+L+' - '+R+')','important')}}
