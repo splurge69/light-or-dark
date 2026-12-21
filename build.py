@@ -123,8 +123,8 @@ addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelec
 
 
 HEART_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>'
-HEART_LINK = f'<a class="hl" href="../hearts/" aria-label="Your hearts">{HEART_SVG}<span class="hlt">Hearts</span><b class="hc"></b></a>'
-HEART_NAV_JS = """<script>(()=>{const L=document.querySelector('#site .hl');if(!L)return;const f=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('lod-hearts'))||[]).length}catch(e){}L.querySelector('.hc').textContent=n||'';L.classList.toggle('has',n>0)};f();addEventListener('lod-hearts',f);addEventListener('storage',f)})()</script>"""
+HEART_LINK = f'<a class="hl" href="../hearts/" aria-label="Your hearts">{HEART_SVG}</a>'
+HEART_NAV_JS = """<script>(()=>{const L=document.querySelector('#site .hl');if(!L)return;const f=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('lod-hearts'))||[]).length}catch(e){}L.classList.toggle('has',n>0)};f();addEventListener('lod-hearts',f);addEventListener('storage',f)})()</script>"""
 def nav(current):
     names = {p: t for p, t, _ in PAGES}
     assert sorted(p for _, _, ps in GROUPS for p in ps) == sorted(names), 'every guide needs a nav group'
@@ -198,8 +198,7 @@ NAV_CSS = '''
 }
 #site .hl{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px}
 #site .hl svg{fill:none;stroke:currentColor;stroke-width:2}#site .hl.has svg{fill:#FF5A7A;stroke:#FF5A7A}
-#site .hl .hc{font-weight:700;color:#F2F0EA}#site .hl~.cog,#site .hl~.burger,#site .hl~.jump,#site .hl~.key{margin-left:0!important}
-@media(max-width:1000px){#site .hl .hlt{display:none}}
+#site .hl~.cog,#site .hl~.burger,#site .hl~.jump,#site .hl~.key{margin-left:0!important}
 #site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
 #panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
 #panel a.sp:hover{background:#3BE477}
@@ -586,7 +585,7 @@ const has=n=>get().some(h=>h.g===G[0]&&h.n===n);
 const mark=()=>{const a=get();document.querySelectorAll('.g[data-i]').forEach(e=>{const d=D[+e.dataset.i];e.classList.toggle('hrt',!!d&&a.some(h=>h.g===G[0]&&h.n===d[0]))})};
 const base=paint;paint=function(){base();mark();if(cur==null||PIN!==cur)return;const d=D[cur],pb=$('pb'),on=has(d[0]);
   const t=pb.firstChild,b=document.createElement('button');b.type='button';b.className='heart'+(on?' on':'');b.setAttribute('aria-pressed',on);
-  b.setAttribute('aria-label',on?'Hearted: remove '+d[0]+' from your hearts':'Heart '+d[0]);b.title=on?'Hearted (click to remove)':'Heart it, to find it again on Your hearts';b.innerHTML='__SVG__<span class="hw">'+(on?'Hearted':'Heart')+'</span>';
+  b.setAttribute('aria-label',on?'Hearted: remove '+d[0]+' from your hearts':'Heart '+d[0]);b.title=on?'Hearted (click to remove)':'Heart it, to find it again on Your hearts';b.innerHTML='__SVG__';
   b.addEventListener('click',e=>{e.stopPropagation();let a=get();if(has(d[0]))a=a.filter(h=>!(h.g===G[0]&&h.n===d[0]));else a.push({g:G[0],t:G[1],n:d[0],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});put(a);paint()});
   t.classList.add('ht');t.append(b)};
 addEventListener('storage',e=>{if(e.key===K)paint()});paint();
@@ -598,11 +597,9 @@ HEART_CSS = '''
 #panel .heart svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
 #panel .heart:hover{opacity:1;color:#FF5A7A}
 #panel .heart.on{opacity:1;background:#FF5A7A;border-color:#FF5A7A;color:#fff}#panel .heart.on svg{fill:currentColor}
-#panel .heart .hw{display:none}
-/* phone sheet: a pink pill with a word, so it doesn't read as sheet chrome next to the close button */
-@media(max-width:760px){#panel .heart{width:auto;height:38px;padding:0 15px 0 12px;gap:7px;display:inline-flex;align-items:center;border-radius:19px;border:2px solid #FF5A7A;color:#FF5A7A;background:rgba(255,90,122,.1);opacity:1;margin-top:-2px}
-#panel .heart svg{width:19px;height:19px}#panel .heart .hw{display:inline;font:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:0;text-transform:none}
-#panel .heart.on{color:#fff;background:#FF5A7A}}
+/* phone sheet: a bigger pink heart, so it doesn't read as sheet chrome next to the close button */
+@media(max-width:760px){#panel .heart{width:42px;height:42px;margin-top:-4px;border:2px solid #FF5A7A;color:#FF5A7A;background:rgba(255,90,122,.1);opacity:1}
+#panel .heart svg{width:21px;height:21px}#panel .heart.on{color:#fff;background:#FF5A7A}}
 .g.hrt .dot::after{content:'';position:absolute;right:-8px;top:-8px;width:11px;height:11px;background:#FF5A7A;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 #mplot .g.hrt .dot{position:relative}
 '''
@@ -1316,7 +1313,8 @@ h1{{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(40px,8vw,84p
 .jump a{{color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #34343A;border-radius:99px;padding:7px 14px;background:#0E0E10}}
 .jump a:hover{{background:#E3FF4A;border-color:#E3FF4A;color:#0E0E10}}
 .jump .n{{margin-left:auto;color:#77756E;font-size:14px}}
-.srch-on .jump a{{display:none}}
+.srch-on .jump a:not(.hj){{display:none}}
+.jump a.hj{{display:grid;place-items:center;width:38px;height:38px;padding:0;color:#FF5A7A;border-color:#5A2A36}}.jump a.hj svg{{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}}.jump a.hj.has svg{{fill:currentColor}}.jump a.hj:hover{{border-color:#FF5A7A}}
 .grp{{margin-top:26px;scroll-margin-top:70px}}
 h3{{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-family:'Archivo Black',sans-serif;font-size:21px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid #26262B;padding-bottom:10px}}
 h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;color:#77756E;text-transform:none;letter-spacing:0}}
@@ -1367,7 +1365,7 @@ html.light .jump .n,html.light h3 span,html.light .foot,html.light .ml,html.ligh
 html.light h3,html.light .row{{border-color:#D8D4C9}}
 .xp{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .xp a{{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border:1px solid #2A2A30;border-radius:14px;background:#141418;color:#F2F0EA;text-decoration:none;transition:border-color .15s,transform .15s}}
-.xp a:hover{{border-color:#E3FF4A;transform:translateY(-2px)}}.xp a.xh{{grid-column:1/-1;border-color:#5A2A36}}.xp a.xh i{{color:#FF5A7A}}.xp b{{font:700 19px 'Space Grotesk',sans-serif;line-height:1.2}}
+.xp a:hover{{border-color:#E3FF4A;transform:translateY(-2px)}}.xp b{{font:700 19px 'Space Grotesk',sans-serif;line-height:1.2}}
 .xp span{{font-size:14px;color:#9A988F;line-height:1.4;flex:1}}.xp i{{font-style:normal;font-weight:700;font-size:14px;color:#E3FF4A}}
 html.light .xp a{{background:#FFFFFF;border-color:#D8D4C9;color:#141416}}html.light .xp a:hover{{border-color:#141416}}html.light .xp span{{color:#5E5B54}}html.light .xp i{{color:#5A6A00}}
 @media (max-width:900px){{.xp{{grid-template-columns:1fr}}}}
@@ -1385,13 +1383,12 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 <div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
 <p class="lede">Every artist and genre <a href="../scale/" target="_blank" rel="noopener">plotted by how light or dark it feels</a>. Open a guide to hear each style, where it came from and what it led to.</p>
 {HOW_HTML}<button class="howo" id="howo" type="button" hidden>How it works</button>
-<nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
+<nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label><a class="hj" href="../hearts/" aria-label="Your hearts" title="Your hearts">{HEART_SVG}</a><script>try{{if((JSON.parse(localStorage.getItem("lod-hearts"))||[]).length)document.currentScript.previousElementSibling.classList.add("has")}}catch(e){{}}</script>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
-<div id="all">{cards}<section class="grp" id="charts"><h3>Every style at once<span>4 charts and your hearts</span></h3><div class="xp">
+<div id="all">{cards}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
 <a href="../chart/"><b>Every genre on one chart</b><span>Each guide as a bubble, by how light its styles feel and when they took shape. Open one to see its styles.</span><i>Open the chart →</i></a>
 <a href="../map/"><b>Where every style was born</b><span>A world map of every style, coloured light to dark, playing out year by year.</span><i>Open the map →</i></a>
 <a href="../fusion/"><b>Where styles fuse</b><span>The styles whose parents come from different corners of music, from Trip hop to Latin trap.</span><i>Open the fusions →</i></a>
-<a class="xh" href="../hearts/"><b>Your hearts</b><span>Heart the genres you like as you go and they're kept here, in this browser. Heart five and find out if you're a light or a dark listener.</span><i>Open your hearts →</i></a>
 <a href="../scale/"><b>How light and dark are scored</b><span>One 0 to 10 scale shared by every guide, with every guide and style plotted on it.</span><i>Open the scale →</i></a>
 </div></section></div>
 <p class="foot">Every chart plays 30-second previews of real records from Deezer. Tempos and moods are a typical reading, not a rule; <a href="../scale/">here is how light and dark are scored</a>. Best on a computer with headphones.</p>
