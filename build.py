@@ -60,6 +60,22 @@ def slug(name):
 
 
 SHARED = json.loads((pathlib.Path(__file__).parent / 'src' / 'shared.json').read_text())
+# one home guide for every style that sits in more than one guide: search lists it once, in its home, and a heart on any copy is the same heart.
+# rule: the most specific place first (a regional guide), then the genre family, then the broad umbrellas; HOME_FIX corrects the misfits
+HOME_ORDER = '''brazil andes flamenco caribbean latin african indian seasia mideast japan eastasia pacific balkans celtic eurosong dance
+metal goth punk prog techno trance house hiphop reggae rnb funk soul jazz blues country opera classical
+rock electronic ambient pop lounge film videogame christmas indie'''.split()
+HOME_FIX = {'Acid house': 'house', 'Disco': 'soul', 'Cosmic disco': 'soul', 'Hi-NRG': 'soul', 'Northern soul': 'soul', 'Trance': 'trance', 'Makina': 'trance',
+            'Goa trance': 'trance', 'Electropop': 'electronic', 'Italo disco': 'electronic', 'Dark ambient': 'ambient', 'Aussie hip hop': 'hiphop', 'Pub rock': 'rock',
+            'Exotica': 'lounge', 'Easy listening': 'lounge', 'Filmi': 'film', 'Classic blues': 'blues', 'Jump blues': 'blues', 'Boogie-woogie': 'blues',
+            'Blues rock': 'rock', 'Rock and roll': 'rock', 'Southern rock': 'rock', 'Funk rock': 'rock', 'Stoner rock': 'rock', 'Post-punk': 'rock',
+            'Kizomba': 'african', 'Mahraganat': 'mideast', 'Western swing': 'country'}
+_occ = {}
+for _n, _, _ in PAGES:
+    for _m in re.findall(r"^\['([^']+)'", (ROOT / 'src' / f'{_n}.html').read_text(), re.M): _occ.setdefault(_m, []).append(_n)
+assert sorted(HOME_ORDER) == sorted(n for n, _, _ in PAGES), 'every guide needs a place in HOME_ORDER'
+HOME = {k: HOME_FIX.get(k) or min(v, key=HOME_ORDER.index) for k, v in _occ.items() if len(v) > 1}
+assert all(HOME[k] in _occ[k] for k in HOME) and set(HOME_FIX) <= set(HOME), 'HOME_FIX names a style or guide that does not match'
 
 
 def read_data(src):
@@ -579,14 +595,14 @@ TAG_CSS = '''
 # covers as few others as it can, and stays close to the dot (and put, if its spot is still good).
 # hearts: kept in this browser only (localStorage 'lod-hearts': guide, guide title, name, slug, light, colour, time), listed on /hearts/
 HEART_JS = '''
-(()=>{const G=__GUIDE__,K='lod-hearts',sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+(()=>{const G=__GUIDE__,HM=__HOMES__,K='lod-hearts',sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}dispatchEvent(new Event('lod-hearts'))};
-const has=n=>get().some(h=>h.g===G[0]&&h.n===n);
-const mark=()=>{const a=get();document.querySelectorAll('.g[data-i]').forEach(e=>{const d=D[+e.dataset.i];e.classList.toggle('hrt',!!d&&a.some(h=>h.g===G[0]&&h.n===d[0]))})};
+const has=n=>get().some(h=>h.n===n);/* a style shared by several guides is one heart, kept under its home guide */
+const mark=()=>{const a=get();document.querySelectorAll('.g[data-i]').forEach(e=>{const d=D[+e.dataset.i];e.classList.toggle('hrt',!!d&&a.some(h=>h.n===d[0]))})};
 const base=paint;paint=function(){base();mark();if(cur==null||PIN!==cur)return;const d=D[cur],pb=$('pb'),on=has(d[0]);
   const t=pb.firstChild,b=document.createElement('button');b.type='button';b.className='heart'+(on?' on':'');b.setAttribute('aria-pressed',on);
   b.setAttribute('aria-label',on?'Hearted: remove '+d[0]+' from your hearts':'Heart '+d[0]);b.title=on?'Hearted (click to remove)':'Heart it, to find it again on Your hearts';b.innerHTML='__SVG__';
-  b.addEventListener('click',e=>{e.stopPropagation();let a=get();if(has(d[0]))a=a.filter(h=>!(h.g===G[0]&&h.n===d[0]));else a.push({g:G[0],t:G[1],n:d[0],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});put(a);paint()});
+  b.addEventListener('click',e=>{e.stopPropagation();let a=get();const hg=HM[d[0]]||G;if(has(d[0]))a=a.filter(h=>h.n!==d[0]);else a.push({g:hg[0],t:hg[1],n:d[0],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});put(a);paint()});
   t.classList.add('ht');t.append(b)};
 addEventListener('storage',e=>{if(e.key===K)paint()});paint();
 })();
@@ -853,7 +869,7 @@ def build_page(name, title):
         sh = SHARED.get(r[0])
         if sh:
             assert r[2] == sh['light'] and (name == 'classical' or r[1] == sh['bpm']) and YEARS[name][r[0]] == sh['year'], (name, r[0], 'differs from src/shared.json')
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.REC_ONLY=1;\n' if name in REC_ONLY else '') + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + HEART_JS.replace('__GUIDE__', json.dumps([name, title], ensure_ascii=False)) + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC and name not in REC_ONLY else '') + src[i:]
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.REC_ONLY=1;\n' if name in REC_ONLY else '') + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + HEART_JS.replace('__GUIDE__', json.dumps([name, title], ensure_ascii=False)).replace('__HOMES__', json.dumps({r: [HOME[r], {p: t for p, t, _ in PAGES}[HOME[r]]] for r in _occ if r in HOME and name in _occ[r] and HOME[r] != name}, ensure_ascii=False)) + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC and name not in REC_ONLY else '') + src[i:]
     src = src.replace('</style>', MOOD_CSS + TAG_CSS + HEART_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + ('#snd,.foot{display:none!important}' if name in REC_ONLY else '') + ('.vw{display:none!important}' if name == 'classical' else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)
@@ -1268,7 +1284,7 @@ o.addEventListener('click',()=>{show(true);try{localStorage.removeItem('lod-how'
 
 def menu_page(data, up='../'):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
-    total = sum(len(r) for _, _, r in info.values())
+    total = len({r[0] for _, _, rows in info.values() for r in rows})  # a style in several guides counts once
     group_of = {n: short for _, short, names in GROUPS for n in names}
     jump = ''.join(f'<a href="#{short.lower()}">{html.escape(short)}</a>' for _, short, _ in MENU_GROUPS) + '<a href="#charts">Charts</a>'
     cards = ''
@@ -1282,18 +1298,24 @@ def menu_page(data, up='../'):
         cards += (f'<section class="grp" id="{short.lower()}"><h3>{html.escape(label)}<span>{len(names)} guide{plural}</span></h3>'
                   f'<div class="cards">{tiles}</div></section>\n')
     # search index: guide, title, tagline, then each style with tempo, lightness, year and its artists
-    idx = []
+    idx, full, merged = [], [], {}
     for name, title, _ in PAGES:
         _, _, rows = info[name]
-        st = []
+        st, sf = [], []
         for r in rows:
             arts = list(EXTRA.get(name, {}).get(r[0], {}).get('a', [])) + [x['a'] for x in REC.get(name, {}).get(r[0], [])]
             seen = set(); arts = [a for a in arts if not (a.lower() in seen or seen.add(a.lower()))]
-            st.append([r[0], r[1], r[2], YEARS.get(name, {}).get(r[0]), arts])
-        idx.append([name, title, TAG[name], st])
+            sf.append([r[0], r[1], r[2], YEARS.get(name, {}).get(r[0]), arts])
+            if r[0] in HOME:  # a shared style: search keeps the home copy only, holding every copy's artists
+                m = merged.setdefault(r[0], [])
+                m.extend(a for a in arts if a.lower() not in {x.lower() for x in m})
+                if HOME[r[0]] == name: st.append([r[0], r[1], r[2], YEARS.get(name, {}).get(r[0]), m])
+            else:
+                st.append(sf[-1])
+        idx.append([name, title, TAG[name], st]); full.append([name, title, TAG[name], sf])
     idx_js = json.dumps(idx, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     menu_page.idx_js = idx_js
-    menu_page.chart_idx_js = json.dumps([x for x in idx if x[0] in CHART_GUIDES], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')  # the charts leave out Miscellaneous
+    menu_page.chart_idx_js = json.dumps([x for x in full if x[0] in CHART_GUIDES], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')  # the charts leave out Miscellaneous
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? All the guides</title>
@@ -1605,7 +1627,7 @@ if __name__ == '__main__':
     (ROOT / 'hearts').mkdir(parents=True, exist_ok=True)
     (ROOT / 'hearts' / 'index.html').write_text(with_nav((ROOT / 'src' / 'hearts.html').read_text()
             .replace('__META__', head_meta('Light or dark? Your hearts', 'The genres you hearted across every Light or dark? guide, and whether you are a light or a dark listener.', '/hearts/', 'home'))
-            .replace('__HEART__', HEART_SVG), 'hearts'))
+            .replace('__HEART__', HEART_SVG).replace('__HOMES__', json.dumps({k: [g, {p: t for p, t, _ in PAGES}[g]] for k, g in HOME.items()}, ensure_ascii=False)), 'hearts'))
     (ROOT / 'me').mkdir(parents=True, exist_ok=True)
     (ROOT / 'me' / 'index.html').write_text(with_nav((ROOT / 'src' / 'me.html').read_text()
             .replace('__META__', head_meta('Light or dark? Your music on the chart', 'Put your Last.fm top artists on the Light or dark? chart: how light or dark each one sounds, and when their sound took shape.', '/me/', 'home'))

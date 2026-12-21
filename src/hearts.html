@@ -47,7 +47,11 @@ li button svg{fill:currentColor}li button:hover{background:rgba(255,90,122,.12)}
 const H="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>')+"\")";document.documentElement.style.setProperty('--h',H);
 const band=l=>l>=9?'Pure joy':l>=8?'Bright':l>=7?'Light':l>=6?'Mellow':l>=5?'In between':l>=4?'Moody':l>=3?'Dark':l>=2?'Very dark':'Extreme';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}};
+// a style that sits in several guides is one heart, under its home guide; older hearts saved from another copy are moved there and doubles dropped
+const HOMES=__HOMES__;
+const get=()=>{let a;try{a=JSON.parse(localStorage.getItem(K))||[]}catch(e){a=[]}const seen=new Set(),out=[];let ch=false;
+  a.forEach(h=>{if(!h||!h.n)return;if(seen.has(h.n)){ch=true;return}seen.add(h.n);const m=HOMES[h.n];if(m&&h.g!==m[0]){h=Object.assign({},h,{g:m[0],t:m[1]});ch=true}out.push(h)});
+  if(ch)try{localStorage.setItem(K,JSON.stringify(out))}catch(e){}return out};
 function draw(){const a=get().filter(h=>h&&h.n&&h.g&&isFinite(h.l)),n=a.length;
   if(!n){out.innerHTML='<div class="verdict"><div class="big">No hearts yet</div><p class="sub">Open <a href="../menu/">any guide</a>, click a genre\'s dot, then the heart next to its name. Heart five to get your verdict.</p><div class="pips">'+'<i></i>'.repeat(NEED)+'</div></div>';return}
   const avg=a.reduce((s,h)=>s+h.l,0)/n,lt=a.filter(h=>h.l>=5.5).length,dk=a.filter(h=>h.l<4.5).length;
@@ -57,9 +61,9 @@ function draw(){const a=get().filter(h=>h&&h.n&&h.g&&isFinite(h.l)),n=a.length;
     v='<div class="big">You\'re '+w+'</div><p class="sub">Your '+n+' hearts average <b>'+avg.toFixed(1)+'</b> out of 10 ('+band(avg).toLowerCase()+'). '+lt+' light, '+dk+' dark'+(n-lt-dk?', '+(n-lt-dk)+' in between':'')+'.</p>'}
   const dots=a.map(h=>'<a class="dt" href="../'+esc(h.g)+'/#'+esc(h.s)+'" title="'+esc(h.n)+' · '+h.l+'" style="left:'+(h.l*10)+'%;background:'+esc(h.c||'#F2F0EA')+'"></a>').join('');
   const scale='<div class="scale">'+(n>=NEED?'<div class="avg" style="left:'+(avg*10)+'%"><span>You · '+avg.toFixed(1)+'</span></div>':'')+dots+'<span class="end" style="left:0">Dark</span><span class="end" style="right:0">Light</span></div>';
-  const rows=[...a].sort((x,y)=>y.l-x.l||x.n.localeCompare(y.n)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.n)+'</a><span class="g">'+esc(h.t||h.g)+'</span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-k="'+esc(h.g+'|'+h.n)+'" aria-label="Remove '+esc(h.n)+' from your hearts" title="Remove">'+SVG+'</button></li>').join('');
+  const rows=[...a].sort((x,y)=>y.l-x.l||x.n.localeCompare(y.n)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.n)+'</a><span class="g">'+esc(h.t||h.g)+'</span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-k="'+esc(h.n)+'" aria-label="Remove '+esc(h.n)+' from your hearts" title="Remove">'+SVG+'</button></li>').join('');
   out.innerHTML='<div class="verdict">'+v+scale+'</div><h2>'+n+' heart'+(n>1?'s':'')+', lightest first</h2><ul>'+rows+'</ul>'}
-out.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;try{localStorage.setItem(K,JSON.stringify(get().filter(h=>h.g+'|'+h.n!==k)))}catch(x){}dispatchEvent(new Event('lod-hearts'));draw()});
+out.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;try{localStorage.setItem(K,JSON.stringify(get().filter(h=>h.n!==k)))}catch(x){}dispatchEvent(new Event('lod-hearts'));draw()});
 addEventListener('storage',e=>{if(e.key===K)draw()});draw()})();
 </script>
 </body></html>

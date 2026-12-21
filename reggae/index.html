@@ -920,14 +920,14 @@ document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.c
 document.addEventListener('pointerleave',()=>{hov=null;mood()});
 const _mp=paint;paint=function(){_mp();mood()};
 
-(()=>{const G=["reggae", "Reggae"],K='lod-hearts',sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+(()=>{const G=["reggae", "Reggae"],HM={"Calypso": ["caribbean", "Caribbean"], "Dub techno": ["techno", "Techno"], "Early dubstep": ["dance", "UK dance"], "Ragga jungle": ["dance", "UK dance"], "Reggaeton": ["latin", "Latin"], "Samba-reggae": ["brazil", "Brazilian music"], "Pacific reggae": ["pacific", "Pacific and Oceania"]},K='lod-hearts',sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}dispatchEvent(new Event('lod-hearts'))};
-const has=n=>get().some(h=>h.g===G[0]&&h.n===n);
-const mark=()=>{const a=get();document.querySelectorAll('.g[data-i]').forEach(e=>{const d=D[+e.dataset.i];e.classList.toggle('hrt',!!d&&a.some(h=>h.g===G[0]&&h.n===d[0]))})};
+const has=n=>get().some(h=>h.n===n);/* a style shared by several guides is one heart, kept under its home guide */
+const mark=()=>{const a=get();document.querySelectorAll('.g[data-i]').forEach(e=>{const d=D[+e.dataset.i];e.classList.toggle('hrt',!!d&&a.some(h=>h.n===d[0]))})};
 const base=paint;paint=function(){base();mark();if(cur==null||PIN!==cur)return;const d=D[cur],pb=$('pb'),on=has(d[0]);
   const t=pb.firstChild,b=document.createElement('button');b.type='button';b.className='heart'+(on?' on':'');b.setAttribute('aria-pressed',on);
   b.setAttribute('aria-label',on?'Hearted: remove '+d[0]+' from your hearts':'Heart '+d[0]);b.title=on?'Hearted (click to remove)':'Heart it, to find it again on Your hearts';b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>';
-  b.addEventListener('click',e=>{e.stopPropagation();let a=get();if(has(d[0]))a=a.filter(h=>!(h.g===G[0]&&h.n===d[0]));else a.push({g:G[0],t:G[1],n:d[0],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});put(a);paint()});
+  b.addEventListener('click',e=>{e.stopPropagation();let a=get();const hg=HM[d[0]]||G;if(has(d[0]))a=a.filter(h=>h.n!==d[0]);else a.push({g:hg[0],t:hg[1],n:d[0],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});put(a);paint()});
   t.classList.add('ht');t.append(b)};
 addEventListener('storage',e=>{if(e.key===K)paint()});paint();
 })();
