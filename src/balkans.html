@@ -151,7 +151,7 @@ let g='';
 ylab.forEach((l,i)=>{const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #2E2E33"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#9A988F">${i*2} / 10</div></div>`});
 for(let b=60;b<=180;b+=20){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#9A988F;font-weight:500">${b}</div>`}
 // tempo zones: named bands across the top, split by faint lines (the shaded zone above has its own label)
-const TZ=[[50,90,'Laments and chant'],[90,135,'Kafana and kolo'],[135,200,'Wedding speed']];window.TEMPO_ZONES=TZ;window.ERA_TICKS=[900,1800,1900,1950,1975,2000,2020];window.ERA_STEP=25;const _EW=[[880,0],[920,.04],[1770,.06],[1800,.1],[1850,.14],[1900,.24],[2022,1]];window.ERA_WARP=y=>{for(let k=1;k<_EW.length;k++)if(y<=_EW[k][0]||k===_EW.length-1){const[a,p]=_EW[k-1],[b,q]=_EW[k];return p+(y-a)/(b-a)*(q-p)}};
+const TZ=[[50,90,'Laments and chant'],[90,135,'Kafana and kolo'],[135,200,'Wedding speed']];window.TEMPO_ZONES=TZ;
 TZ.forEach(([a,b,n],k)=>{if(k)g+=`<div class="ab" style="top:-30px;bottom:0;left:${X(a)}px;border-left:1px solid #2E2E33;opacity:.6"></div>`;g+=`<div class="ab" style="top:-26px;left:${Math.round((X(a)+X(b))/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9A988F;white-space:nowrap;font-weight:600">${n}</div>`});
 $('grid').innerHTML=g;
 

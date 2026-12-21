@@ -383,7 +383,7 @@ let g='';
 ylab.forEach((l,i)=>{if(i*2<1||i*2>9)return;const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #1D5866"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#B5D4D6">${i*2} / 10</div></div>`});
 for(let b=60;b<=170;b+=20){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #0C4350"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#B5D4D6;font-weight:500">${b}</div>`}
 // tempo zones: named bands across the top, split by faint lines (the shaded zone above has its own label)
-const TZ=[[50,95,'Lagoon'],[95,135,'Barbecue'],[135,185,'Mosh pit']];window.TEMPO_ZONES=TZ;window.ERA_TICKS=[1500,1850,1900,1950,1970,1990,2010];window.ERA_STEP=50;const _EW=[[1480,0],[1820,.08],[1945,.26],[2025,1]];window.ERA_WARP=y=>{for(let k=1;k<_EW.length;k++)if(y<=_EW[k][0]||k===_EW.length-1){const[a,p]=_EW[k-1],[b,q]=_EW[k];return p+(y-a)/(b-a)*(q-p)}};
+const TZ=[[50,95,'Lagoon'],[95,135,'Barbecue'],[135,185,'Mosh pit']];window.TEMPO_ZONES=TZ;
 TZ.forEach(([a,b,n],k)=>{if(k)g+=`<div class="ab" style="top:-30px;bottom:0;left:${X(a)}px;border-left:1px solid #1D5866;opacity:.6"></div>`;g+=`<div class="ab" style="top:-26px;left:${Math.round((X(a)+X(b))/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B5D4D6;white-space:nowrap;font-weight:600">${n}</div>`});
 $('grid').innerHTML=g;
 
@@ -976,16 +976,20 @@ const DYS=[0];for(let k=6;k<=180;k+=6){DYS.push(k);if(k<=36)DYS.push(-k)}
 // a zone name too long for its strip drops a leading 'The', then shrinks
 function fitZone(t){const sp=t.firstChild,room=t.offsetHeight-12;if(sp.offsetHeight<=room)return;sp.textContent=sp.textContent.replace(/^The /,'');if(sp.offsetHeight>room)sp.style.fontSize=Math.max(7,9*room/sp.offsetHeight)+'px'}
 window.MSTEP=window.MSTEP||[16,22];
+// era ticks, the same rule on every guide (decades from 1900, half-centuries before): round years first (1000, 500, 100, 50, 20, 10), each kept only if it sits at least `gap` px from every tick already kept
+window.ERA_TK=(lo,hi,pos,gap)=>{const pr=y=>[1000,500,100,50,20,10].findIndex(m=>Number.isInteger(y/m)),c=[];for(let y=Math.ceil(lo/10)*10;y<=hi;y+=10)if(y>=1900||Number.isInteger(y/50))c.push(y);/* before 1900 only half-centuries, so sparse early stretches don't get odd years like 1360 */
+  const keep=[];c.sort((a,b)=>pr(a)-pr(b)||a-b).forEach(y=>{const x=pos(y);if(keep.every(z=>Math.abs(pos(z)-x)>=gap))keep.push(y)});return keep.sort((a,b)=>a-b)};
 function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=PX,vs=D.map((d,i)=>val(i));
-  // era: a year with genres gets a full step, an empty year a thin slice, so long quiet stretches close up
-  const lo=Math.min(...vs),hi=Math.max(...vs),cnt={},cum=[0];vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);for(let y=lo;y<=hi;y++)cum.push(cum[cum.length-1]+(cnt[y]?window.MSTEP[0]+window.MSTEP[1]*cnt[y]:era?(window.ERA_EMPTY||7):4));
+  // era: a year with genres gets a full step; a run of empty years shares a height that grows slowly with its length (a few px a year, then only logarithmically), so centuries of quiet close up but a quiet decade still reads as a gap
+  const lo=Math.min(...vs),hi=Math.max(...vs),cnt={},cum=[0];vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);
+  for(let y=lo;y<=hi;y++){let s;if(cnt[y])s=window.MSTEP[0]+window.MSTEP[1]*cnt[y];else if(!era)s=4;else{let a=y,b=y;while(a>lo&&!cnt[a-1])a--;while(b<hi&&!cnt[b+1])b++;const n=b-a+1;s=(Math.min(n,4)*4+10*Math.log2(1+Math.max(0,n-4)))/n}cum.push(cum[cum.length-1]+s)}
   const EY=y=>{y=Math.max(lo,Math.min(hi+1,y));const k=Math.min(Math.floor(y)-lo,cum.length-2);return 30+cum[k]+(y-lo-k)*(cum[k+1]-cum[k])};
   b0=lo;const b1=hi+1,Hm=EY(hi+1)+30;
   mg.forEach((c,i)=>{const r=c.querySelector('.rg');if(!r)return;if(!r.dataset.t)r.dataset.t=r.textContent;r.textContent=era?String(vs[i]):r.dataset.t});
   MPL.style.height=Hm+'px';MPL.querySelector('svg').setAttribute('height',Hm);MPL.querySelectorAll('.mt').forEach(t=>t.remove());
   MPL.querySelectorAll('.mgold').forEach(t=>t.remove());if(!era&&window.TEMPO_ZONES)TEMPO_ZONES.forEach(([a,c,n])=>{if(c<=lo||a>hi)return;const t=document.createElement('div');t.className='mgold mzone';const ta=a<=lo?0:EY(a);t.style.top=ta+'px';t.style.height=(EY(c)-ta)+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t);fitZone(t)});
   if(era&&window.ERA_GOLD)ERA_GOLD.forEach(([a,c,n])=>{if(c<lo||a>hi)return;const t=document.createElement('div');t.className='mgold';t.style.top=EY(a)+'px';t.style.height=(EY(c+1)-EY(a))+'px';t.innerHTML=`<span>${n}</span>`;MPL.prepend(t)});
-  if(era){const st=window.ERA_STEP||10,d0=Math.floor(lo/st)*st;for(let b=d0;b<=hi;b+=st){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b}${window.ERA_STEP?'':'s'}</span>`;MPL.prepend(t)}}
+  if(era){const tp=b=>b<lo?0:EY(b);ERA_TK(Math.floor(lo/10)*10,hi,tp,56).forEach(b=>{const t=document.createElement('div');t.className='mt';t.style.top=tp(b)+'px';t.innerHTML=`<span>${b}</span>`;MPL.prepend(t)})}
   else{const d0=Math.floor(lo/10)*10;for(let b=d0;b<=hi;b+=10){const t=document.createElement('div');t.className='mt';t.style.top=(b<lo?0:EY(b))+'px';t.innerHTML=`<span>${b===d0?b+' BPM':b}</span>`;MPL.prepend(t)}}
   const ld=MP.querySelector('.lede');if(ld)ld.textContent=(era?'The years run':'Tempo runs')+' down the page, dark to light across. Tap a genre to hear real records and see where it came from.';
   const W=MPL.clientWidth,gl=40,pad=10,iw=W-gl-pad*2,pos=D.map((d,i)=>[gl+pad+d[2]/10*iw,EY(val(i)+.5)]);
@@ -1031,16 +1035,23 @@ PHQ.addEventListener('change',set);set();if(document.fonts)document.fonts.ready.
 
 // x axis: tempo or era (see ERA_CSS)
 (()=>{const YR={"Yidaki and song cycles": 1500, "Hula kahiko": 1500, "Kapa haka": 1500, "Taonga pūoro": 1985, "Polynesian drum dance": 1881, "Island hymns": 1830, "Solomon panpipes": 1930, "PNG string bands": 1960, "Fijian sigidrigi": 1960, "Slack key guitar": 1830, "Ukulele": 1879, "Steel guitar": 1889, "Hapa haole": 1912, "Hawaiian falsetto": 1930, "Exotica": 1957, "Hawaiian renaissance": 1971, "Jawaiian": 1985, "Bush ballads": 1895, "Oz beat": 1958, "Bush bands": 1971, "Pub rock": 1972, "Aussie punk": 1976, "Post-punk and gothic": 1978, "Indigenous rock": 1980, "First Nations song": 1990, "Oz pop": 1981, "Aussie hip hop": 1998, "Aussie electronic": 2008, "Aussie psych": 2010, "Slacker indie": 2013, "Aussie drill": 2018, "Māori showbands": 1955, "Kiwi rock": 1977, "Pacific reggae": 1980, "Dunedin sound": 1981, "Polynesian hip hop": 1988, "Roots and dub": 2000, "Antipodean drum and bass": 2000, "New Zealand pop": 2013, "Aussie country": 1973, "Aussie metalcore": 2003, "Melbourne bounce": 2012, "Aussie alt rock": 1994, "Te reo Māori pop": 2019, "Aussie blues and roots": 1998, "Aboriginal country": 1963, "Aussie surf": 1963, "Kiwi beat": 1964, "Tahitian kaina": 1976},GOLD=[[1971, 1981, "The Hawaiian renaissance and Countdown"], [1985, 1995, "Treaty, Poi E and Jawaiian"]],PHQ=matchMedia('(max-width:760px)');
-const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XE=y=>Math.round((window.ERA_WARP?ERA_WARP(y):(y-E0)/(E1-E0))*W);
+// the era scale, the same rule on every guide: width follows the genres, so each year with genres gets room for its dots and a gap between years costs a little,
+// growing only slowly with its length; a share of plain linear time is mixed back in, larger for short spans, so a modern guide stays close to a true timeline
+const ys=D.map(d=>YR[d[0]]),E0=Math.floor((Math.min(...ys)-3)/10)*10,E1=Math.ceil((Math.max(...ys)+4)/10)*10,XF=(()=>{const c={};ys.forEach(y=>c[y]=(c[y]||0)+1);
+  const u=Object.keys(c).map(Number).sort((a,b)=>a-b),gc=g=>Math.min(g,4)/4+.35*Math.log2(1+Math.max(0,g-4)),k=[[u[0]-3,0]];let t=1.5;k.push([u[0],t]);
+  for(let i=1;i<u.length;i++){t+=(c[u[i-1]]+c[u[i]])/2+gc(u[i]-u[i-1]);k.push([u[i],t])}t+=1.5;k.push([u[u.length-1]+4,t]);
+  const a=k[0][0],b=k[k.length-1][0],L=Math.min(.6,Math.max(.1,70/(b-a)));
+  return y=>{let d=y<=a?0:1;if(y>a&&y<b)for(let i=1;i<k.length;i++)if(y<=k[i][0]){const[p,q]=k[i-1],[r,s]=k[i];d=(q+(y-p)/(r-p)*(s-q))/t;break}return L*(y-a)/(b-a)+(1-L)*d}})(),
+  XE=y=>Math.round(XF(y)*W);
 // dots that would sit on each other are nudged sideways, the smallest move either way, earliest year first; a nudge may never put a genre before its parent or after its child
 const EX=[],done=[],yr=i=>YR[D[i][0]];[...D.keys()].sort((a,b)=>yr(a)-yr(b)||a-b).forEach(i=>{const x0=XE(yr(i)),y=Y(D[i][2]);let x=x0;for(let k=0;k<60;k++){const c=x0+(k%2?1:-1)*Math.ceil(k/2)*8;if(done.some(j=>Math.abs(EX[j]-c)<26&&Math.abs(Y(D[j][2])-y)<20))continue;if(TREE.some(([p,q])=>(q===D[i][0]&&idx[p]!=null&&EX[idx[p]]!=null&&yr(idx[p])<yr(i)&&EX[idx[p]]>=c)||(p===D[i][0]&&idx[q]!=null&&EX[idx[q]]!=null&&yr(idx[q])>yr(i)&&EX[idx[q]]<=c)))continue;x=c;break}EX[i]=x;done.push(i)});
 let era=false;window.ERA_ON=()=>era;window.ERA_Y=i=>YR[D[i][0]];
 const G=$('grid'),gT=G.innerHTML,tmp=document.createElement('div');tmp.innerHTML=gT;
 let gE=[...tmp.children].filter(e=>/left:0;right:0|left:-22px/.test(e.getAttribute('style'))).map(e=>e.outerHTML).join('');
-// golden eras: faint bands behind the dots, named along the top
+// golden eras: faint bands behind the dots, named along the top (a narrow band's name gets 150px, centred, so it doesn't stack word by word)
 window.ERA_GOLD=GOLD;
-GOLD.forEach(([a,b,n])=>{const l=XE(a),r=XE(b+1);gE+=`<div class="ab" style="top:0;bottom:0;left:${l}px;width:${r-l}px;background:rgba(194,120,0,.07);border-left:1px solid rgba(194,120,0,.22);border-right:1px solid rgba(194,120,0,.22)"></div><div class="ab" style="bottom:calc(100% + 6px);left:${l}px;width:${r-l}px;text-align:center;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700">${n}</div>`});
-(window.ERA_TICKS||[...Array(Math.round((E1-E0)/10)+1).keys()].map(k=>E0+k*10)).forEach(y=>{const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #0C4350"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#B5D4D6;font-weight:500">${y}${window.ERA_TICKS?'':'s'}</div>`:'')})
+GOLD.forEach(([a,b,n])=>{const l=XE(a),r=XE(b+1);gE+=`<div class="ab" style="top:0;bottom:0;left:${l}px;width:${r-l}px;background:rgba(194,120,0,.07);border-left:1px solid rgba(194,120,0,.22);border-right:1px solid rgba(194,120,0,.22)"></div><div class="ab" style="bottom:calc(100% + 6px);left:${(l+r)/2-Math.max(r-l,150)/2}px;width:${Math.max(r-l,150)}px;text-align:center;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:#FFB547;font-weight:700">${n}</div>`});
+ERA_TK(E0,E1,XE,70).forEach(y=>{const x=XE(y);gE+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #0C4350"></div>`+(y<E1?`<div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#B5D4D6;font-weight:500">${y}</div>`:'')})
 const axt=[...document.querySelectorAll('#poster .axt')].find(e=>/tempo/i.test(e.textContent)),axT=axt&&axt.textContent;
 const lede=document.querySelector('#poster .lede'),ledeT=lede&&lede.textContent;
 const fd=document.querySelector('#poster .foot>div'),fdT=fd&&fd.textContent;

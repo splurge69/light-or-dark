@@ -151,7 +151,7 @@ let g='';
 ylab.forEach((l,i)=>{const y=Y(i*2);g+=`<div class="ab" style="left:0;right:0;top:${y}px;border-top:1px dashed #2E2E33"></div><div class="ab" style="left:-22px;top:${y}px;transform:translate(-100%,-50%);text-align:right;white-space:nowrap;line-height:1.15"><div style="font-size:15px;font-weight:600">${l}</div><div style="font-size:12px;color:#9A988F">${i*2} / 10</div></div>`});
 for(let b=60;b<=140;b+=20){const x=X(b);g+=`<div class="ab" style="top:0;bottom:0;left:${x}px;border-left:1px dashed #232327"></div><div class="ab" style="top:752px;left:${x}px;transform:translateX(-50%);font-size:14px;color:#9A988F;font-weight:500">${b}</div>`}
 // tempo zones: named bands across the top, split by faint lines (the shaded zone above has its own label)
-const TZ=[[50,90,'Slow and sung'],[90,125,'Swaying'],[125,160,'Dance-hall fast']];window.TEMPO_ZONES=TZ;window.ERA_TICKS=[1100,1450,1500,1750,1900,1950,2000];window.ERA_STEP=50;const _EW=[[1090,0],[1110,.04],[1440,.06],[1460,.10],[1490,.12],[1510,.16],[1745,.18],[1795,.22],[1885,.24],[1910,.30],[2022,1]];window.ERA_WARP=y=>{for(let k=1;k<_EW.length;k++)if(y<=_EW[k][0]||k===_EW.length-1){const[a,p]=_EW[k-1],[b,q]=_EW[k];return p+(y-a)/(b-a)*(q-p)}};
+const TZ=[[50,90,'Slow and sung'],[90,125,'Swaying'],[125,160,'Dance-hall fast']];window.TEMPO_ZONES=TZ;
 TZ.forEach(([a,b,n],k)=>{if(k)g+=`<div class="ab" style="top:-30px;bottom:0;left:${X(a)}px;border-left:1px solid #2E2E33;opacity:.6"></div>`;g+=`<div class="ab" style="top:-26px;left:${Math.round((X(a)+X(b))/2)}px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9A988F;white-space:nowrap;font-weight:600">${n}</div>`});
 $('grid').innerHTML=g;
 
