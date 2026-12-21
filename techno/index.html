@@ -158,6 +158,8 @@ body.phone #dusk{display:none}
 #panel .aheart:hover{opacity:1;color:#FF5A7A}#panel .aheart.on{opacity:1;color:#FF5A7A}#panel .aheart.on svg{fill:currentColor}
 body.phone #panel #pk .aheart{display:none}body.phone #panel .mlh .aheart{flex:none;align-self:center;width:34px;height:34px;margin:-6px 0;color:#FF5A7A;opacity:1}
 body.phone #panel .mlh .aheart svg{width:19px;height:19px}
+#panel .aheart.kh{width:20px;height:20px;margin:-4px 0 -4px 1px;vertical-align:middle;opacity:.45}#panel .aheart.kh svg{width:13px;height:13px}
+#panel .aheart.kh:hover,#panel .aheart.kh.on{opacity:1}body.phone #panel .aheart.kh{width:30px;height:30px;margin:-8px -3px -8px -2px;opacity:.6}body.phone #panel .aheart.kh svg{width:15px;height:15px}
 
 #m{display:none;position:relative;z-index:1;padding:76px 16px 46vh}
 body.phone #m{display:block}body.phone #wrap{display:none}
@@ -961,7 +963,9 @@ const abtn=(r,d)=>{const on=aget().some(x=>ak(x.a)===ak(r.a)),b=document.createE
     else a.push({a:r.a,tr:r.t||'',dz:r.dz||null,n:d[0],g:hg[0],t:hg[1],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});aput(a);paint()});return b};
 const rec=()=>{if(cur==null||typeof REC==='undefined'||!window.isReal||!window.isReal())return null;const L=REC[D[cur][0]]||[];return L.length?L[(IDX[D[cur][0]]||0)%L.length]:null};
 const base2=paint;paint=function(){base2();const pk=$('pk'),rt=pk&&pk.querySelector('.rt'),r=rec(),ml=document.querySelector('#panel .mlh');
-  document.querySelectorAll('#panel .aheart').forEach(x=>x.remove());if(!r||!rt)return;const d=D[cur];rt.append(abtn(r,d));if(ml)ml.append(abtn(r,d))};
+  document.querySelectorAll('#panel .aheart').forEach(x=>x.remove());if(cur==null)return;const d=D[cur];
+  if(PIN===cur)document.querySelectorAll('#pb a.ar').forEach(l=>{const b=abtn({a:l.textContent},d);b.classList.add('kh');l.after(b)});/* key artists: a heart after each name */
+  if(!r||!rt)return;rt.append(abtn(r,d));if(ml)ml.append(abtn(r,d))};
 addEventListener('storage',e=>{if(e.key===K||e.key===KA)paint()});paint();
 })();
 
