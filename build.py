@@ -122,6 +122,9 @@ const B=N.querySelector('.burger');if(B){{const hc=INK(getComputedStyle(N).backg
 addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script>"""
 
 
+HEART_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>'
+HEART_LINK = f'<a class="hl" href="../hearts/" aria-label="Your hearts">{HEART_SVG}<span class="hlt">Hearts</span><b class="hc"></b></a>'
+HEART_NAV_JS = """<script>(()=>{const L=document.querySelector('#site .hl');if(!L)return;const f=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('lod-hearts'))||[]).length}catch(e){}L.querySelector('.hc').textContent=n||'';L.classList.toggle('has',n>0)};f();addEventListener('lod-hearts',f);addEventListener('storage',f)})()</script>"""
 def nav(current):
     names = {p: t for p, t, _ in PAGES}
     assert sorted(p for _, _, ps in GROUPS for p in ps) == sorted(names), 'every guide needs a nav group'
@@ -143,7 +146,7 @@ def nav(current):
     here = names.get(current) or cn.get(current, '')
     burger = ('<button class="burger" type="button" aria-label="All guides" aria-expanded="false" aria-controls="site-tabs">'
               '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>')
-    return f'''<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides">{MARK}<span>Light or dark?</span></a><span class="here">{html.escape(here)}</span><div class="tabs" id="site-tabs">{out}</div>{burger}</nav>''' + NAV_JS
+    return f'''<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides">{MARK}<span>Light or dark?</span></a><span class="here">{html.escape(here)}</span><div class="tabs" id="site-tabs">{out}</div>{HEART_LINK}{burger}</nav>''' + NAV_JS + HEART_NAV_JS
 
 
 NAV_CSS = '''
@@ -193,6 +196,10 @@ NAV_CSS = '''
 #site .tabs .grp.open .gm{display:flex}
 #site .tabs .gm a{font-size:16px!important;padding:11px 12px!important}
 }
+#site .hl{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px}
+#site .hl svg{fill:none;stroke:currentColor;stroke-width:2}#site .hl.has svg{fill:#FF5A7A;stroke:#FF5A7A}
+#site .hl .hc{font-weight:700;color:#F2F0EA}#site .hl~.cog,#site .hl~.burger,#site .hl~.jump,#site .hl~.key{margin-left:0!important}
+@media(max-width:1000px){#site .hl .hlt{display:none}}
 #site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
 #panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
 #panel a.sp:hover{background:#3BE477}
@@ -571,6 +578,29 @@ TAG_CSS = '''
 
 # The info panel floats into open space next to the genre being shown: it never covers that genre,
 # covers as few others as it can, and stays close to the dot (and put, if its spot is still good).
+# hearts: kept in this browser only (localStorage 'lod-hearts': guide, guide title, name, slug, light, colour, time), listed on /hearts/
+HEART_JS = '''
+(()=>{const G=__GUIDE__,K='lod-hearts',sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}dispatchEvent(new Event('lod-hearts'))};
+const has=n=>get().some(h=>h.g===G[0]&&h.n===n);
+const mark=()=>{const a=get();document.querySelectorAll('.g[data-i]').forEach(e=>{const d=D[+e.dataset.i];e.classList.toggle('hrt',!!d&&a.some(h=>h.g===G[0]&&h.n===d[0]))})};
+const base=paint;paint=function(){base();mark();if(cur==null||PIN!==cur)return;const d=D[cur],pb=$('pb'),on=has(d[0]);
+  const t=pb.firstChild,b=document.createElement('button');b.type='button';b.className='heart'+(on?' on':'');b.setAttribute('aria-pressed',on);
+  b.setAttribute('aria-label',on?'Hearted: remove '+d[0]+' from your hearts':'Heart '+d[0]);b.title=on?'Hearted (click to remove)':'Heart it, to find it again on Your hearts';b.innerHTML='__SVG__';
+  b.addEventListener('click',e=>{e.stopPropagation();let a=get();if(has(d[0]))a=a.filter(h=>!(h.g===G[0]&&h.n===d[0]));else a.push({g:G[0],t:G[1],n:d[0],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});put(a);paint()});
+  t.classList.add('ht');t.append(b)};
+addEventListener('storage',e=>{if(e.key===K)paint()});paint();
+})();
+'''.replace('__SVG__', HEART_SVG)
+HEART_CSS = '''
+#pb .ht{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#panel .heart{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-top:-3px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;opacity:.85}
+#panel .heart svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+#panel .heart:hover{opacity:1;color:#FF5A7A}
+#panel .heart.on{opacity:1;background:#FF5A7A;border-color:#FF5A7A;color:#fff}#panel .heart.on svg{fill:currentColor}
+.g.hrt .dot::after{content:'';position:absolute;right:-8px;top:-8px;width:11px;height:11px;background:#FF5A7A;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+#mplot .g.hrt .dot{position:relative}
+'''
 PANEL_JS = '''
 const PNL=$('panel'),PLOT=$('plot');let pxy=null,wasTag=false;
 function placePanel(){if(!PLOT.offsetWidth)return;const tag=cur!=null&&PIN!==cur;PNL.classList.toggle('tag',tag);PNL.style.transition=(tag||wasTag)?'none':'left .3s ease,top .3s ease';wasTag=tag;const pr=PLOT.getBoundingClientRect(),PW=PLOT.offsetWidth,PH=PLOT.offsetHeight,k=pr.width/PW,w=PNL.offsetWidth,h=PNL.offsetHeight,m=16;
@@ -821,8 +851,8 @@ def build_page(name, title):
         sh = SHARED.get(r[0])
         if sh:
             assert r[2] == sh['light'] and (name == 'classical' or r[1] == sh['bpm']) and YEARS[name][r[0]] == sh['year'], (name, r[0], 'differs from src/shared.json')
-    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.REC_ONLY=1;\n' if name in REC_ONLY else '') + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC and name not in REC_ONLY else '') + src[i:]
-    src = src.replace('</style>', MOOD_CSS + TAG_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + ('#snd,.foot{display:none!important}' if name in REC_ONLY else '') + ('.vw{display:none!important}' if name == 'classical' else '') + '</style>', 1)
+    src = src[:i] + DRILL_JS + LOOP_JS % json.dumps(loops, ensure_ascii=False) + ('window.REC_ONLY=1;\n' if name in REC_ONLY else '') + (REC_JS % json.dumps(REC[name], ensure_ascii=False) if name in REC else '') + ('window.MOOD_CURVE=%s;\n' % json.dumps(MOOD_CURVES[name]) if name in MOOD_CURVES else '') + FAMILY_JS + MOOD_JS + HEART_JS.replace('__GUIDE__', json.dumps([name, title], ensure_ascii=False)) + PANEL_JS + MOBILE_JS + tree + (REC_UI if name in REC and name not in REC_ONLY else '') + src[i:]
+    src = src.replace('</style>', MOOD_CSS + TAG_CSS + HEART_CSS + MOBILE_CSS + (ERA_CSS if name in YEARS else '') + (REC_CSS if name in REC else '') + ('#snd,.foot{display:none!important}' if name in REC_ONLY else '') + ('.vw{display:none!important}' if name == 'classical' else '') + '</style>', 1)
     assert src.count('<div id="poster">') == 1 and src.count('<div id="wrap">') == 1
     src = src.replace('<div id="wrap">', '<div id="sky"></div>\n<div id="dusk"></div>\n<div id="wrap">', 1)
     src = src.replace('<div id="poster">', '<div id="poster">\n<div id="night"></div>', 1)
@@ -1332,7 +1362,7 @@ html.light .jump .n,html.light h3 span,html.light .foot,html.light .ml,html.ligh
 html.light h3,html.light .row{{border-color:#D8D4C9}}
 .xp{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .xp a{{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border:1px solid #2A2A30;border-radius:14px;background:#141418;color:#F2F0EA;text-decoration:none;transition:border-color .15s,transform .15s}}
-.xp a:hover{{border-color:#E3FF4A;transform:translateY(-2px)}}.xp b{{font:700 19px 'Space Grotesk',sans-serif;line-height:1.2}}
+.xp a:hover{{border-color:#E3FF4A;transform:translateY(-2px)}}.xp a.xh{{grid-column:1/-1;border-color:#5A2A36}}.xp a.xh i{{color:#FF5A7A}}.xp b{{font:700 19px 'Space Grotesk',sans-serif;line-height:1.2}}
 .xp span{{font-size:14px;color:#9A988F;line-height:1.4;flex:1}}.xp i{{font-style:normal;font-weight:700;font-size:14px;color:#E3FF4A}}
 html.light .xp a{{background:#FFFFFF;border-color:#D8D4C9;color:#141416}}html.light .xp a:hover{{border-color:#141416}}html.light .xp span{{color:#5E5B54}}html.light .xp i{{color:#5A6A00}}
 @media (max-width:900px){{.xp{{grid-template-columns:1fr}}}}
@@ -1352,10 +1382,11 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 {HOW_HTML}<button class="howo" id="howo" type="button" hidden>How it works</button>
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
-<div id="all">{cards}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
+<div id="all">{cards}<section class="grp" id="charts"><h3>Every style at once<span>4 charts and your hearts</span></h3><div class="xp">
 <a href="../chart/"><b>Every genre on one chart</b><span>Each guide as a bubble, by how light its styles feel and when they took shape. Open one to see its styles.</span><i>Open the chart →</i></a>
 <a href="../map/"><b>Where every style was born</b><span>A world map of every style, coloured light to dark, playing out year by year.</span><i>Open the map →</i></a>
 <a href="../fusion/"><b>Where styles fuse</b><span>The styles whose parents come from different corners of music, from Trip hop to Latin trap.</span><i>Open the fusions →</i></a>
+<a class="xh" href="../hearts/"><b>Your hearts</b><span>Heart the genres you like as you go and they're kept here, in this browser. Heart five and find out if you're a light or a dark listener.</span><i>Open your hearts →</i></a>
 <a href="../scale/"><b>How light and dark are scored</b><span>One 0 to 10 scale shared by every guide, with every guide and style plotted on it.</span><i>Open the scale →</i></a>
 </div></section></div>
 <p class="foot">Every chart plays 30-second previews of real records from Deezer. Tempos and moods are a typical reading, not a rule; <a href="../scale/">here is how light and dark are scored</a>. Best on a computer with headphones.</p>
@@ -1569,6 +1600,10 @@ if __name__ == '__main__':
             .replace('__IX__', menu_page.chart_idx_js)
             .replace('__GROUPS__', json.dumps([[n, s, g] for n, s, g in CHART_GROUPS])), 'chart'))
     # your music on the chart: a Last.fm user's top artists, placed from the guides (worker /api/lastfm + /api/similar)
+    (ROOT / 'hearts').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'hearts' / 'index.html').write_text(with_nav((ROOT / 'src' / 'hearts.html').read_text()
+            .replace('__META__', head_meta('Light or dark? Your hearts', 'The genres you hearted across every Light or dark? guide, and whether you are a light or a dark listener.', '/hearts/', 'home'))
+            .replace('__HEART__', HEART_SVG), 'hearts'))
     (ROOT / 'me').mkdir(parents=True, exist_ok=True)
     (ROOT / 'me' / 'index.html').write_text(with_nav((ROOT / 'src' / 'me.html').read_text()
             .replace('__META__', head_meta('Light or dark? Your music on the chart', 'Put your Last.fm top artists on the Light or dark? chart: how light or dark each one sounds, and when their sound took shape.', '/me/', 'home'))

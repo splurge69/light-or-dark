@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://lightordark.co.uk/hearts/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0E0E10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Light or dark?">
+<meta property="og:title" content="Light or dark? Your hearts">
+<meta property="og:description" content="The genres you hearted across every Light or dark? guide, and whether you are a light or a dark listener.">
+<meta property="og:url" content="https://lightordark.co.uk/hearts/">
+<meta property="og:image" content="https://lightordark.co.uk/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Light or dark? Your hearts: genres plotted by tempo against how light or dark they feel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Light or dark? Your hearts">
+<meta name="twitter:description" content="The genres you hearted across every Light or dark? guide, and whether you are a light or a dark listener.">
+<meta name="twitter:image" content="https://lightordark.co.uk/og/home.png">
+
+<title>Light or dark? Your hearts</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 28px 70px}
+.kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#FF5A7A;font-weight:600}
+h1{margin:10px 0 8px;font-family:'Archivo Black',sans-serif;font-size:clamp(34px,5.4vw,60px);line-height:.95;text-transform:uppercase}
+.lede{margin:0 0 26px;font-size:17px;line-height:1.5;color:#B9B7AE;max-width:680px}
+a{color:#F2F0EA}
+.verdict{padding:24px 26px;border:1px solid #26262B;border-radius:16px;background:#141417;margin:0 0 30px}
+.verdict .big{font-family:'Archivo Black',sans-serif;font-size:clamp(30px,4.6vw,48px);line-height:1;text-transform:uppercase}
+.verdict .sub{margin:10px 0 0;color:#B9B7AE;font-size:15px;line-height:1.5}
+.pips{display:flex;gap:8px;margin:16px 0 0}.pips i{width:26px;height:26px;-webkit-mask:var(--h) center/contain no-repeat;mask:var(--h) center/contain no-repeat;background:#34343A}.pips i.on{background:#FF5A7A}
+.scale{position:relative;height:16px;border-radius:8px;margin:34px 0 30px;background:linear-gradient(90deg,#08080A,#3A3A44 35%,#9A988F 60%,#FFF3C4)}
+.scale .dt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-shadow:0 0 0 3px #0E0E10;cursor:pointer}
+.scale .avg{position:absolute;top:-12px;bottom:-12px;width:3px;margin-left:-1.5px;background:#FF5A7A;border-radius:2px}
+.scale .avg span{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;color:#FF5A7A}
+.scale .end{position:absolute;top:calc(100% + 8px);font-size:12px;color:#9A988F;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9A988F;margin:0 0 10px;font-weight:600}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid #222227}
+li{display:grid;grid-template-columns:14px 1fr auto auto;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid #222227}
+li .c{width:14px;height:14px;border-radius:50%}
+li a.n{font-weight:700;font-size:17px;text-decoration:none}li a.n:hover{text-decoration:underline}
+li .g{display:block;font-size:13px;color:#9A988F;margin-top:2px}
+li .l{font-size:14px;color:#B9B7AE;white-space:nowrap;text-align:right}li .l b{color:#F2F0EA}
+li button{border:0;background:none;color:#FF5A7A;cursor:pointer;padding:6px;border-radius:6px;display:grid;place-items:center}
+li button svg{fill:currentColor}li button:hover{background:rgba(255,90,122,.12)}
+.empty{padding:30px 0;color:#B9B7AE;font-size:16px;line-height:1.6}
+.note{margin:26px 0 0;font-size:13px;color:#77756E;line-height:1.5}
+@media(max-width:560px){main{padding:28px 16px 60px}li{grid-template-columns:12px 1fr auto;gap:10px}li .l{grid-column:2;text-align:left}li button{grid-row:1;grid-column:3}}
+
+#site .key{margin-left:auto;display:flex;align-items:center;gap:9px;color:#9A988F;font-size:13px;white-space:nowrap}
+#site .key i{width:9px;height:9px;border-radius:50%;background:#55534D;outline:1.5px dashed #9A988F;outline-offset:3px}
+#site .key+.jump{margin-left:0}
+@media(max-width:820px){#site .key{display:none}#site .key+.jump{margin-left:auto}}
+#site{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(14,14,16,.94);border-bottom:1px solid #26262B;backdrop-filter:blur(6px);font-family:'Space Grotesk',system-ui,sans-serif}
+#site a{color:#9A988F;text-decoration:none;font-weight:600;font-size:15px}
+#site a{white-space:nowrap}#site .ls{display:none}
+@media(max-width:1300px){#site .lf{display:none}#site .ls{display:inline}}
+#site a:hover,#site a.on{color:#F2F0EA}
+#site a.on{box-shadow:inset 0 -2px 0 #E3FF4A;padding-bottom:4px}
+#site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#E3FF4A;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
+#site .lg{width:30px;height:auto;flex:none;display:block}
+#site .tabs{display:flex;gap:22px}
+#site .grp{position:relative}
+#site .gb{display:inline-flex;align-items:center;gap:7px}
+#site .gb .cur{font-weight:500;opacity:.75}
+#site .gb .cur::before{content:'· ';opacity:.6}
+#site .gb::after{content:'';width:5px;height:5px;margin-left:1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6}
+#site .gm{position:absolute;top:calc(100% + 16px);left:-12px;min-width:210px;display:none;flex-direction:column;gap:2px;padding:8px;background:#17171A;border:1px solid #303036;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:60}
+#site .gm::before{content:'';position:absolute;left:0;right:0;top:-18px;height:18px}
+#site .gm a{padding:9px 12px;border-radius:6px;box-shadow:none!important;font-size:15px}
+#site .gm a:hover{background:rgba(255,255,255,.06)}
+#site .gm a.on{background:rgba(255,255,255,.09)}
+#site .grp.open .gm{display:flex}
+@media(max-width:760px){#site .tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}#site .tabs::-webkit-scrollbar{display:none}#site .home,#site .cog{flex:none}}
+@media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
+@media(max-width:1180px){#site .gb .cur{display:none}}
+@media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
+@media(max-width:340px){#site{gap:7px!important;padding:0 8px!important}#site .tabs{gap:8px!important}#site .lg{width:24px!important}#site a{font-size:13px!important}}
+@media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
+#site .burger,#site .here{display:none}
+@media(max-width:760px){
+#site .here{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#F2F0EA;font-weight:600;font-size:15px}
+#site .burger{display:grid;place-items:center;flex:none;width:36px;height:36px;margin-left:auto;padding:0;border:0;border-radius:8px;background:none;color:#F2F0EA;cursor:pointer}
+#site .burger~.cog{margin-left:0!important}
+#site.nav-open .burger{background:rgba(255,255,255,.1)}
+#site .tabs{display:none!important;position:fixed;top:52px;left:0;right:0;max-height:calc(100dvh - 52px);overflow-y:auto!important;-webkit-mask:none!important;mask:none!important;flex-direction:column;gap:0!important;padding:6px 12px 18px!important;background:#131315;border-bottom:1px solid #303036;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+#site.nav-open .tabs{display:flex!important}#site.nav-open{z-index:1000}
+#site .tabs .grp{border-top:1px solid rgba(255,255,255,.08)}#site .tabs .grp:first-child{border-top:0}
+#site .tabs .gb,#site .tabs .solo{display:flex;width:100%;justify-content:space-between;padding:14px 6px!important;font-size:17px!important;box-shadow:none!important}
+#site .tabs .gb::after{display:block!important;transform:rotate(45deg);transition:transform .2s}#site .tabs .grp.open .gb::after{transform:rotate(-135deg)}
+#site .tabs .lf{display:inline!important}#site .tabs .ls{display:none!important}#site .tabs .gb .cur{display:none!important}
+#site .tabs .gm{position:static!important;display:none;padding:0 0 10px;margin:0;background:none;border:0;box-shadow:none;min-width:0}
+#site .tabs .grp.open .gm{display:flex}
+#site .tabs .gm a{font-size:16px!important;padding:11px 12px!important}
+}
+#site .hl{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px}
+#site .hl svg{fill:none;stroke:currentColor;stroke-width:2}#site .hl.has svg{fill:#FF5A7A;stroke:#FF5A7A}
+#site .hl .hc{font-weight:700;color:#F2F0EA}#site .hl~.cog,#site .hl~.burger,#site .hl~.jump,#site .hl~.key{margin-left:0!important}
+@media(max-width:1000px){#site .hl .hlt{display:none}}
+#site .jump{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9A988F;font-size:14px}
+#panel a.sp{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:20px;background:#1DB954;color:#0E0E10;font-weight:700;font-size:14px;text-decoration:none}
+#panel a.sp:hover{background:#3BE477}
+#panel a.sp svg{flex:none}
+#panel a.ar{color:#F2F0EA;text-decoration:underline;text-decoration-color:#55555C;text-underline-offset:3px}
+#panel a.ar:hover{text-decoration-color:#1DB954}
+#panel .pin{margin-top:10px;font-size:12px;color:#77756E}
+#site select{background:#18181B;color:#F2F0EA;border:1px solid #34343A;border-radius:6px;padding:6px 8px;font:inherit;font-size:14px}
+body{padding-top:52px}
+@media(max-width:760px){#site{gap:12px;padding:0 12px}#site .tabs{gap:12px}#site a{font-size:14px}#site .home span{display:none}#site .lg{width:34px}}</style></head><body>
+<nav id="site"><a class="home" href="../menu/" aria-label="Light or dark? All the guides"><svg class="lg" viewBox="5 9.5 54 46" aria-hidden="true"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></svg><span>Light or dark?</span></a><span class="here"></span><div class="tabs" id="site-tabs"><div class="grp"><a class="gb" href="../dance/" aria-haspopup="true" aria-expanded="false"><span class="lf">Dance and electronic</span><span class="ls">Dance</span></a><div class="gm"><a href="../dance/">UK dance</a><a href="../electronic/">Electronic</a><a href="../house/">House worldwide</a><a href="../ambient/">Ambient and experimental</a><a href="../trance/">Trance and hard dance</a><a href="../techno/">Techno</a></div></div><div class="grp"><a class="gb" href="../rock/" aria-haspopup="true" aria-expanded="false"><span class="lf">Rock and roots</span><span class="ls">Roots</span></a><div class="gm"><a href="../rock/">Rock</a><a href="../indie/">Indie and alternative</a><a href="../metal/">Metal</a><a href="../country/">Country and folk</a><a href="../celtic/">Celtic and British folk</a><a href="../blues/">Blues and gospel</a><a href="../punk/">Punk and hardcore</a><a href="../goth/">Goth, darkwave and industrial</a><a href="../prog/">Prog and psychedelia</a></div></div><div class="grp"><a class="gb" href="../soul/" aria-haspopup="true" aria-expanded="false"><span class="lf">Groove</span><span class="ls">Groove</span></a><div class="gm"><a href="../soul/">Soul, funk and disco</a><a href="../hiphop/">Hip hop</a><a href="../reggae/">Reggae</a><a href="../rnb/">Modern R&amp;B</a><a href="../funk/">Funk</a><a href="../caribbean/">Caribbean</a></div></div><div class="grp"><a class="gb" href="../latin/" aria-haspopup="true" aria-expanded="false"><span class="lf">World</span><span class="ls">World</span></a><div class="gm"><a href="../latin/">Latin</a><a href="../african/">African music</a><a href="../indian/">Indian and South Asian</a><a href="../seasia/">South East Asian</a><a href="../mideast/">Middle Eastern</a><a href="../japan/">Japanese music</a><a href="../brazil/">Brazilian music</a><a href="../pacific/">Pacific and Oceania</a><a href="../balkans/">Balkans and Eastern Europe</a><a href="../eastasia/">China and Korea</a><a href="../andes/">Andes and Southern Cone</a><a href="../flamenco/">Flamenco and Iberia</a></div></div><div class="grp"><a class="gb" href="../jazz/" aria-haspopup="true" aria-expanded="false"><span class="lf">Concert hall</span><span class="ls">Concert</span></a><div class="gm"><a href="../jazz/">Jazz</a><a href="../classical/">Classical</a><a href="../opera/">Opera and musical theatre</a></div></div><div class="grp"><a class="gb" href="../pop/" aria-haspopup="true" aria-expanded="false"><span class="lf">Pop</span><span class="ls">Pop</span></a><div class="gm"><a href="../pop/">Pop</a><a href="../lounge/">Easy listening and lounge</a><a href="../eurosong/">European song</a></div></div><div class="grp"><a class="gb" href="../film/" aria-haspopup="true" aria-expanded="false"><span class="lf">Miscellaneous</span><span class="ls">Misc</span></a><div class="gm"><a href="../film/">Film and TV scores</a><a href="../videogame/">Video game music</a><a href="../christmas/">Christmas music</a></div></div><div class="grp"><a class="gb" href="../chart/" aria-haspopup="true" aria-expanded="false"><span class="lf">Charts</span><span class="ls">Charts</span></a><div class="gm"><a href="../chart/">Every genre on one chart</a><a href="../map/">Where every style was born</a><a href="../fusion/">Where styles fuse</a><a href="../scale/">How light and dark are scored</a></div></div></div><a class="hl" href="../hearts/" aria-label="Your hearts"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg><span class="hlt">Hearts</span><b class="hc"></b></a><button class="burger" type="button" aria-label="All guides" aria-expanded="false" aria-controls="site-tabs"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></nav><script>window.INK=c=>{const m=(c||'').match(/[\d.]+/g);if(!m)return'rgb(242,240,234)';const a=m[3]==null?1:+m[3],L=(.2126*m[0]+.7152*m[1]+.0722*m[2])/255;return a<.3||L<.55?'rgb(242,240,234)':'rgb(20,20,20)'};(()=>{const N=document.getElementById('site'),gs=[...N.querySelectorAll('.grp')];
+const shut=g=>{g.classList.remove('open');g.querySelector('.gb').setAttribute('aria-expanded','false')};
+gs.forEach(g=>g.querySelector('.gb').addEventListener('click',e=>{e.preventDefault();const o=!g.classList.contains('open');gs.forEach(shut);if(o){g.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('#site .grp'))gs.forEach(shut)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});
+const B=N.querySelector('.burger');if(B){{const hc=INK(getComputedStyle(N).backgroundColor);B.style.color=hc;const H=N.querySelector('.here');if(H)H.style.color=hc}const set=o=>{N.classList.toggle('nav-open',o);B.setAttribute('aria-expanded',String(o));if(o){const c=N.querySelector('.tabs .gb.on');gs.forEach(shut);if(c){c.parentNode.classList.add('open');c.setAttribute('aria-expanded','true')}}};
+  B.addEventListener('click',e=>{e.stopPropagation();set(!N.classList.contains('nav-open'))});
+  document.addEventListener('click',e=>{if(!e.target.closest('#site'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
+addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script><script>(()=>{const L=document.querySelector('#site .hl');if(!L)return;const f=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('lod-hearts'))||[]).length}catch(e){}L.querySelector('.hc').textContent=n||'';L.classList.toggle('has',n>0)};f();addEventListener('lod-hearts',f);addEventListener('storage',f)})()</script>
+<main>
+<div class="kick">Your hearts</div>
+<h1>Light or dark listener?</h1>
+<p class="lede">Heart a genre on any guide (click its dot, then the heart next to its name) and it's kept here, so you can find it again. Heart five or more and we'll tell you which way you lean.</p>
+<div id="out"></div>
+<p class="note">Hearts are saved in this browser only, so they won't follow you to another device, and clearing your browser data clears them. Light and dark use <a href="../scale/">one 0 to 10 scale</a> shared by every guide.</p>
+</main>
+<script>
+(()=>{const K='lod-hearts',SVG='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>',NEED=5,out=document.getElementById('out');
+const H="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>')+"\")";document.documentElement.style.setProperty('--h',H);
+const band=l=>l>=9?'Pure joy':l>=8?'Bright':l>=7?'Light':l>=6?'Mellow':l>=5?'In between':l>=4?'Moody':l>=3?'Dark':l>=2?'Very dark':'Extreme';
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}};
+function draw(){const a=get().filter(h=>h&&h.n&&h.g&&isFinite(h.l)),n=a.length;
+  if(!n){out.innerHTML='<div class="verdict"><div class="big">No hearts yet</div><p class="sub">Open <a href="../menu/">any guide</a>, click a genre\'s dot, then the heart next to its name. Heart five to get your verdict.</p><div class="pips">'+'<i></i>'.repeat(NEED)+'</div></div>';return}
+  const avg=a.reduce((s,h)=>s+h.l,0)/n,lt=a.filter(h=>h.l>=5.5).length,dk=a.filter(h=>h.l<4.5).length;
+  let v;
+  if(n<NEED)v='<div class="big">'+(NEED-n)+' more to go</div><p class="sub">Heart '+(NEED-n)+' more genre'+(NEED-n>1?'s':'')+' and we\'ll tell you whether you\'re a light or a dark listener.</p><div class="pips">'+[...Array(NEED)].map((_,i)=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</div>';
+  else{const w=avg>=5.5?'a light listener':avg<4.5?'a dark listener':'right in between';
+    v='<div class="big">You\'re '+w+'</div><p class="sub">Your '+n+' hearts average <b>'+avg.toFixed(1)+'</b> out of 10 ('+band(avg).toLowerCase()+'). '+lt+' light, '+dk+' dark'+(n-lt-dk?', '+(n-lt-dk)+' in between':'')+'.</p>'}
+  const dots=a.map(h=>'<a class="dt" href="../'+esc(h.g)+'/#'+esc(h.s)+'" title="'+esc(h.n)+' · '+h.l+'" style="left:'+(h.l*10)+'%;background:'+esc(h.c||'#F2F0EA')+'"></a>').join('');
+  const scale='<div class="scale">'+(n>=NEED?'<div class="avg" style="left:'+(avg*10)+'%"><span>You · '+avg.toFixed(1)+'</span></div>':'')+dots+'<span class="end" style="left:0">Dark</span><span class="end" style="right:0">Light</span></div>';
+  const rows=[...a].sort((x,y)=>y.l-x.l||x.n.localeCompare(y.n)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.n)+'</a><span class="g">'+esc(h.t||h.g)+'</span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-k="'+esc(h.g+'|'+h.n)+'" aria-label="Remove '+esc(h.n)+' from your hearts" title="Remove">'+SVG+'</button></li>').join('');
+  out.innerHTML='<div class="verdict">'+v+scale+'</div><h2>'+n+' heart'+(n>1?'s':'')+', lightest first</h2><ul>'+rows+'</ul>'}
+out.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;try{localStorage.setItem(K,JSON.stringify(get().filter(h=>h.g+'|'+h.n!==k)))}catch(x){}dispatchEvent(new Event('lod-hearts'));draw()});
+addEventListener('storage',e=>{if(e.key===K)draw()});draw()})();
+</script>
+</body></html>
