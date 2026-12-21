@@ -614,7 +614,6 @@ const abtn=(r,d)=>{const on=aget().some(x=>ak(x.a)===ak(r.a)),b=document.createE
 const rec=()=>{if(cur==null||typeof REC==='undefined'||!window.isReal||!window.isReal())return null;const L=REC[D[cur][0]]||[];return L.length?L[(IDX[D[cur][0]]||0)%L.length]:null};
 const base2=paint;paint=function(){base2();const pk=$('pk'),rt=pk&&pk.querySelector('.rt'),r=rec(),ml=document.querySelector('#panel .mlh');
   document.querySelectorAll('#panel .aheart').forEach(x=>x.remove());if(cur==null)return;const d=D[cur];
-  if(PIN===cur)document.querySelectorAll('#pb a.ar').forEach(l=>{const b=abtn({a:l.textContent},d);b.classList.add('kh');l.after(b)});/* key artists: a heart after each name */
   if(!r||!rt)return;rt.append(abtn(r,d));if(ml)ml.append(abtn(r,d))};
 addEventListener('storage',e=>{if(e.key===K||e.key===KA)paint()});paint();
 })();
@@ -636,8 +635,6 @@ HEART_CSS = '''
 #panel .aheart:hover{opacity:1;color:#FF5A7A}#panel .aheart.on{opacity:1;color:#FF5A7A}#panel .aheart.on svg{fill:currentColor}
 body.phone #panel #pk .aheart{display:none}body.phone #panel .mlh .aheart{flex:none;align-self:center;width:34px;height:34px;margin:-6px 0;color:#FF5A7A;opacity:1}
 body.phone #panel .mlh .aheart svg{width:19px;height:19px}
-#panel .aheart.kh{width:20px;height:20px;margin:-4px 0 -4px 1px;vertical-align:middle;opacity:.45}#panel .aheart.kh svg{width:13px;height:13px}
-#panel .aheart.kh:hover,#panel .aheart.kh.on{opacity:1}body.phone #panel .aheart.kh{width:30px;height:30px;margin:-8px -3px -8px -2px;opacity:.6}body.phone #panel .aheart.kh svg{width:15px;height:15px}
 '''
 PANEL_JS = '''
 const PNL=$('panel'),PLOT=$('plot');let pxy=null,wasTag=false;
@@ -1320,7 +1317,7 @@ def menu_page(data, up='../'):
     # search index: guide, title, tagline, then each style with tempo, lightness, year and its artists
     idx, full, merged = [], [], {}
     for name, title, _ in PAGES:
-        _, _, rows = info[name]
+        _, gfam, rows = info[name]
         st, sf = [], []
         for r in rows:
             arts = list(EXTRA.get(name, {}).get(r[0], {}).get('a', [])) + [x['a'] for x in REC.get(name, {}).get(r[0], [])]
@@ -1329,9 +1326,9 @@ def menu_page(data, up='../'):
             if r[0] in HOME:  # a shared style: search keeps the home copy only, holding every copy's artists
                 m = merged.setdefault(r[0], [])
                 m.extend(a for a in arts if a.lower() not in {x.lower() for x in m})
-                if HOME[r[0]] == name: st.append([r[0], r[1], r[2], YEARS.get(name, {}).get(r[0]), m])
+                if HOME[r[0]] == name: st.append([r[0], r[1], r[2], YEARS.get(name, {}).get(r[0]), m, gfam.get(r[3])])
             else:
-                st.append(sf[-1])
+                st.append(sf[-1] + [gfam.get(r[3])])
         idx.append([name, title, TAG[name], st]); full.append([name, title, TAG[name], sf])
     idx_js = json.dumps(idx, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     menu_page.idx_js = idx_js
@@ -1376,7 +1373,9 @@ h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14p
 .row{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start;padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid #26262B}}
 .row .card{{margin:0!important}}.hits{{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}}
 .hit{{display:block;border:1px solid #26262B;border-radius:10px;padding:11px 13px;color:inherit;text-decoration:none;background:#111114}}.hit:hover{{border-color:#E3FF4A}}.hit.hasp{{position:relative;padding-right:64px}}.hit .pct{{position:absolute;top:10px;right:12px;font-family:'Archivo Black',sans-serif;font-size:20px;line-height:1;color:#E3FF4A}}.hit .pct::after{{content:'match';display:block;font:600 10px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#77756E;text-align:right;margin-top:3px}}
-.hit b{{display:block;font-size:16px}}.hit .who{{display:block;font-size:14px;color:#E3FF4A;margin-top:2px}}.hit .at{{display:block;font-size:13px;color:#9A988F;margin-top:4px}}
+.hit b{{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px}}
+.sh{{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;margin:-7px -7px -7px 0;padding:0;border:0;border-radius:50%;background:none;color:#77756E;cursor:pointer}}.sh svg{{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}}
+.sh:hover,.sh.on{{color:#FF5A7A}}.sh.on svg{{fill:currentColor}}.vn .sh{{margin:-7px 0 -7px 2px;vertical-align:middle}}.hit.hasp b .sh{{margin-right:0}}.hit .who{{display:block;font-size:14px;color:#E3FF4A;margin-top:2px}}.hit .at{{display:block;font-size:13px;color:#9A988F;margin-top:4px}}
 .mt{{position:relative;height:6px;border-radius:3px;margin:9px 0 3px;background:linear-gradient(90deg,#EFEBE2,#6E6C66 50%,#000);box-shadow:inset 0 0 0 1px #34343A}}.mt i{{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#E3FF4A;border:2px solid #0E0E10}}
 .ml{{display:flex;justify-content:space-between;font-size:11px;color:#77756E;letter-spacing:.06em;text-transform:uppercase}}
 .sim{{display:block}}.vd{{display:flex;align-items:center;gap:22px;margin:6px 0 26px}}.vg{{width:clamp(96px,16vw,150px);height:auto;flex:none;overflow:visible}}.vf{{transform-box:fill-box;transform-origin:left;animation:vfin .9s cubic-bezier(.2,.7,.2,1) both}}@keyframes vfin{{from{{transform:scaleX(0)}}}}.vt{{min-width:0}}.vn{{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9A988F;font-weight:600}}.vw{{font-family:'Archivo Black',sans-serif;font-size:clamp(34px,6vw,58px);line-height:1;text-transform:uppercase;margin:4px 0 2px}}.vs{{font-size:14px;color:#77756E}}.vc{{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}}.chip{{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid #34343A;border-radius:99px;padding:4px 10px}}.chip i{{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px #4A4A50}}.chip.like{{color:#9A988F}}.more{{font-size:14px;color:#9A988F;align-self:center}}.none{{color:#B9B7AE;font-size:17px}}.lede a{{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}.lede a:hover{{color:#E3FF4A}}html.light .lede a:hover{{color:inherit;text-decoration-thickness:2px}}.sug{{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px;font-size:14px;color:#9A988F}}.sug span{{margin-right:4px}}.sug .chip{{background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;color:#F3F1EB}}.sug .chip:hover{{border-color:#E3FF4A}}html.light .sug .chip{{color:#141416}}
@@ -1442,12 +1441,21 @@ const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replac
 const mood=l=>l>=9?'Pure joy':l>=8?'Bright':l>=7?'Light':l>=6?'Mellow':l>=5?'In between':l>=4?'Moody':l>=3?'Dark':l>=2?'Very dark':'Extreme';
 const q=document.getElementById('q'),res=document.getElementById('res'),all=document.getElementById('all');
 const el=(t,c,x)=>{{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}};
+// hearts in the results: styles go to lod-hearts, the searched artist to lod-artists (same stores as the guides and /hearts/)
+const HS={json.dumps(HEART_SVG)},K='lod-hearts',KA='lod-artists',TT=Object.fromEntries(IX.map(e=>[e[0],e[1]])),ak=a=>a.toLowerCase().trim();
+const lg=k=>{{try{{return JSON.parse(localStorage.getItem(k))||[]}}catch(e){{return[]}}}};
+const sync=()=>{{const H=lg(K),A=lg(KA);document.querySelectorAll('#res .sh').forEach(b=>{{const on=b.dataset.n?H.some(h=>h.n===b.dataset.n):A.some(x=>ak(x.a)===ak(b.dataset.a));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}});
+  const j=document.querySelector('.jump .hj');if(j)j.classList.toggle('has',H.length+A.length>0)}};
+const lp=(k,a)=>{{try{{localStorage.setItem(k,JSON.stringify(a))}}catch(e){{}}sync()}};
+const hb=(key,val,label,fn)=>{{const b=el('button','sh');b.type='button';b.dataset[key]=val;b.setAttribute('aria-label',label);b.title=label;b.innerHTML=HS;b.addEventListener('click',e=>{{e.preventDefault();e.stopPropagation();fn()}});return b}};
+const gh=(g,s)=>hb('n',s[0],'Heart '+s[0],()=>{{let a=lg(K);if(a.some(h=>h.n===s[0]))a=a.filter(h=>h.n!==s[0]);else a.push({{g,t:TT[g],n:s[0],s:sl(s[0]),l:s[2],c:s[5]||null,at:Date.now()}});lp(K,a)}});
+addEventListener('storage',sync);
 function find(raw){{const w=nm(raw);if(w.length<2)return null;const ws=w.split(' ');const has=t=>{{const n=' '+nm(t)+' ';return ws.every(x=>n.includes(' '+x)||n.includes(x)&&x.length>2)}};const hasW=t=>{{const n=' '+nm(t)+' ';return ws.every(x=>n.includes(' '+x))}};
   const out=[];for(const[g,title,tag,st]of IX){{let score=hasW(title)?100:has(title)?20:0;const hits=[];
     for(const s of st){{if(has(s[0])){{const w=hasW(s[0]);hits.push({{s,who:null,weak:!w}});score+=w?10:3;continue}}const a=s[4].filter(has);if(a.length){{hits.push({{s,who:a}});score+=6}}}}
     if(score)out.push({{g,title,score,hits}})}}
   return out.sort((a,b)=>b.score-a.score||b.hits.length-a.hits.length)}}
-const tile=(g,s,who,gt)=>{{const a=el('a','hit');a.href=up+g+'/#'+sl(s[0]);a.append(el('b',null,s[0]));
+const tile=(g,s,who,gt)=>{{const a=el('a','hit');a.href=up+g+'/#'+sl(s[0]);const nb=el('b',null,s[0]);nb.append(gh(g,s));a.append(nb);
   if(gt)a.append(el('span','at',gt));if(who)a.append(el('span','who',who));
   const m=el('div','mt'),d=el('i');d.style.left=Math.max(2,Math.min(98,(10-s[2])*10))+'%';m.append(d);a.append(m);
   const ml=el('div','ml');ml.append(el('span',null,'Light'),el('span',null,'Dark'));a.append(ml);
@@ -1469,10 +1477,13 @@ function verdict(vd,name,direct,sim){{if(direct.length)sim=[];const P=direct.map
   vd.insertAdjacentHTML('beforeend','<svg class="vg" viewBox="5 9.5 54 46" aria-hidden="true"><defs><clipPath id="'+id+'"><circle cx="32" cy="35" r="17"/></clipPath></defs>'
     +'<path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/>'
     +'<circle cx="32" cy="35" r="17" fill="#0D0D0F"/><rect class="vf" clip-path="url(#'+id+')" x="15" y="18" height="34" width="'+(34*f).toFixed(1)+'" fill="#F3F1EB"/><circle cx="32" cy="35" r="17" fill="none" stroke="#F3F1EB" stroke-width="3.5"/></svg>');
-  const t=el('div','vt');t.append(el('div','vn',name),el('div','vw',word(a)),el('div','vs',(Math.round(a*10)/10)+' / 10 light'));
+  const t=el('div','vt'),vn=el('div','vn',name),top=direct[0]||[...sim].sort((x,y)=>y.w-x.w)[0];
+  if(top){{const g=top.g||IX[top.gi][0],ss=top.g?null:IX[top.gi][3][top.si],n=top.n||ss[0],c=top.c||(ss&&ss[5])||null,sc=Math.round(a*10)/10;
+    vn.append(hb('a',name,'Heart '+name,()=>{{let A=lg(KA);if(A.some(x=>ak(x.a)===ak(name)))A=A.filter(x=>ak(x.a)!==ak(name));else A.push({{a:name,tr:'',dz:null,n,g,t:TT[g],s:sl(n),l:sc,c,at:Date.now()}});lp(KA,A)}}))}}
+  t.append(vn,el('div','vw',word(a)),el('div','vs',(Math.round(a*10)/10)+' / 10 light'));
   const c=el('div','vc');[...new Map(direct.map(o=>[o.n,o])).values()].slice(0,4).forEach(o=>{{const k=el('span','chip');const d=el('i');d.style.background=grey(o.l);k.append(d,o.n);c.append(k)}});
   [...new Set(sim.flatMap(o=>o.via))].slice(0,direct.length?2:4).forEach(n=>{{const k=el('span','chip like');k.append('≈ '+n);c.append(k)}});
-  t.append(c);vd.append(t)}}
+  t.append(c);vd.append(t);sync()}}
 // similar artists: from the site's own cache (/api/similar, filled from Deezer once per artist), or straight from Deezer if that fails
 async function similar(v){{
   try{{const r=await fetch('/api/similar?q='+encodeURIComponent(v));if(r.ok){{const d=await r.json();return{{ar:d.id?{{id:d.id,name:d.name}}:null,rel:d.rel||[],radio:async()=>d.radio||[]}}}}}}catch(e){{}}
@@ -1488,7 +1499,7 @@ async function like(v,box,shown,known,vd,direct){{const my=++tok;
     // brand-new artists often have no related list yet: fall back to the artist's Deezer radio, ranked by how often each artist plays
     if(rl.filter(x=>AM.has(nm(x.name))).length<3){{const rd=await S.radio();if(my!==tok)return;rl=rl.concat(rd.map(name=>({{name}})))}}
     const sc=new Map();rl.forEach((x,k)=>{{(AM.get(nm(x.name))||[]).filter(([gi,si])=>!shown.has(gi+'|'+si)).forEach(([gi,si])=>{{const key=gi+'|'+si,o=sc.get(key)||{{gi,si,w:0,via:[]}};o.w+=Math.max(2,40-k);if(!o.via.includes(x.name))o.via.push(x.name);sc.set(key,o)}})}});
-    const va=new Map();rl.forEach((x,k)=>{{(AM.get(nm(x.name))||[]).forEach(([gi,si])=>{{const key=gi+'|'+si,o=va.get(key)||{{l:IX[gi][3][si][2],w:0,via:[]}};o.w+=Math.max(2,40-k);if(!o.via.includes(x.name))o.via.push(x.name);va.set(key,o)}})}});
+    const va=new Map();rl.forEach((x,k)=>{{(AM.get(nm(x.name))||[]).forEach(([gi,si])=>{{const key=gi+'|'+si,o=va.get(key)||{{l:IX[gi][3][si][2],w:0,via:[],gi,si}};o.w+=Math.max(2,40-k);if(!o.via.includes(x.name))o.via.push(x.name);va.set(key,o)}})}});
     const vs=[...va.values()].sort((a,b)=>b.w-a.w),vtop=vs.filter(o=>o.w>=vs[0].w*.3).slice(0,8);
     verdict(vd,known?known:ar.name,direct,vtop);
     // match %: of the similar artists that sit somewhere in the guides (weighted by Deezer's ranking), the share that sit in this style
@@ -1496,7 +1507,7 @@ async function like(v,box,shown,known,vd,direct){{const my=++tok;
     const all=[...sc.values()].sort((a,b)=>b.w-a.w),top=all.filter(o=>o.w>=all[0].w*.4).slice(0,6);box.textContent='';
     if(!top.length){{if(known)box.remove();else box.append(el('p','none','No match for '+ar.name+' or anyone like them yet.'));return}}
     const h=el('p','rh');h.append(el('b',null,known?'Also near':'Nearest styles'),' · from similar artists');box.append(h);
-    const hs=el('div','hits');top.forEach(o=>{{const[g,title,,st]=IX[o.gi];const t=tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title);t.classList.add('hasp');t.append(el('span','pct',Math.min(99,Math.round(o.w/wm*100))+'%'));hs.append(t)}});box.append(hs)}}
+    const hs=el('div','hits');top.forEach(o=>{{const[g,title,,st]=IX[o.gi];const t=tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title);t.classList.add('hasp');t.append(el('span','pct',Math.min(99,Math.round(o.w/wm*100))+'%'));hs.append(t)}});box.append(hs);sync()}}
   catch(e){{if(my===tok){{if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}}}}
 // telemetry: what people search for and what they open from the results (worker/index.js; no cookies, sid is per page view)
 const sid=Math.random().toString(36).slice(2,10),dev=matchMedia('(max-width:600px)').matches?'phone':'desktop';let cur=null,pend,lastQ='';
@@ -1514,7 +1525,7 @@ function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(n
   if(nm(v).length>=4&&!r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v))))){{const pre=new Map();r.forEach(x=>x.hits.forEach(h=>h.who&&h.who.forEach(a=>{{if((' '+nm(a)+' ').includes(' '+nm(v)+' '))pre.set(nm(a),a)}})));if(pre.size===1)v=[...pre.values()][0]}}
   const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v)))),shown=new Set();
   r.forEach(x=>{{const gi=IX.findIndex(e=>e[0]===x.g);x.hits.forEach(h=>shown.add(gi+'|'+IX[gi][3].indexOf(h.s)))}});
-  const direct=[];let known='';r.forEach(x=>x.hits.forEach(h=>{{const a=h.who&&h.who.find(a=>nm(a)===nm(v));if(a){{known=known||a;direct.push({{l:h.s[2],n:h.s[0]}})}}}}));
+  const direct=[];let known='';r.forEach(x=>x.hits.forEach(h=>{{const a=h.who&&h.who.find(a=>nm(a)===nm(v));if(a){{known=known||a;direct.push({{l:h.s[2],n:h.s[0],g:x.g,c:h.s[5]}})}}}}));
   cur={{q:q.value.trim(),a:known||(exact?v:''),n:r.length}};clearTimeout(pend);pend=setTimeout(logS,1500);
   const isGenre=r.some(x=>x.score>=100||x.hits.some(h=>!h.who&&!h.weak));
   // other artists the search could mean: guide artists whose name holds it, then well-known Deezer artists with it in their name
@@ -1532,7 +1543,7 @@ function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(n
     const hs=el('div','hits');const shown=x.hits.slice(0,8);
     for(const{{s,who}}of shown)hs.append(tile(x.g,s,who&&who.slice(0,3).join(', ')));
     if(x.hits.length>shown.length)hs.append(el('span','more','+'+(x.hits.length-shown.length)+' more in the guide'));
-    if(x.hits.length)row.append(hs);res.append(row)}}if(direct.length&&vd.isConnected){{const ar=el('div','arow'),gr=el('div','agr');vd.before(ar);ar.append(vd,gr);gr.append(h,...res.querySelectorAll(':scope>.row:not(.sim)'))}}if(box&&exact)res.append(box)}}
+    if(x.hits.length)row.append(hs);res.append(row)}}sync();if(direct.length&&vd.isConnected){{const ar=el('div','arow'),gr=el('div','agr');vd.before(ar);ar.append(vd,gr);gr.append(h,...res.querySelectorAll(':scope>.row:not(.sim)'))}}if(box&&exact)res.append(box)}}
 let t;q.addEventListener('input',()=>{{clearTimeout(t);t=setTimeout(draw,120)}});
 q.addEventListener('keydown',e=>{{if(e.key==='Escape'){{q.value='';draw()}}}});
 document.addEventListener('keydown',e=>{{if(e.key==='/'&&document.activeElement!==q){{e.preventDefault();q.focus()}}}});
