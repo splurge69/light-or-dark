@@ -152,6 +152,12 @@ body.phone #dusk{display:none}
 #panel .heart svg{width:21px;height:21px}#panel .heart.on{color:#fff;background:#FF5A7A}}
 .g.hrt .dot::after{content:'';position:absolute;right:-8px;top:-8px;width:11px;height:11px;background:#FF5A7A;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 #mplot .g.hrt .dot{position:relative}
+/* liked artist: a small heart right after the playing record's artist and track */
+#panel #pk.rpk .rt:has(.aheart){display:flex!important;align-items:center}#panel .aheart{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;margin:-4px 0 -4px 4px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;opacity:.8}
+#panel .aheart svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
+#panel .aheart:hover{opacity:1;color:#FF5A7A}#panel .aheart.on{opacity:1;color:#FF5A7A}#panel .aheart.on svg{fill:currentColor}
+body.phone #panel #pk .aheart{display:none}body.phone #panel .mlh .aheart{flex:none;align-self:center;width:34px;height:34px;margin:-6px 0;color:#FF5A7A;opacity:1}
+body.phone #panel .mlh .aheart svg{width:19px;height:19px}
 
 #m{display:none;position:relative;z-index:1;padding:76px 16px 46vh}
 body.phone #m{display:block}body.phone #wrap{display:none}
@@ -292,7 +298,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});
 const B=N.querySelector('.burger');if(B){{const hc=INK(getComputedStyle(N).backgroundColor);B.style.color=hc;const H=N.querySelector('.here');if(H)H.style.color=hc}const set=o=>{N.classList.toggle('nav-open',o);B.setAttribute('aria-expanded',String(o));if(o){const c=N.querySelector('.tabs .gb.on');gs.forEach(shut);if(c){c.parentNode.classList.add('open');c.setAttribute('aria-expanded','true')}}};
   B.addEventListener('click',e=>{e.stopPropagation();set(!N.classList.contains('nav-open'))});
   document.addEventListener('click',e=>{if(!e.target.closest('#site'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
-addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script><script>(()=>{const L=document.querySelector('#site .hl');if(!L)return;const f=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('lod-hearts'))||[]).length}catch(e){}L.classList.toggle('has',n>0)};f();addEventListener('lod-hearts',f);addEventListener('storage',f)})()</script>
+addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script><script>(()=>{const L=document.querySelector('#site .hl');if(!L)return;const f=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('lod-hearts'))||[]).length+(JSON.parse(localStorage.getItem('lod-artists'))||[]).length}catch(e){}L.classList.toggle('has',n>0)};f();addEventListener('lod-hearts',f);addEventListener('storage',f)})()</script>
 <div id="sky"></div>
 <div id="dusk"></div>
 <div id="wrap">
@@ -936,7 +942,17 @@ const base=paint;paint=function(){base();mark();if(cur==null||PIN!==cur)return;c
   b.setAttribute('aria-label',on?'Hearted: remove '+d[0]+' from your hearts':'Heart '+d[0]);b.title=on?'Hearted (click to remove)':'Heart it, to find it again on Your hearts';b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>';
   b.addEventListener('click',e=>{e.stopPropagation();let a=get();const hg=HM[d[0]]||G;if(has(d[0]))a=a.filter(h=>h.n!==d[0]);else a.push({g:hg[0],t:hg[1],n:d[0],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});put(a);paint()});
   t.classList.add('ht');t.append(b)};
-addEventListener('storage',e=>{if(e.key===K)paint()});paint();
+// liked artists: a heart beside the record that's playing saves the artist (with the track and the style it was found in) under lod-artists
+const KA='lod-artists',aget=()=>{try{return JSON.parse(localStorage.getItem(KA))||[]}catch(e){return[]}},ak=a=>a.toLowerCase().trim();
+const aput=a=>{try{localStorage.setItem(KA,JSON.stringify(a))}catch(e){}dispatchEvent(new Event('lod-hearts'))};
+const abtn=(r,d)=>{const on=aget().some(x=>ak(x.a)===ak(r.a)),b=document.createElement('button');b.type='button';b.className='aheart'+(on?' on':'');b.setAttribute('aria-pressed',on);
+  b.setAttribute('aria-label',on?'Liked: remove '+r.a+' from your hearts':'Heart '+r.a);b.title=on?'Liked (click to remove)':'Heart '+r.a+', to find them again on Your hearts';b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>';
+  b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();let a=aget();const hg=HM[d[0]]||G;if(a.some(x=>ak(x.a)===ak(r.a)))a=a.filter(x=>ak(x.a)!==ak(r.a));
+    else a.push({a:r.a,tr:r.t||'',dz:r.dz||null,n:d[0],g:hg[0],t:hg[1],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});aput(a);paint()});return b};
+const rec=()=>{if(cur==null||typeof REC==='undefined'||!window.isReal||!window.isReal())return null;const L=REC[D[cur][0]]||[];return L.length?L[(IDX[D[cur][0]]||0)%L.length]:null};
+const base2=paint;paint=function(){base2();const pk=$('pk'),rt=pk&&pk.querySelector('.rt'),r=rec(),ml=document.querySelector('#panel .mlh');
+  document.querySelectorAll('#panel .aheart').forEach(x=>x.remove());if(!r||!rt)return;const d=D[cur];rt.append(abtn(r,d));if(ml)ml.append(abtn(r,d))};
+addEventListener('storage',e=>{if(e.key===K||e.key===KA)paint()});paint();
 })();
 
 const PNL=$('panel'),PLOT=$('plot');let pxy=null,wasTag=false;

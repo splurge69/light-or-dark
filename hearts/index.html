@@ -42,7 +42,7 @@ ul{list-style:none;margin:0;padding:0;border-top:1px solid #222227}
 li{display:grid;grid-template-columns:14px 1fr auto auto;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid #222227}
 li .c{width:14px;height:14px;border-radius:50%}
 li a.n{font-weight:700;font-size:17px;text-decoration:none}li a.n:hover{text-decoration:underline}
-li .g{display:block;font-size:13px;color:#9A988F;margin-top:2px}
+li .g{display:block;font-size:13px;color:#9A988F;margin-top:2px}li .g a{color:#9A988F}h2.ah{margin-top:34px}
 li .l{font-size:14px;color:#B9B7AE;white-space:nowrap;text-align:right}li .l b{color:#F2F0EA}
 li button{border:0;background:none;color:#FF5A7A;cursor:pointer;padding:6px;border-radius:6px;display:grid;place-items:center}
 li button svg{fill:currentColor}li button:hover{background:rgba(255,90,122,.12)}
@@ -117,13 +117,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')gs.forEach(shut)});
 const B=N.querySelector('.burger');if(B){{const hc=INK(getComputedStyle(N).backgroundColor);B.style.color=hc;const H=N.querySelector('.here');if(H)H.style.color=hc}const set=o=>{N.classList.toggle('nav-open',o);B.setAttribute('aria-expanded',String(o));if(o){const c=N.querySelector('.tabs .gb.on');gs.forEach(shut);if(c){c.parentNode.classList.add('open');c.setAttribute('aria-expanded','true')}}};
   B.addEventListener('click',e=>{e.stopPropagation();set(!N.classList.contains('nav-open'))});
   document.addEventListener('click',e=>{if(!e.target.closest('#site'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
-addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script><script>(()=>{const L=document.querySelector('#site .hl');if(!L)return;const f=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('lod-hearts'))||[]).length}catch(e){}L.classList.toggle('has',n>0)};f();addEventListener('lod-hearts',f);addEventListener('storage',f)})()</script>
+addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelector('.gb.on,.solo.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollLeft=Math.max(0,on.getBoundingClientRect().right-T.getBoundingClientRect().right+40)});})();</script><script>(()=>{const L=document.querySelector('#site .hl');if(!L)return;const f=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('lod-hearts'))||[]).length+(JSON.parse(localStorage.getItem('lod-artists'))||[]).length}catch(e){}L.classList.toggle('has',n>0)};f();addEventListener('lod-hearts',f);addEventListener('storage',f)})()</script>
 <main>
 <div id="out"></div>
 <p class="note">Hearts are saved in this browser only, so they won't follow you to another device, and clearing your browser data clears them. Light and dark use <a href="../scale/">one 0 to 10 scale</a> shared by every guide.</p>
 </main>
 <script>
-(()=>{const K='lod-hearts',SVG='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>',NEED=5,out=document.getElementById('out');
+(()=>{const K='lod-hearts',KA='lod-artists',SVG='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>',NEED=5,out=document.getElementById('out');
 const H="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>')+"\")";document.documentElement.style.setProperty('--h',H);
 const band=l=>l>=9?'Pure joy':l>=8?'Bright':l>=7?'Light':l>=6?'Mellow':l>=5?'In between':l>=4?'Moody':l>=3?'Dark':l>=2?'Very dark':'Extreme';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -132,18 +132,21 @@ const HOMES={"Fado": ["flamenco", "Flamenco and Iberia"], "Sephardic song": ["fl
 const get=()=>{let a;try{a=JSON.parse(localStorage.getItem(K))||[]}catch(e){a=[]}const seen=new Set(),out=[];let ch=false;
   a.forEach(h=>{if(!h||!h.n)return;if(seen.has(h.n)){ch=true;return}seen.add(h.n);const m=HOMES[h.n];if(m&&h.g!==m[0]){h=Object.assign({},h,{g:m[0],t:m[1]});ch=true}out.push(h)});
   if(ch)try{localStorage.setItem(K,JSON.stringify(out))}catch(e){}return out};
-function draw(){const a=get().filter(h=>h&&h.n&&h.g&&isFinite(h.l)),n=a.length;
-  if(!n){out.innerHTML='<div class="verdict"><div class="big">No hearts yet</div><p class="sub">Open <a href="../menu/">any guide</a>, click a genre\'s dot, then the heart next to its name. Heart five to get your verdict.</p><div class="pips">'+'<i></i>'.repeat(NEED)+'</div></div>';return}
+const aget=()=>{try{return(JSON.parse(localStorage.getItem(KA))||[]).filter(x=>x&&x.a&&x.g&&isFinite(x.l))}catch(e){return[]}};
+function draw(){const gs=get().filter(h=>h&&h.n&&h.g&&isFinite(h.l)),ar=aget(),a=gs.concat(ar),n=a.length;
+  if(!n){out.innerHTML='<div class="verdict"><div class="big">No hearts yet</div><p class="sub">Open <a href="../menu/">any guide</a>, click a genre\'s dot, then the heart next to its name or next to the artist playing. Heart five to get your verdict.</p><div class="pips">'+'<i></i>'.repeat(NEED)+'</div></div>';return}
   const avg=a.reduce((s,h)=>s+h.l,0)/n,lt=a.filter(h=>h.l>=5.5).length,dk=a.filter(h=>h.l<4.5).length;
   let v;
-  if(n<NEED)v='<div class="big">'+(NEED-n)+' more to go</div><p class="sub">Heart '+(NEED-n)+' more genre'+(NEED-n>1?'s':'')+' and we\'ll tell you whether you\'re a light or a dark listener.</p><div class="pips">'+[...Array(NEED)].map((_,i)=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</div>';
+  if(n<NEED)v='<div class="big">'+(NEED-n)+' more to go</div><p class="sub">Heart '+(NEED-n)+' more genre'+(NEED-n>1?'s':'')+' or artist'+(NEED-n>1?'s':'')+' and we\'ll tell you whether you\'re a light or a dark listener.</p><div class="pips">'+[...Array(NEED)].map((_,i)=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</div>';
   else{const w=avg>=5.5?'a light listener':avg<4.5?'a dark listener':'right in between';
     v='<div class="big">You\'re '+w+'</div><p class="sub">Your '+n+' hearts average <b>'+avg.toFixed(1)+'</b> out of 10 ('+band(avg).toLowerCase()+'). '+lt+' light, '+dk+' dark'+(n-lt-dk?', '+(n-lt-dk)+' in between':'')+'.</p>'}
-  const dots=a.map(h=>'<a class="dt" href="../'+esc(h.g)+'/#'+esc(h.s)+'" title="'+esc(h.n)+' · '+h.l+'" style="left:'+(h.l*10)+'%;background:'+esc(h.c||'#F2F0EA')+'"></a>').join('');
+  const dots=a.map(h=>'<a class="dt" href="../'+esc(h.g)+'/#'+esc(h.s)+'" title="'+esc(h.a?h.a+' ('+h.n+')':h.n)+' · '+h.l+'" style="left:'+(h.l*10)+'%;background:'+esc(h.c||'#F2F0EA')+'"></a>').join('');
   const scale='<div class="scale">'+(n>=NEED?'<div class="avg" style="left:'+(avg*10)+'%"><span>You · '+avg.toFixed(1)+'</span></div>':'')+dots+'<span class="end" style="left:0">Dark</span><span class="end" style="right:0">Light</span></div>';
-  const rows=[...a].sort((x,y)=>y.l-x.l||x.n.localeCompare(y.n)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.n)+'</a><span class="g">'+esc(h.t||h.g)+'</span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-k="'+esc(h.n)+'" aria-label="Remove '+esc(h.n)+' from your hearts" title="Remove">'+SVG+'</button></li>').join('');
-  out.innerHTML='<div class="verdict">'+v+scale+'</div><h2>'+n+' heart'+(n>1?'s':'')+', lightest first</h2><ul>'+rows+'</ul>'}
-out.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;try{localStorage.setItem(K,JSON.stringify(get().filter(h=>h.n!==k)))}catch(x){}dispatchEvent(new Event('lod-hearts'));draw()});
-addEventListener('storage',e=>{if(e.key===K)draw()});draw()})();
+  const rows=[...gs].sort((x,y)=>y.l-x.l||x.n.localeCompare(y.n)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.n)+'</a><span class="g">'+esc(h.t||h.g)+'</span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-k="'+esc(h.n)+'" aria-label="Remove '+esc(h.n)+' from your hearts" title="Remove">'+SVG+'</button></li>').join('');
+  const arows=[...ar].sort((x,y)=>y.l-x.l||x.a.localeCompare(y.a)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.a)+'</a><span class="g">'+(h.tr?esc(h.tr)+' · ':'')+esc(h.n)+' · <a href="https://open.spotify.com/search/'+encodeURIComponent(h.a)+'" target="_blank" rel="noopener">Spotify</a></span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-a="'+esc(h.a)+'" aria-label="Remove '+esc(h.a)+' from your hearts">'+SVG+'</button></li>').join('');
+  out.innerHTML='<div class="verdict">'+v+scale+'</div>'+(gs.length?'<h2>'+gs.length+' genre'+(gs.length>1?'s':'')+', lightest first</h2><ul>'+rows+'</ul>':'')+(ar.length?'<h2 class="ah">'+ar.length+' artist'+(ar.length>1?'s':'')+', lightest first</h2><ul>'+arows+'</ul>':'')}
+out.addEventListener('click',e=>{const ba=e.target.closest('button[data-a]');if(ba){const k=ba.dataset.a.toLowerCase();try{localStorage.setItem(KA,JSON.stringify(aget().filter(x=>x.a.toLowerCase()!==k)))}catch(x){}dispatchEvent(new Event('lod-hearts'));draw();return}
+  const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;try{localStorage.setItem(K,JSON.stringify(get().filter(h=>h.n!==k)))}catch(x){}dispatchEvent(new Event('lod-hearts'));draw()});
+addEventListener('storage',e=>{if(e.key===K||e.key===KA)draw()});draw()})();
 </script>
 </body></html>
