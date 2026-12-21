@@ -866,7 +866,10 @@ window.ERA_TK=(lo,hi,pos,gap)=>{const pr=y=>[1000,500,100,50,20,10].findIndex(m=
 function lay(){if(!MPL)return;const era=window.ERA_ON&&ERA_ON(),val=i=>era?ERA_Y(i):D[i][1],step=PX,vs=D.map((d,i)=>val(i));
   // era: a year with genres gets a full step; a run of empty years shares a height that grows slowly with its length (a few px a year, then only logarithmically), so centuries of quiet close up but a quiet decade still reads as a gap
   const lo=Math.min(...vs),hi=Math.max(...vs),cnt={},cum=[0];vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);
-  for(let y=lo;y<=hi;y++){let s;if(cnt[y])s=window.MSTEP[0]+window.MSTEP[1]*cnt[y];else if(!era)s=4;else{let a=y,b=y;while(a>lo&&!cnt[a-1])a--;while(b<hi&&!cnt[b+1])b++;const n=b-a+1;s=(Math.min(n,4)*4+10*Math.log2(1+Math.max(0,n-4)))/n}cum.push(cum[cum.length-1]+s)}
+  const st=[];for(let y=lo;y<=hi;y++){let s;if(cnt[y])s=window.MSTEP[0]+window.MSTEP[1]*cnt[y];else if(!era)s=4;else{let a=y,b=y;while(a>lo&&!cnt[a-1])a--;while(b<hi&&!cnt[b+1])b++;const n=b-a+1;s=(Math.min(n,4)*4+10*Math.log2(1+Math.max(0,n-4)))/n}st.push(s)}
+  // era height budget: a guide that would run past ~2400px squeezes its empty years (never below a fifth) until it fits; years with genres keep their full room
+  if(era){let full=0,gap=0;st.forEach((s,k)=>cnt[lo+k]?full+=s:gap+=s);const room=Math.max(2400,full*1.15)-full;if(gap>room){const f=Math.max(.2,room/gap);st.forEach((s,k)=>{if(!cnt[lo+k])st[k]=s*f})}}
+  st.forEach(s=>cum.push(cum[cum.length-1]+s));
   const EY=y=>{y=Math.max(lo,Math.min(hi+1,y));const k=Math.min(Math.floor(y)-lo,cum.length-2);return 30+cum[k]+(y-lo-k)*(cum[k+1]-cum[k])};
   b0=lo;const b1=hi+1,Hm=EY(hi+1)+30;
   mg.forEach((c,i)=>{const r=c.querySelector('.rg');if(!r)return;if(!r.dataset.t)r.dataset.t=r.textContent;r.textContent=era?String(vs[i]):r.dataset.t});
