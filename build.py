@@ -2,7 +2,7 @@
 """Build the site: src/<page>.html -> <page>/index.html with the shared nav, plus the home page.
 Run: python3 build.py"""
 from themes import theme, HOME_FONTS, HOME_CSS
-import json, math, re, pathlib, html
+import hashlib, json, math, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
 PAGES = [
@@ -813,9 +813,17 @@ if(v0==='era')G.innerHTML=gE;const go=()=>set(v0==='era'?'era':'tempo',true);if(
 SITE = 'https://lightordark.co.uk'
 
 
+def og_url(img):
+    # the content hash makes WhatsApp, Slack and the rest fetch the image again whenever it changes
+    f = ROOT / 'og' / f'{img}.png'
+    return f"{SITE}/og/{img}.png" + (f"?h={hashlib.md5(f.read_bytes()).hexdigest()[:8]}" if f.exists() else '')
+
+
 def head_meta(title, desc, path, img):
     e = lambda t: html.escape(t, quote=True)
     url = SITE + path
+    if not (ROOT / 'og' / f'{img}.png').exists():
+        img = 'home'
     return f"""<link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
@@ -826,14 +834,14 @@ def head_meta(title, desc, path, img):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og/{img}.png">
+<meta property="og:image" content="{og_url(img)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(title)}: genres plotted by tempo against how light or dark they feel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{SITE}/og/{img}.png">
+<meta name="twitter:image" content="{og_url(img)}">
 """
 
 
@@ -1630,7 +1638,7 @@ if __name__ == '__main__':
              '<meta property="og:type" content="website"><meta property="og:site_name" content="Light or dark?">'
              '<meta property="og:title" content="Light or dark? Field guides to music">'
              '<meta property="og:description" content="Every genre plotted by how light or dark it feels, with real records to hear.">'
-             '<meta property="og:url" content="https://lightordark.co.uk/"><meta property="og:image" content="https://lightordark.co.uk/og/home.png?h=' + __import__('hashlib').md5(pathlib.Path('og/home.png').read_bytes()).hexdigest()[:8] + '">'
+             '<meta property="og:url" content="https://lightordark.co.uk/"><meta property="og:image" content="' + og_url('home') + '">'
              '<meta name="twitter:card" content="summary_large_image">')
     # on rotation: every load of / rolls the dice, a fifth each for the dots home, glitch, eclipse, split and record (/concepts/<name>/,
     # which shows / in the address bar). Crawlers, no-JS visitors and ?home=dots always get dots; ?home=<name>
