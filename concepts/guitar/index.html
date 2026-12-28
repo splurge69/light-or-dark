@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Light or dark? A field guide to guitarists</title>
+<meta name="description" content="79 guitarists on one guitar neck, from light to dark. Pick a player to hear them."><meta property="og:type" content="website"><meta property="og:title" content="Light or dark? A field guide to guitarists"><meta property="og:description" content="79 guitarists on one guitar neck, from light to dark. Pick a player to hear them."><meta property="og:url" content="https://lightordark.co.uk/concepts/guitar/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* The chart is a guitar neck: maple at the light end, ebony at the dark end. The six strings ring when the pointer crosses them or a player is picked. */
+:root{color-scheme:dark;--wood:#1B1210;--board:#2A1B16;--line:#4A342B;--pearl:#F1EADB;--soft:#C2B3A3;--man:#F4D32B;--ind:#7CC4F2;--cla:#FF7A59;--blu:#C9A2FF;--jaz:#8FDDA8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--wood);color:var(--pearl);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+body{min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 28px 28px}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--pearl);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;max-width:1500px;margin:0 auto 16px}
+.back{font-weight:500;color:var(--soft);text-decoration:none}.back:hover{text-decoration:underline}
+h1{font:800 clamp(42px,6vw,84px)/.9 'Barlow Condensed',sans-serif;margin:8px 0 10px;letter-spacing:-.01em}
+h1 em{font-style:normal;font-weight:600;color:var(--soft);white-space:nowrap}
+.lede{margin:0;max-width:60ch;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:4px 6px}.key button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1.5px solid transparent;border-radius:8px;background:none;font-weight:500;font-size:15px}.key button:hover{border-color:var(--line)}.key button[aria-pressed=true]{border-color:var(--c)}.key i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+main{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.views{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.views b{font-weight:500;color:var(--soft);margin-right:4px}
+.views button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:8px;background:none;font-weight:600}.views button[aria-pressed=true]{background:var(--pearl);color:var(--wood);border-color:var(--pearl)}
+.end{display:flex;justify-content:space-between;gap:12px;font:700 20px/1.2 'Barlow Condensed',sans-serif}
+.ylab{font:700 18px/1.2 'Barlow Condensed',sans-serif;margin:0 0 6px}.ylab.lo{margin:6px 0 2px}
+#board{position:relative;height:1000px;border-radius:14px 4px 4px 14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.g{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.g::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px}
+.g i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2.5px #170E0B}
+.g span{position:absolute;white-space:nowrap;font-weight:600;font-size:15px;line-height:20px}
+.g:focus-visible{outline:none}.g:focus-visible i{outline:2px solid var(--pearl);outline-offset:4px}
+.g.on{z-index:3}.g.on i{box-shadow:0 0 0 3px #170E0B,0 0 0 6px var(--c)}.g.on span{color:#1A100C!important;text-shadow:none!important;background:var(--c);border-radius:5px;box-shadow:0 0 0 4px var(--c),0 0 0 6px #170E0B}.g.off{opacity:.16}
+#card{background:var(--pearl);color:#221714;border-radius:10px;padding:20px;position:sticky;top:20px}
+#card h2{font:800 34px/1 'Barlow Condensed',sans-serif;margin:0 0 2px}#card p{margin:0 0 12px}.band{color:#6B5548;font-weight:500}
+.how{border-top:1px solid #D3C6B1;padding-top:10px;font-size:14px;color:#5C483D}
+.pl iframe{display:block;width:100%;height:92px;border:0;border-radius:10px}
+.tr{list-style:none;margin:8px 0 14px;padding:0}.tr button{display:flex;gap:10px;width:100%;min-height:40px;align-items:center;text-align:left;border:0;background:none;padding:4px 8px;border-radius:6px;color:#221714;line-height:1.25}
+.tr button:hover{background:#E4DAC6}.tr button[aria-current=true]{background:#221714;color:var(--pearl)}.tr small{margin-left:auto;opacity:.75;font-size:14px}
+.play{width:100%;min-height:48px;border:0;border-radius:8px;background:#221714;color:var(--pearl);font-weight:600}
+#shut{display:none}footer{max-width:1500px;margin:20px auto 0;color:var(--soft);font-size:15px}footer p{max-width:80ch;margin:0 0 6px}
+@media(max-width:1240px){#board{height:1200px}}@media(max-width:1150px){#board{height:1440px}main{grid-template-columns:minmax(0,1fr) 270px;gap:16px}.g span{font-size:14px}}
+@media(max-width:860px){body{padding:16px 14px 28px}main{display:block}.key button{padding:0 8px}#board{height:1440px;border-radius:4px}.g span{font-size:12.5px;line-height:15px}.g i{width:12px;height:12px;left:-6px;top:-6px}
+.views b{width:100%}.views button{padding:0 12px;font-size:15px}
+#card{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9;border-radius:14px 14px 0 0;max-height:62vh;overflow:auto;padding:16px 16px max(16px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;visibility:hidden}
+#card.up{transform:none;visibility:visible}#shut{display:block;position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:#221714;font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><a class="back" href="/menu/">All field guides</a><h1>Light or dark? <em>Guitarists</em></h1>
+<p class="lede">The neck runs from pale maple at the light end to ebony at the dark end. Pick a player to hear them, and change what runs along the neck to see who moves.</p></div>
+<div class="key" role="group" aria-label="Show one group"></div></header>
+<main><section aria-label="Chart">
+<div class="views" role="group" aria-label="Along the neck"><b>Along the neck:</b><button data-v="made">Written or improvised</button><button data-v="hook">Hook or haze</button><button data-v="tech">Technique or feel</button></div>
+<p class="ylab">↑ Light</p><div id="board"><div class="grain"></div><svg aria-hidden="true"></svg></div><p class="ylab lo">↓ Dark</p>
+<div class="end"><span id="lo"></span><span id="hi"></span></div></section>
+<aside id="card" aria-live="polite"></aside></main>
+<footer><p>Every position is a judgement, made to be argued with. Where a guitarist or producer has said how the parts were made, the card links to it.</p><p>Clips are 30-second previews from Deezer, which chooses the 30 seconds, so a clip may miss the solo.</p></footer>
+<script>
+const MR='https://www.musicradar.com/news/guitars/nick-mccabe-on-the-verves-studio-battles-egos-and-tonal-exploration-644155',MM='https://en.wikipedia.org/wiki/Marquee_Moon';
+// name, band, group, then 0-10: improvised, hook (0 haze), technique (0 feel), light (0 dark), text, how it was made [text, source url, source name], tracks [deezer id, title, year]
+const D=[
+['Nick McCabe','The Verve','man',9.3,1.2,3.5,4.4,'Clouds of delay and feedback that swell, drift and never quite settle into a riff.',['Producer Owen Morris said “He’ll never play the same thing twice.” McCabe agreed that was the right way to work, though he says he never really changed This Is Music.',MR,'MusicRadar'],[[131738908,'Gravity Grave',1992],[131738882,'Already There',1993],[131738904,'She’s a Superstar',1992]]],
+['John Squire','The Stone Roses','man',1.6,7.6,7.2,8.0,'Chiming, careful arpeggios on the first album, then big Zeppelin-sized blues riffs on the second.',null,[[3960793,'Waterfall',1989],[3960801,'I Am the Resurrection',1989],[2457815,'Love Spreads',1994]]],
+['Noel Gallagher','Oasis','man',2.2,9.1,1.8,8.3,'Solos you can sing: simple, tuneful and built to be shouted back by a stadium.',['Owen Morris, who produced Oasis and The Verve, held him up as McCabe’s opposite: he would happily play the same line a hundred times.',MR,'MusicRadar'],[[985979402,'Live Forever',1994],[985745792,'Champagne Supernova',1995],[985722952,'Fuckin’ in the Bushes',2000]]],
+['Johnny Marr','The Smiths','man',2.8,6.2,7.8,7.2,'Layer on layer of bright, interlocking parts, and hardly a solo anywhere.',null,[[13786022,'Oscillate Wildly',1985],[13785959,'This Charming Man',1983],[13785999,'The Headmaster Ritual',1985]]],
+['Vini Reilly','The Durutti Column','man',7.8,2.0,7.4,5.9,'Fingerpicked and soaked in echo. Factory Records’ quietest and most delicate player.',null,[[432145262,'Sketch for Summer',1980],[432145552,'Otis',1989],[432161862,'Sketch for Dawn (I)',1981]]],
+['John McGeoch','Magazine, Siouxsie and the Banshees','man',3.5,4.7,6.6,2.5,'Restless, icy arpeggios and flanged riffs that a generation of post-punk players copied.',null,[[1148491,'Spellbound',1981],[3110842,'The Light Pours Out of Me',1978],[1148496,'Night Shift',1981]]],
+['Graham Coxon','Blur','ind',5.5,6.4,4.6,6.6,'Pretty one minute, wrecking it on purpose the next.',null,[[44133451,'Coffee & TV',1999],[44133761,'Beetlebum',1997],[44134741,'This Is a Low',1994]]],
+['Bernard Butler','Suede','ind',4.3,7.0,6.2,5.1,'Glam swagger and long, dramatic lead lines that argue with the singer.',null,[[11977782,'Animal Nitrate',1993],[11977969,'The Asphalt World',1994],[11977962,'The Wild Ones',1994]]],
+['Robert Smith','The Cure','ind',2.4,3.4,2.6,3.0,'Slow, circling melodies drenched in chorus and flanger. Mood first, always.',null,[[2498167,'A Forest',1980],[6904530,'Pictures of You',1989],[909881,'Push',1985]]],
+['Jonny Greenwood','Radiohead','ind',4.5,3.8,6.9,2.9,'Jagged noise, sudden attacks and strange chords, from a player who also writes orchestral scores.',null,[[138544269,'Just',1995],[138539973,'Paranoid Android',1997],[138546809,'Weird Fishes / Arpeggi',2007]]],
+['The Edge','U2','ind',1.3,3.2,4.4,7.4,'A few notes and a precisely timed echo, so that the delay plays half the part.',null,[[912476,'Where the Streets Have No Name',1987],[4587266,'Bad',1984],[14343470,'The Fly',1991]]],
+['Kevin Shields','My Bloody Valentine','ind',3.4,.8,3.6,4.6,'Whole chords bent with the tremolo arm until the guitar stops sounding like one.',null,[[1265932462,'Only Shallow',1991],[1265932492,'To Here Knows When',1991],[1265932562,'Soon',1991]]],
+['Jimmy Page','Led Zeppelin','cla',6.4,7.6,7.0,4.0,'Built the riffs like an architect, then went into the solos on nerve.',['He recorded three improvised solos for Stairway to Heaven and had to choose one. Only the opening phrase was worked out.','https://en.wikipedia.org/wiki/Stairway_to_Heaven','Wikipedia'],[[78652585,'Since I’ve Been Loving You',1970],[78671030,'Heartbreaker',1969],[78621543,'Black Mountain Side',1969]]],
+['Keith Richards','The Rolling Stones','cla',5.6,9.4,1.2,6.5,'Five strings, open G, and the best feel for a groove in rock.',null,[[4125585,'Can’t You Hear Me Knocking',1971],[9914834,'Gimme Shelter',1969],[4125592,'Start Me Up',1981]]],
+['Eric Clapton','Cream, John Mayall','cla',7.4,6.8,6.6,5.6,'Blues lines stretched out over long live jams in his Cream years.',null,[[2533777,'Crossroads (live)',1968],[540810622,'Steppin’ Out',1966],[2533778,'Spoonful (live)',1968]]],
+['David Gilmour','Pink Floyd','cla',5.9,4.4,3.6,4.7,'Slow bends and long notes, with as much space as sound.',['The second Comfortably Numb solo was pieced together from several takes. He has never learned it, and plays it differently live.','https://www.guitarworld.com/artists/guitarists/david-gilmour-on-the-pink-floyd-solo-he-never-learned','Guitar World'],[[116914192,'Marooned',1994],[116914036,'Shine On You Crazy Diamond',1975],[116914122,'Comfortably Numb',1979]]],
+['George Harrison','The Beatles','cla',1.0,8.2,3.8,8.4,'Short, singable solos where no note is wasted.',['He usually sketched his solos out in advance. Something is the famous exception.','https://guitarworld.com/artists/guitarists/george-harrison-the-beatles-something-solo','Guitar World'],[[3098501,'Marwa Blues',2002],[116348454,'Something',1969],[84791581,'Give Me Love',1973]]],
+['Pete Townshend','The Who','cla',6.7,8.5,3.0,6.4,'The windmill and the power chord: rhythm guitar played like a lead instrument.',null,[[549263412,'Young Man Blues (live)',1970],[670997522,'Underture',1969],[670997552,'Pinball Wizard',1969]]],
+['Brian May','Queen','cla',.7,8.8,8.4,8.1,'Whole orchestras of guitar, harmonised line by line.',['He hears a solo in his head before he picks up the guitar, and finds audiences then expect it the same way every time.','https://musicradar.com/news/brian-may-queen-guitar-solos','MusicRadar'],[[4092333771,'Killer Queen',1974],[1450313792,'Last Horizon',1992],[4092333761,'Brighton Rock',1974]]],
+['Peter Green','Fleetwood Mac','cla',7.2,5.2,1.0,3.4,'The saddest tone in British blues, and never a note more than it needs.',null,[[7583483,'Albatross',1968],[13145929,'Need Your Love So Bad',1968],[585668692,'The Green Manalishi',1970]]],
+['Jeff Beck','Solo, The Yardbirds','cla',8.3,5.6,9.0,5.4,'Fingers, whammy bar and volume knob, all moving at once, until the guitar sings.',null,[[82314690,'Cause We’ve Ended as Lovers',1975],[15740518,'Where Were You',1989],[85754460,'Beck’s Bolero',1968]]],
+['Jimi Hendrix','The Experience, Band of Gypsys','cla',8.8,6.2,8.0,5.3,'Rhythm, lead, feedback and noise in the same pair of hands.',null,[[4952940,'Villanova Junction (live)',1969],[4952880,'Machine Gun (live)',1970],[4952834,'Little Wing',1967]]],
+['Jerry Garcia','Grateful Dead','cla',9.7,4.4,6.2,7.7,'Long, wandering conversations with the band. Fans collected the shows because each one was different.',null,[[3918288,'Dark Star (live)',1969],[3005188,'Slipknot! (live)',1977],[74933002,'Eyes of the World',1973]]],
+['Tom Verlaine','Television','ind',8.0,5.0,5.6,3.7,'Climbing, nervous solos that sound like someone thinking aloud.',['Half of a perfect pair: critic Greg Kot heard his improvised playing woven around Richard Lloyd’s notated solos, in the same songs.',MM,'Wikipedia'],[[718312,'Marquee Moon',1977],[718336,'Torn Curtain',1977],[752331,'Little Johnny Jewel (live)',1978]]],
+['Richard Lloyd','Television','ind',1.9,6.6,6.8,4.2,'The other half of Television: crisp, exact and planned to the note.',['Critic Greg Kot heard his precisely notated solos as the frame around Tom Verlaine’s improvising.',MM,'Wikipedia'],[[718292,'See No Evil',1977],[718312,'Marquee Moon',1977]]],
+['Hank Marvin','The Shadows','cla',0.9,9.2,5.2,8.6,'Clean, echoing tunes that sent half of Britain out to buy a guitar.',null,[[3093507,'Apache',1960],[3102728,'Wonderful Land',1962],[3093530,'Atlantis',1963]]],
+['Carlos Santana','Santana','cla',7.6,7.4,5.0,6.9,'One long, singing note, held over a Latin rhythm section until it glows.',null,[[77879665,'Samba Pa Ti',1970],[81001910,'Europa',1976],[77879627,'Soul Sacrifice',1969]]],
+['Slash','Guns N’ Roses','cla',4.4,8.6,6.4,4.9,'Big, bluesy tunes on a Les Paul. You remember the solo as well as the chorus.',null,[[518457332,'Sweet Child O’ Mine',1987],[1169683,'November Rain',1991],[505510302,'Estranged',1991]]],
+['Eddie Van Halen','Van Halen','cla',6.0,6.6,9.8,8.4,'Two-handed tapping at party speed, played with an audible grin.',null,[[97173548,'Eruption',1978],[97235690,'Spanish Fly',1979],[97098412,'Panama',1984]]],
+['Duane Allman','The Allman Brothers Band','cla',8.6,6.0,7.4,6.2,'Slide guitar with the ease of a voice, over jams that run for ten minutes or more.',null,[[128946254,'In Memory of Elizabeth Reed (live)',1971],[128948408,'Little Martha',1972],[128946150,'Whipping Post',1969]]],
+['Angus Young','AC/DC','cla',3.8,9.5,4.0,7.1,'Three chords, plenty of space between them, and a school uniform.',null,[[92720046,'Back in Black',1980],[92720102,'Thunderstruck',1990],[92722970,'Let There Be Rock',1977]]],
+['Tony Iommi','Black Sabbath','cla',3.0,8.6,4.8,0.9,'Slow, detuned and doom-laden. Heavy metal starts with these riffs.',null,[[3788156072,'Iron Man',1970],[3783164492,'Orchid',1971],[3785899322,'Laguna Sunrise',1972]]],
+['James Hetfield','Metallica','cla',0.6,7.9,8.0,1.9,'Downstrokes like a machine: rhythm guitar as precision engineering.',null,[[424565232,'Master of Puppets',1986],[424565282,'Orion',1986],[1483825212,'Enter Sandman',1991]]],
+['Mark Knopfler','Dire Straits','cla',6.2,7.2,7.0,6.0,'Fingers instead of a pick, and little fills that answer every line he sings.',null,[[2263033,'Sultans of Swing',1978],[2514682,'Brothers in Arms',1985],[2514687,'Going Home',1983]]],
+['Robert Fripp','King Crimson','cla',4.8,2.6,9.4,2.0,'Sat on a stool, playing patterns that sound like clockwork, then long drifting loops.',null,[[586566032,'Red',1974],[691923112,'Frame by Frame',1981],[738060982,'Evening Star',1975]]],
+['John Frusciante','Red Hot Chili Peppers','ind',7.0,7.0,3.2,6.3,'Hendrix chords, sparse and tender, with solos that often change from night to night.',null,[[774253,'Scar Tissue',1999],[725850,'Under the Bridge',1991],[9438729,'Before the Beginning',2009]]],
+['Tom Morello','Rage Against the Machine','ind',3.0,8.2,6.0,2.8,'Turns the guitar into a turntable, a siren and a protest.',null,[[7675196,'Bulls on Parade',1996],[15177096,'Killing in the Name',1992],[15177228,'Know Your Enemy',1992]]],
+['Kurt Cobain','Nirvana','ind',3.9,8.8,1.4,2.3,'Four chords, a quiet verse and an explosion. Solos that just play the tune.',null,[[13791930,'Smells Like Teen Spirit',1991],[13791932,'Come As You Are',1991],[13791931,'In Bloom',1991]]],
+['J Mascis','Dinosaur Jr.','ind',7.9,5.0,4.8,4.3,'Mumbled songs that burst into huge, ragged, wide-open solos.',null,[[764758202,'Freak Scene',1988],[2970474891,'Out There',1993],[2970474941,'Get Me',1993]]],
+['Jack White','The White Stripes','ind',6.6,8.0,3.0,4.5,'Cheap guitars pushed until they squeal. The struggle is the point.',null,[[1092293402,'Ball and Biscuit',2003],[1092293262,'Seven Nation Army',2003],[1092292672,'Icky Thump',2007]]],
+['Robin Guthrie','Cocteau Twins','ind',2.0,1.4,4.0,6.0,'Chorus and echo piled so high that the guitar turns into weather.',null,[[942495,'Cherry-Coloured Funk',1990],[105292190,'Lorelei',1984],[105292196,'Pandora',1984]]],
+['Thurston Moore','Sonic Youth','ind',7.1,1.8,3.0,3.1,'Strange tunings, screwdrivers and long stretches of beautiful noise.',null,[[104234648,'Teen Age Riot',1988],[104233806,'Schizophrenia',1987],[2542134,'The Diamond Sea',1995]]],
+['St. Vincent','Solo','ind',2.6,5.8,7.7,4.0,'Angular, fuzzy and choreographed, like a guitar played by a very stylish robot.',null,[[2996708,'Marrow',2009],[75373338,'Birth in Reverse',2014],[13570401,'Cruel',2011]]],
+['B.B. King','Solo','blu',8.1,7.0,1.8,5.0,'One bent note and that vibrato. He could say more with it than most say in a solo.',null,[[538698692,'The Thrill Is Gone',1969],[1559387,'Every Day I Have the Blues (live)',1971],[71474652,'Sweet Little Angel',1956]]],
+['John Lee Hooker','Solo','blu',9.2,6.6,0.6,3.8,'One chord, a stamping foot, and bars that last as long as he feels like.',null,[[1595934,'Boogie Chillen’',1948],[3123003,'Boogie Chillen No. 2',1971]]],
+['Stevie Ray Vaughan','Double Trouble','blu',8.4,6.4,8.2,5.8,'Texas blues on heavy strings, played as if the building were on fire.',null,[[63391417,'Lenny',1983],[63391410,'Texas Flood',1983],[6648846,'Scuttle Buttin’',1984]]],
+['Chuck Berry','Solo','blu',4.0,9.7,2.8,9.2,'The intro everyone learns first. Rock and roll guitar begins here.',null,[[2689636,'Johnny B. Goode',1958],[2689642,'Roll Over Beethoven',1956],[145285670,'Deep Feeling',1957]]],
+['Sister Rosetta Tharpe','Solo','blu',6.9,7.8,5.4,9.4,'Gospel with an electric guitar turned up, years before rock and roll had a name.',null,[[4707723,'Strange Things Happening Every Day',1944],[4707729,'Up Above My Head',1947],[92234686,'That’s All',1941]]],
+['Nile Rodgers','Chic','blu',1.5,8.9,7.0,9.6,'Tiny, chopped chords that make a whole room dance.',null,[[6614292,'Good Times',1979],[589735352,'Le Freak',1978],[589735362,'Savoir Faire',1978]]],
+['Prince','Solo','blu',7.0,8.3,8.3,7.8,'Funk rhythm and stadium solos from someone who could also play everything else.',null,[[2806039622,'Let’s Go Crazy',1984],[2806039702,'Purple Rain',1984],[4288240,'Bambi',1979]]],
+['Eddie Hazel','Funkadelic','blu',9.4,3.0,4.2,2.4,'Ten minutes of grief in one solo. Maggot Brain is still the test.',null,[[1551922342,'Maggot Brain',1971],[1551922382,'Super Stupid',1971],[1551922362,'Hit It and Quit It',1971]]],
+['Steve Cropper','Booker T. & the M.G.’s','blu',3.4,8.1,2.2,7.9,'The fewest notes in Memphis, and every one in the right place.',null,[[747625,'Green Onions',1962],[4286773,'Time Is Tight',1969],[1154209,'Melting Pot',1971]]],
+['Django Reinhardt','Quintette du Hot Club de France','jaz',9.0,6.8,9.6,8.7,'Dazzling runs, mostly with two working fingers on his fretting hand.',null,[[3132308,'Minor Swing',1937],[1159097,'Nuages',1940],[79845656,'Djangology',1935]]],
+['Wes Montgomery','Solo','jaz',8.9,6.2,8.8,7.3,'Warm octaves, picked with his thumb. Jazz guitar at its most relaxed.',null,[[4123109,'Four on Six',1960],[517493792,'West Coast Blues',1960],[2537494,'Bumpin’ on Sunset',1966]]],
+['Ali Farka Touré','Solo','jaz',7.7,3.6,5.2,6.6,'Circling, hypnotic lines from the Niger river that make the blues sound like a cousin.',null,[[3783365812,'Savane',2006],[3783361092,'Ai Du',1994],[3783361102,'Diaraby',1994]]],
+['Nick Drake','Solo','jaz',1.1,4.6,8.6,3.6,'Quiet, exact fingerpicking in tunings of his own.',null,[[1379123002,'Pink Moon',1972],[1379123052,'Road',1972],[2282999,'’Cello Song',1969]]],
+['Joni Mitchell','Solo','jaz',4.6,3.9,6.4,6.7,'Dozens of home-made tunings, and chords nobody else had thought of.',null,[[718231,'Coyote',1976],[728822,'Big Yellow Taxi',1970],[718236,'Amelia',1976]]],
+['Bernard Sumner','Joy Division, New Order','man',2.2,6.9,1.2,3.4,'Thin, icy lines that leave the bass to carry the tune. Later, the brightest strum in Manchester.',null,[[741235352,'Disorder',1979],[741235412,'Shadowplay',1979],[107907786,'Age of Consent',1983]]],
+['Andy Summers','The Police','ind',3.2,7.0,7.2,6.8,'Wide, shimmering chords with most of the notes left out.',null,[[2525861,'Message in a Bottle',1979],[2525866,'Walking on the Moon',1979],[665714702,'Bring On the Night',1979]]],
+['Billy Corgan','The Smashing Pumpkins','ind',2.9,5.6,6.6,3.9,'Layer on layer of fuzz, built up in the studio until it feels like velvet.',null,[[14738292,'Cherub Rock',1993],[14738300,'Mayonaise',1993],[14738298,'Soma',1993]]],
+['Josh Homme','Queens of the Stone Age','ind',4.2,8.0,5.5,3.7,'Desert riffs that swing: heavy, but with hips.',null,[[7179758,'No One Knows',2002],[7179764,'Go with the Flow',2002],[2430298,'Little Sister',2005]]],
+['Johnny Ramone','Ramones','ind',0.3,9.0,2.6,7.6,'All downstrokes, no solos, over in two minutes.',null,[[131744724,'Blitzkrieg Bop',1976],[131744728,'Judy Is a Punk',1976],[426704672,'Rockaway Beach',1977]]],
+['Neil Young','Crazy Horse','cla',9.1,4.4,0.9,4.1,'One note, over and over, until it means something. Feel over everything.',null,[[371980611,'Cortez the Killer',1975],[732195,'Down by the River',1969],[732273,'Hey Hey, My My',1979]]],
+['Ritchie Blackmore','Deep Purple','cla',7.2,8.4,8.9,4.6,'Classical runs at rock volume, and the riff every beginner learns.',null,[[60840057,'Smoke on the Water',1972],[60840053,'Highway Star',1972],[3230170,'Child in Time',1970]]],
+['Lindsey Buckingham','Fleetwood Mac','cla',2.4,7.6,8.7,7.8,'No pick, just fingers, and pop songs with a nervous engine underneath.',null,[[63480988,'Never Going Back Again',1977],[63480990,'Go Your Own Way',1977],[341024771,'Big Love',1987]]],
+['Dick Dale','The Del-Tones','cla',5.0,8.5,7.6,8.0,'Machine-gun picking and wet reverb: the sound of a wave about to break.',null,[[1582164192,'Misirlou',1962],[1351455222,'The Wedge',1963],[113130676,'Let’s Go Trippin’',1961]]],
+['Dimebag Darrell','Pantera','cla',4.6,6.7,9.0,1.6,'Grooves like a wrecking ball, then solos that scream.',null,[[662879,'Walk',1992],[714420,'Cemetery Gates',1990],[671036,'Floods',1996]]],
+['Robert Johnson','Solo','blu',6.4,6.3,7.5,3.2,'One guitar that sounds like two, and songs with the devil in them.',null,[[851722,'Cross Road Blues',1936],[617643,'Hellhound on My Trail',1937],[618943,'Sweet Home Chicago',1936]]],
+['Albert King','Solo','blu',8.0,7.3,2.0,4.8,'Huge bends on an upside-down guitar. Half of blues rock borrowed them.',null,[[5079078,'Born Under a Bad Sign',1967],[1099249,'Crosscut Saw',1967],[1179338,'Blues Power',1968]]],
+['Jimmy Nolen','James Brown','blu',2.0,8.2,6.2,8.8,'The chicken scratch: funk guitar as a drum.',null,[[102811482,'Papa’s Got a Brand New Bag',1965],[602455672,'Cold Sweat',1967],[102811474,'I Got the Feelin’',1968]]],
+['Curtis Mayfield','The Impressions, solo','blu',4.4,6.8,3.8,7.1,'Soft, rolling chords in a tuning of his own, half gospel and half street corner.',null,[[549262082,'People Get Ready',1965],[741548,'Pusherman',1972],[754442,'Tripping Out',1980]]],
+['Ernie Isley','The Isley Brothers','blu',7.4,5.9,5.8,7.4,'Long, liquid, phased solos floating over silk.',null,[[586034,'That Lady',1973],[855995,'Summer Breeze',1973],[106026906,'Voyage to Atlantis',1977]]],
+['Bonnie Raitt','Solo','blu',6.8,7.5,3.3,6.9,'Slide guitar that sings back at the voice.',null,[[3402689,'Thing Called Love',1989],[1190506,'Love Me Like a Man',1972],[3402676,'Something to Talk About',1991]]],
+['Paco de Lucía','Solo','jaz',7.1,5.7,9.9,6.4,'Flamenco at impossible speed, with every note still ringing clear.',null,[[90270219,'Entre dos aguas',1973],[2020118737,'Almoraima',1976],[626307632,'Río Ancho',1976]]],
+['Pat Metheny','Pat Metheny Group','jaz',8.3,5.2,9.3,7.9,'Open skies and long roads: jazz that looks out of the window.',null,[[2191831,'Bright Size Life',1976],[3628531062,'Last Train Home',1987],[4125689,'Phase Dance',1978]]],
+['John McLaughlin','Mahavishnu Orchestra','jaz',8.8,2.4,9.7,4.4,'Jazz, Indian rhythm and rock volume, all at full tilt.',null,[[860208,'Birds of Fire',1973],[1037708,'The Dance of Maya',1971]]],
+['Bert Jansch','Pentangle, solo','jaz',3.7,5.0,8.4,4.7,'Folk fingerpicking with a blues snap. Page and Marr were both listening.',null,[[3761250832,'Angie',1965],[3761250722,'Needle of Death',1965]]],
+['Ry Cooder','Solo','jaz',7.5,2.9,3.6,4.2,'A bottleneck slide and a lot of empty desert.',null,[[6612945,'Paris, Texas',1985],[2476409,'Feelin’ Bad Blues',1986]]],
+['Mdou Moctar','Solo','jaz',8.5,4.2,8.1,6.5,'Tuareg wedding music from Niger with the amps turned right up.',null,[[1358345342,'Chismiten',2021],[1358345412,'Afrique Victime',2021],[2464803635,'Tarhatazed',2019]]]];
+const V={made:[d=>d[3],'← Written','Improvised →'],hook:[d=>10-d[4],'← Hook: you could hum it','Haze: all atmosphere →'],tech:[d=>10-d[5],'← Technique','Feel →']};
+const SHORT={'Eddie Van Halen':'Van Halen','St. Vincent':'St. Vincent','B.B. King':'B.B. King','Sister Rosetta Tharpe':'Tharpe','The Edge':'The Edge','Brian May':'Brian May','Angus Young':'Angus Young','Jack White':'Jack White','Neil Young':'Neil Young','Albert King':'Albert King','Paco de Lucía':'Paco de Lucía','Dimebag Darrell':'Dimebag','Robert Johnson':'R. Johnson'};
+const GR={man:'Manchester and nearby',ind:'Indie and alternative',cla:'Classic rock and metal',blu:'Blues, soul and funk',jaz:'Jazz, folk and beyond'};
+// the wood, light at the top: maple, koa, rosewood, ebony
+const WOOD=[[0,[238,205,146]],[.3,[214,162,94]],[.52,[140,84,46]],[.75,[64,37,26]],[1,[20,13,11]]];
+const wood=t=>{let k=1;while(k<WOOD.length-1&&t>WOOD[k][0])k++;const [a,p]=WOOD[k-1],[b,q]=WOOD[k],u=Math.max(0,Math.min(1,(t-a)/(b-a)));return p.map((v,i)=>v+(q[i]-v)*u)};
+const lum=c=>{const [r,g,b]=c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const $=s=>document.querySelector(s),B=$('#board'),S=B.querySelector('svg'),K=$('#card'),TOUCH=matchMedia('(hover:none)').matches,phone=()=>innerWidth<=860;
+let view=V[location.hash.slice(1)]?location.hash.slice(1):'made',POS=[],X0=0,cur=-1,pin=false,trk=0,timer,next;
+const G=D.map((d,i)=>{const b=document.createElement('button');b.className='g';b.type='button';b.style.setProperty('--c',`var(--${d[2]})`);b.setAttribute('aria-label',d[0]+', '+d[1]);b.innerHTML='<i></i><span></span>';B.append(b);
+ b.addEventListener('click',()=>{pin=true;pick(i,true)});
+ // hovering plays too, once the visitor has clicked somewhere (browsers block sound before that)
+ b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||cur===i)return;clearTimeout(timer);timer=setTimeout(()=>{pin=false;pick(i,navigator.userActivation?.hasBeenActive)},180)});
+ b.addEventListener('pointerleave',()=>clearTimeout(timer));return b});
+const strY=(k,h)=>h*(k+.5)/6;
+function layout(){const w=B.clientWidth,h=B.clientHeight,f0=V[view][0],pl=phone()?16:34,x0=phone()?12:92;
+ // the neck: headstock and tuners, nut, frets at their true spacing, inlays, strings
+ const NF=17,fx=n=>x0+(w-x0)*(1-2**(-n/12))/(1-2**(-NF/12)),mid=(a,b)=>(a+b)/2,big=!phone();let s='<defs><linearGradient id="fw" x1="0" x2="1"><stop offset="0" stop-color="#6E6A62"/><stop offset=".45" stop-color="#FBF7EA"/><stop offset="1" stop-color="#7B766C"/></linearGradient><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF"/><stop offset=".5" stop-color="#D9E4DF"/><stop offset="1" stop-color="#F6E6EE"/></linearGradient></defs>';
+ for(let f=1;f<NF;f++)s+=`<rect x="${fx(f)+2}" width="3" height="${h}" fill="#000" opacity=".16"/><rect x="${fx(f)-2}" width="4" height="${h}" fill="url(#fw)" opacity=".5"/>`;
+ const R0=big?11:6;for(const f of [3,5,7,9,12,15])for(const y of f===12?[strY(1,h)+h/12,strY(3,h)+h/12]:[h/2])s+=`<circle cx="${mid(fx(f-1),fx(f))}" cy="${y}" r="${R0}" fill="url(#pl)" stroke="#000" stroke-opacity=".35" opacity=".5"/>`;
+ if(big){s+=`<rect width="${x0-12}" height="${h}" fill="#15100E"/>`;for(let k=0;k<6;k++){const y=strY(k,h);s+=`<circle cx="34" cy="${y}" r="17" fill="#2B2522"/><circle cx="34" cy="${y}" r="12" fill="url(#fw)"/><circle cx="34" cy="${y}" r="4" fill="#15100E"/><text x="60" y="${y-9}" fill="#C2B3A3" font-size="14" font-weight="600" font-family="Barlow">${'EBGDAE'[k]}</text>`}}
+ s+=`<rect x="${x0-12}" width="12" height="${h}" fill="#F3EBD8"/><rect x="${x0}" width="5" height="${h}" fill="#000" opacity=".25"/>`;
+ for(let k=0;k<6;k++){const y=strY(k,h),t=1.1+k*.55,a=big?34:0;s+=`<path class="st" d="M${a} ${y}H${w}" fill="none" stroke="${k<3?'#E9E6DF':'#CFA66A'}" stroke-width="${t}" style="filter:drop-shadow(0 3px 1px rgba(0,0,0,.45))"/>`}
+ S.innerHTML=s;S.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ // dots sit at their scores, nudged only as far as it takes for every name to have a clear spot
+ const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
+ const T=G.map((g,i)=>{const t=g.querySelector('span');t.textContent=w<900?SHORT[D[i][0]]||D[i][0].split(' ').pop():D[i][0];return t}),Z=T.map(t=>[t.offsetWidth,t.offsetHeight]);
+ const place=(gap,seed=7)=>{const P=D.map(d=>[x0+pl+f0(d)/10*(w-x0-pl*2),h-26-d[6]/10*(h-52)]);
+  for(let n=0;n<80;n++){for(let a=0;a<P.length;a++)for(let b=0;b<a;b++){const dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],q=Math.hypot(dx,dy)||.1;if(q<gap){const m=(gap-q)/2/q;P[a][0]+=dx*m;P[b][0]-=dx*m;P[a][1]+=dy*m;P[b][1]-=dy*m}}
+   for(const p of P){p[0]=Math.max(x0+14,Math.min(w-12,p[0]));p[1]=Math.max(12,Math.min(h-12,p[1]))}}
+  const dr=phone()?7:9,R=P.map(p=>[p[0]-dr,p[1]-dr,dr*2,dr*2]),LB=[];let order=P.map((p,i)=>i).sort((a,b)=>P[a][1]-P[b][1]),clash=0,stuck=[];
+  for(let pass=0;pass<12;pass++){stuck=[];clash=0;for(const i of order){const [x,y]=P[i],[lw,lh]=Z[i];
+    const C=[[13,-lh/2],[-13-lw,-lh/2],[-lw/2,-lh-9],[-lw/2,9],[9,-lh-4],[9,4],[-lw-9,-lh-4],[-lw-9,4],[-lw*.25,-lh-9],[-lw*.75,-lh-9],[-lw*.25,9],[-lw*.75,9]];
+    let m=1e9,best;C.forEach((c,ci)=>{const q=[x+c[0],y+c[1],lw,lh];let v=ci*.001+(q[0]<x0+2||q[0]+lw>w-4||q[1]<2||q[1]+lh>h-2?20:0);for(let j=0;j<P.length;j++)if(j!==i){if(hit(q,R[j]))v+=2;if(LB[j]&&hit(q,LB[j]))v++}if(v<m){m=v;best=q}});
+    LB[i]=best;if(m>=1){clash++;stuck.push(i)}}
+   if(!clash)break;order=[...stuck,...order.filter(i=>!stuck.includes(i))]}
+  // still stuck: let clashing names and their neighbours shuffle, keeping the best arrangement seen
+  if(clash){let sd=seed;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,N=P.length;
+   const opts=P.map(([x,y],i)=>{const [lw,lh]=Z[i],o=[];for(const dy of [-lh/2,-lh-4,4,-lh-9,9,-lh-15,15])for(const dx of [13,-13-lw,9,-lw-9,-lw/2,-lw*.25,-lw*.75]){const q=[x+dx,y+dy,lw,lh];if(q[0]<x0+2||q[0]+lw>w-4||q[1]<2||q[1]+lh>h-2||R.some(d=>hit(q,d)))continue;o.push(q)}return o});
+   const bad=(q,i)=>{let c=0;for(let j=0;j<N;j++)if(j!==i&&hit(q,LB[j]))c++;return c};
+   // cnt: names each one overlaps; dot: sitting on someone's dot. Only the moved name is recounted
+   const cnt=LB.map(bad),dot=LB.map((q,i)=>R.some((d,j)=>j!==i&&hit(q,d)));let best=clash=cnt.filter((c,i)=>c||dot[i]).length,keep=LB.slice();
+   for(let n=0;n<700&&best;n++){const C=[];for(let i=0;i<N;i++)if(opts[i].length&&(cnt[i]||dot[i]))C.push(i);if(!C.length)break;
+    let i=C[rnd()*C.length|0];if(rnd()<.3){const nb=[];for(let j=0;j<N;j++)if(j!==i&&hit(LB[i],LB[j])&&opts[j].length)nb.push(j);if(nb.length)i=nb[rnd()*nb.length|0]}
+    let m=1e9,q;for(const o of opts[i]){const v=bad(o,i)+rnd()*(rnd()<.12?2:.5);if(v<m){m=v;q=o}}
+    for(let j=0;j<N;j++)if(j!==i)cnt[j]+=hit(q,LB[j])-hit(LB[i],LB[j]);LB[i]=q;cnt[i]=bad(q,i);dot[i]=false;
+    let t=0;for(let j=0;j<N;j++)if(cnt[j]||dot[j])t++;if(t<best){best=t;keep=LB.slice()}}
+   for(let i=0;i<N;i++)LB[i]=keep[i];clash=best;stuck=[];for(let i=0;i<N;i++){const o=LB.map((q,j)=>j!==i&&hit(q,LB[i])?j:-1).filter(j=>j>=0);if(o.length||!opts[i].length||R.some((d,j)=>j!==i&&hit(LB[i],d)))stuck.push(i,...o)}}
+  return{P,LB,clash,stuck}};
+ let L;const fit=()=>{L=null;for(let gap=phone()?17:25;gap<=(phone()?32:40);gap+=3){const t=place(gap);if(!L||t.clash<L.clash)L=t;if(!L.clash)break}};fit();
+ // no room for a full name there: use the surname
+ for(let n=0;n<4&&L.clash;n++){let c=0;for(const i of new Set(L.stuck)){const k=SHORT[D[i][0]]||D[i][0].split(' ').pop();if(T[i].textContent!==k){T[i].textContent=k;Z[i]=[T[i].offsetWidth,T[i].offsetHeight];c++}}if(!c)break;fit()}
+ for(let n=1;n<5&&L.clash;n++)for(const gap of phone()?[17,23,29]:[25,31,37]){const t=place(gap,n*7919);if(t.clash<L.clash)L=t;if(!L.clash)break}
+ POS=L.P;X0=x0;L.P.forEach(([x,y],i)=>{const t=T[i],b=L.LB[i],wd=wood((b[1]+b[3]/2)/h),bl=lum(wd),hc=`rgb(${wd.map(Math.round)})`;
+  t.style.color=(bl+.05)/(.0085+.05)>(.83+.05)/(bl+.05)?'#1A100C':'#F1EADB';t.style.textShadow=[2,3,5,8].map(n=>`0 0 ${n}px ${hc}`).join();
+  t.style.left=b[0]-x+'px';t.style.top=b[1]-y+'px';G[i].style.transform=`translate(${x}px,${y}px)`});
+ B.dataset.clash=L.clash}
+function setView(v){view=v;$('#lo').textContent=V[v][1];$('#hi').textContent=V[v][2];document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));layout()}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,ring=[];
+function twang(k,x,amp){if(still)return;const h=B.clientHeight,w=B.clientWidth,p=S.querySelectorAll('.st')[k],y=strY(k,h),a0=phone()?0:34,id=ring[k]=(ring[k]||0)+1,t0=performance.now();
+ const go=n=>{const t=(n-t0)/1000,a=amp*Math.exp(-t*(5-k*.45))*Math.cos(t*(95-k*9));if(!p.isConnected||ring[k]!==id)return;p.setAttribute('d',t>1.3?`M${a0} ${y}H${w}`:`M${a0} ${y}Q${x} ${y+a*2} ${w} ${y}`);if(t<=1.3)requestAnimationFrame(go)};requestAnimationFrame(go)}
+const near=y=>Math.max(0,Math.min(5,Math.round(y/B.clientHeight*6-.5)));
+let ly=null;B.addEventListener('pointermove',e=>{const b=B.getBoundingClientRect(),y=e.clientY-b.top,x=e.clientX-b.left;if(ly!==null)for(let k=0;k<6;k++){const q=strY(k,B.clientHeight);if((ly-q)*(y-q)<0)twang(k,x,Math.min(9,3+Math.abs(y-ly)*.3))}ly=y});B.addEventListener('pointerleave',()=>ly=null);
+function pick(i,play){cur=i;trk=0;B.classList.add('some');G.forEach((g,j)=>g.classList.toggle('on',j===i));twang(near(POS[i][1]),POS[i][0],11);card(play);K.classList.add('up')}
+function card(play){clearTimeout(next);if(cur<0){K.innerHTML='<h2>Pick a guitarist</h2><p>Click a name to hear 30 seconds of them. After that, hovering plays them too.</p><p class="how">Start with Nick McCabe, who rarely played a part the same way twice, then John Squire at the other end of the neck.</p>';return}
+ const d=D[cur],T=d[9];K.innerHTML=`<button id="shut" type="button" aria-label="Close">×</button><h2>${d[0]}</h2><p class="band">${d[1]}</p><p>${d[7]}</p><div class="pl"></div><ul class="tr">${T.map((t,j)=>`<li><button type="button" data-j="${j}" aria-current="${j===trk}">${t[1]}<small>${t[2]}</small></button></li>`).join('')}</ul><p class="how">${d[8]?`${d[8][0]} <a href="${d[8][1]}" target="_blank" rel="noopener">${d[8][2]}</a>`:'No source for this one yet. The position is our ear.'}</p>`;
+ $('#shut').onclick=()=>{cur=-1;K.classList.remove('up');B.classList.remove('some');G.forEach(g=>g.classList.remove('on'));setTimeout(()=>cur<0&&card(),300)};
+ K.querySelectorAll('.tr button').forEach(b=>b.onclick=()=>{trk=+b.dataset.j;pin=true;card(true)});
+ const box=K.querySelector('.pl');
+ if(!play){const b=document.createElement('button');b.className='play';b.type='button';b.textContent='Play 30 seconds';b.onclick=()=>card(true);box.append(b);return}
+ // Deezer's own player; phones need one tap on it, because they will not start sound inside another site's frame
+ const f=document.createElement('iframe');f.title=T[trk][1]+' on Deezer';f.allow='autoplay; encrypted-media; clipboard-write';f.src=`https://widget.deezer.com/widget/light/track/${T[trk][0]}?tracklist=false&autoplay=${TOUCH?0:1}&radius=true`;box.append(f);
+ if(!TOUCH&&trk<T.length-1)next=setTimeout(()=>{trk++;card(true)},31500)}
+document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.v);setView(b.dataset.v)}));
+// the key doubles as a filter
+const KEY=document.querySelector('.key');let only=null;for(const [k,t] of Object.entries(GR)){const b=document.createElement('button');b.type='button';b.style.setProperty('--c',`var(--${k})`);b.innerHTML='<i></i>'+t;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{only=only===k?null:k;KEY.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',only!==null&&x===b));G.forEach((g,i)=>g.classList.toggle('off',only!==null&&D[i][2]!==only))};KEY.append(b)}
+B.style.background='linear-gradient('+WOOD.map(([t,c])=>`rgb(${c}) ${t*100}%`)+')';
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(layout);
+</script></body></html>
