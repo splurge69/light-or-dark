@@ -28,7 +28,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items
 .end,.ylab{font-weight:600;font-size:16px;line-height:1.2;margin:0}.end{display:flex;justify-content:space-between;gap:12px;padding-top:10px}
 .ylab{padding:0 0 8px}.ylab.lo{padding:8px 0 0}
 .g{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
-.g::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px}
+#board:not(.go) .g{transition:none}.g::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px}
 .g i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--paper)}
 .g span{position:absolute;white-space:nowrap;font-weight:600;font-size:15px;line-height:19px;padding:0 4px;background:var(--paper);color:var(--ink)}
 .g.inv i{background:var(--paper);box-shadow:0 0 0 3px var(--ink)}.g.inv span{background:var(--ink);color:var(--paper)}
@@ -48,6 +48,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items
 .g span{font-size:13px;line-height:16px;padding:0 3px}.g i{width:10px;height:10px;left:-5px;top:-5px;box-shadow:0 0 0 2.5px var(--paper)}.g.inv i{box-shadow:0 0 0 2.5px var(--ink)}
 #card{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9;background:var(--paper);max-height:62vh;overflow:auto;padding:16px 16px max(16px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;visibility:hidden}
 #card.up{transform:none;visibility:visible}#shut{display:block;position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px}}
+/* desktop: the whole page is one window tall. The chart takes whatever height the title and switches leave */
+@media(min-width:861px){body{height:100vh;height:100dvh;min-height:560px;padding:14px max(24px,calc((100vw - 1760px)/2)) 12px;display:grid;grid-template-columns:22px minmax(0,1fr) clamp(250px,22vw,320px);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:0}
+main,section{display:contents}#board{grid-area:3/2;height:auto;min-height:0}.end{grid-area:4/2;padding:5px 0 0;font-size:16px}
+.ylab{grid-area:3/1;writing-mode:vertical-rl;transform:rotate(180deg);align-self:start;justify-self:start;margin:0!important;padding:0!important;font-size:16px}.ylab.lo{align-self:end}.ylab span{display:none}
+#card{grid-area:3/3;position:static;align-self:start;margin-left:20px;max-height:calc(100% - 128px);overflow:auto}#card h2{font-size:28px}#card p{margin-bottom:10px}#card .how{margin-bottom:0}
+footer{grid-area:3/3/5/4;align-self:end;margin:0 0 0 20px;padding:8px 0 0;font-size:12.5px;line-height:1.35}footer p{margin:0 0 4px}
+.views button,.key button{min-height:36px;font-size:15px}.key button{font-size:14px}.g span{font-size:14px;line-height:17px}
+header{grid-area:1/1/2/4;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;max-width:none;margin:0 0 8px;width:100%}.back{order:3;margin-left:auto;font-size:14px;white-space:nowrap}h1{font-size:38px;margin:0;white-space:nowrap}.lede{order:2;font-size:14px;line-height:1.3;margin:0;max-width:62ch;flex:0 1 auto}.bar{order:4;width:100%;padding:3px 0 0}.key{margin-left:auto}#card{padding-top:10px}}
+@media(min-width:861px) and (max-height:820px){.g span{font-size:13px;line-height:15px}.g i{width:10px;height:10px;left:-5px;top:-5px}#card{max-height:calc(100% - 72px)}footer p+p{display:none}.tr button{min-height:34px}}
+@media(min-width:861px) and (max-width:1090px){.g span{font-size:12px;line-height:14px}}
+@media(min-width:861px) and (max-height:700px){.g span{font-size:12px;line-height:14px}#card{font-size:14px;line-height:1.35}#card h2{font-size:24px}#card p{margin-bottom:7px}#card .how{font-size:13px;padding-top:7px}.tr{margin:4px 0 8px}.tr button{min-height:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><a class="back" href="/menu/">All field guides</a><h1>Light or dark? <span>Drummers</span></h1>
@@ -133,16 +144,16 @@ let BW=0,BH=0;
 const bar=k=>{const L=BW/STEPS,c=(k+.5)*L,a=[],b=[],n=30;for(let j=0;j<=n;j++){const t=j/n,q=Math.min(1.02,swell(t)*(1+amp[k]*1.1)+amp[k]*.16*Math.sin(Math.PI*Math.min(1,t*1.15)))*L/2;a.push((c-q).toFixed(1)+' '+(t*BH).toFixed(1));b.unshift((c+q).toFixed(1)+' '+(t*BH).toFixed(1))}return'M'+a.concat(b).join('L')+'Z'};
 function draw(w,h){BW=w;BH=h;const L=w/STEPS;let s='';for(let k=0;k<STEPS;k++)s+=`<path class="st" d="${bar(k)}" fill="#111211"/>`;
  return s+`<rect width="${w}" height="30" fill="#E9EAE6"/>`+COUNT.map((c,k)=>`<text x="${((k+.5)*L).toFixed(1)}" y="20" text-anchor="middle" fill="${k%4?'#7B7E79':'#111211'}" font-size="${phone()?13:15}" font-weight="${k%4?500:700}" font-family="Familjen Grotesk">${c}</text>`).join('')}
-function layout(){const w=B.clientWidth,h=B.clientHeight,f0=V[view][0],pl=phone()?16:34,x0=0;
+function layout(){const w=B.clientWidth,h=B.clientHeight,low=phone()||h<900,f0=V[view][0],pl=phone()?16:34,x0=0;
  let s=draw(w,h);
  S.innerHTML=s;S.setAttribute('viewBox',`0 0 ${w} ${h}`);
  // dots sit at their scores, nudged only as far as it takes for every name to have a clear spot
  const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
- const T=G.map((g,i)=>{const t=g.querySelector('span');t.textContent=w<900?SHORT[D[i][0]]||D[i][0].split(' ').pop():D[i][0];return t}),Z=T.map(t=>[t.offsetWidth,t.offsetHeight]);
+ const T=G.map((g,i)=>{const t=g.querySelector('span');t.textContent=w<900||w*h<6e5?SHORT[D[i][0]]||D[i][0].split(' ').pop():D[i][0];return t}),Z=T.map(t=>[t.offsetWidth,t.offsetHeight]);
  const place=(gap,seed=7)=>{const P=D.map(d=>[x0+pl+f0(d)/10*(w-x0-pl*2),h-26-d[6]/10*(h-52)]);
   for(let n=0;n<80;n++){for(let a=0;a<P.length;a++)for(let b=0;b<a;b++){const dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],q=Math.hypot(dx,dy)||.1;if(q<gap){const m=(gap-q)/2/q;P[a][0]+=dx*m;P[b][0]-=dx*m;P[a][1]+=dy*m;P[b][1]-=dy*m}}
    for(const p of P){p[0]=Math.max(x0+14,Math.min(w-12,p[0]));p[1]=Math.max(12,Math.min(h-12,p[1]))}}
-  const dr=phone()?7:9,R=P.map(p=>[p[0]-dr,p[1]-dr,dr*2,dr*2]),LB=[];let order=P.map((p,i)=>i).sort((a,b)=>P[a][1]-P[b][1]),clash=0,stuck=[];
+  const dr=low?7:9,R=P.map(p=>[p[0]-dr,p[1]-dr,dr*2,dr*2]),LB=[];let order=P.map((p,i)=>i).sort((a,b)=>P[a][1]-P[b][1]),clash=0,stuck=[];
   for(let pass=0;pass<12;pass++){stuck=[];clash=0;for(const i of order){const [x,y]=P[i],[lw,lh]=Z[i];
     const C=[[13,-lh/2],[-13-lw,-lh/2],[-lw/2,-lh-9],[-lw/2,9],[9,-lh-4],[9,4],[-lw-9,-lh-4],[-lw-9,4],[-lw*.25,-lh-9],[-lw*.75,-lh-9],[-lw*.25,9],[-lw*.75,9]];
     let m=1e9,best;C.forEach((c,ci)=>{const q=[x+c[0],y+c[1],lw,lh];let v=ci*.001+(q[0]<x0+2||q[0]+lw>w-4||q[1]<32||q[1]+lh>h-2?20:0);for(let j=0;j<P.length;j++)if(j!==i){if(hit(q,R[j]))v+=2;if(LB[j]&&hit(q,LB[j]))v++}if(v<m){m=v;best=q}});
@@ -161,10 +172,10 @@ function layout(){const w=B.clientWidth,h=B.clientHeight,f0=V[view][0],pl=phone(
     let t=0;for(let j=0;j<N;j++)if(cnt[j]||dot[j])t++;if(t<best){best=t;keep=LB.slice()}}
    for(let i=0;i<N;i++)LB[i]=keep[i];clash=best;stuck=[];for(let i=0;i<N;i++){const o=LB.map((q,j)=>j!==i&&hit(q,LB[i])?j:-1).filter(j=>j>=0);if(o.length||!opts[i].length||R.some((d,j)=>j!==i&&hit(LB[i],d)))stuck.push(i,...o)}}
   return{P,LB,clash,stuck}};
- let L;const fit=()=>{L=null;for(let gap=phone()?17:25;gap<=(phone()?32:40);gap+=3){const t=place(gap);if(!L||t.clash<L.clash)L=t;if(!L.clash)break}};fit();
+ let L;const fit=()=>{L=null;for(let gap=low?15:25;gap<=(low?33:40);gap+=3){const t=place(gap);if(!L||t.clash<L.clash)L=t;if(!L.clash)break}};fit();
  // no room for a full name there: use the surname
  for(let n=0;n<4&&L.clash;n++){let c=0;for(const i of new Set(L.stuck)){const k=SHORT[D[i][0]]||D[i][0].split(' ').pop();if(T[i].textContent!==k){T[i].textContent=k;Z[i]=[T[i].offsetWidth,T[i].offsetHeight];c++}}if(!c)break;fit()}
- for(let n=1;n<5&&L.clash;n++)for(const gap of phone()?[17,23,29]:[25,31,37]){const t=place(gap,n*7919);if(t.clash<L.clash)L=t;if(!L.clash)break}
+ for(let n=1;n<5&&L.clash;n++)for(const gap of low?[15,19,23,29]:[25,31,37]){const t=place(gap,n*7919);if(t.clash<L.clash)L=t;if(!L.clash)break}
  POS=L.P;X0=x0;L.P.forEach(([x,y],i)=>{const t=T[i],b=L.LB[i];G[i].classList.toggle('inv',y/h>.76);
   t.style.left=b[0]-x+'px';t.style.top=b[1]-y+'px';G[i].style.transform=`translate(${x}px,${y}px)`});
  B.dataset.clash=L.clash}
@@ -193,4 +204,5 @@ document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click'
 const KEY=document.querySelector('.key');let only=null;for(const [k,t] of Object.entries(GR)){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
  b.onclick=()=>{only=only===k?null:k;KEY.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',only!==null&&x===b));G.forEach((g,i)=>{g.classList.toggle('off',only!==null&&D[i][2]!==only);g.classList.toggle('hot',D[i][2]===only)})};KEY.append(b)}
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(layout);
+requestAnimationFrame(()=>requestAnimationFrame(()=>B.classList.add('go')));
 </script></body></html>
