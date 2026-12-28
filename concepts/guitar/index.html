@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* The chart is a guitar neck: maple at the light end, ebony at the dark end. The six strings ring when the pointer crosses them or a player is picked. */
+/* Inlaid wood: flat veneers from maple to ebony, cut at the true spacing of the frets, and six lines that ring when crossed. */
 :root{color-scheme:dark;--wood:#1B1210;--board:#2A1B16;--line:#4A342B;--pearl:#F1EADB;--soft:#C2B3A3;--man:#F4D32B;--ind:#7CC4F2;--cla:#FF7A59;--blu:#C9A2FF;--jaz:#8FDDA8}
 *{box-sizing:border-box}html,body{margin:0;background:var(--wood);color:var(--pearl);font:400 16px/1.5 Barlow,system-ui,sans-serif}
 body{min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 28px 28px}
@@ -22,15 +22,15 @@ main{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,
 .views button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:8px;background:none;font-weight:600}.views button[aria-pressed=true]{background:var(--pearl);color:var(--wood);border-color:var(--pearl)}
 .end{display:flex;justify-content:space-between;gap:12px;font:700 20px/1.2 'Barlow Condensed',sans-serif}
 .ylab{font:700 18px/1.2 'Barlow Condensed',sans-serif;margin:0 0 6px}.ylab.lo{margin:6px 0 2px}
-#board{position:relative;height:1000px;border-radius:14px 4px 4px 14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45)}
-.grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#board{position:relative;height:1000px;overflow:hidden}
+.grain{position:absolute;inset:0;opacity:.3;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .g{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
-.g::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px}
-.g i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2.5px #170E0B}
+#board:not(.go) .g{transition:none}.g::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px}
+.g.lit i,.g:hover i,.g.on i{background:var(--c)}.g i{position:absolute;left:-6.5px;top:-6.5px;width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--bed)}
 .g span{position:absolute;white-space:nowrap;font-weight:600;font-size:15px;line-height:20px}
 .g:focus-visible{outline:none}.g:focus-visible i{outline:2px solid var(--pearl);outline-offset:4px}
-.g.on{z-index:3}.g.on i{box-shadow:0 0 0 3px #170E0B,0 0 0 6px var(--c)}.g.on span{color:#1A100C!important;text-shadow:none!important;background:var(--c);border-radius:5px;box-shadow:0 0 0 4px var(--c),0 0 0 6px #170E0B}.g.off{opacity:.16}
+.g.on{z-index:3}.g.on span{color:#1A100C!important;text-shadow:none!important;background:var(--c);box-shadow:0 0 0 4px var(--c)}.g.off i{opacity:.35}.g.off:not(.on):not(:hover) span{visibility:hidden}
 #card{background:var(--pearl);color:#221714;border-radius:10px;padding:20px;position:sticky;top:20px}
 #card h2{font:800 34px/1 'Barlow Condensed',sans-serif;margin:0 0 2px}#card p{margin:0 0 12px}.band{color:#6B5548;font-weight:500}
 .how{border-top:1px solid #D3C6B1;padding-top:10px;font-size:14px;color:#5C483D}
@@ -40,18 +40,18 @@ main{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,
 .play{width:100%;min-height:48px;border:0;border-radius:8px;background:#221714;color:var(--pearl);font-weight:600}
 #shut{display:none}footer{max-width:1500px;margin:20px auto 0;color:var(--soft);font-size:15px}footer p{max-width:80ch;margin:0 0 6px}
 @media(max-width:1240px){#board{height:1200px}}@media(max-width:1150px){#board{height:1440px}main{grid-template-columns:minmax(0,1fr) 270px;gap:16px}.g span{font-size:14px}}
-@media(max-width:860px){body{padding:16px 14px 28px}main{display:block}.key button{padding:0 8px}#board{height:1440px;border-radius:4px}.g span{font-size:12.5px;line-height:15px}.g i{width:12px;height:12px;left:-6px;top:-6px}
+@media(max-width:860px){body{padding:16px 14px 28px}main{display:block}.key button{padding:0 8px}#board{height:1440px}.g span{font-size:12.5px;line-height:15px}.g i{width:10px;height:10px;left:-5px;top:-5px}
 .views b{width:100%}.views button{padding:0 12px;font-size:15px}
 #card{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9;border-radius:14px 14px 0 0;max-height:62vh;overflow:auto;padding:16px 16px max(16px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;visibility:hidden}
 #card.up{transform:none;visibility:visible}#shut{display:block;position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:#221714;font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div><a class="back" href="/menu/">All field guides</a><h1>Light or dark? <em>Guitarists</em></h1>
-<p class="lede">The neck runs from pale maple at the light end to ebony at the dark end. Pick a player to hear them, and change what runs along the neck to see who moves.</p></div>
+<p class="lede">Pale maple is light, ebony is dark. Pick a player to hear them, then change what runs left to right to see who moves.</p></div>
 <div class="key" role="group" aria-label="Show one group"></div></header>
 <main><section aria-label="Chart">
 <div class="views" role="group" aria-label="Along the neck"><b>Along the neck:</b><button data-v="made">Written or improvised</button><button data-v="hook">Hook or haze</button><button data-v="tech">Technique or feel</button></div>
-<p class="ylab">↑ Light</p><div id="board"><div class="grain"></div><svg aria-hidden="true"></svg></div><p class="ylab lo">↓ Dark</p>
+<p class="ylab">↑ Light</p><div id="board"><svg aria-hidden="true"></svg><div class="grain"></div></div><p class="ylab lo">↓ Dark</p>
 <div class="end"><span id="lo"></span><span id="hi"></span></div></section>
 <aside id="card" aria-live="polite"></aside></main>
 <footer><p>Every position is a judgement, made to be argued with. Where a guitarist or producer has said how the parts were made, the card links to it.</p><p>Clips are 30-second previews from Deezer, which chooses the 30 seconds, so a clip may miss the solo.</p></footer>
@@ -145,6 +145,10 @@ const GR={man:'Manchester and nearby',ind:'Indie and alternative',cla:'Classic r
 const WOOD=[[0,[238,205,146]],[.3,[214,162,94]],[.52,[140,84,46]],[.75,[64,37,26]],[1,[20,13,11]]];
 const wood=t=>{let k=1;while(k<WOOD.length-1&&t>WOOD[k][0])k++;const [a,p]=WOOD[k-1],[b,q]=WOOD[k],u=Math.max(0,Math.min(1,(t-a)/(b-a)));return p.map((v,i)=>v+(q[i]-v)*u)};
 const lum=c=>{const [r,g,b]=c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+// veneers: columns narrow like frets do, and each column's joins sit at their own height
+const CUT=()=>phone()?7:12,ROWS=9,SLIP=[0,.5,.22,.72,.4,.9,.12,.62,.3,.8,.05,.55],colX=(n,w)=>w*(1-2**(-n/12))/(1-2**(-CUT()/12));
+const veneer=(c,j)=>{const t=(j+.5-SLIP[c])/ROWS,n=((c*7+j*5)%6-2.5)*.011;return wood(Math.max(0,Math.min(1,t+n)))};
+const under=(x,y,w,h)=>{let c=0;while(c<CUT()-1&&x>colX(c+1,w))c++;return veneer(c,Math.floor(y/h*ROWS+SLIP[c]))};
 const $=s=>document.querySelector(s),B=$('#board'),S=B.querySelector('svg'),K=$('#card'),TOUCH=matchMedia('(hover:none)').matches,phone=()=>innerWidth<=860;
 let view=V[location.hash.slice(1)]?location.hash.slice(1):'made',POS=[],X0=0,cur=-1,pin=false,trk=0,timer,next;
 const G=D.map((d,i)=>{const b=document.createElement('button');b.className='g';b.type='button';b.style.setProperty('--c',`var(--${d[2]})`);b.setAttribute('aria-label',d[0]+', '+d[1]);b.innerHTML='<i></i><span></span>';B.append(b);
@@ -153,15 +157,10 @@ const G=D.map((d,i)=>{const b=document.createElement('button');b.className='g';b
  b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||cur===i)return;clearTimeout(timer);timer=setTimeout(()=>{pin=false;pick(i,navigator.userActivation?.hasBeenActive)},180)});
  b.addEventListener('pointerleave',()=>clearTimeout(timer));return b});
 const strY=(k,h)=>h*(k+.5)/6;
-function layout(){const w=B.clientWidth,h=B.clientHeight,f0=V[view][0],pl=phone()?16:34,x0=phone()?12:92;
- // the neck: headstock and tuners, nut, frets at their true spacing, inlays, strings
- const NF=17,fx=n=>x0+(w-x0)*(1-2**(-n/12))/(1-2**(-NF/12)),mid=(a,b)=>(a+b)/2,big=!phone();let s='<defs><linearGradient id="fw" x1="0" x2="1"><stop offset="0" stop-color="#6E6A62"/><stop offset=".45" stop-color="#FBF7EA"/><stop offset="1" stop-color="#7B766C"/></linearGradient><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF"/><stop offset=".5" stop-color="#D9E4DF"/><stop offset="1" stop-color="#F6E6EE"/></linearGradient></defs>';
- for(let f=1;f<NF;f++)s+=`<rect x="${fx(f)+2}" width="3" height="${h}" fill="#000" opacity=".16"/><rect x="${fx(f)-2}" width="4" height="${h}" fill="url(#fw)" opacity=".5"/>`;
- const R0=big?11:6;for(const f of [3,5,7,9,12,15])for(const y of f===12?[strY(1,h)+h/12,strY(3,h)+h/12]:[h/2])s+=`<circle cx="${mid(fx(f-1),fx(f))}" cy="${y}" r="${R0}" fill="url(#pl)" stroke="#000" stroke-opacity=".35" opacity=".5"/>`;
- if(big){s+=`<rect width="${x0-12}" height="${h}" fill="#15100E"/>`;for(let k=0;k<6;k++){const y=strY(k,h);s+=`<circle cx="34" cy="${y}" r="17" fill="#2B2522"/><circle cx="34" cy="${y}" r="12" fill="url(#fw)"/><circle cx="34" cy="${y}" r="4" fill="#15100E"/><text x="60" y="${y-9}" fill="#C2B3A3" font-size="14" font-weight="600" font-family="Barlow">${'EBGDAE'[k]}</text>`}}
- s+=`<rect x="${x0-12}" width="12" height="${h}" fill="#F3EBD8"/><rect x="${x0}" width="5" height="${h}" fill="#000" opacity=".25"/>`;
- for(let k=0;k<6;k++){const y=strY(k,h),t=1.1+k*.55,a=big?34:0;s+=`<path class="st" d="M${a} ${y}H${w}" fill="none" stroke="${k<3?'#E9E6DF':'#CFA66A'}" stroke-width="${t}" style="filter:drop-shadow(0 3px 1px rgba(0,0,0,.45))"/>`}
- S.innerHTML=s;S.setAttribute('viewBox',`0 0 ${w} ${h}`);
+function layout(){const w=B.clientWidth,h=B.clientHeight,f0=V[view][0],pl=phone()?16:34,x0=0;
+ let s='';for(let c=0;c<CUT();c++){const a=colX(c,w),b=colX(c+1,w);for(let j=0;j<=ROWS;j++){const y=(j-SLIP[c])/ROWS*h;if(y<h&&y+h/ROWS>0)s+=`<rect x="${a.toFixed(1)}" y="${y.toFixed(1)}" width="${(b-a+.6).toFixed(1)}" height="${(h/ROWS+.6).toFixed(1)}" fill="rgb(${veneer(c,j).map(Math.round)})"/>`}}
+s+='<mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'"></mask><g mask="url(#gap)">';for(let k=0;k<6;k++)s+=`<path class="st" d="M0 ${strY(k,h)}H${w}" fill="none" stroke="${k<3?'#1A100C':'#F1EADB'}" stroke-width="${1+k*.6}"/>`;
+ s+='</g>';S.innerHTML=s;S.setAttribute('viewBox',`0 0 ${w} ${h}`);
  // dots sit at their scores, nudged only as far as it takes for every name to have a clear spot
  const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
  const T=G.map((g,i)=>{const t=g.querySelector('span');t.textContent=w<900?SHORT[D[i][0]]||D[i][0].split(' ').pop():D[i][0];return t}),Z=T.map(t=>[t.offsetWidth,t.offsetHeight]);
@@ -191,18 +190,20 @@ function layout(){const w=B.clientWidth,h=B.clientHeight,f0=V[view][0],pl=phone(
  // no room for a full name there: use the surname
  for(let n=0;n<4&&L.clash;n++){let c=0;for(const i of new Set(L.stuck)){const k=SHORT[D[i][0]]||D[i][0].split(' ').pop();if(T[i].textContent!==k){T[i].textContent=k;Z[i]=[T[i].offsetWidth,T[i].offsetHeight];c++}}if(!c)break;fit()}
  for(let n=1;n<5&&L.clash;n++)for(const gap of phone()?[17,23,29]:[25,31,37]){const t=place(gap,n*7919);if(t.clash<L.clash)L=t;if(!L.clash)break}
- POS=L.P;X0=x0;L.P.forEach(([x,y],i)=>{const t=T[i],b=L.LB[i],wd=wood((b[1]+b[3]/2)/h),bl=lum(wd),hc=`rgb(${wd.map(Math.round)})`;
-  t.style.color=(bl+.05)/(.0085+.05)>(.83+.05)/(bl+.05)?'#1A100C':'#F1EADB';t.style.textShadow=[2,3,5,8].map(n=>`0 0 ${n}px ${hc}`).join();
+ POS=L.P;X0=x0;L.P.forEach(([x,y],i)=>{const t=T[i],b=L.LB[i],wd=under(b[0]+b[2]/2,b[1]+b[3]/2,w,h),bl=lum(wd),hc=`rgb(${wd.map(Math.round)})`;
+  t.style.color=(bl+.05)/(.0085+.05)>(.83+.05)/(bl+.05)?'#1A100C':'#F1EADB';t.style.textShadow=[2,3,5].map(n=>`0 0 ${n}px ${hc}`).join();const gd=under(x,y,w,h);G[i].style.setProperty('--ink',lum(gd)>.16?'#1A100C':'#F1EADB');G[i].style.setProperty('--bed',`rgb(${gd.map(Math.round)})`);
   t.style.left=b[0]-x+'px';t.style.top=b[1]-y+'px';G[i].style.transform=`translate(${x}px,${y}px)`});
+ // the lines break around names
+ S.querySelector('#gap').innerHTML=`<rect width="${w}" height="${h}" fill="#fff"/>`+L.LB.map(b=>`<rect x="${b[0]-4}" y="${b[1]}" width="${b[2]+8}" height="${b[3]}"/>`).join('');
  B.dataset.clash=L.clash}
 function setView(v){view=v;$('#lo').textContent=V[v][1];$('#hi').textContent=V[v][2];document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));layout()}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,ring=[];
-function twang(k,x,amp){if(still)return;const h=B.clientHeight,w=B.clientWidth,p=S.querySelectorAll('.st')[k],y=strY(k,h),a0=phone()?0:34,id=ring[k]=(ring[k]||0)+1,t0=performance.now();
+function twang(k,x,amp){if(still)return;const h=B.clientHeight,w=B.clientWidth,p=S.querySelectorAll('.st')[k],y=strY(k,h),a0=0,id=ring[k]=(ring[k]||0)+1,t0=performance.now();
  const go=n=>{const t=(n-t0)/1000,a=amp*Math.exp(-t*(5-k*.45))*Math.cos(t*(95-k*9));if(!p.isConnected||ring[k]!==id)return;p.setAttribute('d',t>1.3?`M${a0} ${y}H${w}`:`M${a0} ${y}Q${x} ${y+a*2} ${w} ${y}`);if(t<=1.3)requestAnimationFrame(go)};requestAnimationFrame(go)}
 const near=y=>Math.max(0,Math.min(5,Math.round(y/B.clientHeight*6-.5)));
 let ly=null;B.addEventListener('pointermove',e=>{const b=B.getBoundingClientRect(),y=e.clientY-b.top,x=e.clientX-b.left;if(ly!==null)for(let k=0;k<6;k++){const q=strY(k,B.clientHeight);if((ly-q)*(y-q)<0)twang(k,x,Math.min(9,3+Math.abs(y-ly)*.3))}ly=y});B.addEventListener('pointerleave',()=>ly=null);
 function pick(i,play){cur=i;trk=0;B.classList.add('some');G.forEach((g,j)=>g.classList.toggle('on',j===i));twang(near(POS[i][1]),POS[i][0],11);card(play);K.classList.add('up')}
-function card(play){clearTimeout(next);if(cur<0){K.innerHTML='<h2>Pick a guitarist</h2><p>Click a name to hear 30 seconds of them. After that, hovering plays them too.</p><p class="how">Start with Nick McCabe, who rarely played a part the same way twice, then John Squire at the other end of the neck.</p>';return}
+function card(play){clearTimeout(next);if(cur<0){K.innerHTML='<h2>Pick a guitarist</h2><p>Click a name to hear 30 seconds of them. After that, hovering plays them too.</p><p class="how">Start with Nick McCabe, who rarely played a part the same way twice, then John Squire at the other end.</p>';return}
  const d=D[cur],T=d[9];K.innerHTML=`<button id="shut" type="button" aria-label="Close">×</button><h2>${d[0]}</h2><p class="band">${d[1]}</p><p>${d[7]}</p><div class="pl"></div><ul class="tr">${T.map((t,j)=>`<li><button type="button" data-j="${j}" aria-current="${j===trk}">${t[1]}<small>${t[2]}</small></button></li>`).join('')}</ul><p class="how">${d[8]?`${d[8][0]} <a href="${d[8][1]}" target="_blank" rel="noopener">${d[8][2]}</a>`:'No source for this one yet. The position is our ear.'}</p>`;
  $('#shut').onclick=()=>{cur=-1;K.classList.remove('up');B.classList.remove('some');G.forEach(g=>g.classList.remove('on'));setTimeout(()=>cur<0&&card(),300)};
  K.querySelectorAll('.tr button').forEach(b=>b.onclick=()=>{trk=+b.dataset.j;pin=true;card(true)});
@@ -214,7 +215,7 @@ function card(play){clearTimeout(next);if(cur<0){K.innerHTML='<h2>Pick a guitari
 document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.v);setView(b.dataset.v)}));
 // the key doubles as a filter
 const KEY=document.querySelector('.key');let only=null;for(const [k,t] of Object.entries(GR)){const b=document.createElement('button');b.type='button';b.style.setProperty('--c',`var(--${k})`);b.innerHTML='<i></i>'+t;b.setAttribute('aria-pressed','false');
- b.onclick=()=>{only=only===k?null:k;KEY.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',only!==null&&x===b));G.forEach((g,i)=>g.classList.toggle('off',only!==null&&D[i][2]!==only))};KEY.append(b)}
-B.style.background='linear-gradient('+WOOD.map(([t,c])=>`rgb(${c}) ${t*100}%`)+')';
+ b.onclick=()=>{only=only===k?null:k;KEY.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',only!==null&&x===b));G.forEach((g,i)=>{g.classList.toggle('off',only!==null&&D[i][2]!==only);g.classList.toggle('lit',D[i][2]===only)})};KEY.append(b)}
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(layout);
+requestAnimationFrame(()=>requestAnimationFrame(()=>B.classList.add('go')));
 </script></body></html>
