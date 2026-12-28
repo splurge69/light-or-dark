@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Light or dark? A field guide to singers</title>
+<meta name="description" content="66 singers from light to dark. Pick one to hear them.">
+<meta property="og:type" content="website"><meta property="og:title" content="Light or dark? A field guide to singers"><meta property="og:description" content="66 singers from light to dark. Pick one to hear them."><meta property="og:url" content="https://lightordark.co.uk/concepts/singers/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The voice as waves: flat layers from blush to near-black, quick ripples at the light end and long slow swells at the dark end. */
+:root{color-scheme:light;--paper:#FBF2EE;--ink:#1A0A10;--mid:#6E5259;--hot:#E4FF3C}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 'Familjen Grotesk',system-ui,sans-serif}
+body{min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 28px 28px}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border-radius:0}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+header,main,footer{max-width:1500px;margin:0 auto}
+.back{font-size:15px;text-decoration:none}.back:hover{text-decoration:underline}
+h1{font-weight:500;font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:-.045em;margin:26px 0 14px -.04em;text-wrap:balance}
+.lede{margin:0 0 26px;max-width:46ch;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1.5px solid var(--ink);padding:8px 0}
+.views,.key{display:flex;flex-wrap:wrap;gap:0 20px}
+.views button,.key button{min-height:44px;padding:0;border:0;background:none;color:var(--mid)}
+.views button{font-weight:600;font-size:18px}.views button:hover,.key button:hover{color:var(--ink)}
+.views button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:7px}
+.key{margin-left:auto}.key button{font-size:15px}.key button[aria-pressed=true]{color:var(--ink);background:var(--hot);box-shadow:-6px 0 0 var(--hot),6px 0 0 var(--hot)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+#board{position:relative;height:1000px;overflow:hidden;background:var(--paper)}
+#board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.end,.ylab{font-weight:600;font-size:16px;line-height:1.2;margin:0}.end{display:flex;justify-content:space-between;gap:12px;padding-top:10px}
+.ylab{padding:0 0 8px}.ylab.lo{padding:8px 0 0}
+.g{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+#board:not(.go) .g{transition:none}.g::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px}
+.g i{position:absolute;left:-5.5px;top:-5.5px;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.g span{position:absolute;white-space:nowrap;font-weight:600;font-size:15px;line-height:19px;padding:0 3px;color:var(--c)}
+.g:focus-visible{outline:none}.g:focus-visible i{outline:2px solid var(--hot);outline-offset:4px}
+.g.hot i,.g.on i{background:var(--hot);box-shadow:0 0 0 2px var(--ink)}.g.off i{opacity:.18}.g.on i{opacity:1!important}.g.off:not(.on):not(:hover) span{visibility:hidden}
+.g.on{z-index:3;opacity:1}.g.on span{background:var(--hot);color:var(--ink)!important;text-shadow:none!important}.g:hover{z-index:4}
+#card{position:sticky;top:20px;border-top:1.5px solid var(--ink);padding:14px 0 0}
+#card h2{font-weight:500;font-size:34px;line-height:1;letter-spacing:-.035em;margin:0 0 6px}#card p{margin:0 0 14px}.band{color:var(--mid)}
+.how{border-top:1px solid #DBC5C1;padding-top:10px;font-size:14px;color:var(--mid)}
+.pl iframe{display:block;width:100%;height:92px;border:0;border-radius:10px}
+.tr{list-style:none;margin:8px 0 16px;padding:0}.tr button{display:flex;gap:10px;width:100%;min-height:42px;align-items:center;text-align:left;border:0;border-bottom:1px solid #E3D1CC;background:none;padding:4px 0;line-height:1.25}
+.tr li:last-child button{border-bottom:0}.tr button:hover{text-decoration:underline}.tr button[aria-current=true]{font-weight:700}.tr small{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums}
+.play{width:100%;min-height:48px;border:0;background:var(--ink);color:var(--paper);font-weight:600}
+#shut{display:none}footer{margin-top:28px;border-top:1.5px solid var(--ink);padding-top:12px;font-size:15px;color:var(--mid)}footer p{max-width:75ch;margin:0 0 6px}
+@media(max-width:1240px){#board{height:1150px}.key{margin-left:0}}@media(max-width:1150px){#board{height:1350px}main{grid-template-columns:minmax(0,1fr) 250px;gap:20px}.g span{font-size:14px}}
+@media(max-width:860px){body{padding:16px 16px 28px}main{display:block}h1{margin-top:18px}.lede{font-size:17px;margin-bottom:18px}#board{height:1200px;margin:0 -16px}h1 span{display:block}.bar{display:block}.views{justify-content:space-between;gap:0 8px}.views button{font-size:15px}.key{flex-wrap:nowrap;gap:0 18px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.key button{font-size:14px;white-space:nowrap}
+.g span{font-size:13px;line-height:16px;padding:0 3px}.g i{width:10px;height:10px;left:-5px;top:-5px}
+#card{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9;background:var(--paper);max-height:62vh;overflow:auto;padding:16px 16px max(16px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;visibility:hidden}
+#card.up{transform:none;visibility:visible}#shut{display:block;position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px}}
+/* desktop: the whole page is one window tall. The chart takes whatever height the title and switches leave */
+@media(min-width:861px){body{height:100vh;height:100dvh;min-height:560px;padding:14px max(24px,calc((100vw - 1760px)/2)) 12px;display:grid;grid-template-columns:22px minmax(0,1fr) clamp(250px,22vw,320px);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:0}
+main,section{display:contents}#board{grid-area:3/2;height:auto;min-height:0}.end{grid-area:4/2;padding:5px 0 0;font-size:16px}
+.ylab{grid-area:3/1;writing-mode:vertical-rl;transform:rotate(180deg);align-self:start;justify-self:start;margin:0!important;padding:0!important;font-size:16px}.ylab.lo{align-self:end}.ylab span{display:none}
+#card{grid-area:3/3;position:static;align-self:start;margin-left:20px;max-height:calc(100% - 128px);overflow:auto}#card h2{font-size:28px}#card p{margin-bottom:10px}#card .how{margin-bottom:0}
+footer{grid-area:3/3/5/4;align-self:end;margin:0 0 0 20px;padding:8px 0 0;font-size:12.5px;line-height:1.35}footer p{margin:0 0 4px}
+.views button,.key button{min-height:36px;font-size:15px}.key button{font-size:14px}.g span{font-size:14px;line-height:17px}
+header{grid-area:1/1/2/4;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;max-width:none;margin:0 0 8px;width:100%}.back{order:3;margin-left:auto;font-size:14px;white-space:nowrap}h1{font-size:38px;margin:0;white-space:nowrap}.lede{order:2;font-size:14px;line-height:1.3;margin:0;max-width:62ch;flex:0 1 auto}.bar{order:4;width:100%;padding:3px 0 0}.key{margin-left:auto}#card{padding-top:10px}}
+@media(min-width:861px) and (max-height:820px){.g span{font-size:13px;line-height:15px}.g i{width:10px;height:10px;left:-5px;top:-5px}#card{max-height:calc(100% - 72px)}footer p+p{display:none}.tr button{min-height:34px}}
+@media(min-width:861px) and (max-width:1090px){.g span{font-size:12px;line-height:14px}}
+@media(min-width:861px) and (max-height:700px){.g span{font-size:12px;line-height:14px}#card{font-size:14px;line-height:1.35}#card h2{font-size:24px}#card p{margin-bottom:7px}#card .how{font-size:13px;padding-top:7px}.tr{margin:4px 0 8px}.tr button{min-height:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a class="back" href="/menu/">All field guides</a><h1>Light or dark? <span>Singers</span></h1>
+<p class="lede">Light at the top, dark at the bottom. Pick a singer to hear them, then change what runs left to right.</p>
+<div class="bar"><div class="views" role="group" aria-label="Left to right"><button data-v="power">Whisper or roar</button><button data-v="rough">Smooth or rough</button><button data-v="show">Plain or showy</button></div><div class="key" role="group" aria-label="Pick out one group"></div></div></header>
+<main><section aria-label="Chart">
+<p class="ylab">Light</p><div id="board"><svg aria-hidden="true"></svg></div><p class="ylab lo">Dark</p>
+<div class="end"><span id="lo"></span><span id="hi"></span></div></section>
+<aside id="card" aria-live="polite"></aside></main>
+<footer><p>Every position is a judgement, made to be argued with. Where someone has explained how a singer does it, the card links to it.</p><p>Clips are 30-second previews from Deezer, which chooses the 30 seconds, so a clip may miss the best line.</p></footer>
+<script>
+const D=[
+['Aretha Franklin','Solo','sou',8.8,4.2,8.0,8.0,'Church power with total control, and she always knows when to hold back.',null,[[904732,'Respect',1967],[904784,'Think',1968],[2133626,'I Say a Little Prayer',1968]]],
+['Marvin Gaye','Solo','sou',4.4,2.6,5.8,6.4,'Silk on top, worry underneath, often singing with himself.',null,[[1133408852,'What’s Going On',1971],[906616,'Let’s Get It On',1973],[132196486,'I Heard It Through the Grapevine',1968]]],
+['Otis Redding','Solo','sou',8.0,7.4,5.2,6.2,'Pleading that builds until he runs out of words.',null,[[722642,'Try a Little Tenderness',1966],[722656,'(Sittin’ On) The Dock of the Bay',1968],[86490065,'I’ve Been Loving You Too Long',1965]]],
+['Al Green','Solo','sou',3.0,2.2,6.4,8.2,'A smile, a sigh and a falsetto that floats off.',null,[[97095572,'Let’s Stay Together',1971],[140302333,'Tired of Being Alone',1971],[141688205,'Love and Happiness',1972]]],
+['Stevie Wonder','Solo','sou',7.2,3.0,8.4,9.0,'Joy with runs that never lose the tune.',null,[[596034702,'Superstition',1972],[4382370331,'Sir Duke',1976],[788643242,'Signed, Sealed, Delivered',1970]]],
+['Sam Cooke','Solo','sou',5.2,1.6,5.0,7.8,'Smooth as it gets, with gospel just under the surface.',null,[[9938661,'A Change Is Gonna Come',1964],[71190943,'Bring It On Home to Me',1962],[71190918,'Cupid',1961]]],
+['Tina Turner','Ike & Tina Turner, solo','sou',9.4,8.2,5.6,7.0,'A rasp with an engine behind it.',null,[[3120266,'What’s Love Got to Do with It',1984],[3142379,'The Best',1989],[102271954,'Private Dancer',1984]]],
+['Nina Simone','Solo','sou',6.0,5.6,4.2,3.4,'Deep, stern and completely sure of herself.',null,[[709830092,'Feeling Good',1965],[709830252,'Sinnerman',1965],[593690882,'I Put a Spell on You',1965]]],
+['D’Angelo','Solo','sou',2.8,4.4,7.0,5.2,'A mumble, stacked up until it becomes a choir.',null,[[139103999,'Brown Sugar',1995],[139102925,'Untitled',2000],[92298790,'Really Love',2014]]],
+['Sade','Sade','sou',1.8,1.2,2.0,5.8,'Never raises her voice, never needs to.',null,[[10686127,'Smooth Operator',1984],[10686142,'By Your Side',2000],[1030652032,'No Ordinary Love',1992]]],
+['Whitney Houston','Solo','pop',9.6,1.0,9.4,8.6,'The big note, held until the room gives in.',null,[[7675403,'I Will Always Love You',1992],[75981528,'I Wanna Dance with Somebody',1987],[1131192,'How Will I Know',1985]]],
+['Beyoncé','Destiny’s Child, solo','pop',8.6,3.2,9.0,7.6,'Runs, growls and raps, all placed to the millimetre.',null,[[609244,'Crazy in Love',2003],[2485108,'Halo',2008],[66190255,'Love On Top',2011]]],
+['Michael Jackson','The Jackson 5, solo','pop',6.2,3.8,7.4,8.2,'Sings like a drummer: gasps, clicks and hiccups.',null,[[4603408,'Billie Jean',1982],[15586286,'Rock with You',1979],[831196,'Human Nature',1982]]],
+['Prince','Solo','pop',7.0,4.6,8.6,7.2,'Falsetto, growl and scream, sometimes in one line.',null,[[664178,'Kiss',1986],[775455,'Adore',1987],[2806039642,'The Beautiful Ones',1984]]],
+['Kate Bush','Solo','pop',6.4,2.4,8.2,5.4,'Plays every part in the story, ghosts included.',null,[[3128004,'Wuthering Heights',1978],[2173954687,'Running Up That Hill',1985],[2173954667,'This Woman’s Work',1989]]],
+['Björk','The Sugarcubes, solo','pop',7.8,6.0,8.0,5.6,'A whisper that turns into weather.',null,[[2629694172,'Hyperballad',1995],[2629693852,'Jóga',1997],[2629694192,'It’s Oh So Quiet',1995]]],
+['Karen Carpenter','Carpenters','pop',2.4,0.6,1.6,6.0,'Low, close and perfectly plain. Sad even when it is sunny.',null,[[529915681,'Superstar',1971],[74790480,'Close to You',1970],[538507592,'Rainy Days and Mondays',1971]]],
+['Dusty Springfield','Solo','pop',4.6,3.4,4.6,6.6,'Smoke and heartbreak, with every breath left in.',null,[[1104538,'Son of a Preacher Man',1968],[906558,'I Only Want to Be with You',1963],[2524166,'The Look of Love',1967]]],
+['Billie Eilish','Solo','pop',0.6,2.0,2.6,2.6,'So close to the microphone it feels like a secret.',['Made in a bedroom at the family home. Finneas said the room was quiet and close, and that he loved what it did to vocals.','https://www.mixonline.com/recording/finneas-on-producing-billie-eilishs-number-one-album-in-his-bedroom','Mix'],[[655095912,'bad guy',2019],[655095962,'when the party’s over',2018],[2366043655,'What Was I Made For?',2023]]],
+['Adele','Solo','pop',8.4,4.8,5.0,4.6,'A chat that breaks into a storm.',null,[[8086126,'Rolling in the Deep',2010],[8086136,'Someone Like You',2011],[138545995,'Hello',2015]]],
+['Amy Winehouse','Solo','sou',5.4,6.2,6.6,4.4,'Jazz phrasing, north London vowels, no filter.',null,[[2176856,'Back to Black',2006],[2176852,'Rehab',2006],[2176857,'Love Is a Losing Game',2006]]],
+['Freddie Mercury','Queen','roc',9.4,4.0,9.2,8.0,'Opera, rock and cabaret, often before the second chorus.',['Researchers measured an unusually fast, irregular vibrato, and traced the growl to a second set of folds in the throat.','https://pubmed.ncbi.nlm.nih.gov/27079680/','2016 study'],[[4091937401,'Bohemian Rhapsody',1975],[4091936611,'Somebody to Love',1976],[4092329741,'Don’t Stop Me Now',1978]]],
+['Robert Plant','Led Zeppelin','roc',9.5,6.8,8.4,5.0,'A wail that treats the voice as a second guitar.',null,[[4159768742,'Whole Lotta Love',1969],[110485640,'Immigrant Song',1970],[78631087,'Since I’ve Been Loving You',1970]]],
+['Janis Joplin','Big Brother, solo','roc',9.7,9.4,6.4,5.4,'Everything, all at once, as if there is no tomorrow.',null,[[15613151,'Piece of My Heart',1968],[830254,'Cry Baby',1971],[101216338,'Me and Bobby McGee',1971]]],
+['Mick Jagger','The Rolling Stones','roc',6.8,7.0,5.8,6.0,'More attitude than notes, and he knows it.',null,[[9914834,'Gimme Shelter',1969],[9956063,'Sympathy for the Devil',1968],[16702530,'Wild Horses',1971]]],
+['David Bowie','Solo','roc',6.4,3.6,7.2,5.0,'A new voice for every character.',null,[[461043312,'Heroes',1977],[3155539,'Life on Mars?',1971],[461045162,'Ashes to Ashes',1980]]],
+['Kurt Cobain','Nirvana','roc',8.6,9.2,1.8,2.2,'A mutter, then a tear right down the middle.',null,[[13791930,'Smells Like Teen Spirit',1991],[13791934,'Lithium',1991],[70466227,'Heart-Shaped Box',1993]]],
+['Chris Cornell','Soundgarden, Audioslave','roc',9.6,7.2,7.8,2.8,'Starts in the cellar, ends on the roof, with a blowtorch.',null,[[78631539,'Black Hole Sun',1994],[136340400,'Rusty Cage',1991],[7087587,'Fell on Black Days',1994]]],
+['Ozzy Osbourne','Black Sabbath, solo','roc',7.4,5.4,1.4,1.8,'A plain, flat wail that sounds like bad news.',null,[[3788156052,'Paranoid',1970],[3788156042,'War Pigs',1970],[3788156072,'Iron Man',1970]]],
+['Bruce Dickinson','Iron Maiden','roc',9.8,4.6,7.4,3.2,'The air raid siren.',null,[[585704632,'The Number of the Beast',1982],[3158433,'Run to the Hills',1982],[585704662,'Hallowed Be Thy Name',1982]]],
+['Chino Moreno','Deftones','roc',7.6,7.8,4.4,1.6,'Whispers and screams, with very little in between.',null,[[846705,'Change (In the House of Flies)',2000],[778452,'My Own Summer',1997],[846697,'Digital Bath',2000]]],
+['Paul McCartney','The Beatles, Wings, solo','roc',6.6,4.4,5.4,8.4,'Choirboy or shouter, depending on the song.',null,[[640073442,'Maybe I’m Amazed',1970],[126368823,'Live and Let Die',1973],[7340167,'Let Me Roll It',1973]]],
+['Ian Brown','The Stone Roses, solo','ind',1.6,4.8,0.4,7.4,'Barely above a whisper, and completely certain.',null,[[3960791,'I Wanna Be Adored',1989],[3960793,'Waterfall',1989],[3960802,'Fools Gold',1989]]],
+['Liam Gallagher','Oasis','ind',7.8,8.0,1.0,6.8,'One gear, all sneer, vowels stretched to the horizon.',null,[[987064552,'Live Forever',1994],[985979472,'Slide Away',1994],[985979382,'Rock ’n’ Roll Star',1994]]],
+['Richard Ashcroft','The Verve, solo','ind',6.0,4.2,3.0,4.8,'Preaches quietly until it carries him off.',null,[[398570642,'Bitter Sweet Symphony',1997],[398570672,'The Drugs Don’t Work',1997],[131738788,'History',1995]]],
+['Morrissey','The Smiths, solo','ind',4.8,1.8,5.6,5.2,'Croons, sighs and yodels his way round the tune.',null,[[5093604,'This Charming Man',1983],[5093617,'There Is a Light That Never Goes Out',1986],[5093609,'How Soon Is Now?',1985]]],
+['Ian Curtis','Joy Division','ind',5.0,5.0,0.6,1.0,'A low, level voice from the bottom of a well.',null,[[797434,'Love Will Tear Us Apart',1980],[797409,'Atmosphere',1980],[741235352,'Disorder',1979]]],
+['Shaun Ryder','Happy Mondays, Black Grape','ind',5.8,9.0,0.2,7.0,'Half singing, half heckling.',null,[[428849902,'Step On',1990],[428849932,'Kinky Afro',1990],[428850012,'24 Hour Party People',1987]]],
+['Mark E. Smith','The Fall','ind',4.6,9.6,0.1,2.4,'Rants with a full stop he adds himself-ah.',null,[[900629462,'Totally Wired',1980],[105436780,'Hit the North',1987],[105098974,'Big New Prinz',1988]]],
+['Thom Yorke','Radiohead','ind',4.0,2.8,5.4,2.8,'A falsetto that sounds half asleep and wide awake.',null,[[138539981,'Karma Police',1997],[138540337,'Pyramid Song',2001],[138546807,'Nude',2007]]],
+['Elizabeth Fraser','Cocteau Twins','ind',5.0,0.9,9.6,6.2,'No clear words, and no need for them.',['Took words from books in languages she did not understand, so she could concentrate on the sound.','https://cocteautwins.com/cocteau-twins-lyrics.html','cocteautwins.com'],[[942505,'Heaven or Las Vegas',1990],[942495,'Cherry-Coloured Funk',1990],[105292190,'Lorelei',1984]]],
+['Jeff Buckley','Solo','ind',7.0,2.0,9.0,3.6,'Drifts from a breath to a shriek without a join.',null,[[108733464,'Hallelujah',1994],[108733456,'Grace',1994],[108733466,'Lover, You Should’ve Come Over',1994]]],
+['PJ Harvey','Solo','ind',7.4,7.6,4.8,2.4,'Blues at the bottom, a howl at the top.',null,[[1169910,'Down by the Water',1995],[1161109,'Rid of Me',1993],[620493072,'Sheela-Na-Gig',1992]]],
+['Patti Smith','Patti Smith Group','ind',7.2,8.4,2.4,4.2,'Poetry that starts to run, then shouts.',null,[[107278734,'Gloria',1975],[13438425,'Because the Night',1978],[1047366,'Dancing Barefoot',1979]]],
+['Siouxsie Sioux','Siouxsie and the Banshees','ind',7.2,4.6,3.4,2.6,'Cold, commanding and slightly above you.',null,[[1148491,'Spellbound',1981],[527823711,'Hong Kong Garden',1978],[624844682,'Cities in Dust',1986]]],
+['Robert Smith','The Cure','ind',5.2,5.2,3.6,3.8,'A wobble between a sob and a grin.',null,[[1143636,'Just Like Heaven',1987],[6904530,'Pictures of You',1989],[2498167,'A Forest',1980]]],
+['Beth Gibbons','Portishead','ind',2.6,5.0,3.8,1.4,'A torch song from a very dark room.',null,[[982678,'Glory Box',1994],[982668,'Roads',1994],[982648,'Sour Times',1994]]],
+['Billie Holiday','Solo','jaz',2.2,5.8,4.0,3.0,'A tiny range, and every word lands late and true.',['Took her phrasing from Louis Armstrong, and reshaped tunes to suit a fairly narrow range.','https://www.npr.org/2010/11/19/131451449/billie-holiday-emotional-power-through-song','NPR'],[[542807362,'Strange Fruit',1939],[10865771,'God Bless the Child',1941],[10865780,'Gloomy Sunday',1941]]],
+['Ella Fitzgerald','Solo','jaz',5.6,0.4,9.8,9.2,'Perfect pitch at play, and scat as light as air.',null,[[540203402,'Summertime',1957],[837132832,'Mack the Knife',1960],[13112083,'Dream a Little Dream of Me',1950]]],
+['Frank Sinatra','Solo','jaz',5.8,1.4,3.2,7.4,'Makes the hard part sound like conversation.',null,[[3105125,'I’ve Got You Under My Skin',1956],[71483067,'Fly Me to the Moon',1964],[3105467,'In the Wee Small Hours of the Morning',1955]]],
+['Louis Armstrong','Solo','jaz',5.0,9.8,6.8,9.0,'Gravel and sunshine.',null,[[906625,'What a Wonderful World',1967],[2524742,'Hello, Dolly!',1964],[86542983,'La vie en rose',1950]]],
+['Chet Baker','Solo','jaz',0.4,0.8,1.2,4.6,'Hardly there, which is the point.',null,[[3147914,'My Funny Valentine',1954],[3363462,'I Fall in Love Too Easily',1954],[684573392,'Almost Blue',1987]]],
+['Joni Mitchell','Solo','jaz',3.6,1.4,7.6,5.8,'Leaps up mid-thought, then lands on the exact word.',null,[[2607675,'A Case of You',1971],[3957786,'Both Sides, Now',1969],[2607674,'River',1971]]],
+['Bob Dylan','Solo','jaz',4.2,8.8,1.6,5.2,'Bends the line to fit the words, not the tune.',null,[[14477354,'Like a Rolling Stone',1965],[15188933,'Tangled Up in Blue',1975],[65186420,'Don’t Think Twice, It’s All Right',1963]]],
+['Nick Drake','Solo','jaz',0.9,1.4,0.8,3.4,'Quiet enough to hear the room.',null,[[1379123002,'Pink Moon',1972],[2282995,'River Man',1969],[2435239275,'Northern Sky',1971]]],
+['Leonard Cohen','Solo','jaz',1.4,7.0,0.3,2.0,'Goes lower every decade, and says more.',null,[[830880,'Suzanne',1967],[15218992,'Famous Blue Raincoat',1971],[134523602,'You Want It Darker',2016]]],
+['Johnny Cash','Solo','jaz',4.0,6.6,0.5,3.6,'A plain, deep line, steady as a train.',null,[[3870797051,'I Walk the Line',1956],[128846783,'Hurt',2002],[856630,'Ring of Fire',1963]]],
+['Dolly Parton','Solo','jaz',5.4,1.8,5.2,8.8,'Bright, quick and trembling at the edges.',null,[[114422238,'Jolene',1973],[989303,'I Will Always Love You',1974],[15641218,'Coat of Many Colors',1971]]],
+['Tom Waits','Solo','jaz',6.6,10,3.0,2.0,'A junkyard with perfect timing.',null,[[466833072,'Tom Traubert’s Blues',1976],[2960493,'Downtown Train',1985],[2354531035,'Clap Hands',1985]]],
+['Bob Marley','Bob Marley and the Wailers','wor',4.8,4.8,3.4,8.4,'Easy on the ear, firm underneath.',null,[[1583148,'No Woman, No Cry',1974],[2542705,'Redemption Song',1980],[2293791,'Is This Love',1978]]],
+['Nusrat Fateh Ali Khan','Qawwali','wor',9.6,5.2,10,6.0,'Climbs, circles and climbs again, for as long as it takes.',null,[[99268858,'Mustt Mustt',1990],[99268860,'Nothing Without You',1990],[99280678,'Kali Kali Zulfon Ke Phande Nah Dalo',1989]]],
+['Fela Kuti','Africa 70','wor',6.2,7.4,2.2,5.4,'Calls, waits for the answer, then makes his point.',null,[[59693491,'Zombie',1976],[72367278,'Water No Get Enemy',1975],[3125255561,'Lady',1972]]],
+['João Gilberto','Bossa nova','wor',0.2,0.5,2.8,7.0,'Sings as if someone is asleep in the next room.',['Practised for hours in his sister’s bathroom, learning to sing softly and without vibrato.','https://uk.news.yahoo.com/joao-gilberto-bossa-nova-master-155346561.html','Yahoo News'],[[73008876,'Chega de Saudade',1959],[66262163,'Desafinado',1959],[73008887,'Corcovado',1960]]],
+['Edith Piaf','Chanson','wor',8.2,6.4,4.4,4.8,'A small person with a very large tremble.',null,[[3156614,'Non, je ne regrette rien',1960],[73693857,'La vie en rose',1947],[3156607,'Milord',1959]]],
+['Umm Kulthum','Egyptian song','wor',7.6,2.6,9.4,4.2,'One line, sung many ways, until the crowd is on its feet.',null,[[2139800067,'Enta Omri',1964],[1541686042,'Alf Leila Wa Leila',1969],[3330264501,'Al Atlal',1966]]],
+['Miriam Makeba','South Africa','wor',6.4,3.2,6.2,8.6,'Clicks, swing and a wide-open smile.',null,[[103006776,'Pata Pata',1967],[91835746,'The Click Song',1960],[103006778,'Malaika',1965]]]];
+const V={power:[d=>d[3],'← Whisper','Roar →'],rough:[d=>d[4],'← Smooth','Rough →'],show:[d=>d[5],'← Plain','Showy →']};
+const SHORT={"D’Angelo":"D’Angelo",'Sade':'Sade','Billie Eilish':'Eilish','Billie Holiday':'Holiday','Bob Marley':'Marley','Nusrat Fateh Ali Khan':'Nusrat','Fela Kuti':'Fela','Umm Kulthum':'Umm Kulthum','Sam Cooke':'Cooke','Kate Bush':'Kate Bush','Al Green':'Al Green','Ian Brown':'Ian Brown','Mark E. Smith':'M. E. Smith','Patti Smith':'Patti Smith','Robert Smith':'Robert Smith','Tina Turner':'Tina','Nick Drake':'Nick Drake','Siouxsie Sioux':'Siouxsie','Karen Carpenter':'Carpenter'};
+const GR={sou:'Soul and R&B',pop:'Pop',roc:'Rock and metal',ind:'Punk, indie and alternative',jaz:'Jazz, folk and country',wor:'Around the world'};
+const $=s=>document.querySelector(s),B=$('#board'),S=B.querySelector('svg'),K=$('#card'),TOUCH=matchMedia('(hover:none)').matches,phone=()=>innerWidth<=860;
+let view=V[location.hash.slice(1)]?location.hash.slice(1):'power',POS=[],X0=0,cur=-1,pin=false,trk=0,timer,next;
+const G=D.map((d,i)=>{const b=document.createElement('button');b.className='g';b.type='button';b.setAttribute('aria-label',d[0]+', '+d[1]);b.innerHTML='<i></i><span></span>';B.append(b);
+ b.addEventListener('click',()=>{pin=true;pick(i,true)});
+ // hovering plays too, once the visitor has clicked somewhere (browsers block sound before that)
+ b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||cur===i)return;clearTimeout(timer);timer=setTimeout(()=>{pin=false;pick(i,navigator.userActivation?.hasBeenActive)},180)});
+ b.addEventListener('pointerleave',()=>clearTimeout(timer));return b});
+// the layers. High voices are short waves and low voices long ones, so each edge stretches and swells on the way down
+const LY=11,PAL=[[0,[250,226,218]],[.2,[245,190,176]],[.4,[232,118,100]],[.56,[196,52,62]],[.72,[118,22,52]],[.86,[56,13,34]],[1,[20,6,13]]];
+const tint=t=>{let k=1;while(k<PAL.length-1&&t>PAL[k][0])k++;const [a,p]=PAL[k-1],[b,q]=PAL[k],u=Math.max(0,Math.min(1,(t-a)/(b-a)));return p.map((v,i)=>v+(q[i]-v)*u)};
+const lum=c=>{const [r,g,b]=c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+let BW=0,BH=0;const song=[];
+const rest=(j,x)=>{const d=j/LY,l=Math.max(26,Math.min(BW,1300)*(.028+.62*d**2.1));return d*BH+BH*(.005+.034*d)*Math.sin(x/l*Math.PI*2+j*1.7)};
+const grit=(i,f)=>{const v=Math.sin(i*12.9898+f*4.1)*43758.5453;return v-Math.floor(v)-.5};
+const edge=(j,x,t)=>{let y=rest(j,x);const s=song[j];if(s){const e=Math.exp(-(((x-s.x)/s.w)**2))*s.now;y+=e*(Math.sin((x-s.x)/s.l*Math.PI*2-t*s.f)+s.r*grit(Math.round(x/5),Math.floor(t*22)))}return y};
+const wave=(j,t=0)=>{const a=[],n=Math.max(80,Math.round(BW/4));for(let i=0;i<=n;i++){const x=i/n*BW;a.push(x.toFixed(1)+' '+edge(j,x,t).toFixed(1))}return`M0 ${BH}L${a.join('L')}L${BW} ${BH}Z`};
+const under=(x,y)=>{let k=0;for(let j=1;j<LY;j++)if(y>=rest(j,x))k=j;return tint(k/(LY-1))};
+function draw(w,h){BW=w;BH=h;let s=`<rect width="${w}" height="${h}" fill="rgb(${tint(0)})"/>`;for(let j=1;j<LY;j++)s+=`<path class="st" d="${wave(j)}" fill="rgb(${tint(j/(LY-1)).map(Math.round)})"/>`;return s}
+function layout(){const w=B.clientWidth,h=B.clientHeight,low=phone()||h<900,f0=V[view][0],pl=phone()?16:34,x0=0;
+ let s=draw(w,h);
+ S.innerHTML=s;S.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ // dots sit at their scores, nudged only as far as it takes for every name to have a clear spot
+ const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
+ const T=G.map((g,i)=>{const t=g.querySelector('span');t.textContent=w<900||w*h<6e5?SHORT[D[i][0]]||D[i][0].split(' ').pop():D[i][0];return t}),Z=T.map(t=>[t.offsetWidth,t.offsetHeight]);
+ const place=(gap,seed=7)=>{const P=D.map(d=>[x0+pl+f0(d)/10*(w-x0-pl*2),h-26-d[6]/10*(h-52)]);
+  for(let n=0;n<80;n++){for(let a=0;a<P.length;a++)for(let b=0;b<a;b++){const dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],q=Math.hypot(dx,dy)||.1;if(q<gap){const m=(gap-q)/2/q;P[a][0]+=dx*m;P[b][0]-=dx*m;P[a][1]+=dy*m;P[b][1]-=dy*m}}
+   for(const p of P){p[0]=Math.max(x0+14,Math.min(w-12,p[0]));p[1]=Math.max(12,Math.min(h-12,p[1]))}}
+  const dr=low?7:9,R=P.map(p=>[p[0]-dr,p[1]-dr,dr*2,dr*2]),LB=[];let order=P.map((p,i)=>i).sort((a,b)=>P[a][1]-P[b][1]),clash=0,stuck=[];
+  for(let pass=0;pass<12;pass++){stuck=[];clash=0;for(const i of order){const [x,y]=P[i],[lw,lh]=Z[i];
+    const C=[[13,-lh/2],[-13-lw,-lh/2],[-lw/2,-lh-9],[-lw/2,9],[9,-lh-4],[9,4],[-lw-9,-lh-4],[-lw-9,4],[-lw*.25,-lh-9],[-lw*.75,-lh-9],[-lw*.25,9],[-lw*.75,9]];
+    let m=1e9,best;C.forEach((c,ci)=>{const q=[x+c[0],y+c[1],lw,lh];let v=ci*.001+(q[0]<x0+2||q[0]+lw>w-4||q[1]<2||q[1]+lh>h-2?20:0);for(let j=0;j<P.length;j++)if(j!==i){if(hit(q,R[j]))v+=2;if(LB[j]&&hit(q,LB[j]))v++}if(v<m){m=v;best=q}});
+    LB[i]=best;if(m>=1){clash++;stuck.push(i)}}
+   if(!clash)break;order=[...stuck,...order.filter(i=>!stuck.includes(i))]}
+  // still stuck: let clashing names and their neighbours shuffle, keeping the best arrangement seen
+  if(clash){let sd=seed;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,N=P.length;
+   const opts=P.map(([x,y],i)=>{const [lw,lh]=Z[i],o=[];for(const dy of [-lh/2,-lh-4,4,-lh-9,9,-lh-15,15])for(const dx of [13,-13-lw,9,-lw-9,-lw/2,-lw*.25,-lw*.75]){const q=[x+dx,y+dy,lw,lh];if(q[0]<x0+2||q[0]+lw>w-4||q[1]<2||q[1]+lh>h-2||R.some(d=>hit(q,d)))continue;o.push(q)}return o});
+   const bad=(q,i)=>{let c=0;for(let j=0;j<N;j++)if(j!==i&&hit(q,LB[j]))c++;return c};
+   // cnt: names each one overlaps; dot: sitting on someone's dot. Only the moved name is recounted
+   const cnt=LB.map(bad),dot=LB.map((q,i)=>R.some((d,j)=>j!==i&&hit(q,d)));let best=clash=cnt.filter((c,i)=>c||dot[i]).length,keep=LB.slice();
+   for(let n=0;n<700&&best;n++){const C=[];for(let i=0;i<N;i++)if(opts[i].length&&(cnt[i]||dot[i]))C.push(i);if(!C.length)break;
+    let i=C[rnd()*C.length|0];if(rnd()<.3){const nb=[];for(let j=0;j<N;j++)if(j!==i&&hit(LB[i],LB[j])&&opts[j].length)nb.push(j);if(nb.length)i=nb[rnd()*nb.length|0]}
+    let m=1e9,q;for(const o of opts[i]){const v=bad(o,i)+rnd()*(rnd()<.12?2:.5);if(v<m){m=v;q=o}}
+    for(let j=0;j<N;j++)if(j!==i)cnt[j]+=hit(q,LB[j])-hit(LB[i],LB[j]);LB[i]=q;cnt[i]=bad(q,i);dot[i]=false;
+    let t=0;for(let j=0;j<N;j++)if(cnt[j]||dot[j])t++;if(t<best){best=t;keep=LB.slice()}}
+   for(let i=0;i<N;i++)LB[i]=keep[i];clash=best;stuck=[];for(let i=0;i<N;i++){const o=LB.map((q,j)=>j!==i&&hit(q,LB[i])?j:-1).filter(j=>j>=0);if(o.length||!opts[i].length||R.some((d,j)=>j!==i&&hit(LB[i],d)))stuck.push(i,...o)}}
+  return{P,LB,clash,stuck}};
+ let L;const fit=()=>{L=null;for(let gap=low?15:25;gap<=(low?33:40);gap+=3){const t=place(gap);if(!L||t.clash<L.clash)L=t;if(!L.clash)break}};fit();
+ // no room for a full name there: use the surname
+ for(let n=0;n<4&&L.clash;n++){let c=0;for(const i of new Set(L.stuck)){const k=SHORT[D[i][0]]||D[i][0].split(' ').pop();if(T[i].textContent!==k){T[i].textContent=k;Z[i]=[T[i].offsetWidth,T[i].offsetHeight];c++}}if(!c)break;fit()}
+ for(let n=1;n<5&&L.clash;n++)for(const gap of low?[15,19,23,29]:[25,31,37]){const t=place(gap,n*7919);if(t.clash<L.clash)L=t;if(!L.clash)break}
+ POS=L.P;X0=x0;L.P.forEach(([x,y],i)=>{const t=T[i],b=L.LB[i],bg=under(b[0]+b[2]/2,b[1]+b[3]/2),ink=c=>(lum(c)+.05)/.055>(.9+.05)/(lum(c)+.05)?'#1A0A10':'#FBF2EE';G[i].style.setProperty('--c',ink(under(x,y)));t.style.color=ink(bg);t.style.textShadow=[2,4].map(n=>`0 0 ${n}px rgb(${bg.map(Math.round)})`).join();
+  t.style.left=b[0]-x+'px';t.style.top=b[1]-y+'px';G[i].style.transform=`translate(${x}px,${y}px)`});
+ B.dataset.clash=L.clash}
+function setView(v){view=v;$('#lo').textContent=V[v][1];$('#hi').textContent=V[v][2];document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));layout()}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// an edge sings: a burst of waves where the singer stands, dying away as the breath runs out
+let raf=0,t0=0;
+function breathe(n){const t=(n-t0)/1000,P=S.querySelectorAll('.st');let live=false;for(let j=1;j<LY;j++){const s=song[j];if(!s)continue;const u=(n-s.at)/1000;if(u<0){live=true;s.now=0;continue}s.now=s.a*Math.min(1,u/.14)*Math.exp(-u*s.d);if(u>.2&&s.now<.35)song[j]=null;else live=true;P[j-1]?.setAttribute('d',wave(j,song[j]?t:0))}raf=live?requestAnimationFrame(breathe):0}
+function sing(j,x,o){if(still||j<1||j>=LY)return;song[j]={x,now:0,at:performance.now()+(o.late||0),...o};if(!raf){t0=performance.now();raf=requestAnimationFrame(breathe)}}
+const near=(x,y)=>{let k=1,m=1e9;for(let j=1;j<LY;j++){const q=Math.abs(y-rest(j,x));if(q<m){m=q;k=j}}return k};
+// power is how far it swells and how many layers join in, roughness is grit on the line, showy singers ripple faster and hold on longer
+function voice(d,[x,y]){const j=near(x,y),[p,r,v]=[d[3]/10,d[4]/10,d[5]/10],o={a:BH*(.006+.05*p),w:BW*(.07+.2*p),l:BW*(.075-.045*v),f:9+17*v,r:r*r*1.1,d:2-1.1*v};sing(j,x,o);if(p>.45)for(const e of p>.8?[-2,-1,1,2]:[-1,1])sing(j+e,x,{...o,a:o.a*(Math.abs(e)>1?.3:.55),late:Math.abs(e)*90})}
+let py=null;B.addEventListener('pointermove',e=>{const b=B.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(py!==null&&e.pointerType==='mouse')for(let j=1;j<LY;j++){const q=rest(j,x);if((py-q)*(y-q)<0&&!song[j])sing(j,x,{a:Math.min(9,3+Math.abs(y-py)*.2),w:BW*.09,l:BW*.05,f:14,r:0,d:3})}py=y});B.addEventListener('pointerleave',()=>py=null);
+function pick(i,play){cur=i;trk=0;B.classList.add('some');G.forEach((g,j)=>g.classList.toggle('on',j===i));voice(D[i],POS[i]);card(play);K.classList.add('up')}
+function card(play){clearTimeout(next);if(cur<0){K.innerHTML='<h2>Pick a singer</h2><p>Click a name to hear 30 seconds of them. After that, hovering plays them too.</p><p class="how">Start with João Gilberto, who sings as if someone is asleep next door, then Janis Joplin at the other end.</p>';return}
+ const d=D[cur],T=d[9];K.innerHTML=`<button id="shut" type="button" aria-label="Close">×</button><h2>${d[0]}</h2><p class="band">${d[1]}</p><p>${d[7]}</p><div class="pl"></div><ul class="tr">${T.map((t,j)=>`<li><button type="button" data-j="${j}" aria-current="${j===trk}">${t[1]}<small>${t[2]}</small></button></li>`).join('')}</ul><p class="how">${d[8]?`${d[8][0]} <a href="${d[8][1]}" target="_blank" rel="noopener">${d[8][2]}</a>`:'No source for this one yet. The position is our ear.'}</p>`;
+ $('#shut').onclick=()=>{cur=-1;K.classList.remove('up');B.classList.remove('some');G.forEach(g=>g.classList.remove('on'));setTimeout(()=>cur<0&&card(),300)};
+ K.querySelectorAll('.tr button').forEach(b=>b.onclick=()=>{trk=+b.dataset.j;pin=true;card(true)});
+ const box=K.querySelector('.pl');
+ if(!play){const b=document.createElement('button');b.className='play';b.type='button';b.textContent='Play 30 seconds';b.onclick=()=>card(true);box.append(b);return}
+ // Deezer's own player; phones need one tap on it, because they will not start sound inside another site's frame
+ const f=document.createElement('iframe');f.title=T[trk][1]+' on Deezer';f.allow='autoplay; encrypted-media; clipboard-write';f.src=`https://widget.deezer.com/widget/light/track/${T[trk][0]}?tracklist=false&autoplay=${TOUCH?0:1}&radius=true`;box.append(f);
+ if(!TOUCH&&trk<T.length-1)next=setTimeout(()=>{trk++;card(true)},31500)}
+document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.v);setView(b.dataset.v)}));
+// the key doubles as a filter
+const KEY=document.querySelector('.key');let only=null;for(const [k,t] of Object.entries(GR)){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{only=only===k?null:k;KEY.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',only!==null&&x===b));G.forEach((g,i)=>{g.classList.toggle('off',only!==null&&D[i][2]!==only);g.classList.toggle('hot',D[i][2]===only)})};KEY.append(b)}
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(layout);
+requestAnimationFrame(()=>requestAnimationFrame(()=>B.classList.add('go')));
+</script></body></html>
