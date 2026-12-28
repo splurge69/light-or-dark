@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Light or dark? A field guide to drummers</title>
+<meta name="description" content="57 drummers from light to dark. Pick one to hear them.">
+<meta property="og:type" content="website"><meta property="og:title" content="Light or dark? A field guide to drummers"><meta property="og:description" content="57 drummers from light to dark. Pick one to hear them."><meta property="og:url" content="https://lightordark.co.uk/concepts/drums/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Sixteen bars, one per step of a drum pattern: hairlines at the light end, solid black at the dark end. Two inks and one accent. */
+:root{color-scheme:light;--paper:#E9EAE6;--ink:#111211;--mid:#5B5E5A;--hot:#FF4B1F}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 'Familjen Grotesk',system-ui,sans-serif}
+body{min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 28px 28px}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border-radius:0}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+header,main,footer{max-width:1500px;margin:0 auto}
+.back{font-size:15px;text-decoration:none}.back:hover{text-decoration:underline}
+h1{font-weight:500;font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:-.045em;margin:26px 0 14px -.04em;text-wrap:balance}
+.lede{margin:0 0 26px;max-width:46ch;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1.5px solid var(--ink);padding:8px 0}
+.views,.key{display:flex;flex-wrap:wrap;gap:0 20px}
+.views button,.key button{min-height:44px;padding:0;border:0;background:none;color:var(--mid)}
+.views button{font-weight:600;font-size:18px}.views button:hover,.key button:hover{color:var(--ink)}
+.views button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:7px}
+.key{margin-left:auto}.key button{font-size:15px}.key button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2.5px;text-underline-offset:6px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+#board{position:relative;height:1000px;overflow:hidden;background:var(--paper)}
+#board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.end,.ylab{font-weight:600;font-size:16px;line-height:1.2;margin:0}.end{display:flex;justify-content:space-between;gap:12px;padding-top:10px}
+.ylab{padding:0 0 8px}.ylab.lo{padding:8px 0 0}
+.g{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.g::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px}
+.g i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--paper)}
+.g span{position:absolute;white-space:nowrap;font-weight:600;font-size:15px;line-height:19px;padding:0 4px;background:var(--paper);color:var(--ink)}
+.g.inv i{background:var(--paper);box-shadow:0 0 0 3px var(--ink)}.g.inv span{background:var(--ink);color:var(--paper)}
+.g:focus-visible{outline:none}.g:focus-visible i{outline:2px solid var(--hot);outline-offset:4px}
+.g.hot i,.g.on i{background:var(--hot)}.g.off i{opacity:.18}.g.off:not(.on):not(:hover) span{visibility:hidden}
+.g.on{z-index:3;opacity:1}.g.on span{background:var(--hot);color:var(--ink)}.g:hover{z-index:4}
+#card{position:sticky;top:20px;border-top:1.5px solid var(--ink);padding:14px 0 0}
+#card h2{font-weight:500;font-size:34px;line-height:1;letter-spacing:-.035em;margin:0 0 6px}#card p{margin:0 0 14px}.band{color:var(--mid)}
+.how{border-top:1px solid #B9BCB6;padding-top:10px;font-size:14px;color:var(--mid)}
+.pl iframe{display:block;width:100%;height:92px;border:0;border-radius:10px}
+.tr{list-style:none;margin:8px 0 16px;padding:0}.tr button{display:flex;gap:10px;width:100%;min-height:42px;align-items:center;text-align:left;border:0;border-bottom:1px solid #C9CBC6;background:none;padding:4px 0;line-height:1.25}
+.tr li:last-child button{border-bottom:0}.tr button:hover{text-decoration:underline}.tr button[aria-current=true]{font-weight:700}.tr small{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums}
+.play{width:100%;min-height:48px;border:0;background:var(--ink);color:var(--paper);font-weight:600}
+#shut{display:none}footer{margin-top:28px;border-top:1.5px solid var(--ink);padding-top:12px;font-size:15px;color:var(--mid)}footer p{max-width:75ch;margin:0 0 6px}
+@media(max-width:1240px){#board{height:1150px}.key{margin-left:0}}@media(max-width:1150px){#board{height:1350px}main{grid-template-columns:minmax(0,1fr) 250px;gap:20px}.g span{font-size:14px}}
+@media(max-width:860px){body{padding:16px 16px 28px}main{display:block}h1{margin-top:18px}.lede{font-size:17px;margin-bottom:18px}#board{height:1200px;margin:0 -16px}h1 span{display:block}.bar{display:block}.views{justify-content:space-between;gap:0 8px}.views button{font-size:15px}.key{flex-wrap:nowrap;gap:0 18px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.key button{font-size:14px;white-space:nowrap}
+.g span{font-size:13px;line-height:16px;padding:0 3px}.g i{width:10px;height:10px;left:-5px;top:-5px;box-shadow:0 0 0 2.5px var(--paper)}.g.inv i{box-shadow:0 0 0 2.5px var(--ink)}
+#card{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9;background:var(--paper);max-height:62vh;overflow:auto;padding:16px 16px max(16px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;visibility:hidden}
+#card.up{transform:none;visibility:visible}#shut{display:block;position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a class="back" href="/menu/">All field guides</a><h1>Light or dark? <span>Drummers</span></h1>
+<p class="lede">Light at the top, dark at the bottom. Pick a drummer to hear them, then change what runs left to right.</p>
+<div class="bar"><div class="views" role="group" aria-label="Left to right"><button data-v="beat">Behind or ahead</button><button data-v="busy">Sparse or busy</button><button data-v="tight">Loose or tight</button></div><div class="key" role="group" aria-label="Pick out one group"></div></div></header>
+<main><section aria-label="Chart">
+<p class="ylab">Light</p><div id="board"><svg aria-hidden="true"></svg></div><p class="ylab lo">Dark</p>
+<div class="end"><span id="lo"></span><span id="hi"></span></div></section>
+<aside id="card" aria-live="polite"></aside></main>
+<footer><p>Every position is a judgement, made to be argued with. Where someone has said how a drummer plays, the card links to it.</p><p>Clips are 30-second previews from Deezer, which chooses the 30 seconds, so a clip may miss the best fill.</p></footer>
+<script>
+const D=[
+['Ringo Starr','The Beatles','roc',3.4,3.2,4.6,8.0,'Plays the song, not the drums, with fills that nobody else would think of.',null,[[116348856,'Rain',1966],[116348452,'Come Together',1969],[116348424,'Tomorrow Never Knows',1966]]],
+['John Bonham','Led Zeppelin','roc',1.0,6.2,5.2,3.6,'Enormous, heavy and never in a hurry. The kick drum everyone still chases.',['Often described as playing far behind the beat.','https://www.openculture.com/2017/08/what-makes-john-bonham-such-a-good-drummer.html','Open Culture'],[[111628794,'When the Levee Breaks',1971],[78621534,'Good Times Bad Times',1969],[78671034,'Moby Dick',1969]]],
+['Keith Moon','The Who','roc',8.7,9.6,0.8,6.8,'Lead drums. One long fill that happens to have a song in it.',null,[[2121813,'Won’t Get Fooled Again',1971],[14291614,'The Real Me',1973],[136341550,'My Generation',1965]]],
+['Charlie Watts','The Rolling Stones','roc',3.9,2.4,6.0,6.4,'A jazz drummer in a rock band, leaving out everything he could.',['Described as strict and metronomic, in contrast to Bonham.','https://www.openculture.com/2017/08/what-makes-john-bonham-such-a-good-drummer.html','Open Culture'],[[16702525,'Honky Tonk Women',1969],[9914834,'Gimme Shelter',1969],[7818900,'Paint It Black',1966]]],
+['Ginger Baker','Cream','roc',4.4,8.0,3.4,4.2,'Two kick drums, African rhythms and a very short temper.',null,[[2304951,'Toad',1966],[1175618,'White Room',1968],[1175615,'Sunshine of Your Love',1967]]],
+['Mitch Mitchell','The Jimi Hendrix Experience','roc',7.3,8.9,2.6,5.5,'Jazz drumming at rock volume, chasing Hendrix round every corner.',null,[[4952886,'Fire',1967],[4969002,'Manic Depression',1967]]],
+['Neil Peart','Rush','roc',5.8,9.3,9.3,6.3,'Every fill composed, memorised and played on the largest kit in the building.',null,[[10303627,'YYZ',1981],[10303625,'Tom Sawyer',1981],[2307406,'La Villa Strangiato',1978]]],
+['Phil Collins','Genesis, solo','roc',4.2,5.8,7.0,4.4,'You know the fill. Everyone in the car knows the fill.',null,[[134036212,'In the Air Tonight',1981],[14640441,'Turn It On Again',1980],[14640467,'Dance on a Volcano',1976]]],
+['Mick Fleetwood','Fleetwood Mac','roc',2.8,2.9,3.6,7.0,'Simple patterns, slightly odd, played as if hypnotised.',null,[[63480987,'Dreams',1977],[664454,'Tusk',1979],[63480990,'Go Your Own Way',1977]]],
+['Jeff Porcaro','Toto','roc',3.0,5.4,8.6,8.4,'The half-time shuffle on Rosanna, smooth enough to skate on.',null,[[1079628,'Rosanna',1982],[1079668,'Africa',1982],[1078779,'Hold the Line',1978]]],
+['Hal Blaine','The Wrecking Crew','roc',5.1,2.7,7.2,8.9,'Boom, ba-boom, crack. Session player on a huge share of sixties American pop.',null,[[12809317,'Be My Baby',1963],[1035133572,'A Taste of Honey',1965],[13174769,'The Boxer',1969]]],
+['Bill Ward','Black Sabbath','roc',3.4,7.0,1.8,1.5,'Heavy metal with a jazz swing, always about to fall over and never quite falling.',null,[[3788156042,'War Pigs',1970],[3788156102,'Rat Salad',1970]]],
+['Lars Ulrich','Metallica','roc',6.6,6.6,4.8,2.0,'Drums that argue with the riff. Endlessly debated, instantly recognisable.',null,[[575867572,'One',1988],[1483825212,'Enter Sandman',1991],[424565222,'Battery',1986]]],
+['Dave Lombardo','Slayer','roc',9.0,9.4,7.5,0.7,'Double kick at terrifying speed, with punk energy underneath.',null,[[65690440,'Angel of Death',1986],[65690449,'Raining Blood',1986],[65724647,'South of Heaven',1988]]],
+['Danny Carey','Tool','roc',4.7,8.8,9.1,2.0,'Odd numbers, tabla patterns and geometry, all perfectly in place.',null,[[740969222,'Pneuma',2019],[722078532,'Schism',2001],[722078562,'Ticks & Leeches',2001]]],
+['Joey Jordison','Slipknot','roc',7.7,9.1,9.0,1.1,'Precision violence in a mask.',null,[[14499428,'Disasterpiece',2001],[3819908,'Duality',2004]]],
+['Stewart Copeland','The Police','ind',9.3,7.9,6.2,7.3,'Reggae turned inside out, all hi-hat and nerves, forever leaning forward.',['Sting has said both of them liked to push the beat, so songs got faster (quoted second-hand).','https://danleroysbonusbeats.substack.com/p/the-drum-machine-police','Dan LeRoy'],[[2525866,'Walking on the Moon',1979],[2525861,'Message in a Bottle',1979],[2525877,'Roxanne',1978]]],
+['Reni','The Stone Roses','ind',3.5,7.7,4.2,8.0,'Funk shuffles under indie guitars, and backing vocals at the same time.',null,[[3960802,'Fools Gold',1989],[3960801,'I Am the Resurrection',1989],[3960792,'She Bangs the Drums',1989]]],
+['Stephen Morris','Joy Division, New Order','ind',6.4,4.6,9.6,2.5,'A human who wanted to be a drum machine, then got one.',null,[[729546,'She’s Lost Control',1979],[797403,'Transmission',1979],[1021197482,'Atrocity Exhibition',1980]]],
+['Topper Headon','The Clash','ind',5.5,5.0,7.4,7.1,'The secret weapon: punk, funk, reggae and disco from one stool.',null,[[69962765,'Rock the Casbah',1982],[69924617,'Train in Vain',1979],[69924599,'London Calling',1979]]],
+['Tommy Ramone','Ramones','ind',9.1,3.4,7.0,7.8,'Eighth notes, no fills, go.',null,[[131744724,'Blitzkrieg Bop',1976],[131744728,'Judy Is a Punk',1976],[426704672,'Rockaway Beach',1977]]],
+['Dave Grohl','Nirvana','ind',5.2,6.4,6.6,3.1,'Hits everything as if it owes him money, but the parts are pure pop.',null,[[13791930,'Smells Like Teen Spirit',1991],[13791931,'In Bloom',1991],[7179758,'No One Knows',2002]]],
+['Jimmy Chamberlin','The Smashing Pumpkins','ind',7.0,8.6,7.0,4.4,'A jazz drummer’s hands inside a wall of guitars.',null,[[14738299,'Geek U.S.A.',1993],[14738292,'Cherub Rock',1993],[62791734,'Tonight, Tonight',1995]]],
+['Chad Smith','Red Hot Chili Peppers','ind',4.6,5.8,7.1,6.8,'Big, happy, bouncing funk rock, hit very hard.',null,[[725837,'Give It Away',1991],[725813,'Suck My Kiss',1991],[725971,'Can’t Stop',2002]]],
+['Brad Wilk','Rage Against the Machine','ind',2.7,4.0,7.6,2.8,'Hip hop beats played by a rock band, with all the space left in.',null,[[15177096,'Killing in the Name',1992],[7675196,'Bulls on Parade',1996],[15177592,'Take the Power Back',1992]]],
+['Meg White','The White Stripes','ind',6.0,0.5,1.5,5.6,'The fewest beats a song can stand on. Take any more away and it falls.',null,[[1092293262,'Seven Nation Army',2003],[2210446317,'The Hardest Button to Button',2003],[1409714902,'Fell in Love with a Girl',2001]]],
+['Philip Selway','Radiohead','ind',5.3,5.6,8.5,3.5,'Quiet, exact and patient, somewhere between a person and a loop.',null,[[138546809,'Weird Fishes',2007],[138540291,'There There',2003],[138546815,'Reckoner',2007]]],
+['Larry Mullen Jr.','U2','ind',6.0,4.4,8.0,6.4,'Marching-band snare, aimed at the back of a stadium.',null,[[1579265,'Sunday Bloody Sunday',1983],[347363351,'Where the Streets Have No Name',1987],[1579267,'New Year’s Day',1983]]],
+['Moe Tucker','The Velvet Underground','ind',5.7,1.0,2.4,3.6,'Standing up, with mallets and almost no cymbals. One idea, never broken.',null,[[61292500,'I’m Waiting for the Man',1967],[61292505,'Heroin',1967],[540154072,'White Light/White Heat',1968]]],
+['Klaus Dinger','Neu!','ind',6.3,1.9,8.7,7.2,'The motorik beat: an open road, no corners, no end.',null,[[3759748,'Hallogallo',1972]]],
+['Jaki Liebezeit','Can','ind',4.5,6.2,9.5,4.1,'Half man, half loop, and always listening.',['Liebezeit took advice to play “monotonously” as a challenge to keep it interesting.','https://www.moderndrummer.com/2017/01/jaki-liebezeit-hero-generation-thinking-alternative-groovers/','Modern Drummer'],[[70880322,'Vitamin C',1972],[70880497,'Halleluhwah',1971],[70880495,'Mushroom',1971]]],
+['Budgie','Siouxsie and the Banshees','ind',7.0,6.9,6.0,3.2,'Rolling toms and restless patterns where the normal beat should be.',null,[[1148491,'Spellbound',1981],[704098772,'Happy House',1980]]],
+['Janet Weiss','Sleater-Kinney','ind',7.2,7.0,5.0,5.1,'No bass player, so the drums do both jobs.',null,[[1137188042,'Entertain',2005],[1137192942,'Jumpers',2005],[1137094992,'Dig Me Out',1997]]],
+['Matt Helders','Arctic Monkeys','ind',8.0,7.5,7.0,6.0,'Frantic, tidy and tireless, like being chased down a Sheffield street.',null,[[4315378,'Brianstorm',2007],[4315310,'I Bet You Look Good on the Dancefloor',2005],[70322132,'R U Mine?',2013]]],
+['Clyde Stubblefield','James Brown','fun',3.8,7.2,6.8,8.2,'Funky Drummer: a few bars that hip hop has lived on ever since.',null,[[538609062,'Funky Drummer',1970],[602455672,'Cold Sweat',1967]]],
+['Zigaboo Modeliste','The Meters','fun',1.6,6.7,2.7,8.4,'New Orleans funk that puts the beat everywhere except where you expect it.',null,[[735862,'Cissy Strut',1969],[735688,'Just Kissed My Baby',1974],[740928,'Look-Ka Py Py',1969]]],
+['Bernard Purdie','Aretha Franklin, Steely Dan','fun',2.1,6.0,7.6,7.8,'The shuffle with his name on it, full of tiny ghost notes.',null,[[2466017625,'Home at Last',1977],[2133650,'Rock Steady',1971],[2556273252,'Babylon Sisters',1980]]],
+['Al Jackson Jr.','Booker T. & the M.G.’s','fun',2.4,1.4,8.2,7.7,'The human timekeeper. Memphis soul with nothing wasted.',null,[[747625,'Green Onions',1962],[4286773,'Time Is Tight',1969],[97095572,'Let’s Stay Together',1972]]],
+['Tony Thompson','Chic','fun',5.3,3.6,8.9,9.5,'Rock muscle on the disco floor.',null,[[6614292,'Good Times',1979],[589735352,'Le Freak',1978],[689452,'Everybody Dance',1977]]],
+['Questlove','The Roots, D’Angelo','fun',0.8,2.9,3.4,5.9,'Drags the beat until it sounds slightly drunk, on purpose.',['Questlove credits J Dilla for the loose, drunken-sounding feel.','https://www.slate.com/articles/arts/music_box/2013/02/behind_the_scenes_with_questlove_and_d_angelo_on_voodoo.html','Slate'],[[139102925,'Untitled (How Does It Feel)',2000],[88476251,'The Next Movement',1999],[1269631,'Left & Right',2000]]],
+['J Dilla','Solo','fun',0.4,4.6,0.6,6.6,'No kit at all: beats tapped into a sampler, gloriously uneven.',null,[[445960982,'Don’t Cry',2006],[445960902,'Time: The Donut of the Heart',2006],[445960822,'Workinonit',2006]]],
+['Gregory Coleman','The Winstons','fun',6.6,7.0,4.8,8.0,'Six seconds in the middle of a B-side: the Amen break, and all of jungle after it.',null,[[353470861,'Amen, Brother',1969]]],
+['Sheila E.','Solo, Prince','fun',6.6,8.0,7.9,9.0,'Percussion as a party, with sticks flying.',null,[[678388,'The Glamorous Life',1984],[678356,'A Love Bizarre',1985]]],
+['Steve Gadd','Paul Simon, Steely Dan','fun',3.0,7.0,8.9,6.9,'A marching snare turned into the smoothest groove on the radio.',null,[[6581143,'50 Ways to Leave Your Lover',1975],[2466017595,'Aja',1977],[6599449,'Late in the Evening',1980]]],
+['Elvin Jones','John Coltrane Quartet','jaz',1.9,9.2,1.2,4.8,'Waves rather than beats, rolling round and round under Coltrane.',null,[[1540469962,'A Love Supreme, Pt. 1',1965],[679548,'My Favorite Things',1961]]],
+['Tony Williams','Miles Davis, Lifetime','jaz',9.5,9.0,4.4,5.0,'Joined Miles at 17 and set the cymbals on fire.',null,[[957698,'Seven Steps to Heaven',1963],[2104978577,'Nefertiti',1968],[2269442,'Emergency',1969]]],
+['Buddy Rich','Buddy Rich Big Band','jaz',8.2,9.9,9.2,8.1,'Speed, power, showbiz and a rather famous temper.',null,[[12008095,'West Side Story Medley',1975],[2448592565,'Love for Sale',1986]]],
+['Gene Krupa','Benny Goodman','jaz',7.4,7.4,4.6,9.1,'The first drummer to be the star, tom-toms thundering.',null,[[103639538,'Sing, Sing, Sing',1937],[2515690,'Drum Boogie (live)',1952]]],
+['Art Blakey','The Jazz Messengers','jaz',6.2,7.7,3.0,7.5,'Press rolls that push the soloist off the diving board.',null,[[3105360,'Moanin’',1959],[3387158,'A Night in Tunisia',1961],[3105364,'Blues March',1959]]],
+['Max Roach','Solo, Sonny Rollins','jaz',6.9,8.3,7.0,6.6,'Tunes played on drums. He made the kit a solo instrument.',null,[[3085764,'The Drum Also Waltzes',1966],[1165887,'St. Thomas',1956],[1761496307,'Garvey’s Ghost',1961]]],
+['Joe Morello','The Dave Brubeck Quartet','jaz',5.0,5.2,8.6,7.6,'Five beats in a bar, made to feel like the easiest thing in the world.',null,[[1031007,'Take Five',1959],[1028027,'Unsquare Dance',1961],[71859811,'Castilian Drums',1963]]],
+['Paul Motian','Bill Evans Trio','jaz',3.7,2.1,0.7,6.3,'Brushes, breath and silence. Suggests the beat and lets you find it.',null,[[7146251,'My Foolish Heart',1961],[3510506561,'Waltz for Debby',1961]]],
+['Billy Cobham','Solo, Mahavishnu Orchestra','jaz',6.2,9.5,8.4,4.7,'Fusion at full tilt. The Stratus groove went on to power Massive Attack.',null,[[729830,'Stratus',1973],[729783,'Quadrant 4',1973]]],
+['Tony Allen','Fela Kuti, solo','wor',3.2,7.4,3.8,7.6,'Afrobeat: four limbs having four different conversations.',null,[[72367278,'Water No Get Enemy',1975],[59693491,'Zombie',1976],[3783096902,'Secret Agent',2009]]],
+['Carlton Barrett','Bob Marley & the Wailers','wor',1.2,2.7,5.6,7.4,'One drop: leave out the first beat and the whole world leans back.',null,[[2502155,'One Drop',1979],[530300741,'Exodus',1977],[530300661,'Get Up, Stand Up',1973]]],
+['Sly Dunbar','Sly & Robbie','wor',2.4,3.9,9.2,6.9,'Reggae with a robot’s precision and a dancer’s hips.',null,[[1359256402,'Pull Up to the Bumper',1981],[543129712,'Guess Who’s Coming to Dinner',1983],[1359256422,'Nightclubbing',1981]]],
+['Airto Moreira','Solo','wor',5.9,8.1,2.4,8.6,'Brazilian percussion as a one-person carnival.',null,[[1040527,'Tombo in 7/4',1973]]]];
+const V={beat:[d=>d[3],'← Behind the beat','Ahead of the beat →'],busy:[d=>d[4],'← Sparse','Busy →'],tight:[d=>d[5],'← Loose','Machine-tight →']};
+const SHORT={'Al Jackson Jr.':'Al Jackson','Larry Mullen Jr.':'Mullen','Sheila E.':'Sheila E.','J Dilla':'J Dilla','Tony Thompson':'Thompson','Tony Williams':'T. Williams','Elvin Jones':'Elvin Jones','Chad Smith':'Chad Smith','Meg White':'Meg White'};
+const GR={roc:'Rock and metal',ind:'Punk, indie and alternative',fun:'Funk, soul and hip hop',jaz:'Jazz and fusion',wor:'Reggae, Afrobeat and Brazil'};
+const $=s=>document.querySelector(s),B=$('#board'),S=B.querySelector('svg'),K=$('#card'),TOUCH=matchMedia('(hover:none)').matches,phone=()=>innerWidth<=860;
+let view=V[location.hash.slice(1)]?location.hash.slice(1):'beat',POS=[],X0=0,cur=-1,pin=false,trk=0,timer,next;
+const G=D.map((d,i)=>{const b=document.createElement('button');b.className='g';b.type='button';b.setAttribute('aria-label',d[0]+', '+d[1]);b.innerHTML='<i></i><span></span>';B.append(b);
+ b.addEventListener('click',()=>{pin=true;pick(i,true)});
+ // hovering plays too, once the visitor has clicked somewhere (browsers block sound before that)
+ b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||cur===i)return;clearTimeout(timer);timer=setTimeout(()=>{pin=false;pick(i,navigator.userActivation?.hasBeenActive)},180)});
+ b.addEventListener('pointerleave',()=>clearTimeout(timer));return b});
+// sixteen steps. Each bar is a hairline in the light and fills its whole lane in the dark
+const STEPS=16,COUNT='1 e & a 2 e & a 3 e & a 4 e & a'.split(' '),amp=new Float32Array(STEPS),swell=t=>.014+.986*Math.min(1,t/.93)**3.2;
+let BW=0,BH=0;
+const bar=k=>{const L=BW/STEPS,c=(k+.5)*L,a=[],b=[],n=30;for(let j=0;j<=n;j++){const t=j/n,q=Math.min(1.02,swell(t)*(1+amp[k]*1.1)+amp[k]*.16*Math.sin(Math.PI*Math.min(1,t*1.15)))*L/2;a.push((c-q).toFixed(1)+' '+(t*BH).toFixed(1));b.unshift((c+q).toFixed(1)+' '+(t*BH).toFixed(1))}return'M'+a.concat(b).join('L')+'Z'};
+function draw(w,h){BW=w;BH=h;const L=w/STEPS;let s='';for(let k=0;k<STEPS;k++)s+=`<path class="st" d="${bar(k)}" fill="#111211"/>`;
+ return s+`<rect width="${w}" height="30" fill="#E9EAE6"/>`+COUNT.map((c,k)=>`<text x="${((k+.5)*L).toFixed(1)}" y="20" text-anchor="middle" fill="${k%4?'#7B7E79':'#111211'}" font-size="${phone()?13:15}" font-weight="${k%4?500:700}" font-family="Familjen Grotesk">${c}</text>`).join('')}
+function layout(){const w=B.clientWidth,h=B.clientHeight,f0=V[view][0],pl=phone()?16:34,x0=0;
+ let s=draw(w,h);
+ S.innerHTML=s;S.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ // dots sit at their scores, nudged only as far as it takes for every name to have a clear spot
+ const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
+ const T=G.map((g,i)=>{const t=g.querySelector('span');t.textContent=w<900?SHORT[D[i][0]]||D[i][0].split(' ').pop():D[i][0];return t}),Z=T.map(t=>[t.offsetWidth,t.offsetHeight]);
+ const place=(gap,seed=7)=>{const P=D.map(d=>[x0+pl+f0(d)/10*(w-x0-pl*2),h-26-d[6]/10*(h-52)]);
+  for(let n=0;n<80;n++){for(let a=0;a<P.length;a++)for(let b=0;b<a;b++){const dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],q=Math.hypot(dx,dy)||.1;if(q<gap){const m=(gap-q)/2/q;P[a][0]+=dx*m;P[b][0]-=dx*m;P[a][1]+=dy*m;P[b][1]-=dy*m}}
+   for(const p of P){p[0]=Math.max(x0+14,Math.min(w-12,p[0]));p[1]=Math.max(12,Math.min(h-12,p[1]))}}
+  const dr=phone()?7:9,R=P.map(p=>[p[0]-dr,p[1]-dr,dr*2,dr*2]),LB=[];let order=P.map((p,i)=>i).sort((a,b)=>P[a][1]-P[b][1]),clash=0,stuck=[];
+  for(let pass=0;pass<12;pass++){stuck=[];clash=0;for(const i of order){const [x,y]=P[i],[lw,lh]=Z[i];
+    const C=[[13,-lh/2],[-13-lw,-lh/2],[-lw/2,-lh-9],[-lw/2,9],[9,-lh-4],[9,4],[-lw-9,-lh-4],[-lw-9,4],[-lw*.25,-lh-9],[-lw*.75,-lh-9],[-lw*.25,9],[-lw*.75,9]];
+    let m=1e9,best;C.forEach((c,ci)=>{const q=[x+c[0],y+c[1],lw,lh];let v=ci*.001+(q[0]<x0+2||q[0]+lw>w-4||q[1]<32||q[1]+lh>h-2?20:0);for(let j=0;j<P.length;j++)if(j!==i){if(hit(q,R[j]))v+=2;if(LB[j]&&hit(q,LB[j]))v++}if(v<m){m=v;best=q}});
+    LB[i]=best;if(m>=1){clash++;stuck.push(i)}}
+   if(!clash)break;order=[...stuck,...order.filter(i=>!stuck.includes(i))]}
+  // still stuck: let clashing names and their neighbours shuffle, keeping the best arrangement seen
+  if(clash){let sd=seed;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,N=P.length;
+   const opts=P.map(([x,y],i)=>{const [lw,lh]=Z[i],o=[];for(const dy of [-lh/2,-lh-4,4,-lh-9,9,-lh-15,15])for(const dx of [13,-13-lw,9,-lw-9,-lw/2,-lw*.25,-lw*.75]){const q=[x+dx,y+dy,lw,lh];if(q[0]<x0+2||q[0]+lw>w-4||q[1]<32||q[1]+lh>h-2||R.some(d=>hit(q,d)))continue;o.push(q)}return o});
+   const bad=(q,i)=>{let c=0;for(let j=0;j<N;j++)if(j!==i&&hit(q,LB[j]))c++;return c};
+   // cnt: names each one overlaps; dot: sitting on someone's dot. Only the moved name is recounted
+   const cnt=LB.map(bad),dot=LB.map((q,i)=>R.some((d,j)=>j!==i&&hit(q,d)));let best=clash=cnt.filter((c,i)=>c||dot[i]).length,keep=LB.slice();
+   for(let n=0;n<700&&best;n++){const C=[];for(let i=0;i<N;i++)if(opts[i].length&&(cnt[i]||dot[i]))C.push(i);if(!C.length)break;
+    let i=C[rnd()*C.length|0];if(rnd()<.3){const nb=[];for(let j=0;j<N;j++)if(j!==i&&hit(LB[i],LB[j])&&opts[j].length)nb.push(j);if(nb.length)i=nb[rnd()*nb.length|0]}
+    let m=1e9,q;for(const o of opts[i]){const v=bad(o,i)+rnd()*(rnd()<.12?2:.5);if(v<m){m=v;q=o}}
+    for(let j=0;j<N;j++)if(j!==i)cnt[j]+=hit(q,LB[j])-hit(LB[i],LB[j]);LB[i]=q;cnt[i]=bad(q,i);dot[i]=false;
+    let t=0;for(let j=0;j<N;j++)if(cnt[j]||dot[j])t++;if(t<best){best=t;keep=LB.slice()}}
+   for(let i=0;i<N;i++)LB[i]=keep[i];clash=best;stuck=[];for(let i=0;i<N;i++){const o=LB.map((q,j)=>j!==i&&hit(q,LB[i])?j:-1).filter(j=>j>=0);if(o.length||!opts[i].length||R.some((d,j)=>j!==i&&hit(LB[i],d)))stuck.push(i,...o)}}
+  return{P,LB,clash,stuck}};
+ let L;const fit=()=>{L=null;for(let gap=phone()?17:25;gap<=(phone()?32:40);gap+=3){const t=place(gap);if(!L||t.clash<L.clash)L=t;if(!L.clash)break}};fit();
+ // no room for a full name there: use the surname
+ for(let n=0;n<4&&L.clash;n++){let c=0;for(const i of new Set(L.stuck)){const k=SHORT[D[i][0]]||D[i][0].split(' ').pop();if(T[i].textContent!==k){T[i].textContent=k;Z[i]=[T[i].offsetWidth,T[i].offsetHeight];c++}}if(!c)break;fit()}
+ for(let n=1;n<5&&L.clash;n++)for(const gap of phone()?[17,23,29]:[25,31,37]){const t=place(gap,n*7919);if(t.clash<L.clash)L=t;if(!L.clash)break}
+ POS=L.P;X0=x0;L.P.forEach(([x,y],i)=>{const t=T[i],b=L.LB[i];G[i].classList.toggle('inv',y/h>.76);
+  t.style.left=b[0]-x+'px';t.style.top=b[1]-y+'px';G[i].style.transform=`translate(${x}px,${y}px)`});
+ B.dataset.clash=L.clash}
+function setView(v){view=v;$('#lo').textContent=V[v][1];$('#hi').textContent=V[v][2];document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));layout()}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// a struck bar thickens and rings out; its neighbours catch a little of it
+let raf=0,last=0;const vel=new Float32Array(STEPS);
+function ringOut(n){const dt=Math.min(.03,(n-last)/1000);last=n;let live=false;const P=S.querySelectorAll('.st');for(let k=0;k<STEPS;k++){if(!amp[k]&&!vel[k])continue;vel[k]+=(-420*amp[k]-9*vel[k])*dt;amp[k]+=vel[k]*dt;if(Math.abs(amp[k])<.004&&Math.abs(vel[k])<.08)amp[k]=vel[k]=0;else live=true;P[k]?.setAttribute('d',bar(k))}raf=live?requestAnimationFrame(ringOut):0}
+function strike(k,v=1){if(still||k<0||k>=STEPS)return;vel[k]+=13*v;if(k)vel[k-1]+=2.5*v;if(k<STEPS-1)vel[k+1]+=2.5*v;if(!raf){last=performance.now();raf=requestAnimationFrame(ringOut)}}
+// picking someone plays one bar of them across the page: busy players hit more steps, loose ones land unevenly, late ones land late
+const ORDER=[0,8,4,12,10,2,6,14,7,3,11,15,5,13,1,9];let hits=[];
+function groove(d){hits.forEach(clearTimeout);const n=Math.round(2+d[4]*1.4),step=118;hits=ORDER.slice(0,n).map(k=>setTimeout(()=>strike(k,k%4?.7:1.15),60+k*step+(5-d[3])*7+(10-d[5])*8*Math.sin(k*12.9)))}
+let on=-1;B.addEventListener('pointermove',e=>{const b=B.getBoundingClientRect(),i=Math.floor((e.clientX-b.left)/b.width*STEPS);if(i!==on&&on>=0&&e.pointerType==='mouse')strike(i,.55);on=i});B.addEventListener('pointerleave',()=>on=-1);
+function pick(i,play){cur=i;trk=0;B.classList.add('some');G.forEach((g,j)=>g.classList.toggle('on',j===i));groove(D[i]);card(play);K.classList.add('up')}
+function card(play){clearTimeout(next);if(cur<0){K.innerHTML='<h2>Pick a drummer</h2><p>Click a name to hear 30 seconds of them. After that, hovering plays them too.</p><p class="how">Start with J Dilla, as far behind the beat as it goes, then Tony Williams at the other end.</p>';return}
+ const d=D[cur],T=d[9];K.innerHTML=`<button id="shut" type="button" aria-label="Close">×</button><h2>${d[0]}</h2><p class="band">${d[1]}</p><p>${d[7]}</p><div class="pl"></div><ul class="tr">${T.map((t,j)=>`<li><button type="button" data-j="${j}" aria-current="${j===trk}">${t[1]}<small>${t[2]}</small></button></li>`).join('')}</ul><p class="how">${d[8]?`${d[8][0]} <a href="${d[8][1]}" target="_blank" rel="noopener">${d[8][2]}</a>`:'No source for this one yet. The position is our ear.'}</p>`;
+ $('#shut').onclick=()=>{cur=-1;K.classList.remove('up');B.classList.remove('some');G.forEach(g=>g.classList.remove('on'));setTimeout(()=>cur<0&&card(),300)};
+ K.querySelectorAll('.tr button').forEach(b=>b.onclick=()=>{trk=+b.dataset.j;pin=true;card(true)});
+ const box=K.querySelector('.pl');
+ if(!play){const b=document.createElement('button');b.className='play';b.type='button';b.textContent='Play 30 seconds';b.onclick=()=>card(true);box.append(b);return}
+ // Deezer's own player; phones need one tap on it, because they will not start sound inside another site's frame
+ const f=document.createElement('iframe');f.title=T[trk][1]+' on Deezer';f.allow='autoplay; encrypted-media; clipboard-write';f.src=`https://widget.deezer.com/widget/light/track/${T[trk][0]}?tracklist=false&autoplay=${TOUCH?0:1}&radius=true`;box.append(f);
+ if(!TOUCH&&trk<T.length-1)next=setTimeout(()=>{trk++;card(true)},31500)}
+document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.v);setView(b.dataset.v)}));
+// the key doubles as a filter
+const KEY=document.querySelector('.key');let only=null;for(const [k,t] of Object.entries(GR)){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{only=only===k?null:k;KEY.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',only!==null&&x===b));G.forEach((g,i)=>{g.classList.toggle('off',only!==null&&D[i][2]!==only);g.classList.toggle('hot',D[i][2]===only)})};KEY.append(b)}
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(layout);
+</script></body></html>
