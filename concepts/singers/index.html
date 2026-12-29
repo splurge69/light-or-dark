@@ -4,7 +4,7 @@
 <meta name="description" content="66 singers from light to dark. Pick one to hear them."><meta property="og:type" content="website"><meta property="og:title" content="Light or dark? A field guide to singers"><meta property="og:description" content="66 singers from light to dark. Pick one to hear them."><meta property="og:url" content="https://lightordark.co.uk/concepts/singers/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="../players.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="../players.css?v=22c5864c" rel="stylesheet">
 <style>
 /* The voice as waves: flat layers from blush to near-black, quick ripples at the light end and long slow swells at the dark end. */
 :root{color-scheme:light;--paper:#FBF2EE;--ink:#1A0A10;--mid:#6E5259;--hot:#E4FF3C;--hair:#DBC5C1}
@@ -274,7 +274,7 @@ const near=(x,y)=>{let k=1,m=1e9;for(let j=1;j<LY;j++){const q=Math.abs(y-rest(j
 function voice(d,[x,y]){const j=near(x,y),[p,r,v]=[d[3]/10,d[4]/10,d[5]/10],o={a:BH*(.006+.05*p),w:BW*(.07+.2*p),l:BW*(.075-.045*v),f:9+17*v,r:r*r*1.1,d:2-1.1*v};sing(j,x,o);if(p>.45)for(const e of p>.8?[-2,-1,1,2]:[-1,1])sing(j+e,x,{...o,a:o.a*(Math.abs(e)>1?.3:.55),late:Math.abs(e)*90})}
 const LOOK={one:'singer',gear:'Voice',draw,play:voice,name(i,x,y,b){const bg=under(b[0]+b[2]/2,b[1]+b[3]/2),ink=c=>(lum(c)+.05)/.055>(.9+.05)/(lum(c)+.05)?'#1A0A10':'#FBF2EE',t=G[i].querySelector('span');G[i].style.setProperty('--c',ink(under(x,y)));t.style.color=ink(bg);t.style.textShadow=[2,4].map(n=>`0 0 ${n}px rgb(${bg.map(Math.round)})`).join()}};
 </script>
-<script src="../players.js"></script>
+<script src="../players.js?v=14d20972"></script>
 <script>
 let py=null;B.addEventListener('pointermove',e=>{const b=B.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(py!==null&&e.pointerType==='mouse')for(let j=1;j<LY;j++){const q=rest(j,x);if((py-q)*(y-q)<0&&!song[j])sing(j,x,{a:Math.min(9,3+Math.abs(y-py)*.2),w:BW*.09,l:BW*.05,f:14,r:0,d:3})}py=y});B.addEventListener('pointerleave',()=>py=null);
 </script></body></html>

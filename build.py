@@ -1339,6 +1339,13 @@ MOOD_SHADE = ['#F3F1EB', '#BDB9AF', '#98948A', '#3B3A3A', '#050506']
 WHAT = {'Pop': 'Pop, easy listening, European song', 'Roots': 'Rock, indie, metal, punk, country, folk, blues', 'Dance': 'House, techno, trance, UK dance, ambient',
         'Groove': 'Soul, funk, disco, hip hop, reggae, R&B', 'World': 'Latin, African, Indian, Japanese and more', 'Concert': 'Jazz, classical, opera and musicals', 'Misc': 'Music made for something else'}
 
+def stamp_players():
+    for p, _, _ in PLAYERS:
+        f = ROOT / 'concepts' / p / 'index.html'
+        s = f.read_text()
+        n = re.sub(r'\.\./players\.(js|css)(\?v=\w+)?"', lambda m: f'../players.{m[1]}?v=' + hashlib.md5((ROOT / 'concepts' / f'players.{m[1]}').read_bytes()).hexdigest()[:8] + '"', s)
+        if n != s: f.write_text(n)
+
 def player_index():
     """The people on the four instrument pages, for the menu's search: page, label, [name, band, how light they play]."""
     row = re.compile(r"""(?m)^\s*\[(['"])(.+?)\1,\s*(['"])(.*?)\3,\s*(['"])\w+\5,\s*[\d.]+,\s*[\d.]+,\s*[\d.]+,\s*([\d.]+),""")
@@ -1366,6 +1373,7 @@ def menu_page(data, up='../'):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
     total = len({r[0] for _, _, rows in info.values() for r in rows})  # a style in several guides counts once
     group_of = {n: short for _, short, names in GROUPS for n in names}
+    stamp_players()
     mood_cells, mood_json = mood_parts(data)
     family = ''.join(f'<a class="gt f-{s.lower()}" href="#{s.lower()}">{menu_art.FAMILY[s]()}<b>{html.escape(l)}</b><span>{html.escape(WHAT[s])}</span><i>{len(g)} guides</i></a>' for l, s, g in MENU_GROUPS)
     menu_css, menu_js = (ROOT / 'src' / 'menu.css').read_text(), (ROOT / 'src' / 'menu.js').read_text().replace('__M__', mood_json)
@@ -1519,9 +1527,13 @@ const tile=(g,s,who,gt)=>{{const a=el('a','hit');a.href=up+g+'/#'+sl(s[0]);const
   a.append(el('span','at',[mood(s[2]),'about '+Math.round(s[1])+' BPM',s[3]?(s[3]<1600?'ancient roots':'from '+s[3]):''].filter(Boolean).join(' · ')));return a}};
 // people on the guitar, drums, voice and bass pages: by name, by band, or the whole page by its instrument
 const PW={{guitar:/^(guitars?|guitarists?|guitar players?)$/,drums:/^(drums?|drummers?|percussion)$/,singers:/^(voices?|vocals?|vocalists?|singers?|singing)$/,bass:/^(bass|bassists?|bass players?|bass guitar)$/}};
-function people(raw,genre){{const w=nm(raw);if(w.length<3)return[];const ws=w.split(' ');
-  return PI.map(([p,t,P])=>{{const hit=P.filter(([n,b])=>{{const k=' '+nm(n)+' ';return ws.every(x=>k.includes(' '+x+' '))||!genre&&ws.every(x=>k.includes(' '+x))||b&&!genre&&(' '+nm(b)+' ').includes(' '+w+' ')}});
-    return{{p,t,top:PW[p].test(w)||hit.some(([n])=>ws.every(x=>(' '+nm(n)).includes(' '+x))),hit:hit.sort((a,b)=>(nm(b[0])===w)-(nm(a[0])===w)),page:PW[p].test(w)}}}}).filter(x=>x.hit.length||x.page)}}
+// a near miss, only when nothing else matches: "jimmy hendricks" finds Jimi Hendrix
+const fz=w=>w.replace(/cks/g,'x').replace(/ck/g,'k').replace(/ph/g,'f').replace(/y/g,'i').replace(/(.)\\1/g,'$1');
+const near=(a,b,many)=>{{a=fz(a);b=fz(b);if(a===b)return true;if(Math.min(a.length,b.length)<(many?3:5)||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)}};
+function people(raw,genre,loose){{const w=nm(raw);if(w.length<3)return[];const ws=w.split(' ');
+  const L=PI.map(([p,t,P])=>{{const hit=P.filter(([n,b])=>{{const k=' '+nm(n)+' ';return ws.every(x=>k.includes(' '+x+' '))||!genre&&ws.every(x=>k.includes(' '+x))||b&&!genre&&(' '+nm(b)+' ').includes(' '+w+' ')}});
+    return{{p,t,top:PW[p].test(w)||hit.some(([n])=>ws.every(x=>(' '+nm(n)).includes(' '+x))),hit:hit.sort((a,b)=>(nm(b[0])===w)-(nm(a[0])===w)),page:PW[p].test(w)}}}}).filter(x=>x.hit.length||x.page);
+  return L.length||!loose||w.length<5?L:PI.map(([p,t,P])=>({{p,t,top:true,hit:P.filter(([n])=>{{const k=nm(n).split(' ');return ws.every(x=>k.some(y=>near(x,y,ws.length>1)))}}),page:false}})).filter(x=>x.hit.length)}}
 const prow=x=>{{const row=el('div','row ppl'),bx=el('div','cards pls one'),c=document.querySelector('#all .card.p-'+x.p);if(c)bx.append(c.cloneNode(true));row.append(bx);const hs=el('div','hits');
   x.hit.slice(0,6).forEach(([n,b,l])=>{{const a=el('a','hit');a.href=up+'concepts/'+x.p+'/?who='+nm(n).replace(/ /g,'-');a.append(el('b',null,n));if(b)a.append(el('span','who',b));
     const m=el('div','mt'),d=el('i');d.style.left=Math.max(2,Math.min(98,(10-l)*10))+'%';m.append(d);const ml=el('div','ml');ml.append(el('span',null,'Light'),el('span',null,'Dark'));a.append(m,ml);hs.append(a)}});
@@ -1592,9 +1604,9 @@ function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(n
   const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v)))),shown=new Set();
   r.forEach(x=>{{const gi=IX.findIndex(e=>e[0]===x.g);x.hits.forEach(h=>shown.add(gi+'|'+IX[gi][3].indexOf(h.s)))}});
   const direct=[];let known='';r.forEach(x=>x.hits.forEach(h=>{{const a=h.who&&h.who.find(a=>nm(a)===nm(v));if(a){{known=known||a;direct.push({{l:h.s[2],n:h.s[0],g:x.g,c:h.s[5]}})}}}}));
-  cur={{q:q.value.trim(),a:known||(exact?v:''),n:r.length+people(q.value,false).length}};clearTimeout(pend);pend=setTimeout(logS,1500);
+  cur={{q:q.value.trim(),a:known||(exact?v:''),n:r.length+people(q.value,false,!r.length).length}};clearTimeout(pend);pend=setTimeout(logS,1500);
   const isGenre=r.some(x=>x.score>=100||x.hits.some(h=>!h.who&&!h.weak));
-  const pp=people(q.value,isGenre),pex=pp.some(x=>x.hit.some(h=>nm(h[0])===nm(q.value)));
+  const pp=people(q.value,isGenre,!r.length),pex=pp.some(x=>x.hit.some(h=>nm(h[0])===nm(q.value)));
   // other artists the search could mean: guide artists whose name holds it, then well-known Deezer artists with it in their name
   if(!exact&&!pex&&nm(v).length>=3){{const seen=new Set([nm(v)]),sg=el('p','sug');sg.hidden=true;sg.append(el('span',null,'Did you mean'));res.append(sg);
     const add=n=>{{const k=nm(n);if(seen.has(k)||sg.querySelectorAll('button').length>=6)return;seen.add(k);const b=el('button','chip','');b.type='button';b.textContent=n;b.onclick=()=>{{q.value=n;draw();scrollTo(0,0)}};sg.append(b);sg.hidden=false}};

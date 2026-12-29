@@ -4,7 +4,7 @@
 <meta name="description" content="71 bass players from light to dark. Pick one to hear them."><meta property="og:type" content="website"><meta property="og:title" content="Light or dark? A field guide to bass players"><meta property="og:description" content="71 bass players from light to dark. Pick one to hear them."><meta property="og:url" content="https://lightordark.co.uk/concepts/bass/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="../players.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="../players.css?v=22c5864c" rel="stylesheet">
 <style>
 /* Five flat fields of blue, held apart by four strings. The strings get thicker as the sound gets darker, and swing slowly when plucked. */
 :root{color-scheme:light;--paper:#E8EDEE;--ink:#080D2B;--mid:#535B78;--hair:#C0C9D2;--hot:#E3FF3C}
@@ -304,7 +304,7 @@ const lum=c=>{const [r,g,b]=c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**
 const LOOK={one:'bass player',gear:'Bass',line:'#E3FF3C',draw,play:line,keep:()=>[0,1,2,3].map(k=>[mid(k)-thick(k)/2-1,mid(k)+thick(k)/2+1]),
  name(i,x,y,b){const c=FIELD[Math.max(0,Math.min(4,Math.floor(y/BH*5)))],q=FIELD[Math.max(0,Math.min(4,Math.floor((b[1]+b[3]/2)/BH*5)))],ink=c=>lum(c)>.19?'#080D2B':'#F2F6F6';G[i].style.setProperty('--c',ink(c));G[i].querySelector('span').style.color=ink(q)}};
 </script>
-<script src="../players.js"></script>
+<script src="../players.js?v=14d20972"></script>
 <script>
 let py=null;B.addEventListener('pointermove',e=>{const b=B.getBoundingClientRect(),y=e.clientY-b.top;if(py!==null&&e.pointerType==='mouse')for(let k=0;k<4;k++){const q=mid(k);if((py-q)*(y-q)<0)pluck(k,.45,1)}py=y});B.addEventListener('pointerleave',()=>py=null);
 </script></body></html>
