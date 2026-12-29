@@ -2,6 +2,7 @@
 """Build the site: src/<page>.html -> <page>/index.html with the shared nav, plus the home page.
 Run: python3 build.py"""
 from themes import theme, HOME_FONTS, HOME_CSS
+import menu_art
 import hashlib, json, math, re, pathlib, html
 
 ROOT = pathlib.Path(__file__).parent
@@ -1338,6 +1339,18 @@ MOOD_SHADE = ['#F3F1EB', '#BDB9AF', '#98948A', '#3B3A3A', '#050506']
 WHAT = {'Pop': 'Pop, easy listening, European song', 'Roots': 'Rock, indie, metal, punk, country, folk, blues', 'Dance': 'House, techno, trance, UK dance, ambient',
         'Groove': 'Soul, funk, disco, hip hop, reggae, R&B', 'World': 'Latin, African, Indian, Japanese and more', 'Concert': 'Jazz, classical, opera and musicals', 'Misc': 'Music made for something else'}
 
+def player_index():
+    """The people on the four instrument pages, for the menu's search: page, label, [name, band, how light they play]."""
+    row = re.compile(r"""(?m)^\s*\[(['"])(.+?)\1,\s*(['"])(.*?)\3,\s*(['"])\w+\5,\s*[\d.]+,\s*[\d.]+,\s*[\d.]+,\s*([\d.]+),""")
+    out = []
+    for p, title, many in PLAYERS:
+        s = (ROOT / 'concepts' / p / 'index.html').read_text()
+        people = [[m[1], '' if m[3] == 'Solo' else m[3], float(m[5])] for m in row.findall(s)]
+        want = int(re.search(r'name="description" content="(\d+) ', s).group(1))
+        assert len(people) == want, f'{p}: found {len(people)} people for search, the page says {want}'
+        out.append([p, title, people])
+    return json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
 def mood_parts(data):
     light = {r[0]: r[2] for _, rows, _, _ in data for r in rows}
     out = []
@@ -1354,7 +1367,7 @@ def menu_page(data, up='../'):
     total = len({r[0] for _, _, rows in info.values() for r in rows})  # a style in several guides counts once
     group_of = {n: short for _, short, names in GROUPS for n in names}
     mood_cells, mood_json = mood_parts(data)
-    family = ''.join(f'<a class="gt" href="#{s.lower()}" style="--g:{GROUP_COL[s]}"><b>{html.escape(l)}</b><span>{html.escape(WHAT[s])}</span><i>{len(g)} guides</i></a>' for l, s, g in MENU_GROUPS)
+    family = ''.join(f'<a class="gt f-{s.lower()}" href="#{s.lower()}">{menu_art.FAMILY[s]()}<b>{html.escape(l)}</b><span>{html.escape(WHAT[s])}</span><i>{len(g)} guides</i></a>' for l, s, g in MENU_GROUPS)
     menu_css, menu_js = (ROOT / 'src' / 'menu.css').read_text(), (ROOT / 'src' / 'menu.js').read_text().replace('__M__', mood_json)
     cards = ''
     for label, short, names in MENU_GROUPS:
@@ -1449,12 +1462,6 @@ html.light .srch{{background:#FBFAF6;border-color:#CFCBBF;color:#141416}}html.li
 html.light .srch:focus-within{{border-color:#141416}}
 html.light h3 span,html.light .foot,html.light .ml,html.light .vs,html.light .hit .pct::after{{color:#6E6B63}}
 html.light h3,html.light .row{{border-color:#D8D4C9}}
-.xp{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
-.xp a{{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border:1px solid #2A2A30;border-radius:14px;background:#141418;color:#F2F0EA;text-decoration:none;transition:border-color .15s,transform .15s}}
-.xp a:hover{{border-color:#E3FF4A;transform:translateY(-2px)}}.xp b{{font:700 19px 'Space Grotesk',sans-serif;line-height:1.2}}
-.xp span{{font-size:14px;color:#9A988F;line-height:1.4;flex:1}}.xp i{{font-style:normal;font-weight:700;font-size:14px;color:#E3FF4A}}
-html.light .xp a{{background:#FFFFFF;border-color:#D8D4C9;color:#141416}}html.light .xp a:hover{{border-color:#141416}}html.light .xp span{{color:#5E5B54}}html.light .xp i{{color:#5A6A00}}
-@media (max-width:900px){{.xp{{grid-template-columns:1fr}}}}
 html.light .hit{{background:#FFFFFF;border-color:#D8D4C9}}html.light .hit:hover{{border-color:#141416}}html.light .hit .at,html.light .vn,html.light .more,html.light .chip.like{{color:#5E5B54}}
 html.light .chip{{border-color:#CFCBBF}}
 html.light #mode path[stroke],html.light .vg path,html.light .vg circle[stroke],html.light #mode circle{{stroke:#141416}}
@@ -1474,18 +1481,18 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 <span class="try">Try <button type="button">Radiohead</button><button type="button">Sade</button><button type="button">Afrobeat</button></span><a class="hj" href="../hearts/">{HEART_SVG}<span>Favourite artists and genres</span></a></div>
 <section id="res" hidden aria-live="polite"></section>
 <div id="all"><div class="br"><h2 class="ask" id="bh">Browse by</h2><nav class="tabs" aria-label="Browse by"><a href="#genres">Genre</a><a href="#instruments">Instrument</a><a href="#charts">Chart</a></nav></div>
-<div class="gts">{family}<a class="gt" href="#all-guides" style="--g:#F2F0EA"><b>Show me everything</b><span>Every guide on one page</span><i>{len(PAGES)} guides</i></a></div><div class="in" hidden><a href="#genres">← All genres</a></div>{cards}{players_group(up)}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
-<a href="../chart/"><b>Every genre on one chart</b><span>Each guide as a bubble, by how light its styles feel and when they took shape. Open one to see its styles.</span><i>Open the chart →</i></a>
-<a href="../map/"><b>Where every style was born</b><span>A world map of every style, coloured light to dark, playing out year by year.</span><i>Open the map →</i></a>
-<a href="../fusion/"><b>Where styles fuse</b><span>The styles whose parents come from different corners of music, from Trip hop to Latin trap.</span><i>Open the fusions →</i></a>
-<a href="../scale/"><b>How light and dark are scored</b><span>One 0 to 10 scale shared by every guide, with every guide and style plotted on it.</span><i>Open the scale →</i></a>
+<div class="gts">{family}<a class="gt f-all" href="#all-guides">{menu_art.everything(MENU_GROUPS, GROUP_COL)}<b>Show me everything</b><span>Every guide on one page</span><i>{len(PAGES)} guides</i></a></div><div class="in" hidden><a href="#genres">← All genres</a></div>{cards}{players_group(up)}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
+<a class="c-chart" href="../chart/">{menu_art.CHART["chart"]()}<b>Every genre on one chart</b><span>Each guide as a bubble, by how light its styles feel and when they took shape. Open one to see its styles.</span><i>Open the chart →</i></a>
+<a class="c-map" href="../map/">{menu_art.CHART["map"]()}<b>Where every style was born</b><span>A world map of every style, coloured light to dark, playing out year by year.</span><i>Open the map →</i></a>
+<a class="c-fusion" href="../fusion/">{menu_art.CHART["fusion"]()}<b>Where styles fuse</b><span>The styles whose parents come from different corners of music, from Trip hop to Latin trap.</span><i>Open the fusions →</i></a>
+<a class="c-scale" href="../scale/">{menu_art.CHART["scale"]()}<b>How light and dark are scored</b><span>One 0 to 10 scale shared by every guide, with every guide and style plotted on it.</span><i>Open the scale →</i></a>
 </div></section></div>
 <section class="moods" aria-labelledby="mh"><h2 class="ask" id="mh">Not sure where to start? Pick a mood</h2>
 <div class="ends" aria-hidden="true"><span>Light</span><i></i><span>Dark</span></div><div class="mds">{mood_cells}</div><div id="mp" hidden aria-live="polite"></div></section>
 <p class="foot">Every chart plays 30-second previews of real records from Deezer. Tempos and moods are a typical reading, not a rule; <a href="../scale/">here is how light and dark are scored</a>. Best on a computer with headphones.</p>
 </main>
 <script>
-(()=>{{const IX={idx_js},up={json.dumps(up)};
+(()=>{{const IX={idx_js},PI={player_index()},up={json.dumps(up)};
 const nm=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const mood=l=>l>=9?'Pure joy':l>=8?'Bright':l>=7?'Light':l>=6?'Mellow':l>=5?'In between':l>=4?'Moody':l>=3?'Dark':l>=2?'Very dark':'Extreme';
@@ -1510,6 +1517,15 @@ const tile=(g,s,who,gt)=>{{const a=el('a','hit');a.href=up+g+'/#'+sl(s[0]);const
   const m=el('div','mt'),d=el('i');d.style.left=Math.max(2,Math.min(98,(10-s[2])*10))+'%';m.append(d);a.append(m);
   const ml=el('div','ml');ml.append(el('span',null,'Light'),el('span',null,'Dark'));a.append(ml);
   a.append(el('span','at',[mood(s[2]),'about '+Math.round(s[1])+' BPM',s[3]?(s[3]<1600?'ancient roots':'from '+s[3]):''].filter(Boolean).join(' · ')));return a}};
+// people on the guitar, drums, voice and bass pages: by name, by band, or the whole page by its instrument
+const PW={{guitar:/^(guitars?|guitarists?|guitar players?)$/,drums:/^(drums?|drummers?|percussion)$/,singers:/^(voices?|vocals?|vocalists?|singers?|singing)$/,bass:/^(bass|bassists?|bass players?|bass guitar)$/}};
+function people(raw,genre){{const w=nm(raw);if(w.length<3)return[];const ws=w.split(' ');
+  return PI.map(([p,t,P])=>{{const hit=P.filter(([n,b])=>{{const k=' '+nm(n)+' ';return ws.every(x=>k.includes(' '+x+' '))||!genre&&ws.every(x=>k.includes(' '+x))||b&&!genre&&(' '+nm(b)+' ').includes(' '+w+' ')}});
+    return{{p,t,top:PW[p].test(w)||hit.some(([n])=>ws.every(x=>(' '+nm(n)).includes(' '+x))),hit:hit.sort((a,b)=>(nm(b[0])===w)-(nm(a[0])===w)),page:PW[p].test(w)}}}}).filter(x=>x.hit.length||x.page)}}
+const prow=x=>{{const row=el('div','row ppl'),bx=el('div','cards pls one'),c=document.querySelector('#all .card.p-'+x.p);if(c)bx.append(c.cloneNode(true));row.append(bx);const hs=el('div','hits');
+  x.hit.slice(0,6).forEach(([n,b,l])=>{{const a=el('a','hit');a.href=up+'concepts/'+x.p+'/?who='+nm(n).replace(/ /g,'-');a.append(el('b',null,n));if(b)a.append(el('span','who',b));
+    const m=el('div','mt'),d=el('i');d.style.left=Math.max(2,Math.min(98,(10-l)*10))+'%';m.append(d);const ml=el('div','ml');ml.append(el('span',null,'Light'),el('span',null,'Dark'));a.append(m,ml);hs.append(a)}});
+  if(x.hit.length>6)hs.append(el('span','more','+'+(x.hit.length-6)+' more on the page'));if(x.hit.length)row.append(hs);return row}};
 // every artist in the guides, for matching Deezer's related artists
 const AM=new Map();IX.forEach(([g,t,,st],gi)=>g==='christmas'||st.forEach((s,si)=>s[4].forEach(a=>{{const k=nm(a);if(!AM.has(k))AM.set(k,[]);AM.get(k).push([gi,si])}})));
 const jp=u=>new Promise((ok,no)=>{{const cb='dz'+Math.random().toString(36).slice(2),sc=document.createElement('script');
@@ -1544,7 +1560,7 @@ async function similar(v){{
     return[...c.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0])}}}}}}
 let tok=0;
 async function like(v,box,shown,known,vd,direct){{const my=++tok;
-  try{{const S=await similar(v);if(my!==tok)return;const ar=S.ar;if(!ar){{if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove();return}}
+  try{{const S=await similar(v);if(my!==tok)return;const ar=S.ar;if(!ar){{if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling&&!res.querySelector('.ppl'))box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove();return}}
     let rl=S.rel.map(name=>({{name}}));
     // brand-new artists often have no related list yet: fall back to the artist's Deezer radio, ranked by how often each artist plays
     if(rl.filter(x=>AM.has(nm(x.name))).length<3){{const rd=await S.radio();if(my!==tok)return;rl=rl.concat(rd.map(name=>({{name}})))}}
@@ -1558,13 +1574,13 @@ async function like(v,box,shown,known,vd,direct){{const my=++tok;
     if(!top.length){{if(known)box.remove();else box.append(el('p','none','No match for '+ar.name+' or anyone like them yet.'));return}}
     const h=el('p','rh');h.append(el('b',null,known?'Also near':'Nearest styles'),' · from similar artists');box.append(h);
     const hs=el('div','hits');top.forEach(o=>{{const[g,title,,st]=IX[o.gi];const t=tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title);t.classList.add('hasp');t.append(el('span','pct',Math.min(99,Math.round(o.w/wm*100))+'%'));hs.append(t)}});box.append(hs);sync()}}
-  catch(e){{if(my===tok){{if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling)box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}}}}
+  catch(e){{if(my===tok){{if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling&&!res.querySelector('.ppl'))box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}}}}
 // telemetry: what people search for and what they open from the results (worker/index.js; no cookies, sid is per page view)
 const sid=Math.random().toString(36).slice(2,10),dev=matchMedia('(max-width:600px)').matches?'phone':'desktop';let cur=null,pend,lastQ='';
 const send=o=>{{try{{const b=JSON.stringify(Object.assign({{sid,d:dev}},o));if(!(navigator.sendBeacon&&navigator.sendBeacon('/e',b)))fetch('/e',{{method:'POST',body:b,keepalive:true}})}}catch(e){{}}}};
 const logS=()=>{{clearTimeout(pend);if(!cur||cur.q.length<2||cur.q.toLowerCase()===lastQ)return;lastQ=cur.q.toLowerCase();send({{k:'search',q:cur.q,a:cur.a||null,n:cur.n}})}};
 addEventListener('pagehide',logS);
-res.addEventListener('click',e=>{{const a=e.target.closest('a[href]');if(!a||!cur)return;logS();const u=new URL(a.href,location.href),g=u.pathname.split('/').filter(Boolean)[0]||'';
+res.addEventListener('click',e=>{{const a=e.target.closest('a[href]');if(!a||!cur)return;logS();const u=new URL(a.href,location.href),g=u.pathname.split('/').filter(x=>x&&x!=='concepts')[0]||'';
   const via=a.classList.contains('card')?'guide':a.classList.contains('hasp')?'similar':'style';const st=a.classList.contains('hit')?(a.querySelector('b')||{{}}).textContent:null;
   send({{k:'pick',q:cur.q,a:cur.a||null,g,s:st,v:via}})}});
 function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname)}}catch(e){{}}
@@ -1576,24 +1592,27 @@ function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(n
   const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v)))),shown=new Set();
   r.forEach(x=>{{const gi=IX.findIndex(e=>e[0]===x.g);x.hits.forEach(h=>shown.add(gi+'|'+IX[gi][3].indexOf(h.s)))}});
   const direct=[];let known='';r.forEach(x=>x.hits.forEach(h=>{{const a=h.who&&h.who.find(a=>nm(a)===nm(v));if(a){{known=known||a;direct.push({{l:h.s[2],n:h.s[0],g:x.g,c:h.s[5]}})}}}}));
-  cur={{q:q.value.trim(),a:known||(exact?v:''),n:r.length}};clearTimeout(pend);pend=setTimeout(logS,1500);
+  cur={{q:q.value.trim(),a:known||(exact?v:''),n:r.length+people(q.value,false).length}};clearTimeout(pend);pend=setTimeout(logS,1500);
   const isGenre=r.some(x=>x.score>=100||x.hits.some(h=>!h.who&&!h.weak));
+  const pp=people(q.value,isGenre),pex=pp.some(x=>x.hit.some(h=>nm(h[0])===nm(q.value)));
   // other artists the search could mean: guide artists whose name holds it, then well-known Deezer artists with it in their name
-  if(!exact&&nm(v).length>=3){{const seen=new Set([nm(v)]),sg=el('p','sug');sg.hidden=true;sg.append(el('span',null,'Did you mean'));res.append(sg);
+  if(!exact&&!pex&&nm(v).length>=3){{const seen=new Set([nm(v)]),sg=el('p','sug');sg.hidden=true;sg.append(el('span',null,'Did you mean'));res.append(sg);
     const add=n=>{{const k=nm(n);if(seen.has(k)||sg.querySelectorAll('button').length>=6)return;seen.add(k);const b=el('button','chip','');b.type='button';b.textContent=n;b.onclick=()=>{{q.value=n;draw();scrollTo(0,0)}};sg.append(b);sg.hidden=false}};
     r.forEach(x=>x.hits.forEach(h=>h.who&&h.who.forEach(add)));
     const my=tok;jp('search/artist?limit=8&q='+encodeURIComponent(v.trim())).then(d=>{{if(my!==tok)return;const L=(d&&d.data)||[];if(L[0])seen.add(nm(L[0].name));
       L.slice(1).filter(a=>a.nb_fan>=5000&&(' '+nm(a.name)+' ').includes(' '+nm(v))).forEach(a=>add(a.name))}}).catch(()=>{{}})}}
   const vd=el('div','vd');vd.hidden=true;res.append(vd);if(direct.length)verdict(vd,known,direct,[]);
   let box=null;if(nm(v).length>=3&&(exact||!isGenre)){{box=el('div','row sim');box.append(el('p','rh','Looking for artists like “'+v.trim()+'”…'));like(v.trim(),box,shown,known,vd,direct)}}
+  const early=pp.filter(x=>x.page||!direct.length&&(x.top||!r.length&&!box)),late=pp.filter(x=>!early.includes(x));early.forEach(x=>res.append(prow(x)));
+  if(!r.length)late.forEach(x=>res.append(prow(x)));
   if(box&&!exact)res.append(box);
-  if(!r.length){{if(nm(v).length<3||!box)res.append(el('p','none','Nothing matches “'+v.trim()+'”. Try an artist, a band, a style or a country.'));return}}
-  const ns=new Set(r.flatMap(x=>x.hits.map(h=>h.s[0]))).size;h.append('Appears in ',el('b',null,r.length+' guide'+(r.length>1?'s':'')),ns>1?' · '+ns+' styles':'');res.append(h);
+  if(!r.length){{if(!pp.length&&(nm(v).length<3||!box))res.append(el('p','none','Nothing matches “'+v.trim()+'”. Try an artist, a band, a style or a country.'));return}}
+  const ns=new Set(r.flatMap(x=>x.hits.map(h=>h.s[0]))).size;h.append('Appears in ',el('b',null,r.length+pp.length+' guide'+(r.length+pp.length>1?'s':'')),ns>1?' · '+ns+' styles':'');res.append(h);
   for(const x of r){{const row=el('div','row'),card=document.querySelector('#all .card.t-'+x.g);if(card)row.append(card.cloneNode(true));
     const hs=el('div','hits');const shown=x.hits.slice(0,8);
     for(const{{s,who}}of shown)hs.append(tile(x.g,s,who&&who.slice(0,3).join(', ')));
     if(x.hits.length>shown.length)hs.append(el('span','more','+'+(x.hits.length-shown.length)+' more in the guide'));
-    if(x.hits.length)row.append(hs);res.append(row)}}sync();if(direct.length&&vd.isConnected){{const ar=el('div','arow'),gr=el('div','agr');vd.before(ar);ar.append(vd,gr);gr.append(h,...res.querySelectorAll(':scope>.row:not(.sim)'))}}if(box&&exact)res.append(box)}}
+    if(x.hits.length)row.append(hs);res.append(row)}}late.forEach(x=>res.append(prow(x)));sync();if(direct.length&&vd.isConnected){{const ar=el('div','arow'),gr=el('div','agr');vd.before(ar);ar.append(vd,gr);gr.append(h,...res.querySelectorAll(':scope>.row:not(.sim)'))}}if(box&&exact)res.append(box)}}
 let t;q.addEventListener('input',()=>{{clearTimeout(t);t=setTimeout(draw,120)}});
 q.addEventListener('keydown',e=>{{if(e.key==='Escape'){{q.value='';draw()}}}});
 document.addEventListener('keydown',e=>{{if(e.key==='/'&&document.activeElement!==q){{e.preventDefault();q.focus()}}}});

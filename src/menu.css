@@ -15,17 +15,33 @@ main{padding-top:36px}.brand{margin:14px 0 12px}h1{font-size:clamp(32px,5.3vw,62
 .hj{margin-left:auto;display:flex;align-items:center;gap:8px;padding:8px 0;color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px}.hj svg{width:19px;height:19px;fill:none;stroke:#FF5A7A;stroke-width:2}.hj.has svg{fill:#FF5A7A}.hj:hover span{text-decoration:underline;text-underline-offset:4px}
 .br{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:30px 0 14px}.br h2.ask{margin:0}.tabs{display:flex;gap:6px}
 .tabs a{color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #34343A;border-radius:99px;padding:8px 16px}.tabs a:hover{border-color:#E3FF4A}.tabs a[aria-current]{background:#E3FF4A;border-color:#E3FF4A;color:#0E0E10}
-.gts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.gt{display:flex;flex-direction:column;min-height:118px;padding:14px 16px;border:1px solid #26262B;border-top:4px solid var(--g);border-radius:10px;background:#111114;color:#F2F0EA;text-decoration:none;transition:transform .15s,border-color .15s}
-.gt:hover{transform:translateY(-3px);border-color:var(--g)}.gt b{font:400 17px/1.2 'Archivo Black',sans-serif}.gt span{margin:5px 0 10px;font-size:14px;line-height:1.35;color:#B9B7AE}.gt i{margin-top:auto;font-style:normal;font-size:13px;font-weight:600;color:#9A988F}
+/* the designed cards: a genre family each (.gt), a chart each (.xp a). Colours are the card's own, so they do not change in light mode */
+.gts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gt,.xp a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;border-radius:4px;color:var(--i);background:var(--b);text-decoration:none;transition:transform .15s}
+.gt{min-height:160px;padding:13px 15px 11px}.xp a{min-height:158px;padding:16px 18px 14px}
+.gt:hover,.xp a:hover{transform:translateY(-3px)}.gt:focus-visible,.xp a:focus-visible{outline:3px solid #E3FF4A;outline-offset:3px}
+.gt .art,.xp .art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.gt b{font:400 19px/1.1 'Archivo Black',sans-serif}.gt span{margin-top:5px;font-size:14px;line-height:1.25;font-weight:500}.gt i,.xp i{margin-top:auto;align-self:flex-end;font-style:normal;font-size:14px;font-weight:700;padding:3px 8px;border-radius:3px;background:var(--b);color:var(--i)}
+.xp b{font:400 21px/1.15 'Archivo Black',sans-serif;max-width:56%}.xp span{margin:7px 0 10px;font-size:14.5px;line-height:1.35;font-weight:500;max-width:54%}.xp i{align-self:flex-start;padding:0;background:none}
+.f-pop{--b:#FF8CCB;--i:#2B0418}.f-roots{--b:#C93325;--i:#FFF7E8}.f-dance{--b:#1C0B3D;--i:#F4EEFF}.f-groove{--b:#FFC55C;--i:#2A0F08}.f-world{--b:#12857A;--i:#FFFFFF}.f-concert{--b:#5E1426;--i:#FBEBD0}.f-misc{--b:#D9D2C1;--i:#141414}.f-all{--b:#F2F0EA;--i:#141416}
+.f-pop b{font:700 25px/1 Fredoka,sans-serif}.f-roots b{font:400 24px/1.05 Anton,sans-serif;letter-spacing:.01em;text-transform:uppercase}.f-dance b{font:900 16.5px/1.15 Unbounded,sans-serif;letter-spacing:-.02em}.f-groove b{font:400 25px/1 Shrikhand,serif}.f-world b{font:400 25px/1 'Lilita One',sans-serif}.f-concert b{font:900 23px/1.05 'Playfair Display',serif}.f-misc b{font:400 18px/1.15 Limelight,serif}
+.c-chart{--b:#F4EDDC;--i:#1B1712}.c-map{--b:#0A2F38;--i:#E9FBF7}.c-fusion{--b:#FBF3E4;--i:#22140D}.c-scale{--b:#C9E63A;--i:#14170A}
+.m{transition:transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms);transform-box:fill-box;transform-origin:50% 50%}
+@media(prefers-reduced-motion:no-preference){a:hover>.art .up{transform:translateY(-7px)}a:hover>.art .lf{transform:translateX(-10px)}a:hover>.art .rt{transform:translateX(10px)}a:hover>.art .sweep{transform:rotate(5deg)}.sweep{transform-box:view-box;transform-origin:120px 164px}
+a:hover>.art .grow{transform:scale(1.09)}a:hover>.art .slide{transform:translateX(-32px)}a:hover>.art .slide2{transform:translateX(-10px)}a:hover>.art .pipe{transform:translateY(-8px)}a:hover>.art .bar{transform:translateY(-7px)}a:hover>.art .bub{transform:scale(1.18)}a:hover>.art .mer{transform:scaleX(.8)}a:hover>.art .fl{transform:translateX(16px)}a:hover>.art .fr{transform:translateX(-16px)}}
+html.light .f-all{box-shadow:inset 0 0 0 1px #CFCBBF}
+/* too narrow for words beside the drawing: the drawing goes underneath */
+@media(max-width:1000px){.xp b,.xp span{max-width:none}.xp a{padding-bottom:12px}.xp span{margin-bottom:76px}.xp .art{top:auto;height:108px}}
+@media(prefers-reduced-motion:reduce){.gt:hover,.xp a:hover{transform:none}}
 .gts[hidden],.grp[hidden],.in[hidden],#mp[hidden]{display:none}.in a{display:inline-block;color:#E3FF4A;font-weight:600;font-size:15px;text-decoration:none;padding:6px 0}.in a:hover{text-decoration:underline}.in+.grp,.grp{margin-top:12px}.every .grp{margin-top:28px}
 html.light .lede b,html.light #mp .hd b{color:#141416}html.light .ends{color:#5E5B54}html.light .ends i{background:#CFCBBF}html.light .mds{box-shadow:0 0 0 1px #CFCBBF}
-html.light .md:hover,html.light .md[aria-pressed=true]{outline-color:#8FA600}html.light #mp .hd,html.light .gt span{color:#4A4842}html.light #mp button.mo,html.light .in a{color:#5A6A00}
-html.light .try,html.light .gt i{color:#5E5B54}html.light .try button,html.light .hj{color:#141416}html.light .hj svg{stroke:#D8213F}html.light .hj.has svg{fill:#D8213F}
+html.light .md:hover,html.light .md[aria-pressed=true]{outline-color:#8FA600}html.light #mp .hd{color:#4A4842}html.light #mp button.mo,html.light .in a{color:#5A6A00}
+html.light .try{color:#5E5B54}html.light .try button,html.light .hj{color:#141416}html.light .hj svg{stroke:#D8213F}html.light .hj.has svg{fill:#D8213F}
 html.light .tabs a{color:#141416;border-color:#CFCBBF;background:#FBFAF6}html.light .tabs a[aria-current]{background:#141416;border-color:#141416;color:#F3F1EA}
-html.light .gt{background:#FFF;color:#141416;border-color:#D8D4C9;border-top-color:var(--g)}html.light .gt[href="#all-guides"]{--g:#141416!important}
 @media(max-width:900px){.gts{grid-template-columns:repeat(2,minmax(0,1fr))}#mp .hits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.md{min-height:62px;padding:10px 6px;text-align:center}.md b{font-size:clamp(11px,2.95vw,16px)}.md span{display:none}}
 @media(max-width:600px){main{padding-top:26px}main>.lede{display:block;font-size:16px}h1{font-size:clamp(28px,8.6vw,40px)}h2.ask{font-size:17px;margin:24px 0 10px}.sr .srch{flex-basis:100%;max-width:none}.hj{margin:0;flex-basis:100%;padding:2px 0}.br{margin:24px 0 12px}.tabs a{padding:8px 13px}
-.gts{gap:10px}.gt{padding:12px;min-height:112px}.gt b{font-size:15px}.gt span{font-size:13px}#mp .hits{grid-template-columns:1fr 1fr;gap:8px}#mp .hit{padding:10px}#mp .hit .at:last-child{display:none}}
+.gts{gap:10px}.gt{padding:11px 12px 9px;min-height:156px}.gt b{font-size:16px}.f-pop b,.f-groove b,.f-world b{font-size:22px}.f-roots b,.f-concert b{font-size:20px}.f-dance b{font-size:14px}.gt span{font-size:13px}.xp{grid-template-columns:1fr}.xp a{padding:14px}.xp b{font-size:18px}.xp span{font-size:14px}#mp .hits{grid-template-columns:1fr 1fr;gap:8px}#mp .hit{padding:10px}#mp .hit .at:last-child{display:none}}
 /* until the script has picked a view, show no guide cards, so the page does not flash all 42 */
 .js #all:not(.ready) .grp{display:none}
+.cards.pls.one{display:block}.cards.pls.one .card{min-height:112px;height:100%}.agr .ppl .hits,.ppl .hits{align-content:start}

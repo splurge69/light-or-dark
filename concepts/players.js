@@ -115,3 +115,6 @@ Q.addEventListener('input',paint);Q.addEventListener('keydown',e=>{if(e.isCompos
 $('#qx').onclick=()=>{Q.value='';paint();Q.focus()};addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&document.activeElement!==Q){e.preventDefault();Q.focus()}});
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(()=>{fonts=1;layout()});
 requestAnimationFrame(()=>requestAnimationFrame(()=>B.classList.add('go')));
+// arriving from the menu's search: ?who=jimi-hendrix opens that person
+{const who=new URLSearchParams(location.search).get('who'),ws=n=>n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ if(who){const i=D.findIndex(d=>ws(d[0])===who),open=()=>{pin=true;pick(i,false)};if(i>=0){if(document.readyState==='complete')open();else addEventListener('load',open)}}}

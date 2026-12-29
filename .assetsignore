@@ -23,4 +23,5 @@ worker
 tools
 __pycache__
 themes.py
+menu_art.py
 LIGHT_SCALE.md
