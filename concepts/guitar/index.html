@@ -66,12 +66,13 @@ header{display:contents}header>div:first-child{grid-area:1/1/2/4;display:flex;al
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .face{float:right;width:84px;height:104px;margin:0 0 8px 12px;border-radius:6px;overflow:hidden;background:#D3C6B1}.face img{display:block;width:100%;height:100%;object-fit:cover}
 .gear b{display:block;font-weight:600}.gear span{font-size:13px;color:#6B5548}.gear a,.cr a{color:inherit}.pl{clear:both}#card .cr{margin:8px 0 0;font-size:11.5px;line-height:1.3;color:#7A6455}
-/* on a short window the photo and small print step aside while a video plays */
-@media(min-width:861px) and (max-height:960px){#card:not(.big):has(.yt) :is(.face,.cr,.src){display:none}#card:not(.big):has(.yt) p{margin-bottom:7px}}
-@media(min-width:861px) and (max-height:820px){#card:not(.big):has(.yt)>p:not([class]){display:none}#card .gear b{display:inline}#card .band{margin-bottom:5px}#card:not(.big):has(.yt) .tr button{min-height:24px}#card{padding:9px 14px 8px}#card .how{line-height:1.25;margin-bottom:2px;padding-top:5px}#card .tr{margin:3px 0 5px}#card .tr button{padding-top:2px;padding-bottom:2px}#card .cr{margin-top:3px;font-size:11px}#card .src{display:none}}
-/* the way to a larger video takes the photo's place while a small one plays */
-.size{display:none}@media(min-width:861px){.size{display:block;float:right;margin:0 0 6px 10px;padding:5px 10px;border:1px solid #1A100C;border-radius:7px;background:none;color:#1A100C;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer}.size:hover{background:#1A100C;color:#F1EADB}
-#card:has(.yt) :is(.face,.cr){display:none}#card.big .pl{position:fixed;z-index:40;margin:0;display:grid;place-items:center;background:rgba(20,12,9,.86);border-radius:6px}#card.big .pl iframe.yt{width:var(--vw);height:var(--vh)}}
+/* on a short window the small print steps aside while a video plays, and the photo shrinks */
+@media(min-width:861px) and (max-height:960px){#card:not(.big):has(.yt) :is(.src,.cr){display:none}#card:not(.big):has(.yt) p{margin-bottom:6px}#card:not(.big):has(.yt) .face{width:64px;height:78px;margin-bottom:4px}#card:not(.big):has(.yt) .tr{margin:5px 0 8px}#card:not(.big):has(.yt) .tr button{min-height:30px;padding-top:3px;padding-bottom:3px}}
+@media(min-width:861px) and (max-height:820px){#card:not(.big):has(.yt)>p:not([class]){display:none}.face{width:64px;height:78px;margin-bottom:5px}#card .gear b{display:inline}#card .band{margin-bottom:5px}#card:not(.big):has(.yt) .tr button{min-height:24px}#card{padding:9px 14px 8px}#card .how{line-height:1.25;margin-bottom:2px;padding-top:5px}#card .tr{margin:3px 0 5px}#card .tr button{padding-top:2px;padding-bottom:2px}#card .cr{margin-top:3px;font-size:11px}#card .src{display:none}}
+/* the way to a larger video is a bar joined to the bottom of the video, small or large */
+.size{display:none}@media(min-width:861px){.size{display:block;width:100%;height:28px;padding:0;border:0;border-radius:0 0 10px 10px;background:#221714;color:#F1EADB;font:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer}.size:hover{background:#4A342A}.pl iframe.yt{border-radius:10px 10px 0 0}#card.big .size{width:var(--vw);height:40px;font-size:15px}
+#card.big .pl{position:fixed;z-index:40;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(20,12,9,.86);border-radius:6px}#card.big .pl iframe.yt{width:var(--vw);height:var(--vh)}}
+@media(min-width:861px) and (max-height:820px){#card:not(.big) .size{height:22px;font-size:12px}#card:not(.big):has(.yt) .tr button{min-height:22px;padding-top:1px;padding-bottom:1px}}
 </style></head><body>
 <header><div><a class="back" href="/menu/">All field guides</a><h1>Light or dark? <em>Guitarists</em></h1><div class="find" role="search"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Guitarist, band or song" aria-label="Find a guitarist, band or song" aria-describedby="qn"><output id="qn" for="q"></output><button id="qx" type="button" aria-label="Clear search" hidden>×</button></div></div>
 <div class="key" role="group" aria-label="Show one group"></div></header>
@@ -685,14 +686,14 @@ function card(play){clearTimeout(next);if(cur<0){K.innerHTML='<h2>Pick a guitari
  const f=document.createElement('iframe'),t=T[trk],on=()=>{if(trk<T.length-1){trk++;card(true)}};f.allow='autoplay; encrypted-media; clipboard-write; fullscreen';
  // YouTube for the songs that carry [video id, start second]: it can open on the guitar part. If the video will not play here, Deezer takes over
  if(t[3]&&!NOYT.has(t[3])){f.className='yt';f.title=t[1]+' on YouTube';f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube-nocookie.com/embed/${t[3]}?autoplay=${TOUCH?0:1}&start=${t[4]}&end=${t[4]+30}&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-  f.onload=()=>f.contentWindow?.postMessage('{"event":"listening","id":1}','*');YT={f,v:t[3],began:false,on};box.append(f);const z=document.createElement('button');z.type='button';z.className='size';z.onclick=()=>setBig(!big);K.querySelector('h2').before(z);setBig(big);return}
+  f.onload=()=>f.contentWindow?.postMessage('{"event":"listening","id":1}','*');YT={f,v:t[3],began:false,on};box.append(f);const z=document.createElement('button');z.type='button';z.className='size';z.onclick=()=>setBig(!big);box.append(z);setBig(big);return}
  K.classList.remove('big');
  // Deezer's own player; phones need one tap on it, because they will not start sound inside another site's frame
  f.title=t[1]+' on Deezer';f.src=`https://widget.deezer.com/widget/light/track/${t[0]}?tracklist=false&autoplay=${TOUCH?0:1}&radius=true`;box.append(f);
  if(!TOUCH)next=setTimeout(on,31500)}
 // the video can grow to cover the neck. The frame itself never moves in the page, so it keeps playing
 let big=false;function setBig(v){big=v;const z=K.querySelector('.size'),p=K.querySelector('.pl');K.classList.toggle('big',v&&!!z);if(!z)return;z.textContent=v?'Smaller video':'Larger video';
- const r=B.getBoundingClientRect(),w=Math.min(r.width-40,(r.height-40)*16/9);p.style.cssText=v?`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--vw:${w}px;--vh:${w*9/16}px`:'';p.onclick=v?e=>{if(e.target===p)setBig(false)}:null}
+ const r=B.getBoundingClientRect(),w=Math.min(r.width-40,(r.height-84)*16/9);p.style.cssText=v?`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--vw:${w}px;--vh:${w*9/16}px`:'';p.onclick=v?e=>{if(e.target===p)setBig(false)}:null}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&big)setBig(false)});addEventListener('resize',()=>big&&setBig(true));
 const NOYT=new Set();let YT=null;
 addEventListener('message',e=>{if(!YT||!YT.f.isConnected||e.source!==YT.f.contentWindow||e.origin!=='https://www.youtube-nocookie.com')return;let m;try{m=JSON.parse(e.data)}catch{return}
