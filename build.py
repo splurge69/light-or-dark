@@ -1307,11 +1307,33 @@ h.querySelector('.x').addEventListener('click',()=>{show(false);try{localStorage
 o.addEventListener('click',()=>{show(true);try{localStorage.removeItem('lod-how')}catch(e){}h.querySelector('.x').focus()});})();</script>"""
 
 
+# the four player pages (built by hand in concepts/): their own menu group, each card a small copy of its page's look, light at the top
+PLAYERS = [('guitar', 'Guitarists', 'guitarists'), ('drums', 'Drummers', 'drummers'), ('singers', 'Singers', 'singers'), ('bass', 'Bass players', 'bass players')]
+_svg = lambda body: "url(\"data:image/svg+xml," + f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130' preserveAspectRatio='none'>{body}</svg>".replace('<', '%3C').replace('>', '%3E').replace('#', '%23') + "\")"
+_wave = lambda y, c: f"<path fill='{c}' d='M0 {y}q30 -9 60 0t60 0 60 0 60 0V130H0z'/>"
+# the first line keeps the menu's jump row to one line on a desktop and three on a phone, now it has a ninth button
+PLAYER_CSS = ('@media(min-width:1100px){.jump{gap:8px 6px}.jump a:not(.hj){padding:7px 11px}.srch{flex-basis:230px}}@media(max-width:600px){.jump{gap:8px 6px}.jump a:not(.hj){padding:6px 9px}.grp{scroll-margin-top:150px}}'
+              '.cards.pls{grid-template-columns:repeat(4,minmax(0,1fr))}.pls .card{min-height:132px;border:0;border-radius:4px;padding:13px 16px 12px;font-family:"Familjen Grotesk",sans-serif;background-size:100% 100%}'
+              '.cards.pls .card h2{font:600 25px/1.1 "Familjen Grotesk",sans-serif;letter-spacing:-.035em;text-transform:none;color:#111211}.pls .card .go{font-weight:600;font-size:15px;color:#fff}'
+              '.cards.pls .p-guitar h2{font:800 28px/1 "Barlow Condensed",sans-serif;letter-spacing:0;color:#1B1210}.pls .p-guitar .go{font:700 18px/1.2 "Barlow Condensed",sans-serif;color:#F1EADB}'
+              '.pls .p-guitar{background-image:' + _svg(''.join(f"<path d='M{x} 0V130' stroke='#cfc8bd' stroke-opacity='.55' stroke-width='1.6'/>" for x in (66, 124, 175, 218))) + ',linear-gradient(#E9CD95,#B98650 45%,#3A241B 72%,#1B1210)}'
+              '.pls .p-drums{background-color:#E9EAE6;background-image:' + _svg("<path fill='#111211' d='M0 130V100" + ''.join(f"L{x + 15} 42 {x + 30} 100" for x in range(0, 240, 30)) + "V130z'/>") + '}'
+              '.pls .p-singers{background-color:#FBF2EE;background-image:' + _svg(_wave(38, '#F0C6BA') + _wave(58, '#D9705F') + _wave(76, '#A32F3C') + _wave(92, '#4A1326')) + '}'
+              '.pls .p-bass{background:linear-gradient(#D6E0E6 0 34%,#E8EDEE 34% 35.5%,#A5B8E2 35.5% 52%,#E8EDEE 52% 54%,#4E72D8 54% 68%,#E8EDEE 68% 71%,#080D2B 71%)}'
+              '@media(max-width:1000px){.cards.pls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards.pls{gap:12px}.pls .card{padding:11px 12px 10px}.cards.pls .card h2{font-size:21px}.cards.pls .p-guitar h2{font-size:25px}}')
+
+def players_group(up):
+    tiles = ''
+    for p, title, many in PLAYERS:
+        n = re.search(r'name="description" content="(\d+) ', (ROOT / 'concepts' / p / 'index.html').read_text()).group(1)
+        tiles += f'<a class="card p-{p}" href="{up}concepts/{p}/"><h2>{title}</h2><span class="go">{n} {many} →</span></a>'
+    return f'<section class="grp" id="players"><h3>Players<span>{len(PLAYERS)} guides</span></h3><div class="cards pls">{tiles}</div></section>\n'
+
 def menu_page(data, up='../'):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
     total = len({r[0] for _, _, rows in info.values() for r in rows})  # a style in several guides counts once
     group_of = {n: short for _, short, names in GROUPS for n in names}
-    jump = ''.join(f'<a href="#{short.lower()}">{html.escape(short)}</a>' for _, short, _ in MENU_GROUPS) + '<a href="#charts">Charts</a>'
+    jump = ''.join(f'<a href="#{short.lower()}">{html.escape(short)}</a>' for _, short, _ in MENU_GROUPS) + '<a href="#players">Players</a><a href="#charts">Charts</a>'
     cards = ''
     for label, short, names in MENU_GROUPS:
         tiles = ''
@@ -1347,7 +1369,7 @@ def menu_page(data, up='../'):
 <script>try{{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
 {head_meta('Light or dark? All the guides', 'Every genre plotted by how light or dark it feels, with real records to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/menu/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from and what it led to.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="{HOME_FONTS}" rel="stylesheet">
+<link href="{HOME_FONTS}" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Familjen+Grotesk:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:dark}}*{{box-sizing:border-box}}html{{scroll-behavior:smooth}}
 body{{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}}
@@ -1424,6 +1446,7 @@ html.light #mode path[stroke],html.light .vg path,html.light .vg circle[stroke],
 html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 @media (max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 @media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px;position:relative}}#mode{{top:10px;right:18px;width:46px}}.kick{{padding-right:64px}}h1{{font-size:clamp(28px,9.4vw,44px)}}main>.lede{{display:none}}.brand{{margin-bottom:18px}}}}
+{PLAYER_CSS}
 </style></head>
 <body><main>
 <button id="mode" type="button"><svg viewBox="5 9.5 54 46" aria-hidden="true"><g class="cans"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/></g><g class="face"><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></g></svg><span class="tip"></span></button>
@@ -1434,7 +1457,7 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 {HOW_HTML}<button class="howo" id="howo" type="button" hidden>How it works</button>
 <nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label><a class="hj" href="../hearts/" aria-label="Your hearts" title="Your hearts">{HEART_SVG}</a><script>try{{if((JSON.parse(localStorage.getItem("lod-hearts"))||[]).length+(JSON.parse(localStorage.getItem("lod-artists"))||[]).length)document.currentScript.previousElementSibling.classList.add("has")}}catch(e){{}}</script>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
 <section id="res" hidden aria-live="polite"></section>
-<div id="all">{cards}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
+<div id="all">{cards}{players_group(up)}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
 <a href="../chart/"><b>Every genre on one chart</b><span>Each guide as a bubble, by how light its styles feel and when they took shape. Open one to see its styles.</span><i>Open the chart →</i></a>
 <a href="../map/"><b>Where every style was born</b><span>A world map of every style, coloured light to dark, playing out year by year.</span><i>Open the map →</i></a>
 <a href="../fusion/"><b>Where styles fuse</b><span>The styles whose parents come from different corners of music, from Trip hop to Latin trap.</span><i>Open the fusions →</i></a>
