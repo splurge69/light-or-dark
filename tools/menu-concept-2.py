@@ -32,22 +32,18 @@ WHAT = {'Pop': 'Pop, easy listening, European song', 'Roots': 'Rock, indie, meta
 tiles = ''.join(f'<a class="gt" href="#{s.lower()}" style="--g:{build.GROUP_COL[s]}"><b>{html.escape("Film, games and Christmas" if s == "Misc" else l)}</b><span>{html.escape(WHAT[s] if s != "Misc" else "Music made for something else")}</span><i>{len(g)} guides</i></a>'
                 for l, s, g in build.MENU_GROUPS) + f'<a class="gt" href="#all-guides" style="--g:#F2F0EA"><b>Show me everything</b><span>Every guide on one page</span><i>{len(build.PAGES)} guides</i></a>'
 
-sub('<nav class="jump".*?</nav>', '', rx=True)
-sub(r'<section class="how" id="how".*?</section><button class="howo".*?</button>', '', rx=True)
-sub(r"<script>\(\(\)=>\{const h=document.getElementById\('how'\).*?</script>", '', rx=True)
-sub(r'<p class="lede">.*?</p>', f'''<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear. <a href="../scale/">How it’s scored</a></p>
-<h2 class="ask" id="sh">Already know what you like? Search</h2>
-<div class="sr"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>
-<span class="try">Try <button type="button">Radiohead</button><button type="button">Sade</button><button type="button">Afrobeat</button></span><a class="hj" href="../hearts/">{build.HEART_SVG}<span>Your hearts</span></a></div>''', rx=True)
+sub('<nav class="jump".*?</nav>', f'''<div class="sr"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>
+<span class="try">Try <button type="button">Radiohead</button><button type="button">Sade</button><button type="button">Afrobeat</button></span><a class="hj" href="../hearts/">{build.HEART_SVG}<span>Favourite artists and genres</span></a></div>''', rx=True)
+sub(r'<p class="lede">.*?</p>', f'''<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear. <a href="../scale/">How it’s scored</a></p>''', rx=True)
 sub('<p class="foot">', f'''<section class="moods" aria-labelledby="mh"><h2 class="ask" id="mh">Not sure where to start? Pick a mood</h2>
 <div class="ends" aria-hidden="true"><span>Light</span><i></i><span>Dark</span></div><div class="mds">{cells}</div><div id="mp" hidden aria-live="polite"></div></section>
 <p class="foot">''')
-i = t.index('<div id="all">'); t = t[:i] + f'''<div id="all"><div class="br"><h2 class="ask" id="bh">Or browse by</h2><nav class="tabs" aria-label="Browse by"><a href="#genres">Genre</a><a href="#instruments">Instrument</a><a href="#charts">Chart</a></nav></div>
+i = t.index('<div id="all">'); t = t[:i] + f'''<div id="all"><div class="br"><h2 class="ask" id="bh">Browse by</h2><nav class="tabs" aria-label="Browse by"><a href="#genres">Genre</a><a href="#instruments">Instrument</a><a href="#charts">Chart</a></nav></div>
 <div class="gts">{tiles}</div><div class="in" hidden><a href="#genres">← All genres</a></div>''' + t[i + len('<div id="all">'):]
 sub('<section class="grp" id="players"><h3>Players<span>4 guides</span></h3>', '<section class="grp" id="instruments"><h3>Instruments<span>4 guides</span></h3>')
 for a, b in (('Guitarists', 'Guitar'), ('Drummers', 'Drums'), ('Singers', 'Voice'), ('Bass players', 'Bass')): sub(f'<h2>{a}</h2>', f'<h2>{b}</h2>')
 sub('<h3>Miscellaneous<span>', '<h3>Film, games and Christmas<span>')
-sub("document.querySelector('.jump .hj');if(j)j.classList.toggle('has',H.length+A.length>0)", "document.querySelector('.hj'),n=H.length+A.length;if(j){j.classList.toggle('has',n>0);j.querySelector('span').textContent='Your hearts'+(n?' ('+n+')':'')}")
+sub("document.querySelector('.jump .hj');if(j)j.classList.toggle('has',H.length+A.length>0)", "document.querySelector('.hj'),n=H.length+A.length;if(j){j.classList.toggle('has',n>0);j.querySelector('span').textContent='Favourite artists and genres'+(n?' ('+n+')':'')}")
 
 CSS = '''
 main{padding-top:36px}.brand{margin:14px 0 12px}h1{font-size:clamp(32px,5.3vw,62px)}
@@ -59,7 +55,7 @@ main{padding-top:36px}.brand{margin:14px 0 12px}h1{font-size:clamp(32px,5.3vw,62
 .md:first-child{border-radius:12px 0 0 12px}.md:last-child{border-radius:0 12px 12px 0}
 .md b{display:block;font:400 19px/1.2 'Archivo Black',sans-serif}.md span{display:block;margin-top:5px;font-size:14px;line-height:1.3}
 .md:hover,.md[aria-pressed=true],.md:focus-visible{position:relative;z-index:1;outline:3px solid #E3FF4A;outline-offset:0}.md:hover{transform:translateY(-3px)}
-#res{margin-top:24px}.sug[hidden]{display:none}.srch-on .moods{display:none}.moods h2.ask{margin-top:34px}#mp{padding:18px 0 4px}#mp .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 12px;font-size:16px;color:#B9B7AE}#mp .hd b{color:#F2F0EA}
+#res{margin-top:24px}.sug[hidden]{display:none}main>.lede{margin-bottom:18px}.howo{margin:0 0 18px;padding:4px 0}.srch-on .moods{display:none}.moods h2.ask{margin-top:34px}#mp{padding:18px 0 4px}#mp .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 12px;font-size:16px;color:#B9B7AE}#mp .hd b{color:#F2F0EA}
 #mp button.mo{margin-left:auto;font:600 14px 'Space Grotesk',sans-serif;color:#E3FF4A;background:none;border:0;padding:6px 0;cursor:pointer}#mp button.mo:hover{text-decoration:underline}
 #mp .hits{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sr{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}.sr .srch{flex:1 1 340px;max-width:560px;min-height:50px;padding:0 18px}.sr .srch input{font-size:17px}
@@ -77,7 +73,7 @@ html.light .tabs a{color:#141416;border-color:#CFCBBF;background:#FBFAF6}html.li
 html.light .gt{background:#FFF;color:#141416;border-color:#D8D4C9;border-top-color:var(--g)}html.light .gt[href="#all-guides"]{--g:#141416!important}
 @media(max-width:900px){.gts{grid-template-columns:repeat(2,minmax(0,1fr))}#mp .hits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.md{min-height:62px;padding:10px 6px;text-align:center}.md b{font-size:clamp(11px,2.95vw,16px)}.md span{display:none}}
-@media(max-width:600px){main{padding-top:26px}main>.lede{display:block;font-size:16px}h1{font-size:clamp(28px,8.6vw,40px)}h2.ask{font-size:17px;margin:24px 0 10px}.sr .srch{flex-basis:100%;max-width:none}.try button:last-child{display:none}.br{margin:24px 0 12px}.tabs a{padding:8px 13px}
+@media(max-width:600px){main{padding-top:26px}main>.lede{display:block;font-size:16px}h1{font-size:clamp(28px,8.6vw,40px)}h2.ask{font-size:17px;margin:24px 0 10px}.sr .srch{flex-basis:100%;max-width:none}.hj{margin:0;flex-basis:100%;padding:2px 0}.br{margin:24px 0 12px}.tabs a{padding:8px 13px}
 .gts{gap:10px}.gt{padding:12px;min-height:112px}.gt b{font-size:15px}.gt span{font-size:13px}#mp .hits{grid-template-columns:1fr 1fr;gap:8px}#mp .hit{padding:10px}#mp .hit .at:last-child{display:none}}
 '''
 sub('</style></head>', CSS + '</style></head>')
