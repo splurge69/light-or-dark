@@ -120,7 +120,7 @@ GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'am
           ('Pop', 'Pop', ['pop', 'lounge', 'eurosong']),
           ('Miscellaneous', 'Misc', ['film', 'videogame', 'christmas'])]
 # the menu lists Pop first, then Rock and roots, then the rest in nav order (George, 19 Dec)
-MENU_GROUPS = sorted(GROUPS, key=lambda g: {'Pop': 0, 'Roots': 1}.get(g[1], 2))
+MENU_GROUPS = sorted([('Film, games and Christmas' if s == 'Misc' else l, s, g) for l, s, g in GROUPS], key=lambda g: {'Pop': 0, 'Roots': 1}.get(g[1], 2))
 # Miscellaneous (scores, games, Christmas) is music made for a purpose rather than a genre family:
 # it keeps its guides and menu place but stays out of the style-level charts (map, fusion, light/time chart)
 CHART_GROUPS = [g for g in GROUPS if g[1] != 'Misc']
@@ -139,7 +139,7 @@ addEventListener('load',()=>{const T=N.querySelector('.tabs'),on=T&&T.querySelec
 
 
 HEART_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg>'
-HEART_LINK = f'<a class="hl" href="../hearts/" aria-label="Your hearts">{HEART_SVG}</a>'
+HEART_LINK = f'<a class="hl" href="../hearts/" aria-label="Favourite artists and genres" title="Favourite artists and genres">{HEART_SVG}</a>'
 HEART_NAV_JS = """<script>(()=>{const L=document.querySelector('#site .hl');if(!L)return;const f=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('lod-hearts'))||[]).length+(JSON.parse(localStorage.getItem('lod-artists'))||[]).length}catch(e){}L.classList.toggle('has',n>0)};f();addEventListener('lod-hearts',f);addEventListener('storage',f)})()</script>"""
 def nav(current):
     names = {p: t for p, t, _ in PAGES}
@@ -601,14 +601,14 @@ const has=n=>get().some(h=>h.n===n);/* a style shared by several guides is one h
 const mark=()=>{const a=get();document.querySelectorAll('.g[data-i]').forEach(e=>{const d=D[+e.dataset.i];e.classList.toggle('hrt',!!d&&a.some(h=>h.n===d[0]))})};
 const base=paint;paint=function(){base();mark();if(cur==null||PIN!==cur)return;const d=D[cur],pb=$('pb'),on=has(d[0]);
   const t=pb.firstChild,b=document.createElement('button');b.type='button';b.className='heart'+(on?' on':'');b.setAttribute('aria-pressed',on);
-  b.setAttribute('aria-label',on?'Hearted: remove '+d[0]+' from your hearts':'Heart '+d[0]);b.title=on?'Hearted (click to remove)':'Heart it, to find it again on Your hearts';b.innerHTML='__SVG__';
+  b.setAttribute('aria-label',on?'Hearted: remove '+d[0]+' from your favourites':'Heart '+d[0]);b.title=on?'Hearted (click to remove)':'Heart it, to find it again in your favourites';b.innerHTML='__SVG__';
   b.addEventListener('click',e=>{e.stopPropagation();let a=get();const hg=HM[d[0]]||G;if(has(d[0]))a=a.filter(h=>h.n!==d[0]);else a.push({g:hg[0],t:hg[1],n:d[0],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});put(a);paint()});
   t.classList.add('ht');t.append(b)};
 // liked artists: a heart beside the record that's playing saves the artist (with the track and the style it was found in) under lod-artists
 const KA='lod-artists',aget=()=>{try{return JSON.parse(localStorage.getItem(KA))||[]}catch(e){return[]}},ak=a=>a.toLowerCase().trim();
 const aput=a=>{try{localStorage.setItem(KA,JSON.stringify(a))}catch(e){}dispatchEvent(new Event('lod-hearts'))};
 const abtn=(r,d)=>{const on=aget().some(x=>ak(x.a)===ak(r.a)),b=document.createElement('button');b.type='button';b.className='aheart'+(on?' on':'');b.setAttribute('aria-pressed',on);
-  b.setAttribute('aria-label',on?'Liked: remove '+r.a+' from your hearts':'Heart '+r.a);b.title=on?'Liked (click to remove)':'Heart '+r.a+', to find them again on Your hearts';b.innerHTML='__SVG__';
+  b.setAttribute('aria-label',on?'Liked: remove '+r.a+' from your favourites':'Heart '+r.a);b.title=on?'Liked (click to remove)':'Heart '+r.a+', to find them again in your favourites';b.innerHTML='__SVG__';
   b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();let a=aget();const hg=HM[d[0]]||G;if(a.some(x=>ak(x.a)===ak(r.a)))a=a.filter(x=>ak(x.a)!==ak(r.a));
     else a.push({a:r.a,tr:r.t||'',dz:r.dz||null,n:d[0],g:hg[0],t:hg[1],s:sl(d[0]),l:d[2],c:C[d[3]],at:Date.now()});aput(a);paint()});return b};
 const rec=()=>{if(cur==null||typeof REC==='undefined'||!window.isReal||!window.isReal())return null;const L=REC[D[cur][0]]||[];return L.length?L[(IDX[D[cur][0]]||0)%L.length]:null};
@@ -1308,12 +1308,10 @@ o.addEventListener('click',()=>{show(true);try{localStorage.removeItem('lod-how'
 
 
 # the four player pages (built by hand in concepts/): their own menu group, each card a small copy of its page's look, light at the top
-PLAYERS = [('guitar', 'Guitarists', 'guitarists'), ('drums', 'Drummers', 'drummers'), ('singers', 'Singers', 'singers'), ('bass', 'Bass players', 'bass players')]
+PLAYERS = [('guitar', 'Guitar', 'guitarists'), ('drums', 'Drums', 'drummers'), ('singers', 'Voice', 'singers'), ('bass', 'Bass', 'bass players')]
 _svg = lambda body: "url(\"data:image/svg+xml," + f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130' preserveAspectRatio='none'>{body}</svg>".replace('<', '%3C').replace('>', '%3E').replace('#', '%23') + "\")"
 _wave = lambda y, c: f"<path fill='{c}' d='M0 {y}q30 -9 60 0t60 0 60 0 60 0V130H0z'/>"
-# the first line keeps the menu's jump row to one line on a desktop and three on a phone, now it has a ninth button
-PLAYER_CSS = ('@media(min-width:1100px){.jump{gap:8px 6px}.jump a:not(.hj){padding:7px 11px}.srch{flex-basis:230px}}@media(max-width:600px){.jump{gap:8px 6px}.jump a:not(.hj){padding:6px 9px}.grp{scroll-margin-top:150px}}'
-              '.cards.pls{grid-template-columns:repeat(4,minmax(0,1fr))}.pls .card{min-height:132px;border:0;border-radius:4px;padding:13px 16px 12px;font-family:"Familjen Grotesk",sans-serif;background-size:100% 100%}'
+PLAYER_CSS = (              '.cards.pls{grid-template-columns:repeat(4,minmax(0,1fr))}.pls .card{min-height:132px;border:0;border-radius:4px;padding:13px 16px 12px;font-family:"Familjen Grotesk",sans-serif;background-size:100% 100%}'
               '.cards.pls .card h2{font:600 25px/1.1 "Familjen Grotesk",sans-serif;letter-spacing:-.035em;text-transform:none;color:#111211}.pls .card .go{font-weight:600;font-size:15px;color:#fff}'
               '.cards.pls .p-guitar h2{font:800 28px/1 "Barlow Condensed",sans-serif;letter-spacing:0;color:#1B1210}.pls .p-guitar .go{font:700 18px/1.2 "Barlow Condensed",sans-serif;color:#F1EADB}'
               '.pls .p-guitar{background-image:' + _svg(''.join(f"<path d='M{x} 0V130' stroke='#cfc8bd' stroke-opacity='.55' stroke-width='1.6'/>" for x in (66, 124, 175, 218))) + ',linear-gradient(#E9CD95,#B98650 45%,#3A241B 72%,#1B1210)}'
@@ -1327,13 +1325,37 @@ def players_group(up):
     for p, title, many in PLAYERS:
         n = re.search(r'name="description" content="(\d+) ', (ROOT / 'concepts' / p / 'index.html').read_text()).group(1)
         tiles += f'<a class="card p-{p}" href="{up}concepts/{p}/"><h2>{title}</h2><span class="go">{n} {many} →</span></a>'
-    return f'<section class="grp" id="players"><h3>Players<span>{len(PLAYERS)} guides</span></h3><div class="cards pls">{tiles}</div></section>\n'
+    return f'<section class="grp" id="instruments"><h3>Instruments<span>{len(PLAYERS)} guides</span></h3><div class="cards pls">{tiles}</div></section>\n'
+
+# the menu's mood picker: five moods over the shared 0 to 10 scale (George, 29 Dec). Name, examples, score range, well-known styles
+MOODS = [('Joyful', 'Disco, ska', 8.5, 10, 'Disco|Ska|Motown|Britpop|Calypso|UK garage|Power pop|Lovers rock|Jump blues|French touch|Tropical house|Western swing'),
+         ('Warm', 'Bossa nova, folk rock', 6.5, 8.5, 'Bossa nova|Folk rock|Chicago house|Indie pop|City pop|Amapiano|Garage rock|Italo disco|Balearic|Wall of Sound|Choro|Chillwave'),
+         ('Wistful', 'Dream pop, cool jazz', 4.9, 6.5, 'Dream pop|Cool jazz|Indie folk|Synth-pop|Roots reggae|Deep house|Tropicália|Bedroom pop|Broken beat|MPB|Tech house|Reggaeton'),
+         ('Brooding', 'Trip hop, shoegaze', 3.0, 4.9, 'Trip hop|Shoegaze|Alternative rock|Delta blues|Post-rock|Classic blues|Krautrock|Synthwave|Modern classical|Glitch|Proto-punk|Math rock'),
+         ('Heavy', 'Grunge, doom metal', 0, 3.0, 'Grunge|Doom metal|Post-punk|Thrash metal|Dark ambient|Hardcore punk|Black metal|Nu metal|Death metal|Grindcore|Gqom|Free improvisation')]
+MOOD_SHADE = ['#F3F1EB', '#BDB9AF', '#98948A', '#3B3A3A', '#050506']
+# what is inside each genre family, for its menu tile
+WHAT = {'Pop': 'Pop, easy listening, European song', 'Roots': 'Rock, indie, metal, punk, country, folk, blues', 'Dance': 'House, techno, trance, UK dance, ambient',
+        'Groove': 'Soul, funk, disco, hip hop, reggae, R&B', 'World': 'Latin, African, Indian, Japanese and more', 'Concert': 'Jazz, classical, opera and musicals', 'Misc': 'Music made for something else'}
+
+def mood_parts(data):
+    light = {r[0]: r[2] for _, rows, _, _ in data for r in rows}
+    out = []
+    for name, _, lo, hi, styles in MOODS:
+        styles = styles.split('|')
+        bad = [s for s in styles if not lo <= light.get(s, -1) <= hi]
+        assert not bad, f'menu mood {name}: {bad} no longer score {lo} to {hi}'
+        out.append({'n': name, 's': styles})
+    cells = ''.join(f'<button type="button" class="md" aria-pressed="false" style="--b:{MOOD_SHADE[i]};--c:{"#141416" if i < 3 else "#F3F1EB"}"><b>{m[0]}</b><span>{m[1]}</span></button>' for i, m in enumerate(MOODS))
+    return cells, json.dumps(out, ensure_ascii=False)
 
 def menu_page(data, up='../'):
     info = {name: (title, fam, rows) for (name, title, _), (fam, rows, _, _) in zip(PAGES, data)}
     total = len({r[0] for _, _, rows in info.values() for r in rows})  # a style in several guides counts once
     group_of = {n: short for _, short, names in GROUPS for n in names}
-    jump = ''.join(f'<a href="#{short.lower()}">{html.escape(short)}</a>' for _, short, _ in MENU_GROUPS) + '<a href="#players">Players</a><a href="#charts">Charts</a>'
+    mood_cells, mood_json = mood_parts(data)
+    family = ''.join(f'<a class="gt" href="#{s.lower()}" style="--g:{GROUP_COL[s]}"><b>{html.escape(l)}</b><span>{html.escape(WHAT[s])}</span><i>{len(g)} guides</i></a>' for l, s, g in MENU_GROUPS)
+    menu_css, menu_js = (ROOT / 'src' / 'menu.css').read_text(), (ROOT / 'src' / 'menu.js').read_text().replace('__M__', mood_json)
     cards = ''
     for label, short, names in MENU_GROUPS:
         tiles = ''
@@ -1366,7 +1388,7 @@ def menu_page(data, up='../'):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? All the guides</title>
-<script>try{{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
+<script>document.documentElement.classList.add('js');try{{if(localStorage.getItem('lod-mode')==='light')document.documentElement.classList.add('light')}}catch(e){{}}</script>
 {head_meta('Light or dark? All the guides', 'Every genre plotted by how light or dark it feels, with real records to hear and where it came from. UK dance, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop.', '/menu/', 'home')}<meta name="description" content="Interactive charts of UK dance music, rock, metal, hip hop, soul, funk and disco, jazz, reggae, country and folk, blues and gospel, classical, electronic, ambient and experimental, video game music, Christmas music, Latin, African, Middle Eastern, Indian and South East Asian music and pop: every genre plotted by tempo against how light or dark it feels, with where it came from and what it led to.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="{HOME_FONTS}" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Familjen+Grotesk:wght@600&display=swap" rel="stylesheet">
@@ -1378,12 +1400,6 @@ main{{max-width:1180px;margin:0 auto;padding:56px 28px 80px}}
 .brand{{color:inherit;text-decoration:none;display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin:20px 0 14px}}.brand .lg{{width:clamp(56px,9vw,96px);height:auto;flex:none}}
 h1{{margin:0;font-family:'Archivo Black',sans-serif;font-size:clamp(40px,8vw,84px);line-height:.95;text-transform:uppercase}}
 .lede{{margin:0 0 18px;font-size:19px;line-height:1.5;color:#B9B7AE}}
-.jump{{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 16px;background:linear-gradient(#0E0E10 80%,rgba(14,14,16,0))}}
-.jump a{{color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #34343A;border-radius:99px;padding:7px 14px;background:#0E0E10}}
-.jump a:hover{{background:#E3FF4A;border-color:#E3FF4A;color:#0E0E10}}
-.jump .n{{margin-left:auto;color:#77756E;font-size:14px}}
-.srch-on .jump a:not(.hj){{display:none}}
-.jump a.hj{{display:grid;place-items:center;width:38px;height:38px;padding:0;color:#FF5A7A;border-color:#5A2A36}}.jump a.hj svg{{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}}.jump a.hj.has svg{{fill:currentColor}}.jump a.hj:hover{{border-color:#FF5A7A}}
 .grp{{margin-top:26px;scroll-margin-top:70px}}
 h3{{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-family:'Archivo Black',sans-serif;font-size:21px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid #26262B;padding-bottom:10px}}
 h3 span{{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;color:#77756E;text-transform:none;letter-spacing:0}}
@@ -1429,10 +1445,9 @@ main{{position:relative}}.kick{{padding-right:100px}}
 html.light{{color-scheme:light}}html.light body{{background:#F3F1EA;color:#141416}}
 html.light .kick,html.light .hit .who,html.light .hit .pct{{color:#5A6A00}}
 html.light .lede,html.light .rh,html.light .none{{color:#4A4842}}html.light .rh b{{color:#141416}}
-html.light .jump{{background:linear-gradient(#F3F1EA 80%,rgba(243,241,234,0))}}
-html.light .jump a,html.light .srch{{background:#FBFAF6;border-color:#CFCBBF;color:#141416}}html.light .srch input{{color:#141416}}
-html.light .jump a:hover{{background:#141416;border-color:#141416;color:#F3F1EA}}html.light .srch:focus-within{{border-color:#141416}}
-html.light .jump .n,html.light h3 span,html.light .foot,html.light .ml,html.light .vs,html.light .hit .pct::after{{color:#6E6B63}}
+html.light .srch{{background:#FBFAF6;border-color:#CFCBBF;color:#141416}}html.light .srch input{{color:#141416}}
+html.light .srch:focus-within{{border-color:#141416}}
+html.light h3 span,html.light .foot,html.light .ml,html.light .vs,html.light .hit .pct::after{{color:#6E6B63}}
 html.light h3,html.light .row{{border-color:#D8D4C9}}
 .xp{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .xp a{{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border:1px solid #2A2A30;border-radius:14px;background:#141418;color:#F2F0EA;text-decoration:none;transition:border-color .15s,transform .15s}}
@@ -1445,24 +1460,28 @@ html.light .chip{{border-color:#CFCBBF}}
 html.light #mode path[stroke],html.light .vg path,html.light .vg circle[stroke],html.light #mode circle{{stroke:#141416}}
 html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 @media (max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-@media (max-width:600px){{.cards{{grid-template-columns:1fr}}.jump .n{{display:none}}.jump a{{padding:6px 11px;font-size:14px}}main{{padding:40px 18px 64px;position:relative}}#mode{{top:10px;right:18px;width:46px}}.kick{{padding-right:64px}}h1{{font-size:clamp(28px,9.4vw,44px)}}main>.lede{{display:none}}.brand{{margin-bottom:18px}}}}
+@media (max-width:600px){{.cards{{grid-template-columns:1fr}}main{{padding:40px 18px 64px;position:relative}}#mode{{top:10px;right:18px;width:46px}}.kick{{padding-right:64px}}h1{{font-size:clamp(28px,9.4vw,44px)}}main>.lede{{display:none}}.brand{{margin-bottom:18px}}}}
 {PLAYER_CSS}
-</style></head>
+{menu_css}</style></head>
 <body><main>
 <button id="mode" type="button"><svg viewBox="5 9.5 54 46" aria-hidden="true"><g class="cans"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="#F3F1EB" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="#F3F1EB"/></g><g class="face"><circle cx="32" cy="35" r="17" fill="#0D0D0F" stroke="#F3F1EB" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="#F3F1EB"/></g></svg><span class="tip"></span></button>
 <script>(()=>{{const R=document.documentElement,b=document.getElementById('mode'),tip=b.querySelector('.tip');let turns=R.classList.contains('light')?1:0;b.style.setProperty('--r',turns*180+'deg');const label=()=>{{const l=R.classList.contains('light');b.setAttribute('aria-label',l?'Switch to dark':'Switch to light');tip.textContent=l?'Go dark':'Go light'}};const flip=()=>{{const m=R.classList.contains('light')?'dark':'light';R.classList.toggle('light',m==='light');try{{localStorage.setItem('lod-mode',m)}}catch(e){{}}label()}};label();b.addEventListener('click',()=>{{turns++;b.style.setProperty('--r',turns*180+'deg');const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!document.startViewTransition||calm){{flip();return}}const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,e=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(flip).ready.then(()=>{{R.animate({{clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+e+'px at '+x+'px '+y+'px)']}},{{duration:900,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'}})}})}})}})();</script>
 <div class="kick">Field guides to music</div>
 <div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
-<p class="lede">Every artist and genre <a href="../scale/" target="_blank" rel="noopener">plotted by how light or dark it feels</a>. Open a guide to hear each style, where it came from and what it led to.</p>
+<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear. <a href="../scale/">How it’s scored</a></p>
 {HOW_HTML}<button class="howo" id="howo" type="button" hidden>How it works</button>
-<nav class="jump" aria-label="Guide groups"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label><a class="hj" href="../hearts/" aria-label="Your hearts" title="Your hearts">{HEART_SVG}</a><script>try{{if((JSON.parse(localStorage.getItem("lod-hearts"))||[]).length+(JSON.parse(localStorage.getItem("lod-artists"))||[]).length)document.currentScript.previousElementSibling.classList.add("has")}}catch(e){{}}</script>{jump}<span class="n">{len(PAGES)} guides · {total} styles</span></nav>
+<div class="sr"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>
+<span class="try">Try <button type="button">Radiohead</button><button type="button">Sade</button><button type="button">Afrobeat</button></span><a class="hj" href="../hearts/">{HEART_SVG}<span>Favourite artists and genres</span></a></div>
 <section id="res" hidden aria-live="polite"></section>
-<div id="all">{cards}{players_group(up)}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
+<div id="all"><div class="br"><h2 class="ask" id="bh">Browse by</h2><nav class="tabs" aria-label="Browse by"><a href="#genres">Genre</a><a href="#instruments">Instrument</a><a href="#charts">Chart</a></nav></div>
+<div class="gts">{family}<a class="gt" href="#all-guides" style="--g:#F2F0EA"><b>Show me everything</b><span>Every guide on one page</span><i>{len(PAGES)} guides</i></a></div><div class="in" hidden><a href="#genres">← All genres</a></div>{cards}{players_group(up)}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
 <a href="../chart/"><b>Every genre on one chart</b><span>Each guide as a bubble, by how light its styles feel and when they took shape. Open one to see its styles.</span><i>Open the chart →</i></a>
 <a href="../map/"><b>Where every style was born</b><span>A world map of every style, coloured light to dark, playing out year by year.</span><i>Open the map →</i></a>
 <a href="../fusion/"><b>Where styles fuse</b><span>The styles whose parents come from different corners of music, from Trip hop to Latin trap.</span><i>Open the fusions →</i></a>
 <a href="../scale/"><b>How light and dark are scored</b><span>One 0 to 10 scale shared by every guide, with every guide and style plotted on it.</span><i>Open the scale →</i></a>
 </div></section></div>
+<section class="moods" aria-labelledby="mh"><h2 class="ask" id="mh">Not sure where to start? Pick a mood</h2>
+<div class="ends" aria-hidden="true"><span>Light</span><i></i><span>Dark</span></div><div class="mds">{mood_cells}</div><div id="mp" hidden aria-live="polite"></div></section>
 <p class="foot">Every chart plays 30-second previews of real records from Deezer. Tempos and moods are a typical reading, not a rule; <a href="../scale/">here is how light and dark are scored</a>. Best on a computer with headphones.</p>
 </main>
 <script>
@@ -1476,7 +1495,7 @@ const el=(t,c,x)=>{{const e=document.createElement(t);if(c)e.className=c;if(x!=n
 const HS={json.dumps(HEART_SVG)},K='lod-hearts',KA='lod-artists',TT=Object.fromEntries(IX.map(e=>[e[0],e[1]])),ak=a=>a.toLowerCase().trim();
 const lg=k=>{{try{{return JSON.parse(localStorage.getItem(k))||[]}}catch(e){{return[]}}}};
 const sync=()=>{{const H=lg(K),A=lg(KA);document.querySelectorAll('#res .sh').forEach(b=>{{const on=b.dataset.n?H.some(h=>h.n===b.dataset.n):A.some(x=>ak(x.a)===ak(b.dataset.a));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}});
-  const j=document.querySelector('.jump .hj');if(j)j.classList.toggle('has',H.length+A.length>0)}};
+  const j=document.querySelector('.hj'),n=H.length+A.length;if(j){{j.classList.toggle('has',n>0);j.querySelector('span').textContent='Favourite artists and genres'+(n?' ('+n+')':'')}}}};
 const lp=(k,a)=>{{try{{localStorage.setItem(k,JSON.stringify(a))}}catch(e){{}}sync()}};
 const hb=(key,val,label,fn)=>{{const b=el('button','sh');b.type='button';b.dataset[key]=val;b.setAttribute('aria-label',label);b.title=label;b.innerHTML=HS;b.addEventListener('click',e=>{{e.preventDefault();e.stopPropagation();fn()}});return b}};
 const gh=(g,s)=>hb('n',s[0],'Heart '+s[0],()=>{{let a=lg(K);if(a.some(h=>h.n===s[0]))a=a.filter(h=>h.n!==s[0]);else a.push({{g,t:TT[g],n:s[0],s:sl(s[0]),l:s[2],c:s[5]||null,at:Date.now()}});lp(K,a)}});
@@ -1578,7 +1597,7 @@ function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(n
 let t;q.addEventListener('input',()=>{{clearTimeout(t);t=setTimeout(draw,120)}});
 q.addEventListener('keydown',e=>{{if(e.key==='Escape'){{q.value='';draw()}}}});
 document.addEventListener('keydown',e=>{{if(e.key==='/'&&document.activeElement!==q){{e.preventDefault();q.focus()}}}});
-const q0=new URLSearchParams(location.search).get('q');if(q0){{q.value=q0;draw()}}}})();
+{menu_js}const q0=new URLSearchParams(location.search).get('q');if(q0){{q.value=q0;draw()}}}})();
 </script>{HOW_JS}</body></html>
 '''
 
@@ -1688,7 +1707,7 @@ if __name__ == '__main__':
     # your music on the chart: a Last.fm user's top artists, placed from the guides (worker /api/lastfm + /api/similar)
     (ROOT / 'hearts').mkdir(parents=True, exist_ok=True)
     (ROOT / 'hearts' / 'index.html').write_text(with_nav((ROOT / 'src' / 'hearts.html').read_text()
-            .replace('__META__', head_meta('Light or dark? Your hearts', 'The genres you hearted across every Light or dark? guide, and whether you are a light or a dark listener.', '/hearts/', 'home'))
+            .replace('__META__', head_meta('Light or dark? Favourite artists and genres', 'The genres you hearted across every Light or dark? guide, and whether you are a light or a dark listener.', '/hearts/', 'home'))
             .replace('__HEART__', HEART_SVG).replace('__HOMES__', json.dumps({k: [g, {p: t for p, t, _ in PAGES}[g]] for k, g in HOME.items()}, ensure_ascii=False)), 'hearts'))
     (ROOT / 'me').mkdir(parents=True, exist_ok=True)
     (ROOT / 'me' / 'index.html').write_text(with_nav((ROOT / 'src' / 'me.html').read_text()

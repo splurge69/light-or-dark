@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 __META__
-<title>Light or dark? Your hearts</title>
+<title>Light or dark? Favourite artists and genres</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -10,6 +10,7 @@ __META__
 body{margin:0;background:#0E0E10;color:#F2F0EA;font-family:'Space Grotesk',system-ui,sans-serif}
 main{max-width:980px;margin:0 auto;padding:40px 28px 70px}
 a{color:#F2F0EA}
+h1{margin:0 0 22px;font:400 clamp(24px,4vw,38px)/1.1 'Archivo Black',sans-serif}
 .verdict{padding:24px 26px;border:1px solid #26262B;border-radius:16px;background:#141417;margin:0 0 30px}
 .verdict .big{font-family:'Archivo Black',sans-serif;font-size:clamp(30px,4.6vw,48px);line-height:1;text-transform:uppercase}
 .verdict .sub{margin:10px 0 0;color:#B9B7AE;font-size:15px;line-height:1.5}
@@ -32,7 +33,7 @@ li button svg{fill:currentColor}li button:hover{background:rgba(255,90,122,.12)}
 .note{margin:26px 0 0;font-size:13px;color:#77756E;line-height:1.5}
 @media(max-width:560px){main{padding:28px 16px 60px}li{grid-template-columns:12px 1fr auto;gap:10px}li .l{grid-column:2;text-align:left}li button{grid-row:1;grid-column:3}}
 </style></head><body>
-<main>
+<main><h1>Favourite artists and genres</h1>
 <div id="out"></div>
 <p class="note">Hearts are saved in this browser only, so they won't follow you to another device, and clearing your browser data clears them. Light and dark use <a href="../scale/">one 0 to 10 scale</a> shared by every guide.</p>
 </main>
@@ -56,8 +57,8 @@ function draw(){const gs=get().filter(h=>h&&h.n&&h.g&&isFinite(h.l)),ar=aget(),a
     v='<div class="big">You\'re '+w+'</div><p class="sub">Your '+n+' hearts average <b>'+avg.toFixed(1)+'</b> out of 10 ('+band(avg).toLowerCase()+'). '+lt+' light, '+dk+' dark'+(n-lt-dk?', '+(n-lt-dk)+' in between':'')+'.</p>'}
   const dots=a.map(h=>'<a class="dt" href="../'+esc(h.g)+'/#'+esc(h.s)+'" title="'+esc(h.a?h.a+' ('+h.n+')':h.n)+' · '+h.l+'" style="left:'+(h.l*10)+'%;background:'+esc(h.c||'#F2F0EA')+'"></a>').join('');
   const scale='<div class="scale">'+(n>=NEED?'<div class="avg" style="left:'+(avg*10)+'%"><span>You · '+avg.toFixed(1)+'</span></div>':'')+dots+'<span class="end" style="left:0">Dark</span><span class="end" style="right:0">Light</span></div>';
-  const rows=[...gs].sort((x,y)=>y.l-x.l||x.n.localeCompare(y.n)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.n)+'</a><span class="g">'+esc(h.t||h.g)+'</span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-k="'+esc(h.n)+'" aria-label="Remove '+esc(h.n)+' from your hearts" title="Remove">'+SVG+'</button></li>').join('');
-  const arows=[...ar].sort((x,y)=>y.l-x.l||x.a.localeCompare(y.a)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.a)+'</a><span class="g">'+(h.tr?esc(h.tr)+' · ':'')+esc(h.n)+' · <a href="https://open.spotify.com/search/'+encodeURIComponent(h.a)+'" target="_blank" rel="noopener">Spotify</a></span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-a="'+esc(h.a)+'" aria-label="Remove '+esc(h.a)+' from your hearts">'+SVG+'</button></li>').join('');
+  const rows=[...gs].sort((x,y)=>y.l-x.l||x.n.localeCompare(y.n)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.n)+'</a><span class="g">'+esc(h.t||h.g)+'</span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-k="'+esc(h.n)+'" aria-label="Remove '+esc(h.n)+' from your favourites" title="Remove">'+SVG+'</button></li>').join('');
+  const arows=[...ar].sort((x,y)=>y.l-x.l||x.a.localeCompare(y.a)).map(h=>'<li><span class="c" style="background:'+esc(h.c||'#F2F0EA')+'"></span><div><a class="n" href="../'+esc(h.g)+'/#'+esc(h.s)+'">'+esc(h.a)+'</a><span class="g">'+(h.tr?esc(h.tr)+' · ':'')+esc(h.n)+' · <a href="https://open.spotify.com/search/'+encodeURIComponent(h.a)+'" target="_blank" rel="noopener">Spotify</a></span></div><span class="l"><b>'+h.l+'</b> · '+band(h.l)+'</span><button type="button" data-a="'+esc(h.a)+'" aria-label="Remove '+esc(h.a)+' from your favourites">'+SVG+'</button></li>').join('');
   out.innerHTML='<div class="verdict">'+v+scale+'</div>'+(gs.length?'<h2>'+gs.length+' genre'+(gs.length>1?'s':'')+', lightest first</h2><ul>'+rows+'</ul>':'')+(ar.length?'<h2 class="ah">'+ar.length+' artist'+(ar.length>1?'s':'')+', lightest first</h2><ul>'+arows+'</ul>':'')}
 out.addEventListener('click',e=>{const ba=e.target.closest('button[data-a]');if(ba){const k=ba.dataset.a.toLowerCase();try{localStorage.setItem(KA,JSON.stringify(aget().filter(x=>x.a.toLowerCase()!==k)))}catch(x){}dispatchEvent(new Event('lod-hearts'));draw();return}
   const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;try{localStorage.setItem(K,JSON.stringify(get().filter(h=>h.n!==k)))}catch(x){}dispatchEvent(new Event('lod-hearts'));draw()});

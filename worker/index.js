@@ -10,6 +10,8 @@ export default {
     // the map, fusion and chart pages started as concepts; keep their first addresses working
     const moved = /^\/concepts\/(map|fusion|chart)\/?$/.exec(url.pathname);
     if (moved) return Response.redirect(url.origin + '/' + moved[1] + '/' + url.search, 301);
+    // the menu's trial versions (29 Dec); the last one became the menu
+    if (/^\/concepts\/menu(-2)?(\/|$)/.test(url.pathname)) return Response.redirect(url.origin + '/menu/', 301);
     if (/^\/concepts\/spectrum\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/scale/', 301);
     if (url.pathname === '/api/similar') return similar(url, env);
     if (url.pathname === '/api/lastfm') return lastfm(url, env, ctx);
