@@ -1270,7 +1270,7 @@ def fusion_concept(data):
     (ROOT / 'fusion' / 'index.html').write_text(with_nav(page, 'fusion'))
 
 
-# first-visit "how it works" on /menu: search (how), read the chart (what), discover (why). Closed once, it stays closed; "How it works" reopens it.
+# "How it works" on /menu: search (how), read the chart (what), discover (why). Closed until asked for, like "How it's scored" beside it.
 HOW_CSS = """
 .how{position:relative;margin:4px 0 22px;border:1px solid #26262B;border-radius:14px;background:#111114;padding:18px 20px 20px}
 .how[hidden]{display:none}
@@ -1315,9 +1315,9 @@ HOW_HTML = """<section class="how" id="how" aria-labelledby="howh" hidden>
 <li class="s3"><svg viewBox="0 0 74 74" aria-hidden="true"><circle class="w2" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle class="w1" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle cx="37" cy="37" r="11" fill="#FF7A52"/><path d="M34 32v10l8-5z" fill="#0E0E10"/></svg>
 <div><b>Discover</b><p>Tap a dot to hear real record samples, with links to Spotify playlists.</p></div></li>
 </ol></section>"""
-HOW_JS = """<script>(()=>{const P=[['howo','how'],['sco','score']].map(p=>p.map(i=>document.getElementById(i)));let seen=0;try{seen=localStorage.getItem('lod-how')==='0'}catch(e){}
-const show=k=>P.forEach(([b,p],i)=>{p.hidden=i!==k;b.setAttribute('aria-expanded',i===k)}),done=()=>{try{localStorage.setItem('lod-how','0')}catch(e){}};
-P.forEach(([b,p],i)=>{b.addEventListener('click',()=>{const o=p.hidden;done();show(o?i:-1)});p.querySelector('.x').addEventListener('click',()=>{done();show(-1);b.focus()})});show(seen?-1:0)})()</script>"""
+HOW_JS = """<script>(()=>{const P=[['howo','how'],['sco','score']].map(p=>p.map(i=>document.getElementById(i)));
+const show=k=>P.forEach(([b,p],i)=>{p.hidden=i!==k;b.setAttribute('aria-expanded',i===k)});
+P.forEach(([b,p],i)=>{b.addEventListener('click',()=>{const o=p.hidden;show(o?i:-1)});p.querySelector('.x').addEventListener('click',()=>{show(-1);b.focus()})});})()</script>"""
 
 
 # "How it's scored" on /menu: the short version of /scale/, with each band's name and example styles read from LIGHT_SCALE.md
@@ -1519,7 +1519,8 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 <div class="kick">Field guides to music</div>
 <div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
 <p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear.</p>
-<p class="lede say"><b>Streaming apps feed you more of what you already listen to.</b> Here, start with an artist you love or a mood you’re in, and find music you didn’t know you were looking for. Free to explore, and best on a computer with headphones.</p>
+<p class="lede say"><b>Streaming apps feed you more of what you already listen to.</b> Start with an artist you love or a mood you’re in, and find music you didn’t know you were looking for.</p>
+<p class="lede">Best on a computer with headphones.</p>
 <div class="hows"><button id="howo" type="button" aria-expanded="false" aria-controls="how">How it works</button><button id="sco" type="button" aria-expanded="false" aria-controls="score">How it’s scored</button></div>
 {HOW_HTML}{score_panel()}
 <div class="sr"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>

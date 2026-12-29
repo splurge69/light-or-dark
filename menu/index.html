@@ -270,7 +270,7 @@ main{padding-top:36px}.brand{margin:14px 0 12px}h1{font-size:clamp(32px,5.3vw,62
 .tabs a{color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #34343A;border-radius:99px;padding:8px 16px}.tabs a:hover{border-color:#E3FF4A}.tabs a[aria-current]{background:#E3FF4A;border-color:#E3FF4A;color:#0E0E10}
 /* the opening sentence sits on one line, edge to edge, from laptop width up */
 @media(min-width:1040px){main>.lede{font-size:min(16.15px,calc((100vw - 74px)/69.6));margin-bottom:10px}}
-main>.lede.say{margin-bottom:16px;text-wrap:pretty}
+main>.lede.say{text-wrap:pretty}main>.lede.say+.lede{margin-bottom:16px}
 /* the designed cards: a genre family each (.gt), a chart each (.xp a). Colours are the card's own, so they do not change in light mode */
 .gts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .gt,.xp a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;border-radius:4px;color:var(--i);background:var(--b);text-decoration:none;transition:transform .15s}
@@ -308,7 +308,8 @@ html.light .tabs a{color:#141416;border-color:#CFCBBF;background:#FBFAF6}html.li
 <div class="kick">Field guides to music</div>
 <div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
 <p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear.</p>
-<p class="lede say"><b>Streaming apps feed you more of what you already listen to.</b> Here, start with an artist you love or a mood you’re in, and find music you didn’t know you were looking for. Free to explore, and best on a computer with headphones.</p>
+<p class="lede say"><b>Streaming apps feed you more of what you already listen to.</b> Start with an artist you love or a mood you’re in, and find music you didn’t know you were looking for.</p>
+<p class="lede">Best on a computer with headphones.</p>
 <div class="hows"><button id="howo" type="button" aria-expanded="false" aria-controls="how">How it works</button><button id="sco" type="button" aria-expanded="false" aria-controls="score">How it’s scored</button></div>
 <section class="how" id="how" aria-labelledby="howh" hidden>
 <h2 id="howh">How it works</h2><button class="x" type="button" aria-label="Close how it works">×</button>
@@ -493,6 +494,6 @@ G.forEach(x=>x.dataset.id=x.id);addEventListener('hashchange',()=>view(true));vi
 /* the groups are shown here, not scrolled to */
 document.addEventListener('click',e=>{const a=e.target.closest('#all a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();history.pushState(null,'',location.pathname+a.hash);view(true)});addEventListener('popstate',()=>view(false));sync()}
 const q0=new URLSearchParams(location.search).get('q');if(q0){q.value=q0;draw()}})();
-</script><script>(()=>{const P=[['howo','how'],['sco','score']].map(p=>p.map(i=>document.getElementById(i)));let seen=0;try{seen=localStorage.getItem('lod-how')==='0'}catch(e){}
-const show=k=>P.forEach(([b,p],i)=>{p.hidden=i!==k;b.setAttribute('aria-expanded',i===k)}),done=()=>{try{localStorage.setItem('lod-how','0')}catch(e){}};
-P.forEach(([b,p],i)=>{b.addEventListener('click',()=>{const o=p.hidden;done();show(o?i:-1)});p.querySelector('.x').addEventListener('click',()=>{done();show(-1);b.focus()})});show(seen?-1:0)})()</script></body></html>
+</script><script>(()=>{const P=[['howo','how'],['sco','score']].map(p=>p.map(i=>document.getElementById(i)));
+const show=k=>P.forEach(([b,p],i)=>{p.hidden=i!==k;b.setAttribute('aria-expanded',i===k)});
+P.forEach(([b,p],i)=>{b.addEventListener('click',()=>{const o=p.hidden;show(o?i:-1)});p.querySelector('.x').addEventListener('click',()=>{show(-1);b.focus()})});})()</script></body></html>
