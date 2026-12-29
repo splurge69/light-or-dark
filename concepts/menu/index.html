@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Light or dark? A new way in</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+:root{--paper:#EFEBE2;--ink:#101012;--ease:cubic-bezier(.65,0,.2,1)}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'Instrument Serif',serif;-webkit-tap-highlight-color:transparent}
+a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:0;padding:0;text-align:left;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.mono,.top{font:500 12px/1.3 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.top{flex:none;height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 28px;z-index:3;border-bottom:1.5px solid var(--ink)}
+.trail{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap}.trail svg{width:32px;flex:none;display:block}
+.trail i{font-style:normal;opacity:.45}.trail button:hover{text-decoration:underline;text-underline-offset:4px}.trail b{font-weight:500;overflow:hidden;text-overflow:ellipsis}.trail .back{font-size:18px;padding:12px 4px}@media(min-width:761px){.trail .back{display:none}}
+.saved{justify-self:end;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:12px 0}.saved svg{width:16px;fill:none;stroke:currentColor;stroke-width:2}.saved.has svg{fill:#D8213F;stroke:#D8213F}.saved:hover span{text-decoration:underline;text-underline-offset:4px}
+.ver{display:flex;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden}.ver button{padding:7px 13px}.ver button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#s{flex:1;min-height:0;position:relative}
+.grain{position:fixed;inset:-50%;z-index:9;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 1. bands: the list itself runs from light to dark */
+.bands{height:100%;display:flex;flex-direction:column;overflow-y:auto}
+.band{flex:1 1 0;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 28px;overflow:hidden;background:var(--b);color:var(--c);container-type:size;transition:flex-grow .45s var(--ease),min-height .45s var(--ease);animation:in .5s var(--ease) backwards;animation-delay:calc(var(--i)*35ms)}
+.band .t{font-style:italic;font-size:min(72cqh,calc(74cqw/var(--w)/.4),13vw,150px);line-height:1;letter-spacing:-.02em;white-space:nowrap;transition:translate .45s var(--ease);padding:0 .1em .06em 0}
+.band .m{white-space:nowrap;opacity:.8;text-align:right}
+@media(hover:hover){.band:hover{flex-grow:1.45}.band:hover .t{translate:.18em 0}}
+.bands.go .band{flex-grow:.0001;min-height:0}.bands.go .band.pick{flex-grow:1}.bands.go .m{opacity:0}
+@keyframes in{from{opacity:0;translate:0 26px}}
+
+/* 2. columns: every choice stays on screen */
+.cols{height:100%;display:grid;grid-template-columns:var(--g);transition:grid-template-columns .55s var(--ease)}
+.col{min-width:0;overflow:hidden auto;display:flex;flex-direction:column;padding:26px 28px 24px;background:var(--b);color:var(--c)}
+.col .mono{opacity:.75;margin-bottom:14px;white-space:nowrap}
+.col .o{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:var(--fs);line-height:1.02;letter-spacing:-.015em;padding:.085em 0;animation:slide .5s var(--ease) backwards;animation-delay:calc(var(--i)*25ms);transition:opacity .25s}
+.col .o small{white-space:nowrap;font:500 12px/1 'DM Mono',monospace;letter-spacing:.04em;opacity:.75}
+.col.chosen .o:not([aria-current]){opacity:.74}.col .o:hover,.col .o[aria-current]{font-style:italic;opacity:1!important}
+@keyframes slide{from{opacity:0;translate:-18px 0}}
+.col.nil{padding:0;visibility:hidden}.col.wait{align-items:center;justify-content:center}.col.wait svg{width:min(46%,300px)}
+
+/* 3. ask: start by typing, or talk your way there */
+.ask{height:100%;overflow-y:auto;padding:clamp(28px,6vh,70px) 28px 40px;display:flex;flex-direction:column}
+.say{margin:0;font-size:clamp(46px,8.6vw,136px);line-height:.96;letter-spacing:-.025em;font-weight:400}
+.say em a{font-style:italic;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.1em}.say em a:hover{text-decoration-thickness:5px}
+.find{display:block;width:100%;border:0;border-bottom:2px solid currentColor;border-radius:0;background:none;color:inherit;outline:0;font:italic 400 clamp(46px,8.6vw,136px)/1.1 'Instrument Serif',serif;letter-spacing:-.025em;padding:.02em 0 .08em;-webkit-appearance:none}
+.find::placeholder{color:currentColor;opacity:.3}.find::-webkit-search-cancel-button{display:none}
+.or{margin:auto 0 0;padding-top:40px;font-size:clamp(25px,3vw,44px);line-height:1.25;max-width:24em;text-wrap:balance}.or a{font-style:italic;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.14em}.or a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+.run{margin:clamp(26px,5vh,54px) 0 0;font-size:clamp(33px,4.9vw,76px);line-height:1.12;letter-spacing:-.015em}.run>*{display:inline;animation:fade .5s backwards;animation-delay:calc(var(--i)*30ms)}.run>*:hover{background:var(--ink);color:var(--paper);font-style:italic}.run i{opacity:.3;font-style:normal;margin:0 .18em}
+@keyframes fade{from{opacity:0}}
+
+/* search, shared by all three */
+.search{height:100%;overflow-y:auto;padding:clamp(24px,5vh,60px) 28px 40px;animation:fade .4s}
+.hits{margin-top:22px}
+.hit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;align-items:baseline;gap:6px 22px;padding:14px 28px;margin:0 -28px;background:var(--b);color:var(--c)}
+.hit .t{font-size:clamp(25px,3vw,42px);line-height:1.05}.hit:hover .t{font-style:italic}.hit .mono{letter-spacing:.06em;opacity:.85}
+.note{font-size:22px;opacity:.75;margin:22px 0}
+@media(max-width:760px){.top{padding:0 16px;grid-template-columns:1fr auto auto;gap:14px;height:54px}.trail svg{width:28px}.trail .far{display:none}.ver button{padding:7px 11px}.ver span{display:none}
+.band{padding:0 16px}.band .m{font-size:11px;letter-spacing:.04em;white-space:normal;max-width:12em}.band .m.sub{display:none}.band .t{font-size:min(66cqh,calc(72cqw/var(--w)/.4),17vw)}
+.cols{grid-template-columns:var(--gp)}.col{padding:20px 0 20px 16px}.col.live{padding-right:16px}.col:not(.live){overflow:hidden}.col .o{padding:.13em 0}.col:not(.live) .o{white-space:nowrap}.col:not(.live) small,.col:not(.live) .mono{visibility:hidden}
+.ask,.search{padding-left:16px;padding-right:16px}.hit{grid-template-columns:1fr auto;padding:12px 16px;margin:0 -16px}.hit .who{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="top"><nav class="trail" aria-label="Where you are"></nav><div class="ver" role="group" aria-label="Version"><button>1<span> Bands</span></button><button>2<span> Columns</span></button><button>3<span> Ask</span></button></div>
+<a class="saved" href="/hearts/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg><span>Saved</span></a></header>
+<main id="s"></main><div class="grain"></div>
+<script src="data.js"></script>
+<script>
+(()=>{const {groups:G,ix:IX,pl:PL,arts:N}=DATA,S=document.getElementById('s'),q=s=>document.querySelector(s);
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LOGO='<svg viewBox="5 9.5 54 46" aria-hidden="true"><path d="M11 33a21 21 0 0 1 42 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="28" width="7.5" height="14" rx="3.75" fill="currentColor"/><rect x="49.5" y="28" width="7.5" height="14" rx="3.75" fill="currentColor"/><circle cx="32" cy="35" r="17" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M32 18a17 17 0 0 0 0 34z" fill="currentColor"/></svg>';
+/* the tree: four ways in, each drilled into one step at a time */
+const TREE={artist:{t:'An artist',m:'Search '+N.toLocaleString('en-GB')+' names',s:'search',say:'an artist'},
+ genre:{t:'A genre',m:G.reduce((n,g)=>n+g.g.length,0)+' guides, light to dark',say:'a genre',kids:Object.fromEntries(G.map(g=>[g.k,{t:g.t,m:g.g.length+' guides',kids:Object.fromEntries(g.g.map(x=>[x.k,{t:x.t,m:x.n+' styles',href:'/'+x.k+'/'}]))}]))},
+ instrument:{t:'An instrument',m:'Voice, guitar, drums, bass',say:'an instrument',kids:{voice:{t:'Voice',m:PL.singers.length+' singers',href:'/concepts/singers/'},guitar:{t:'Guitar',m:PL.guitar.length+' guitarists',href:'/concepts/guitar/'},drums:{t:'Drums',m:PL.drums.length+' drummers',href:'/concepts/drums/'},bass:{t:'Bass',m:PL.bass.length+' bass players',href:'/concepts/bass/'}}},
+ all:{t:'The big picture',m:'Four charts of everything',say:'the big picture',kids:{chart:{t:'Every genre, one chart',m:'Chart',href:'/chart/'},map:{t:'Where it was born',m:'Map',href:'/map/'},fusion:{t:'Where styles collide',m:'Fusions',href:'/fusion/'},scale:{t:'How we score it',m:'The scale',href:'/scale/'}}}};
+let v=Math.min(3,Math.max(1,+new URLSearchParams(location.search).get('v')||1));
+const path=()=>{const p=location.hash.slice(1).split('/').filter(Boolean),o=[];let k=TREE;for(const x of p){if(!k||!Object.hasOwn(k,x))break;o.push(x);k=k[x].kids}return o};
+const node=p=>p.reduce((n,k)=>n.kids[k],{kids:TREE});
+const go=p=>{location.hash=p.join('/')};
+/* paper to ink; text flips where it reads best */
+const mix=f=>{const a=[239,235,226],b=[16,16,18],c=a.map((x,i)=>Math.round(x+(b[i]-x)*f)),L=c.map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4),y=.2126*L[0]+.7152*L[1]+.0722*L[2];return`--b:rgb(${c});--c:${y>.18?'#101012':'#EFEBE2'}`};
+const opt=(p,k,n,cls,style,inner,cur)=>{const at=`class="${cls}" style="${style}"${cur?' aria-current="true"':''}`;return n.href?`<a ${at} href="${n.href}">${inner}</a>`:`<a ${at} href="#${[...p,k].join('/')}" data-go="${[...p,k].join('/')}">${inner}</a>`};
+
+/* search */
+const nm=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim(),sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const PN={singers:'Singers',guitar:'Guitarists',drums:'Drummers',bass:'Bass players'};let A=null,tok=0;
+const idx=()=>{if(A)return A;A=new Map();const put=(a,x)=>{const k=nm(a);if(!A.has(k))A.set(k,{a,at:[]});A.get(k).at.push(x)};
+ IX.forEach(([g,t,st])=>st.forEach(s=>s[2].forEach(a=>put(a,{t:s[0],w:t,l:s[1],h:'/'+g+'/#'+sl(s[0])}))));for(const p in PL)PL[p].forEach(a=>put(a,{t:PN[p],w:'By instrument',l:null,h:'/concepts/'+p+'/'}));return A};
+const row=(name,x)=>`<a class="hit" href="${x.h}" style="${mix(x.l==null?0:Math.min(1,Math.max(0,(9-x.l)/8)))}"><span class="t">${e(x.t)}</span><span class="mono who">${e(name)}</span><span class="mono">${e(x.w)}</span></a>`;
+async function find(raw,box){const my=++tok,w=nm(raw);if(w.length<2){box.innerHTML='';return}
+ const ex=[],near=[];for(const[k,o]of idx()){if(k===w||k==='the '+w)ex.push(o);else if((' '+k).includes(' '+w))near.push(o)}
+ const sty=IX.flatMap(([g,t,st])=>[...((' '+nm(t)).includes(' '+w)?[{t,w:'Whole guide',l:st.reduce((n,s)=>n+s[1],0)/st.length,h:'/'+g+'/'}]:[]),...st.filter(s=>(' '+nm(s[0])).includes(' '+w)).map(s=>({t:s[0],w:t,l:s[1],h:'/'+g+'/#'+sl(s[0])}))]).map(x=>['',x]);
+ const hs=(ex.length?ex:near).flatMap(o=>o.at.map(x=>[o.a,x])),seen=new Set();let all=[...hs,...sty].filter(([,x])=>!seen.has(x.h)&&seen.add(x.h)).slice(0,24).sort((a,b)=>(b[1].l??11)-(a[1].l??11));
+ if(all.length){box.innerHTML=all.map(([a,x])=>row(a,x)).join('');return}
+ box.innerHTML='<p class="note">Looking for who sounds like them…</p>';
+ try{const r=await fetch('/api/similar?q='+encodeURIComponent(raw)),d=r.ok?await r.json():{};if(my!==tok)return;const c=new Map();
+  (d.rel||[]).forEach((n,i)=>(idx().get(nm(n))?.at||[]).forEach(x=>{if(x.l==null)return;const o=c.get(x.h)||{x,n:0,by:n};o.n+=40-i;c.set(x.h,o)}));
+  const top=[...c.values()].sort((a,b)=>b.n-a.n).slice(0,6).sort((a,b)=>b.x.l-a.x.l);box.innerHTML=top.length?'<p class="note">Not in a guide yet. These sound closest.</p>'+top.map(o=>row('Like '+o.by,o.x)).join(''):'<p class="note">Nothing yet. Try another name.</p>'}
+ catch(_){if(my===tok)box.innerHTML='<p class="note">Nothing yet. Try another name.</p>'}}
+const EG=['Nina Simone','Burial','Joy Division','Sade','Fela Kuti','Aphex Twin','Kate Bush','MF DOOM'];
+const field='<input class="find" type="search" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false">';
+let egT;const wire=()=>{const i=q('.find'),b=q('.hits'),o=q('.or');let n=0,t;clearInterval(egT);i.placeholder=EG[0];egT=setInterval(()=>i.isConnected?i.placeholder=EG[++n%EG.length]:clearInterval(egT),2200);
+ i.addEventListener('input',()=>{if(o)o.hidden=!!i.value.trim();clearTimeout(t);t=setTimeout(()=>find(i.value,b),140)});if(matchMedia('(hover:hover)').matches)i.focus()};
+const search=()=>{S.innerHTML=`<div class="search"><div class="mono">Who are you into?</div>${field}<div class="hits" aria-live="polite"></div></div>`;wire()};
+
+const V={1(p){if(p[0]==='artist')return search();const ks=Object.entries(node(p).kids),w=Math.max(...ks.map(([,n])=>n.t.length),7);
+  S.innerHTML='<div class="bands">'+ks.map(([k,n],i)=>opt(p,k,n,'band',`${mix(ks.length<2?0:i/(ks.length-1))};--i:${i};--w:${w}`,`<span class="t">${e(n.t)}</span><span class="mono m">${e(n.m)}</span>`)).join('')+'</div>'},
+ 2(p){const lv=[TREE];p.forEach(k=>{const n=node(p.slice(0,lv.length));if(n.kids)lv.push(n.kids)});const search2=p[0]==='artist',n=lv.length+(search2?1:0),lab=['Start with','','Light to dark'];
+  const g={1:'1fr 1fr 0fr',2:'1fr 2fr 0fr',3:'1fr 1.25fr 1.5fr'}[n],gp={1:'1fr 0fr 0fr',2:'46px 1fr 0fr',3:'0fr 46px 1fr'}[n];
+  let c=S.querySelector('.cols');if(!c){S.innerHTML='<div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div></div>';c=S.firstChild}
+  c.style.setProperty('--g',g);c.style.setProperty('--gp',gp);
+  [0,.3,1].forEach((f,i)=>{const col=c.children[i],ks=lv[i]&&Object.entries(lv[i]),key=ks?p.slice(0,i).join('/')+'|':search2&&i===1?'search':'wait'+n;
+   col.style.cssText=mix(ks||search2?f:1)+`;--fs:${ks?(ks.length>9?'clamp(25px,2.55vw,40px)':'clamp(31px,3.6vw,58px)'):'40px'}`;
+   col.className='col'+(i===n-1?' live':'')+(p[i]?' chosen':'')+(!ks&&!(search2&&i===1)?' wait':'')+(i>n||(i===2&&n<3)?' nil':'');
+   if(col.dataset.key!==key){col.dataset.key=key;
+    if(ks)col.innerHTML=`<div class="mono">${['Start with',p[0]?e(TREE[p[0]].t):'',p[1]&&n>2?e(TREE[p[0]].kids[p[1]].t):''][i]}</div>`+ks.map(([k,x],j)=>opt(p.slice(0,i),k,x,'o',`--i:${j}`,`<span>${e(x.t)}</span>${i?`<small>${e(x.m)}</small>`:''}`)).join('');
+    else if(search2&&i===1){col.innerHTML=`<div class="mono">Who are you into?</div>${field}<div class="hits" aria-live="polite"></div>`;wire()}
+    else col.innerHTML=LOGO}
+   col.querySelectorAll('.o').forEach((o,j)=>ks&&ks[j][0]===p[i]?o.setAttribute('aria-current','true'):o.removeAttribute('aria-current'))})},
+ 3(p){if(!p.length||p[0]==='artist'){S.innerHTML=`<div class="ask"><h1 class="say">Who are you into?</h1>${field}<div class="hits" aria-live="polite"></div><p class="or">No name in mind? Start with <a href="#genre">a genre</a>, <a href="#instrument">an instrument</a> or <a href="#all">the big picture</a>.</p></div>`;return wire()}
+  const ks=Object.entries(node(p).kids),top=p.length>1?`<em><a href="#${p[0]}">${e(node(p).t)}</a>.</em> Which kind?`:{genre:'What <em><a href="#">genre</a></em>?',instrument:'Which <em><a href="#">instrument</a></em>?',all:'<em><a href="#">The big picture</a></em>.'}[p[0]];
+  S.innerHTML=`<div class="ask"><h1 class="say">${top}</h1><div class="run">${ks.map(([k,n],i)=>opt(p,k,n,'w',`--i:${i}`,e(n.t))).join('<i>/</i>')}</div></div>`}};
+
+function draw(){const p=path();if(node(p).href)p.pop();
+ q('.trail').innerHTML=`<button data-go="" aria-label="Start again">${LOGO}</button>`+(p.length?`<button class="back" data-go="${p.slice(0,-1).join('/')}" aria-label="Back">←</button>`:'')+(p.length?[['','Start'],...p.map((k,i)=>[p.slice(0,i+1).join('/'),node(p.slice(0,i+1)).t])]:[['','Start with']]).map(([h,t],i,a)=>i===a.length-1?`${i?'<i class="far">/</i>':''}<b>${e(t)}</b>`:`${i?'<i class="far">/</i>':''}<button class="far" data-go="${h}">${e(t)}</button>`).join('');
+ document.querySelectorAll('.ver button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===v));V[v](p)}
+document.querySelectorAll('.ver button').forEach((b,i)=>b.addEventListener('click',()=>{v=i+1;history.replaceState(null,'','?v='+v+location.hash);S.innerHTML='';draw()}));
+document.addEventListener('click',x=>{const b=x.target.closest('[data-go]');if(!b||x.metaKey||x.ctrlKey)return;x.preventDefault();const t=b.dataset.go.split('/').filter(Boolean);
+ if(b.classList.contains('band')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){b.classList.add('pick');b.parentNode.classList.add('go');setTimeout(()=>go(t),380)}else go(t)});
+addEventListener('hashchange',draw);addEventListener('keydown',x=>{if(x.key==='Escape'&&location.hash.length>1)go(path().slice(0,-1))});
+const hearts=()=>{let n=0;try{n=['lod-hearts','lod-artists'].reduce((s,k)=>s+(JSON.parse(localStorage.getItem(k))||[]).length,0)}catch(_){}q('.saved').classList.toggle('has',n>0);q('.saved span').textContent=n?'Saved '+n:'Saved'};hearts();addEventListener('pageshow',hearts);addEventListener('storage',hearts);
+draw()})()
+</script></body></html>
