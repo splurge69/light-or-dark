@@ -36,11 +36,12 @@ sub('<nav class="jump".*?</nav>', '', rx=True)
 sub(r'<section class="how" id="how".*?</section><button class="howo".*?</button>', '', rx=True)
 sub(r"<script>\(\(\)=>\{const h=document.getElementById\('how'\).*?</script>", '', rx=True)
 sub(r'<p class="lede">.*?</p>', f'''<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear. <a href="../scale/">How it’s scored</a></p>
-<section class="moods" aria-labelledby="mh"><h2 class="ask" id="mh">Not sure where to start? Pick a mood</h2>
-<div class="ends" aria-hidden="true"><span>Light</span><i></i><span>Dark</span></div><div class="mds">{cells}</div><div id="mp" hidden aria-live="polite"></div></section>
 <h2 class="ask" id="sh">Already know what you like? Search</h2>
 <div class="sr"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>
 <span class="try">Try <button type="button">Radiohead</button><button type="button">Sade</button><button type="button">Afrobeat</button></span><a class="hj" href="../hearts/">{build.HEART_SVG}<span>Your hearts</span></a></div>''', rx=True)
+sub('<p class="foot">', f'''<section class="moods" aria-labelledby="mh"><h2 class="ask" id="mh">Not sure where to start? Pick a mood</h2>
+<div class="ends" aria-hidden="true"><span>Light</span><i></i><span>Dark</span></div><div class="mds">{cells}</div><div id="mp" hidden aria-live="polite"></div></section>
+<p class="foot">''')
 i = t.index('<div id="all">'); t = t[:i] + f'''<div id="all"><div class="br"><h2 class="ask" id="bh">Or browse by</h2><nav class="tabs" aria-label="Browse by"><a href="#genres">Genre</a><a href="#instruments">Instrument</a><a href="#charts">Chart</a></nav></div>
 <div class="gts">{tiles}</div><div class="in" hidden><a href="#genres">← All genres</a></div>''' + t[i + len('<div id="all">'):]
 sub('<section class="grp" id="players"><h3>Players<span>4 guides</span></h3>', '<section class="grp" id="instruments"><h3>Instruments<span>4 guides</span></h3>')
@@ -58,7 +59,7 @@ main{padding-top:36px}.brand{margin:14px 0 12px}h1{font-size:clamp(32px,5.3vw,62
 .md:first-child{border-radius:12px 0 0 12px}.md:last-child{border-radius:0 12px 12px 0}
 .md b{display:block;font:400 19px/1.2 'Archivo Black',sans-serif}.md span{display:block;margin-top:5px;font-size:14px;line-height:1.3}
 .md:hover,.md[aria-pressed=true],.md:focus-visible{position:relative;z-index:1;outline:3px solid #E3FF4A;outline-offset:0}.md:hover{transform:translateY(-3px)}
-#res{margin-top:24px}.sug[hidden]{display:none}#mp{padding:18px 0 4px}#mp .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 12px;font-size:16px;color:#B9B7AE}#mp .hd b{color:#F2F0EA}
+#res{margin-top:24px}.sug[hidden]{display:none}.srch-on .moods{display:none}.moods h2.ask{margin-top:34px}#mp{padding:18px 0 4px}#mp .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 12px;font-size:16px;color:#B9B7AE}#mp .hd b{color:#F2F0EA}
 #mp button.mo{margin-left:auto;font:600 14px 'Space Grotesk',sans-serif;color:#E3FF4A;background:none;border:0;padding:6px 0;cursor:pointer}#mp button.mo:hover{text-decoration:underline}
 #mp .hits{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sr{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}.sr .srch{flex:1 1 340px;max-width:560px;min-height:50px;padding:0 18px}.sr .srch input{font-size:17px}
@@ -87,7 +88,7 @@ const sty=n=>{for(const e of IX){const s=e[3].find(x=>x[0]===n);if(s)return[e,s]
 const show=()=>{const l=M[on].s,o=at[on]||0,hs=el('div','hits'),hd=el('p','hd'),t=el('span');t.append(el('b',null,M[on].n),' sounds like this. Tap one to hear it.');hd.append(t);
   if(l.length>6){const b=el('button','mo','Show me others');b.type='button';b.onclick=()=>{at[on]=(o+6)%l.length;show()};hd.append(b)}
   for(let k=0;k<Math.min(6,l.length);k++){const[e,s]=sty(l[(o+k)%l.length]);hs.append(tile(e[0],s,s[4].slice(0,2).join(', '),null))}
-  mp.textContent='';mp.append(hd,hs);mp.hidden=false;sync()};
+  mp.textContent='';mp.append(hd,hs);mp.hidden=false;sync();const b=mp.getBoundingClientRect();if(b.bottom>innerHeight)scrollBy({top:Math.min(b.bottom-innerHeight+24,document.querySelector('.moods').getBoundingClientRect().top-16),behavior:'smooth'})};
 ms.forEach((b,i)=>b.addEventListener('click',()=>{on=on===i?-1:i;ms.forEach((x,k)=>x.setAttribute('aria-pressed',k===on));if(on<0){mp.hidden=true;return}if(q.value){q.value='';draw()}show()}));
 q.addEventListener('input',()=>{if(on>=0&&q.value.trim()){on=-1;ms.forEach(x=>x.setAttribute('aria-pressed',false));mp.hidden=true}});
 document.querySelectorAll('.try button').forEach(b=>b.addEventListener('click',()=>{q.value=b.textContent;q.dispatchEvent(new Event('input',{bubbles:true}))}));
