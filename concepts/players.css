@@ -6,6 +6,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border-radius:0
 header,main{max-width:1500px;margin:0 auto}
 .back{font-size:15px;text-decoration:none}.back:hover{text-decoration:underline}
 h1{font-weight:500;font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:-.045em;margin:26px 0 14px -.04em;text-wrap:balance}
+.sib{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;font-weight:500;white-space:nowrap}.sib a{padding:6px 0;text-decoration:none;color:var(--mid)}.sib a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .find{position:relative;margin:0 0 14px}.find input{width:100%;height:44px;padding:0;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:500 16px/1 'Familjen Grotesk',sans-serif}.find input::placeholder{color:var(--mid);opacity:1}.find input:not(:placeholder-shown){padding-right:112px}.find input:focus{outline:0;border-bottom-width:3px}
 .find output{position:absolute;right:34px;top:0;height:100%;display:flex;align-items:center;font-size:13px;color:var(--mid);pointer-events:none}#qx{position:absolute;right:0;top:0;width:32px;height:100%;border:0;background:none;color:var(--mid);font-size:20px}
 .bar{display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1.5px solid var(--ink);padding:8px 0}
