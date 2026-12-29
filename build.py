@@ -1519,6 +1519,7 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 <div class="kick">Field guides to music</div>
 <div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
 <p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear.</p>
+<p class="lede say"><b>Streaming apps feed you more of what you already listen to.</b> Here, start with an artist you love or a mood you’re in, and find music you didn’t know you were looking for. Free to explore, and best on a computer with headphones.</p>
 <div class="hows"><button id="howo" type="button" aria-expanded="false" aria-controls="how">How it works</button><button id="sco" type="button" aria-expanded="false" aria-controls="score">How it’s scored</button></div>
 {HOW_HTML}{score_panel()}
 <div class="sr"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>
@@ -1533,7 +1534,6 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 </div></section></div>
 <section class="moods" aria-labelledby="mh"><h2 class="ask" id="mh">Not sure where to start? Pick a mood</h2>
 <div class="ends" aria-hidden="true"><span>Light</span><i></i><span>Dark</span></div><div class="mds">{mood_cells}</div><div id="mp" hidden aria-live="polite"></div></section>
-<p class="foot">Best on a computer with headphones.</p>
 </main>
 <script>
 (()=>{{const IX={idx_js},PI={player_index()},up={json.dumps(up)};
