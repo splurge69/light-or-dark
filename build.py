@@ -1586,8 +1586,10 @@ const jp=u=>new Promise((ok,no)=>{{const cb='dz'+Math.random().toString(36).slic
 const word=a=>a>=7.5?'Light':a>=5.5?'Light side':a>=4.5?'Middle':a>=2.5?'Dark side':'Dark';
 const grey=l=>'hsl(40 8% '+Math.round(8+l*8.6)+'%)';
 let vid=0;
-function verdict(vd,name,direct,sim){{if(direct.length)sim=[];const P=direct.map(o=>({{l:o.l,w:1}}));const sw=sim.reduce((n,o)=>n+o.w,0);
-  if(sw)sim.forEach(o=>P.push({{l:o.l,w:o.w/sw*(direct.length?direct.length*.5:1)}}));if(!P.length){{vd.remove();return}}
+// someone on an instrument page keeps the score they have there (the average, if they are on more than one)
+const own=n=>{{const k=nm(n||'');return PI.flatMap(([p,t,P])=>P.filter(x=>nm(x[0])===k).map(x=>({{t,n:x[0],l:x[2]}})))}};
+function verdict(vd,name,direct,sim){{if(direct.length)sim=[];const me=own(name),P=(me.length?me:direct).map(o=>({{l:o.l,w:1}}));const sw=sim.reduce((n,o)=>n+o.w,0);
+  if(sw&&!me.length)sim.forEach(o=>P.push({{l:o.l,w:o.w/sw}}));if(!P.length){{vd.remove();return}}
   const W=P.reduce((n,o)=>n+o.w,0),a=P.reduce((n,o)=>n+o.l*o.w,0)/W,f=Math.max(.04,Math.min(.96,a/10)),id='vc'+(++vid);
   vd.textContent='';vd.hidden=false;
   // the logo as a gauge: the light half fills to the artist's score
@@ -1598,7 +1600,7 @@ function verdict(vd,name,direct,sim){{if(direct.length)sim=[];const P=direct.map
   if(top){{const g=top.g||IX[top.gi][0],ss=top.g?null:IX[top.gi][3][top.si],n=top.n||ss[0],c=top.c||(ss&&ss[5])||null,sc=Math.round(a*10)/10;
     vn.append(hb('a',name,'Heart '+name,()=>{{let A=lg(KA);if(A.some(x=>ak(x.a)===ak(name)))A=A.filter(x=>ak(x.a)!==ak(name));else A.push({{a:name,tr:'',dz:null,n,g,t:TT[g],s:sl(n),l:sc,c,at:Date.now()}});lp(KA,A)}}))}}
   t.append(vn,el('div','vw',word(a)),el('div','vs',(Math.round(a*10)/10)+' / 10 light'));
-  const c=el('div','vc');[...new Map(direct.map(o=>[o.n,o])).values()].slice(0,4).forEach(o=>{{const k=el('span','chip');const d=el('i');d.style.background=grey(o.l);k.append(d,o.n);c.append(k)}});
+  const c=el('div','vc');me.forEach(o=>{{const k=el('span','chip'),d=el('i');d.style.background=grey(o.l);k.append(d,o.t+(me.length>1?' '+o.l:''));c.append(k)}});[...new Map(direct.map(o=>[o.n,o])).values()].slice(0,4).forEach(o=>{{const k=el('span','chip');const d=el('i');d.style.background=grey(o.l);k.append(d,o.n);c.append(k)}});
   [...new Set(sim.flatMap(o=>o.via))].slice(0,direct.length?2:4).forEach(n=>{{const k=el('span','chip like');k.append('≈ '+n);c.append(k)}});
   t.append(c);vd.append(t);sync()}}
 // similar artists: from the site's own cache (/api/similar, filled from Deezer once per artist), or straight from Deezer if that fails
@@ -1611,7 +1613,7 @@ async function similar(v){{
     return[...c.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0])}}}}}}
 let tok=0;
 async function like(v,box,shown,known,vd,direct){{const my=++tok;
-  try{{const S=await similar(v);if(my!==tok)return;const ar=S.ar;if(!ar){{if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling&&!res.querySelector('.ppl'))box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove();return}}
+  try{{const S=await similar(v);if(my!==tok)return;const ar=S.ar;if(!ar){{if(known)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling&&!res.querySelector('.ppl'))box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove();return}}
     let rl=S.rel.map(name=>({{name}}));
     // brand-new artists often have no related list yet: fall back to the artist's Deezer radio, ranked by how often each artist plays
     if(rl.filter(x=>AM.has(nm(x.name))).length<3){{const rd=await S.radio();if(my!==tok)return;rl=rl.concat(rd.map(name=>({{name}})))}}
@@ -1623,9 +1625,9 @@ async function like(v,box,shown,known,vd,direct){{const my=++tok;
     const wm=rl.reduce((n,x,k)=>n+(AM.has(nm(x.name))?Math.max(2,40-k):0),0)||1;
     const all=[...sc.values()].sort((a,b)=>b.w-a.w),top=all.filter(o=>o.w>=all[0].w*.4).slice(0,6);box.textContent='';
     if(!top.length){{if(known)box.remove();else box.append(el('p','none','No match for '+ar.name+' or anyone like them yet.'));return}}
-    const h=el('p','rh');h.append(el('b',null,known?'Also near':'Nearest styles'),' · from similar artists');box.append(h);
+    const h=el('p','rh');h.append(el('b',null,direct.length?'Also near':'Nearest styles'),' · from similar artists');box.append(h);
     const hs=el('div','hits');top.forEach(o=>{{const[g,title,,st]=IX[o.gi];const t=tile(g,st[o.si],'Like '+o.via.slice(0,3).join(', '),title);t.classList.add('hasp');t.append(el('span','pct',Math.min(99,Math.round(o.w/wm*100))+'%'));hs.append(t)}});box.append(hs);sync()}}
-  catch(e){{if(my===tok){{if(direct.length)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling&&!res.querySelector('.ppl'))box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}}}}
+  catch(e){{if(my===tok){{if(known)verdict(vd,known,direct,[]);else vd.remove();box.textContent='';if(!box.nextSibling&&!res.querySelector('.ppl'))box.append(el('p','none','Nothing matches “'+v+'”. Try an artist, a band, a style or a country.'));else box.remove()}}}}}}
 // telemetry: what people search for and what they open from the results (worker/index.js; no cookies, sid is per page view)
 const sid=Math.random().toString(36).slice(2,10),dev=matchMedia('(max-width:600px)').matches?'phone':'desktop';let cur=null,pend,lastQ='';
 const send=o=>{{try{{const b=JSON.stringify(Object.assign({{sid,d:dev}},o));if(!(navigator.sendBeacon&&navigator.sendBeacon('/e',b)))fetch('/e',{{method:'POST',body:b,keepalive:true}})}}catch(e){{}}}};
@@ -1639,10 +1641,11 @@ function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(n
   all.hidden=true;res.hidden=false;res.textContent='';
   const nh=r.reduce((n,x)=>n+x.hits.length,0),h=el('p','rh');
   // whole words that fit only one artist in the guides ("red hot chili") count as that artist; part of a word ("daughter" in Our Native Daughters) does not
-  if(nm(v).length>=4&&!r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v))))){{const pre=new Map();r.forEach(x=>x.hits.forEach(h=>h.who&&h.who.forEach(a=>{{if((' '+nm(a)+' ').includes(' '+nm(v)+' '))pre.set(nm(a),a)}})));if(pre.size===1)v=[...pre.values()][0]}}
+  if(nm(v).length>=4&&!own(v).length&&!r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v))))){{const pre=new Map();r.forEach(x=>x.hits.forEach(h=>h.who&&h.who.forEach(a=>{{if((' '+nm(a)+' ').includes(' '+nm(v)+' '))pre.set(nm(a),a)}})));if(pre.size===1)v=[...pre.values()][0]}}
   const exact=r.some(x=>x.hits.some(h=>h.who&&h.who.some(a=>nm(a)===nm(v)))),shown=new Set();
   r.forEach(x=>{{const gi=IX.findIndex(e=>e[0]===x.g);x.hits.forEach(h=>shown.add(gi+'|'+IX[gi][3].indexOf(h.s)))}});
   const direct=[];let known='';r.forEach(x=>x.hits.forEach(h=>{{const a=h.who&&h.who.find(a=>nm(a)===nm(v));if(a){{known=known||a;direct.push({{l:h.s[2],n:h.s[0],g:x.g,c:h.s[5]}})}}}}));
+  if(!known&&own(v)[0])known=own(v)[0].n;
   cur={{q:q.value.trim(),a:known||(exact?v:''),n:r.length+people(q.value,false,!r.length).length}};clearTimeout(pend);pend=setTimeout(logS,1500);
   const isGenre=r.some(x=>x.score>=100||x.hits.some(h=>!h.who&&!h.weak));
   const pp=people(q.value,isGenre,!r.length),pex=pp.some(x=>x.hit.some(h=>nm(h[0])===nm(q.value)));
@@ -1652,7 +1655,7 @@ function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(n
     r.forEach(x=>x.hits.forEach(h=>h.who&&h.who.forEach(add)));
     const my=tok;jp('search/artist?limit=8&q='+encodeURIComponent(v.trim())).then(d=>{{if(my!==tok)return;const L=(d&&d.data)||[];if(L[0])seen.add(nm(L[0].name));
       L.slice(1).filter(a=>a.nb_fan>=5000&&(' '+nm(a.name)+' ').includes(' '+nm(v))).forEach(a=>add(a.name))}}).catch(()=>{{}})}}
-  const vd=el('div','vd');vd.hidden=true;res.append(vd);if(direct.length)verdict(vd,known,direct,[]);
+  const vd=el('div','vd');vd.hidden=true;res.append(vd);if(known)verdict(vd,known,direct,[]);
   let box=null;if(nm(v).length>=3&&(exact||!isGenre)){{box=el('div','row sim');box.append(el('p','rh','Looking for artists like “'+v.trim()+'”…'));like(v.trim(),box,shown,known,vd,direct)}}
   const early=pp.filter(x=>x.page||!direct.length&&(x.top||!r.length&&!box)),late=pp.filter(x=>!early.includes(x));early.forEach(x=>res.append(prow(x)));
   if(!r.length)late.forEach(x=>res.append(prow(x)));
