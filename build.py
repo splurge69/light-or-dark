@@ -119,10 +119,10 @@ GROUPS = [('Dance and electronic', 'Dance', ['dance', 'electronic', 'house', 'am
           ('World', 'World', ['latin', 'african', 'indian', 'seasia', 'mideast', 'japan', 'brazil', 'pacific', 'balkans', 'eastasia', 'andes', 'flamenco']),
           ('Concert hall', 'Concert', ['jazz', 'classical', 'opera']),
           ('Pop', 'Pop', ['pop', 'lounge', 'eurosong']),
-          ('Miscellaneous', 'Misc', ['film', 'videogame', 'christmas'])]
+          ('Film, games and Christmas', 'Misc', ['film', 'videogame', 'christmas'])]
 # the menu lists Pop first, then Rock and roots, then the rest in nav order (George, 19 Dec)
-MENU_GROUPS = sorted([('Film, games and Christmas' if s == 'Misc' else l, s, g) for l, s, g in GROUPS], key=lambda g: {'Pop': 0, 'Roots': 1}.get(g[1], 2))
-# Miscellaneous (scores, games, Christmas) is music made for a purpose rather than a genre family:
+MENU_GROUPS = sorted(GROUPS, key=lambda g: {'Pop': 0, 'Roots': 1}.get(g[1], 2))
+# Film, games and Christmas (Misc in the code) is music made for a purpose rather than a genre family:
 # it keeps its guides and menu place but stays out of the style-level charts (map, fusion, light/time chart)
 CHART_GROUPS = [g for g in GROUPS if g[1] != 'Misc']
 CHART_GUIDES = {n for _, _, gs in CHART_GROUPS for n in gs}
@@ -155,7 +155,10 @@ def nav(current):
             out += f'<a class="solo{" on" if on else ""}" href="../{ps[0]}/">{html.escape(full)}</a>'
             continue
         out += (f'<div class="grp"><a class="gb{" on" if on else ""}" href="../{ps[0]}/" aria-haspopup="true" aria-expanded="false">'
-                f'<span class="lf">{html.escape(full)}</span><span class="ls">{html.escape(short)}</span>{cur}</a><div class="gm">{items}</div></div>')
+                f'<span class="lf">{html.escape(full)}</span><span class="ls">{dict(Misc="Film", Roots="Rock").get(short, short)}</span>{cur}</a><div class="gm">{items}</div></div>')
+    inst = ''.join(f'<a href="../{p}/">{t}</a>' for p, t, _ in PLAYERS)
+    out += (f'<div class="grp"><a class="gb" href="../menu/#instruments" aria-haspopup="true" aria-expanded="false">'
+            f'<span class="lf">Instruments</span><span class="ls">Instruments</span></a><div class="gm">{inst}</div></div>')
     cn = dict(CHARTS)
     charts = ''.join(f'<a href="../{u}/"{" class=on" if u == current else ""}>{t}</a>' for u, t in CHARTS)
     out += (f'<div class="grp"><a class="gb{" on" if current in cn else ""}" href="../chart/" aria-haspopup="true" aria-expanded="false">'
@@ -174,7 +177,12 @@ NAV_CSS = '''
 #site{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(14,14,16,.94);border-bottom:1px solid #26262B;backdrop-filter:blur(6px);font-family:'Space Grotesk',system-ui,sans-serif}
 #site a{color:#9A988F;text-decoration:none;font-weight:600;font-size:15px}
 #site a{white-space:nowrap}#site .ls{display:none}
-@media(max-width:1300px){#site .lf{display:none}#site .ls{display:inline}}
+/* nine items: the bar gives up the current guide's name, then the long group names, then the arrows, as the window narrows */
+@media(max-width:1700px){#site .gb .cur{display:none}#site .tabs{gap:16px}#site{gap:22px!important}}
+@media(max-width:1490px){#site .lf{display:none}#site .ls{display:inline}#site .tabs{gap:20px}}
+@media(min-width:761px) and (max-width:1160px){#site .tabs{gap:13px!important}#site{gap:14px!important;padding:0 14px!important}}
+@media(min-width:761px) and (max-width:1040px){#site .home span{display:none}}
+@media(min-width:761px) and (max-width:900px){#site .tabs{gap:12px!important}#site .gb::after{display:none}#site .gb{font-size:14px!important}}
 #site a:hover,#site a.on{color:#F2F0EA}
 #site a.on{box-shadow:inset 0 -2px 0 #E3FF4A;padding-bottom:4px}
 #site .home{font-family:'Archivo Black',sans-serif;text-transform:uppercase;color:#E3FF4A;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px}
@@ -193,7 +201,6 @@ NAV_CSS = '''
 #site .grp.open .gm{display:flex}
 @media(max-width:760px){#site .tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}#site .tabs::-webkit-scrollbar{display:none}#site .home,#site .cog{flex:none}}
 @media(hover:hover) and (min-width:761px){#site .grp:hover .gm{display:flex}}
-@media(max-width:1180px){#site .gb .cur{display:none}}
 @media(max-width:400px){#site{gap:9px!important;padding:0 10px!important}#site .tabs{gap:11px!important}#site .gb::after{display:none}#site .lg{width:28px!important}#site a{font-size:14px!important}}
 @media(max-width:340px){#site{gap:7px!important;padding:0 8px!important}#site .tabs{gap:8px!important}#site .lg{width:24px!important}#site a{font-size:13px!important}}
 @media(max-width:760px){#site .gm{position:fixed;top:56px;left:10px;right:10px;min-width:0}#site .gm::before{display:none}#site .gm a{font-size:16px;padding:12px 14px}}
@@ -1254,7 +1261,7 @@ def fusion_concept(data):
                     [[x['dz'], x['a'], x['t'], x.get('y')] for x in recs[:7]], arts])
     guides = {n: [t, next(i for i, (_, _, gs) in enumerate(CHART_GROUPS) if n in gs)] for n, t, _ in PAGES if n in CHART_GUIDES}
     note = (f'{len(fus)} styles with two or more parents in the guides\' family trees, where those parents between them appear in more than one guide. '
-            'Across genres keeps the ones whose parents span two or more of the menu\'s guide groups (Miscellaneous, which holds scores, games and Christmas, is left out). A parent shared by several guides pulls toward each of them.')
+            'Across genres keeps the ones whose parents span two or more of the menu\'s guide groups (Film, games and Christmas is left out). A parent shared by several guides pulls toward each of them.')
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = ((ROOT / 'src' / 'fusion_concept.html').read_text().replace('__FUSION__', js(fus)).replace('__GUIDES__', js(guides))
             .replace('__GROUPS__', js([[n, s_, g] for n, s_, g in CHART_GROUPS])).replace('__NOTE__', html.escape(note)))
@@ -1410,7 +1417,7 @@ def menu_page(data, up='../'):
         idx.append([name, title, TAG[name], st]); full.append([name, title, TAG[name], sf])
     idx_js = json.dumps(idx, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     menu_page.idx_js = idx_js
-    menu_page.chart_idx_js = json.dumps([x for x in full if x[0] in CHART_GUIDES], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')  # the charts leave out Miscellaneous
+    menu_page.chart_idx_js = json.dumps([x for x in full if x[0] in CHART_GUIDES], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')  # the charts leave out Film, games and Christmas
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Light or dark? All the guides</title>
