@@ -1,186 +1,246 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><title>Light or dark? A field guide to drummers</title>
-<meta name="description" content="57 drummers from light to dark. Pick one to hear them.">
-<meta property="og:type" content="website"><meta property="og:title" content="Light or dark? A field guide to drummers"><meta property="og:description" content="57 drummers from light to dark. Pick one to hear them."><meta property="og:url" content="https://lightordark.co.uk/concepts/drums/">
+<meta name="description" content="57 drummers from light to dark. Pick one to hear them."><meta property="og:type" content="website"><meta property="og:title" content="Light or dark? A field guide to drummers"><meta property="og:description" content="57 drummers from light to dark. Pick one to hear them."><meta property="og:url" content="https://lightordark.co.uk/concepts/drums/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="../players.css" rel="stylesheet">
 <style>
 /* Sixteen bars, one per step of a drum pattern: hairlines at the light end, solid black at the dark end. Two inks and one accent. */
-:root{color-scheme:light;--paper:#E9EAE6;--ink:#111211;--mid:#5B5E5A;--hot:#FF4B1F}
-*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 'Familjen Grotesk',system-ui,sans-serif}
-body{min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 28px 28px}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border-radius:0}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
-header,main,footer{max-width:1500px;margin:0 auto}
-.back{font-size:15px;text-decoration:none}.back:hover{text-decoration:underline}
-h1{font-weight:500;font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:-.045em;margin:26px 0 14px -.04em;text-wrap:balance}
-.lede{margin:0 0 26px;max-width:46ch;font-size:18px}
-.bar{display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1.5px solid var(--ink);padding:8px 0}
-.views,.key{display:flex;flex-wrap:wrap;gap:0 20px}
-.views button,.key button{min-height:44px;padding:0;border:0;background:none;color:var(--mid)}
-.views button{font-weight:600;font-size:18px}.views button:hover,.key button:hover{color:var(--ink)}
-.views button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:7px}
-.key{margin-left:auto}.key button{font-size:15px}.key button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2.5px;text-underline-offset:6px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-#board{position:relative;height:1000px;overflow:hidden;background:var(--paper)}
-#board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.end,.ylab{font-weight:600;font-size:16px;line-height:1.2;margin:0}.end{display:flex;justify-content:space-between;gap:12px;padding-top:10px}
-.ylab{padding:0 0 8px}.ylab.lo{padding:8px 0 0}
-.g{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
-#board:not(.go) .g{transition:none}.g::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px}
-.g i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--paper)}
-.g span{position:absolute;white-space:nowrap;font-weight:600;font-size:15px;line-height:19px;padding:0 4px;background:var(--paper);color:var(--ink)}
-.g.inv i{background:var(--paper);box-shadow:0 0 0 3px var(--ink)}.g.inv span{background:var(--ink);color:var(--paper)}
-.g:focus-visible{outline:none}.g:focus-visible i{outline:2px solid var(--hot);outline-offset:4px}
-.g.hot i,.g.on i{background:var(--hot)}.g.off i{opacity:.18}.g.off:not(.on):not(:hover) span{visibility:hidden}
-.g.on{z-index:3;opacity:1}.g.on span{background:var(--hot);color:var(--ink)}.g:hover{z-index:4}
-#card{position:sticky;top:20px;border-top:1.5px solid var(--ink);padding:14px 0 0}
-#card h2{font-weight:500;font-size:34px;line-height:1;letter-spacing:-.035em;margin:0 0 6px}#card p{margin:0 0 14px}.band{color:var(--mid)}
-.how{border-top:1px solid #B9BCB6;padding-top:10px;font-size:14px;color:var(--mid)}
-.pl iframe{display:block;width:100%;height:92px;border:0;border-radius:10px}
-.tr{list-style:none;margin:8px 0 16px;padding:0}.tr button{display:flex;gap:10px;width:100%;min-height:42px;align-items:center;text-align:left;border:0;border-bottom:1px solid #C9CBC6;background:none;padding:4px 0;line-height:1.25}
-.tr li:last-child button{border-bottom:0}.tr button:hover{text-decoration:underline}.tr button[aria-current=true]{font-weight:700}.tr small{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums}
-.play{width:100%;min-height:48px;border:0;background:var(--ink);color:var(--paper);font-weight:600}
-#shut{display:none}footer{margin-top:28px;border-top:1.5px solid var(--ink);padding-top:12px;font-size:15px;color:var(--mid)}footer p{max-width:75ch;margin:0 0 6px}
-@media(max-width:1240px){#board{height:1150px}.key{margin-left:0}}@media(max-width:1150px){#board{height:1350px}main{grid-template-columns:minmax(0,1fr) 250px;gap:20px}.g span{font-size:14px}}
-@media(max-width:860px){body{padding:16px 16px 28px}main{display:block}h1{margin-top:18px}.lede{font-size:17px;margin-bottom:18px}#board{height:1200px;margin:0 -16px}h1 span{display:block}.bar{display:block}.views{justify-content:space-between;gap:0 8px}.views button{font-size:15px}.key{flex-wrap:nowrap;gap:0 18px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.key button{font-size:14px;white-space:nowrap}
-.g span{font-size:13px;line-height:16px;padding:0 3px}.g i{width:10px;height:10px;left:-5px;top:-5px;box-shadow:0 0 0 2.5px var(--paper)}.g.inv i{box-shadow:0 0 0 2.5px var(--ink)}
-#card{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9;background:var(--paper);max-height:62vh;overflow:auto;padding:16px 16px max(16px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;visibility:hidden}
-#card.up{transform:none;visibility:visible}#shut{display:block;position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px}}
-/* desktop: the whole page is one window tall. The chart takes whatever height the title and switches leave */
-@media(min-width:861px){body{height:100vh;height:100dvh;min-height:560px;padding:14px max(24px,calc((100vw - 1760px)/2)) 12px;display:grid;grid-template-columns:22px minmax(0,1fr) clamp(250px,22vw,320px);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:0}
-main,section{display:contents}#board{grid-area:3/2;height:auto;min-height:0}.end{grid-area:4/2;padding:5px 0 0;font-size:16px}
-.ylab{grid-area:3/1;writing-mode:vertical-rl;transform:rotate(180deg);align-self:start;justify-self:start;margin:0!important;padding:0!important;font-size:16px}.ylab.lo{align-self:end}.ylab span{display:none}
-#card{grid-area:3/3;position:static;align-self:start;margin-left:20px;max-height:calc(100% - 128px);overflow:auto}#card h2{font-size:28px}#card p{margin-bottom:10px}#card .how{margin-bottom:0}
-footer{grid-area:3/3/5/4;align-self:end;margin:0 0 0 20px;padding:8px 0 0;font-size:12.5px;line-height:1.35}footer p{margin:0 0 4px}
-.views button,.key button{min-height:36px;font-size:15px}.key button{font-size:14px}.g span{font-size:14px;line-height:17px}
-header{grid-area:1/1/2/4;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;max-width:none;margin:0 0 8px;width:100%}.back{order:3;margin-left:auto;font-size:14px;white-space:nowrap}h1{font-size:38px;margin:0;white-space:nowrap}.lede{order:2;font-size:14px;line-height:1.3;margin:0;max-width:62ch;flex:0 1 auto}.bar{order:4;width:100%;padding:3px 0 0}.key{margin-left:auto}#card{padding-top:10px}}
-@media(min-width:861px) and (max-height:820px){.g span{font-size:13px;line-height:15px}.g i{width:10px;height:10px;left:-5px;top:-5px}#card{max-height:calc(100% - 72px)}footer p+p{display:none}.tr button{min-height:34px}}
-@media(min-width:861px) and (max-width:1090px){.g span{font-size:12px;line-height:14px}}
-@media(min-width:861px) and (max-height:700px){.g span{font-size:12px;line-height:14px}#card{font-size:14px;line-height:1.35}#card h2{font-size:24px}#card p{margin-bottom:7px}#card .how{font-size:13px;padding-top:7px}.tr{margin:4px 0 8px}.tr button{min-height:30px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:light;--paper:#E9EAE6;--ink:#111211;--mid:#5B5E5A;--hair:#C2C5BF;--hot:#FF4B1F}
+.g i{left:-6px;top:-6px;width:12px;height:12px;box-shadow:0 0 0 3px var(--paper)}.g span{padding:0 4px;background:var(--paper)}
+.g.inv i{background:var(--paper);box-shadow:0 0 0 3px var(--ink)}.g.inv:not(.on):not(.kin) span{background:var(--ink);color:var(--paper)}.g.inv.on i,.g.inv.lit i{background:var(--hot);box-shadow:0 0 0 3px var(--paper)}
+@media(max-width:860px),(max-height:820px){.g i{width:10px;height:10px;left:-5px;top:-5px;box-shadow:0 0 0 2.5px var(--paper)}}
 </style></head><body>
-<header><a class="back" href="/menu/">All field guides</a><h1>Light or dark? <span>Drummers</span></h1>
-<p class="lede">Light at the top, dark at the bottom. Pick a drummer to hear them, then change what runs left to right.</p>
-<div class="bar"><div class="views" role="group" aria-label="Left to right"><button data-v="beat">Behind or ahead</button><button data-v="busy">Sparse or busy</button><button data-v="tight">Loose or tight</button></div><div class="key" role="group" aria-label="Pick out one group"></div></div></header>
+<header><h1>Light or dark? <span>Drummers</span></h1><div class="find" role="search"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Drummer, band or song" aria-label="Find a drummer, band or song" aria-describedby="qn"><output id="qn" for="q"></output><button id="qx" type="button" aria-label="Clear search" hidden>×</button></div><a class="back" href="/menu/">All field guides</a>
+<div class="bar"><div class="views" role="group" aria-label="Left to right"><button data-v="beat">Behind or ahead</button><button data-v="busy">Sparse or busy</button><button data-v="tight">Loose or tight</button><button data-v="era">Era</button></div><div class="key" role="group" aria-label="Pick out one group"></div></div></header>
 <main><section aria-label="Chart">
-<p class="ylab">Light</p><div id="board"><svg aria-hidden="true"></svg></div><p class="ylab lo">Dark</p>
+<p class="ylab">Light</p><div id="board"><svg aria-hidden="true"></svg><svg class="inf" aria-hidden="true"></svg></div><p class="ylab lo">Dark</p>
 <div class="end"><span id="lo"></span><span id="hi"></span></div></section>
 <aside id="card" aria-live="polite"></aside></main>
-<footer><p>Every position is a judgement, made to be argued with. Where someone has said how a drummer plays, the card links to it.</p><p>Clips are 30-second previews from Deezer, which chooses the 30 seconds, so a clip may miss the best fill.</p></footer>
 <script>
+// see ../players.js for what each list holds
 const D=[
-['Ringo Starr','The Beatles','roc',3.4,3.2,4.6,8.0,'Plays the song, not the drums, with fills that nobody else would think of.',null,[[116348856,'Rain',1966],[116348452,'Come Together',1969],[116348424,'Tomorrow Never Knows',1966]]],
-['John Bonham','Led Zeppelin','roc',1.0,6.2,5.2,3.6,'Enormous, heavy and never in a hurry. The kick drum everyone still chases.',['Often described as playing far behind the beat.','https://www.openculture.com/2017/08/what-makes-john-bonham-such-a-good-drummer.html','Open Culture'],[[111628794,'When the Levee Breaks',1971],[78621534,'Good Times Bad Times',1969],[78671034,'Moby Dick',1969]]],
-['Keith Moon','The Who','roc',8.7,9.6,0.8,6.8,'Lead drums. One long fill that happens to have a song in it.',null,[[2121813,'Won’t Get Fooled Again',1971],[14291614,'The Real Me',1973],[136341550,'My Generation',1965]]],
-['Charlie Watts','The Rolling Stones','roc',3.9,2.4,6.0,6.4,'A jazz drummer in a rock band, leaving out everything he could.',['Described as strict and metronomic, in contrast to Bonham.','https://www.openculture.com/2017/08/what-makes-john-bonham-such-a-good-drummer.html','Open Culture'],[[16702525,'Honky Tonk Women',1969],[9914834,'Gimme Shelter',1969],[7818900,'Paint It Black',1966]]],
-['Ginger Baker','Cream','roc',4.4,8.0,3.4,4.2,'Two kick drums, African rhythms and a very short temper.',null,[[2304951,'Toad',1966],[1175618,'White Room',1968],[1175615,'Sunshine of Your Love',1967]]],
-['Mitch Mitchell','The Jimi Hendrix Experience','roc',7.3,8.9,2.6,5.5,'Jazz drumming at rock volume, chasing Hendrix round every corner.',null,[[4952886,'Fire',1967],[4969002,'Manic Depression',1967]]],
-['Neil Peart','Rush','roc',5.8,9.3,9.3,6.3,'Every fill composed, memorised and played on the largest kit in the building.',null,[[10303627,'YYZ',1981],[10303625,'Tom Sawyer',1981],[2307406,'La Villa Strangiato',1978]]],
-['Phil Collins','Genesis, solo','roc',4.2,5.8,7.0,4.4,'You know the fill. Everyone in the car knows the fill.',null,[[134036212,'In the Air Tonight',1981],[14640441,'Turn It On Again',1980],[14640467,'Dance on a Volcano',1976]]],
-['Mick Fleetwood','Fleetwood Mac','roc',2.8,2.9,3.6,7.0,'Simple patterns, slightly odd, played as if hypnotised.',null,[[63480987,'Dreams',1977],[664454,'Tusk',1979],[63480990,'Go Your Own Way',1977]]],
-['Jeff Porcaro','Toto','roc',3.0,5.4,8.6,8.4,'The half-time shuffle on Rosanna, smooth enough to skate on.',null,[[1079628,'Rosanna',1982],[1079668,'Africa',1982],[1078779,'Hold the Line',1978]]],
-['Hal Blaine','The Wrecking Crew','roc',5.1,2.7,7.2,8.9,'Boom, ba-boom, crack. Session player on a huge share of sixties American pop.',null,[[12809317,'Be My Baby',1963],[1035133572,'A Taste of Honey',1965],[13174769,'The Boxer',1969]]],
-['Bill Ward','Black Sabbath','roc',3.4,7.0,1.8,1.5,'Heavy metal with a jazz swing, always about to fall over and never quite falling.',null,[[3788156042,'War Pigs',1970],[3788156102,'Rat Salad',1970]]],
-['Lars Ulrich','Metallica','roc',6.6,6.6,4.8,2.0,'Drums that argue with the riff. Endlessly debated, instantly recognisable.',null,[[575867572,'One',1988],[1483825212,'Enter Sandman',1991],[424565222,'Battery',1986]]],
-['Dave Lombardo','Slayer','roc',9.0,9.4,7.5,0.7,'Double kick at terrifying speed, with punk energy underneath.',null,[[65690440,'Angel of Death',1986],[65690449,'Raining Blood',1986],[65724647,'South of Heaven',1988]]],
-['Danny Carey','Tool','roc',4.7,8.8,9.1,2.0,'Odd numbers, tabla patterns and geometry, all perfectly in place.',null,[[740969222,'Pneuma',2019],[722078532,'Schism',2001],[722078562,'Ticks & Leeches',2001]]],
-['Joey Jordison','Slipknot','roc',7.7,9.1,9.0,1.1,'Precision violence in a mask.',null,[[14499428,'Disasterpiece',2001],[3819908,'Duality',2004]]],
-['Stewart Copeland','The Police','ind',9.3,7.9,6.2,7.3,'Reggae turned inside out, all hi-hat and nerves, forever leaning forward.',['Sting has said both of them liked to push the beat, so songs got faster (quoted second-hand).','https://danleroysbonusbeats.substack.com/p/the-drum-machine-police','Dan LeRoy'],[[2525866,'Walking on the Moon',1979],[2525861,'Message in a Bottle',1979],[2525877,'Roxanne',1978]]],
-['Reni','The Stone Roses','ind',3.5,7.7,4.2,8.0,'Funk shuffles under indie guitars, and backing vocals at the same time.',null,[[3960802,'Fools Gold',1989],[3960801,'I Am the Resurrection',1989],[3960792,'She Bangs the Drums',1989]]],
-['Stephen Morris','Joy Division, New Order','ind',6.4,4.6,9.6,2.5,'A human who wanted to be a drum machine, then got one.',null,[[729546,'She’s Lost Control',1979],[797403,'Transmission',1979],[1021197482,'Atrocity Exhibition',1980]]],
-['Topper Headon','The Clash','ind',5.5,5.0,7.4,7.1,'The secret weapon: punk, funk, reggae and disco from one stool.',null,[[69962765,'Rock the Casbah',1982],[69924617,'Train in Vain',1979],[69924599,'London Calling',1979]]],
-['Tommy Ramone','Ramones','ind',9.1,3.4,7.0,7.8,'Eighth notes, no fills, go.',null,[[131744724,'Blitzkrieg Bop',1976],[131744728,'Judy Is a Punk',1976],[426704672,'Rockaway Beach',1977]]],
-['Dave Grohl','Nirvana','ind',5.2,6.4,6.6,3.1,'Hits everything as if it owes him money, but the parts are pure pop.',null,[[13791930,'Smells Like Teen Spirit',1991],[13791931,'In Bloom',1991],[7179758,'No One Knows',2002]]],
-['Jimmy Chamberlin','The Smashing Pumpkins','ind',7.0,8.6,7.0,4.4,'A jazz drummer’s hands inside a wall of guitars.',null,[[14738299,'Geek U.S.A.',1993],[14738292,'Cherub Rock',1993],[62791734,'Tonight, Tonight',1995]]],
-['Chad Smith','Red Hot Chili Peppers','ind',4.6,5.8,7.1,6.8,'Big, happy, bouncing funk rock, hit very hard.',null,[[725837,'Give It Away',1991],[725813,'Suck My Kiss',1991],[725971,'Can’t Stop',2002]]],
-['Brad Wilk','Rage Against the Machine','ind',2.7,4.0,7.6,2.8,'Hip hop beats played by a rock band, with all the space left in.',null,[[15177096,'Killing in the Name',1992],[7675196,'Bulls on Parade',1996],[15177592,'Take the Power Back',1992]]],
-['Meg White','The White Stripes','ind',6.0,0.5,1.5,5.6,'The fewest beats a song can stand on. Take any more away and it falls.',null,[[1092293262,'Seven Nation Army',2003],[2210446317,'The Hardest Button to Button',2003],[1409714902,'Fell in Love with a Girl',2001]]],
-['Philip Selway','Radiohead','ind',5.3,5.6,8.5,3.5,'Quiet, exact and patient, somewhere between a person and a loop.',null,[[138546809,'Weird Fishes',2007],[138540291,'There There',2003],[138546815,'Reckoner',2007]]],
-['Larry Mullen Jr.','U2','ind',6.0,4.4,8.0,6.4,'Marching-band snare, aimed at the back of a stadium.',null,[[1579265,'Sunday Bloody Sunday',1983],[347363351,'Where the Streets Have No Name',1987],[1579267,'New Year’s Day',1983]]],
-['Moe Tucker','The Velvet Underground','ind',5.7,1.0,2.4,3.6,'Standing up, with mallets and almost no cymbals. One idea, never broken.',null,[[61292500,'I’m Waiting for the Man',1967],[61292505,'Heroin',1967],[540154072,'White Light/White Heat',1968]]],
-['Klaus Dinger','Neu!','ind',6.3,1.9,8.7,7.2,'The motorik beat: an open road, no corners, no end.',null,[[3759748,'Hallogallo',1972]]],
-['Jaki Liebezeit','Can','ind',4.5,6.2,9.5,4.1,'Half man, half loop, and always listening.',['Liebezeit took advice to play “monotonously” as a challenge to keep it interesting.','https://www.moderndrummer.com/2017/01/jaki-liebezeit-hero-generation-thinking-alternative-groovers/','Modern Drummer'],[[70880322,'Vitamin C',1972],[70880497,'Halleluhwah',1971],[70880495,'Mushroom',1971]]],
-['Budgie','Siouxsie and the Banshees','ind',7.0,6.9,6.0,3.2,'Rolling toms and restless patterns where the normal beat should be.',null,[[1148491,'Spellbound',1981],[704098772,'Happy House',1980]]],
-['Janet Weiss','Sleater-Kinney','ind',7.2,7.0,5.0,5.1,'No bass player, so the drums do both jobs.',null,[[1137188042,'Entertain',2005],[1137192942,'Jumpers',2005],[1137094992,'Dig Me Out',1997]]],
-['Matt Helders','Arctic Monkeys','ind',8.0,7.5,7.0,6.0,'Frantic, tidy and tireless, like being chased down a Sheffield street.',null,[[4315378,'Brianstorm',2007],[4315310,'I Bet You Look Good on the Dancefloor',2005],[70322132,'R U Mine?',2013]]],
-['Clyde Stubblefield','James Brown','fun',3.8,7.2,6.8,8.2,'Funky Drummer: a few bars that hip hop has lived on ever since.',null,[[538609062,'Funky Drummer',1970],[602455672,'Cold Sweat',1967]]],
-['Zigaboo Modeliste','The Meters','fun',1.6,6.7,2.7,8.4,'New Orleans funk that puts the beat everywhere except where you expect it.',null,[[735862,'Cissy Strut',1969],[735688,'Just Kissed My Baby',1974],[740928,'Look-Ka Py Py',1969]]],
-['Bernard Purdie','Aretha Franklin, Steely Dan','fun',2.1,6.0,7.6,7.8,'The shuffle with his name on it, full of tiny ghost notes.',null,[[2466017625,'Home at Last',1977],[2133650,'Rock Steady',1971],[2556273252,'Babylon Sisters',1980]]],
-['Al Jackson Jr.','Booker T. & the M.G.’s','fun',2.4,1.4,8.2,7.7,'The human timekeeper. Memphis soul with nothing wasted.',null,[[747625,'Green Onions',1962],[4286773,'Time Is Tight',1969],[97095572,'Let’s Stay Together',1972]]],
-['Tony Thompson','Chic','fun',5.3,3.6,8.9,9.5,'Rock muscle on the disco floor.',null,[[6614292,'Good Times',1979],[589735352,'Le Freak',1978],[689452,'Everybody Dance',1977]]],
-['Questlove','The Roots, D’Angelo','fun',0.8,2.9,3.4,5.9,'Drags the beat until it sounds slightly drunk, on purpose.',['Questlove credits J Dilla for the loose, drunken-sounding feel.','https://www.slate.com/articles/arts/music_box/2013/02/behind_the_scenes_with_questlove_and_d_angelo_on_voodoo.html','Slate'],[[139102925,'Untitled (How Does It Feel)',2000],[88476251,'The Next Movement',1999],[1269631,'Left & Right',2000]]],
-['J Dilla','Solo','fun',0.4,4.6,0.6,6.6,'No kit at all: beats tapped into a sampler, gloriously uneven.',null,[[445960982,'Don’t Cry',2006],[445960902,'Time: The Donut of the Heart',2006],[445960822,'Workinonit',2006]]],
-['Gregory Coleman','The Winstons','fun',6.6,7.0,4.8,8.0,'Six seconds in the middle of a B-side: the Amen break, and all of jungle after it.',null,[[353470861,'Amen, Brother',1969]]],
-['Sheila E.','Solo, Prince','fun',6.6,8.0,7.9,9.0,'Percussion as a party, with sticks flying.',null,[[678388,'The Glamorous Life',1984],[678356,'A Love Bizarre',1985]]],
-['Steve Gadd','Paul Simon, Steely Dan','fun',3.0,7.0,8.9,6.9,'A marching snare turned into the smoothest groove on the radio.',null,[[6581143,'50 Ways to Leave Your Lover',1975],[2466017595,'Aja',1977],[6599449,'Late in the Evening',1980]]],
-['Elvin Jones','John Coltrane Quartet','jaz',1.9,9.2,1.2,4.8,'Waves rather than beats, rolling round and round under Coltrane.',null,[[1540469962,'A Love Supreme, Pt. 1',1965],[679548,'My Favorite Things',1961]]],
-['Tony Williams','Miles Davis, Lifetime','jaz',9.5,9.0,4.4,5.0,'Joined Miles at 17 and set the cymbals on fire.',null,[[957698,'Seven Steps to Heaven',1963],[2104978577,'Nefertiti',1968],[2269442,'Emergency',1969]]],
-['Buddy Rich','Buddy Rich Big Band','jaz',8.2,9.9,9.2,8.1,'Speed, power, showbiz and a rather famous temper.',null,[[12008095,'West Side Story Medley',1975],[2448592565,'Love for Sale',1986]]],
-['Gene Krupa','Benny Goodman','jaz',7.4,7.4,4.6,9.1,'The first drummer to be the star, tom-toms thundering.',null,[[103639538,'Sing, Sing, Sing',1937],[2515690,'Drum Boogie (live)',1952]]],
-['Art Blakey','The Jazz Messengers','jaz',6.2,7.7,3.0,7.5,'Press rolls that push the soloist off the diving board.',null,[[3105360,'Moanin’',1959],[3387158,'A Night in Tunisia',1961],[3105364,'Blues March',1959]]],
-['Max Roach','Solo, Sonny Rollins','jaz',6.9,8.3,7.0,6.6,'Tunes played on drums. He made the kit a solo instrument.',null,[[3085764,'The Drum Also Waltzes',1966],[1165887,'St. Thomas',1956],[1761496307,'Garvey’s Ghost',1961]]],
-['Joe Morello','The Dave Brubeck Quartet','jaz',5.0,5.2,8.6,7.6,'Five beats in a bar, made to feel like the easiest thing in the world.',null,[[1031007,'Take Five',1959],[1028027,'Unsquare Dance',1961],[71859811,'Castilian Drums',1963]]],
-['Paul Motian','Bill Evans Trio','jaz',3.7,2.1,0.7,6.3,'Brushes, breath and silence. Suggests the beat and lets you find it.',null,[[7146251,'My Foolish Heart',1961],[3510506561,'Waltz for Debby',1961]]],
-['Billy Cobham','Solo, Mahavishnu Orchestra','jaz',6.2,9.5,8.4,4.7,'Fusion at full tilt. The Stratus groove went on to power Massive Attack.',null,[[729830,'Stratus',1973],[729783,'Quadrant 4',1973]]],
-['Tony Allen','Fela Kuti, solo','wor',3.2,7.4,3.8,7.6,'Afrobeat: four limbs having four different conversations.',null,[[72367278,'Water No Get Enemy',1975],[59693491,'Zombie',1976],[3783096902,'Secret Agent',2009]]],
-['Carlton Barrett','Bob Marley & the Wailers','wor',1.2,2.7,5.6,7.4,'One drop: leave out the first beat and the whole world leans back.',null,[[2502155,'One Drop',1979],[530300741,'Exodus',1977],[530300661,'Get Up, Stand Up',1973]]],
-['Sly Dunbar','Sly & Robbie','wor',2.4,3.9,9.2,6.9,'Reggae with a robot’s precision and a dancer’s hips.',null,[[1359256402,'Pull Up to the Bumper',1981],[543129712,'Guess Who’s Coming to Dinner',1983],[1359256422,'Nightclubbing',1981]]],
-['Airto Moreira','Solo','wor',5.9,8.1,2.4,8.6,'Brazilian percussion as a one-person carnival.',null,[[1040527,'Tombo in 7/4',1973]]]];
+["Ringo Starr","The Beatles","roc",3.4,3.2,4.6,8,"Plays the song, not the drums, with fills that nobody else would think of.",null,[[116348354,"Ticket to Ride",1965,"70-WSgZn1MQ",0,"live, 1965"],[116348856,"Rain",1966,"cK5G8fPmWeA",0,"official video"],[116348452,"Come Together",1969,"45cYwDMibGo",0,"official video"]]],
+["John Bonham","Led Zeppelin","roc",1,6.2,5.2,3.6,"Enormous, heavy and never in a hurry. The kick drum everyone still chases.",["Often described as playing far behind the beat.","https://www.openculture.com/2017/08/what-makes-john-bonham-such-a-good-drummer.html","Open Culture"],[[78671034,"Moby Dick",1969,"IOb8otk7Y0U",849,"live, 1970"],[111628794,"When the Levee Breaks",1971,"JM3fodiK9rY",0,"studio recording"],[78621534,"Good Times Bad Times",1969,"TA9Rec1qAFQ",0,"studio recording"]]],
+["Keith Moon","The Who","roc",8.7,9.6,0.8,6.8,"Lead drums. One long fill that happens to have a song in it.",null,[[2121813,"Won’t Get Fooled Again",1971,"UDfAdHBtK_Q",462,"live, 1978"],[136341550,"My Generation",1965,"TnfqJd0PIS8",0,"TV, 1967"],[14291614,"The Real Me",1973,"z7GycvuGjwk",0,"live, 1973"]]],
+["Charlie Watts","The Rolling Stones","roc",3.9,2.4,6,6.4,"A jazz drummer in a rock band, leaving out everything he could.",["Described as strict and metronomic, in contrast to Bonham.","https://www.openculture.com/2017/08/what-makes-john-bonham-such-a-good-drummer.html","Open Culture"],[[16702525,"Honky Tonk Women",1969,"gqtJELaLG5k",0,"live, 1969"],[9914834,"Gimme Shelter",1969,"8kl6q_9qZOs",159,"live"],[7818900,"Paint It Black",1966,"XfHbqBKS_Io",24,"TV, 1966"]]],
+["Ginger Baker","Cream","roc",4.4,8,3.4,4.2,"Two kick drums, African rhythms and a very short temper.",null,[[2304951,"Toad",1966,"GDDPn4k10WU",0,"live, 1968"],[1175618,"White Room",1968,"njV0yqFR36E",239,"live, 2005"],[1175615,"Sunshine of Your Love",1967,"pwDo0JUeKqM",0,"live, 1968"]]],
+["Mitch Mitchell","The Jimi Hendrix Experience","roc",7.3,8.9,2.6,5.5,"Jazz drumming at rock volume, chasing Hendrix round every corner.",null,[[4952826,"Voodoo Child (Slight Return)",1968,"qFfnlYbFEiE",10,"live, 1970"],[4952886,"Fire",1967,"FE0986Ms1i4",110,"live"],[4969002,"Manic Depression",1967,"mEJh9hFgoGY",0,"TV, 1967"]]],
+["Neil Peart","Rush","roc",5.8,9.3,9.3,6.3,"Every fill composed, memorised and played on the largest kit in the building.",null,[[10303627,"YYZ",1981,"avblUo3IyRE",140,"live"],[10303625,"Tom Sawyer",1981,"A9ZbiBdJLv8",147,"live, 1981"],[2307406,"La Villa Strangiato",1978,"78D00dYOBrM",0,"live, 1979"]]],
+["Phil Collins","Genesis, solo","roc",4.2,5.8,7,4.4,"You know the fill. Everyone in the car knows the fill.",null,[[14640467,"Dance on a Volcano",1976,"RFUUEFVXuvk",0,"live, 1980"],[134036212,"In the Air Tonight",1981,"PEWP9nbqG9Q",0,"live"],[14640441,"Turn It On Again",1980,"8OIkw9kJ0u4",0,"official video"]]],
+["Mick Fleetwood","Fleetwood Mac","roc",2.8,2.9,3.6,7,"Simple patterns, slightly odd, played as if hypnotised.",null,[[664454,"Tusk",1979,"NKCucBUWx5o",154,"live"],[63480990,"Go Your Own Way",1977,"GfVW_d_ufK4",0,"live, 1977"],[63480987,"Dreams",1977,"TT5zK8_8MIA",27,"live, 1982"]]],
+["Jeff Porcaro","Toto","roc",3,5.4,8.6,8.4,"The half-time shuffle on Rosanna, smooth enough to skate on.",null,[[1079628,"Rosanna",1982,"flHccK69gOA",0,"live, 1990"],[1079668,"Africa",1982,"fw4ZunPirsY",0,"live, 1991"],[1078779,"Hold the Line",1978,"j0BSbfpUD7c",0,"live, 1980"]]],
+["Hal Blaine","The Wrecking Crew","roc",5.1,2.7,7.2,8.9,"Boom, ba-boom, crack. Session player on a huge share of sixties American pop.",null,[[12809317,"Be My Baby",1963,"jSPpbOGnFgk",30,"studio recording"],[1035133572,"A Taste of Honey",1965,"vaNK_6r823E",17,"studio recording"],[13174769,"The Boxer",1969,"l3LFML_pxlY",180,"studio recording"]]],
+["Bill Ward","Black Sabbath","roc",3.4,7,1.8,1.5,"Heavy metal with a jazz swing, always about to fall over and never quite falling.",null,[[3788156042,"War Pigs",1970,"K3b6SGoN6dA",370,"live, 1970"],[3788156102,"Rat Salad",1970,"IG1rTikLmQE",0,"live, 1970"],[3788156072,"Iron Man",1970,"qS2cCyx7nM0",242,"live, 1970"]]],
+["Lars Ulrich","Metallica","roc",6.6,6.6,4.8,2,"Drums that argue with the riff. Endlessly debated, instantly recognisable.",null,[[575867572,"One",1988,"WehVHuT9zik",321,"live, 1989"],[1483825212,"Enter Sandman",1991,"_W7wqQwa-TU",0,"live, 1991"],[424565222,"Battery",1986,"sSPD3jkSUWo",210,"live, 1989"]]],
+["Dave Lombardo","Slayer","roc",9,9.4,7.5,0.7,"Double kick at terrifying speed, with punk energy underneath.",null,[[65690440,"Angel of Death",1986,"dm3ihsHJlt8",235,"live"],[65690449,"Raining Blood",1986,"t2htZJDY4_c",105,"live, 2004"],[65724647,"South of Heaven",1988,"i5-fzsdqwVg",0,"live"]]],
+["Danny Carey","Tool","roc",4.7,8.8,9.1,2,"Odd numbers, tabla patterns and geometry, all perfectly in place.",null,[[740969222,"Pneuma",2019,"FssULNGSZIA",547,"live"],[722078532,"Schism",2001,"dJKyNRC4N9M",229,"live"],[722078562,"Ticks & Leeches",2001,"HQgnFUreDt8",170,"live"]]],
+["Joey Jordison","Slipknot","roc",7.7,9.1,9,1.1,"Precision violence in a mask.",null,[[14499428,"Disasterpiece",2001,"l4y1HPrKa8I",239,"live, 2002"],[3819908,"Duality",2004,"f3m0cx4cqcE",0,"live, 2009"],[847272,"(sic)",1999,"_4U_iLjZXUc",0,"live, 2002"]]],
+["Stewart Copeland","The Police","ind",9.3,7.9,6.2,7.3,"Reggae turned inside out, all hi-hat and nerves, forever leaning forward.",["Sting has said both of them liked to push the beat, so songs got faster (quoted second-hand).","https://danleroysbonusbeats.substack.com/p/the-drum-machine-police","Dan LeRoy"],[[2525861,"Message in a Bottle",1979,"dOe_vw01QmE",253,"live, 1980"],[2525866,"Walking on the Moon",1979,"17CKq6rTMvo",97,"live"],[2525877,"Roxanne",1978,"YgAVGCf98hk",240,"live"]]],
+["Reni","The Stone Roses","ind",3.5,7.7,4.2,8,"Funk shuffles under indie guitars, and backing vocals at the same time.",null,[[3960801,"I Am the Resurrection",1989,"2BfnXX7EvhM",258,"live, 1989"],[3960792,"She Bangs the Drums",1989,"VEOEIo0DxgM",120,"live, 1989"],[3960802,"Fools Gold",1989,"k4H4ztXsPrc",76,"TV, 1989"]]],
+["Stephen Morris","Joy Division, New Order","ind",6.4,4.6,9.6,2.5,"A human who wanted to be a drum machine, then got one.",null,[[729546,"She’s Lost Control",1979,"FD2SfQJOK08",0,"TV, 1979"],[797403,"Transmission",1979,"6dBt3mJtgJc",0,"official video"],[1021197482,"Atrocity Exhibition",1980,"WYkA80GcnjE",46,"studio recording"]]],
+["Topper Headon","The Clash","ind",5.5,5,7.4,7.1,"The secret weapon: punk, funk, reggae and disco from one stool.",null,[[69924617,"Train in Vain",1979,"W5m1ORmsKow",155,"live, 1980"],[69924599,"London Calling",1979,"6yXKp9WiMOA",0,"live, 1980"],[69962765,"Rock the Casbah",1982]]],
+["Tommy Ramone","Ramones","ind",9.1,3.4,7,7.8,"Eighth notes, no fills, go.",null,[[131744724,"Blitzkrieg Bop",1976,"BbDekaqw3lQ",0,"live, 1977"],[131744728,"Judy Is a Punk",1976,"wNYjMQB1Vso",0,"live, 1974"],[426704672,"Rockaway Beach",1977,"vQFwc72oQ0c",0,"live, 1977"]]],
+["Dave Grohl","Nirvana","ind",5.2,6.4,6.6,3.1,"Hits everything as if it owes him money, but the parts are pure pop.",null,[[13791930,"Smells Like Teen Spirit",1991,"R3XIGon2RjY",41,"live, 1992"],[13791931,"In Bloom",1991,"D742dNm1f8Q",27,"live, 1992"],[7179758,"No One Knows",2002,"dTalAdaXEzc",0,"live, 2002"]]],
+["Jimmy Chamberlin","The Smashing Pumpkins","ind",7,8.6,7,4.4,"A jazz drummer’s hands inside a wall of guitars.",null,[[14738299,"Geek U.S.A.",1993,"0PBeAIV-L-c",0,"live, 1993"],[14738292,"Cherub Rock",1993,"tbCBWs8j4Wk",0,"TV"],[62791734,"Tonight, Tonight",1995,"bbzh63PiVGc",0,"TV, 1996"]]],
+["Chad Smith","Red Hot Chili Peppers","ind",4.6,5.8,7.1,6.8,"Big, happy, bouncing funk rock, hit very hard.",null,[[725971,"Can’t Stop",2002,"Cc3sC63sTFg",0,"live, 2003"],[725837,"Give It Away",1991,"XgUtTDg4PXU",0,"live, 2003"],[725813,"Suck My Kiss",1991,"91ioWxx-WB0",0,"live, 1991"]]],
+["Brad Wilk","Rage Against the Machine","ind",2.7,4,7.6,2.8,"Hip hop beats played by a rock band, with all the space left in.",null,[[15177096,"Killing in the Name",1992,"r03PCDlm41Y",0,"live, 1993"],[7675196,"Bulls on Parade",1996,"0W6WZK3AfKE",0,"live"],[15177592,"Take the Power Back",1992,"rMjjsjNBS_4",0,"live"]]],
+["Meg White","The White Stripes","ind",6,0.5,1.5,5.6,"The fewest beats a song can stand on. Take any more away and it falls.",null,[[1092293262,"Seven Nation Army",2003,"tfnxW2anDDE",0,"live, 2007"],[2210446317,"The Hardest Button to Button",2003,"MPCqC-9aZXo",0,"live, 2004"],[1409714902,"Fell in Love with a Girl",2001,"xK1razHwr1U",0,"TV, 2002"]]],
+["Philip Selway","Radiohead","ind",5.3,5.6,8.5,3.5,"Quiet, exact and patient, somewhere between a person and a loop.",null,[[138546809,"Weird Fishes",2007,"pcEJyvv6_kc",0,"live, 2008"],[138540291,"There There",2003,"fMQ5YKZCG2I",0,"live"],[138546815,"Reckoner",2007,"i9rN9eY2hRc",0,"live, 2008"]]],
+["Larry Mullen Jr.","U2","ind",6,4.4,8,6.4,"Marching-band snare, aimed at the back of a stadium.",null,[[1579265,"Sunday Bloody Sunday",1983,"EM4vblG6BVQ",0,"live, 1983"],[347363351,"Where the Streets Have No Name",1987,"UPDtSUz8_TE",0,"live, 2001"],[1579267,"New Year’s Day",1983,"iIXcPjr6UVk",0,"live, 1983"]]],
+["Moe Tucker","The Velvet Underground","ind",5.7,1,2.4,3.6,"Standing up, with mallets and almost no cymbals. One idea, never broken.",null,[[61292500,"I’m Waiting for the Man",1967,"rZrW1ENhLsY",0,"live, 1993"],[61292505,"Heroin",1967,"ebGKpouqRqo",0,"live, 1993"],[540154072,"White Light/White Heat",1968,"vaozMas8RTk",0,"live, 1993"]]],
+["Klaus Dinger","Neu!","ind",6.3,1.9,8.7,7.2,"The motorik beat: an open road, no corners, no end.",null,[[3759748,"Hallogallo",1972,"zndpi8tNZyQ",0,"studio recording"],[3971922,"Für immer",1973,"V85AjBFDmbI",0,"studio recording"],[6173970,"Negativland",1972,"fhiNtanvImg",0,"studio recording"]]],
+["Jaki Liebezeit","Can","ind",4.5,6.2,9.5,4.1,"Half man, half loop, and always listening.",["Liebezeit took advice to play “monotonously” as a challenge to keep it interesting.","https://www.moderndrummer.com/2017/01/jaki-liebezeit-hero-generation-thinking-alternative-groovers/","Modern Drummer"],[[70880497,"Halleluhwah",1971,"64Gs6-6fbW8",0,"TV, 1971"],[70880322,"Vitamin C",1972,"NTFFhcEus5o",0,"live, 1973"],[70880495,"Mushroom",1971,"-V0gcjFbm74",0,"studio recording"]]],
+["Budgie","Siouxsie and the Banshees","ind",7,6.9,6,3.2,"Rolling toms and restless patterns where the normal beat should be.",null,[[1148491,"Spellbound",1981,"4W7COZEhmeA",0,"live, 1981"],[704098772,"Happy House",1980,"Z2mIqGcz4xs",0,"live, 1981"],[704098962,"Israel",1980,"EYJOq6VnV2U",0,"live, 1983"]]],
+["Janet Weiss","Sleater-Kinney","ind",7.2,7,5,5.1,"No bass player, so the drums do both jobs.",null,[[1137188042,"Entertain",2005,"MCu7Wd5Ey9I",0,"live, 2015"],[1137192942,"Jumpers",2005,"ISnpj0N2oAQ",0,"TV, 2005"],[1137094992,"Dig Me Out",1997,"c620wBEOqLE",0,"live"]]],
+["Matt Helders","Arctic Monkeys","ind",8,7.5,7,6,"Frantic, tidy and tireless, like being chased down a Sheffield street.",null,[[4315378,"Brianstorm",2007,"z0DcAAFsGHU",0,"live, 2013"],[4315310,"I Bet You Look Good on the Dancefloor",2005,"c-wwK5QVv1Y",0,"live, 2013"],[70322132,"R U Mine?",2012,"9HJG8TPhwfI",0,"TV"]]],
+["Clyde Stubblefield","James Brown","fun",3.8,7.2,6.8,8.2,"Funky Drummer: a few bars that hip hop has lived on ever since.",null,[[602455672,"Cold Sweat",1967,"tvltTXEg5kI",0,"live, 1968"],[102811474,"I Got the Feelin’",1968,"ypIafBAaLqg",0,"live, 1968"],[538609032,"Funky Drummer",1970,"QXw6YZltKJk",0,"studio recording"]]],
+["Zigaboo Modeliste","The Meters","fun",1.6,6.7,2.7,8.4,"New Orleans funk that puts the beat everywhere except where you expect it.",null,[[740928,"Look-Ka Py Py",1969,"-P1HebLASn4",0,"TV, 1974"],[735862,"Cissy Strut",1969,"_FBnQvd_xzs",0,"recording"],[735688,"Just Kissed My Baby",1974,"ZoBIp817miY",0,"studio recording"]]],
+["Bernard Purdie","Aretha Franklin, Steely Dan","fun",2.1,6,7.6,7.8,"The shuffle with his name on it, full of tiny ghost notes.",null,[[2466017625,"Home at Last",1977,"WnBQswauDJo",0,"live"],[904837,"Respect (live)",1971,"ADwBlE5R87g",0,"live, 1971"],[2556273252,"Babylon Sisters",1980,"pAuPMJlK92s",0,"studio recording"]]],
+["Al Jackson Jr.","Booker T. & the M.G.’s","fun",2.4,1.4,8.2,7.7,"The human timekeeper. Memphis soul with nothing wasted.",null,[[747625,"Green Onions",1962,"iFQEsUjI0U8",0,"live, 1967"],[4286773,"Time Is Tight",1969,"nbBcXvKvB08",0,"live, 1970"],[97095572,"Let’s Stay Together",1972,"XXx6RDzR6eM",0,"studio recording"]]],
+["Tony Thompson","Chic","fun",5.3,3.6,8.9,9.5,"Rock muscle on the disco floor.",null,[[689452,"Everybody Dance",1977,"AHmfcqowTQM",0,"live, 1978"],[589735352,"Le Freak",1978,"m5lDaXTB2Is",0,"TV"],[6614292,"Good Times",1979,"Er9xGRolrT4",0,"studio recording"]]],
+["Questlove","The Roots, D’Angelo","fun",0.8,2.9,3.4,5.9,"Drags the beat until it sounds slightly drunk, on purpose.",["Questlove credits J Dilla for the loose, drunken-sounding feel.","https://www.slate.com/articles/arts/music_box/2013/02/behind_the_scenes_with_questlove_and_d_angelo_on_voodoo.html","Slate"],[[88476251,"The Next Movement",1999,"8nB0hEJ4FI4",0,"TV, 1999"],[88476275,"You Got Me",1999,"vuxmNs578lE",0,"TV, 1999"],[1140883672,"The Seed (2.0)",2002,"4UmiPNV9hWs",0,"live"]]],
+["J Dilla","Solo","fun",0.4,4.6,0.6,6.6,"No kit at all: beats tapped into a sampler, gloriously uneven.",null,[[445960982,"Don’t Cry",2006,"NHn-G_YpQB0",0,"studio recording"],[445960902,"Time: The Donut of the Heart",2006,"c6qOBFkvdG0",0,"studio recording"],[445960822,"Workinonit",2006,"5nO7IA1DeeI",0,"studio recording"]]],
+["Gregory Coleman","The Winstons","fun",6.6,7,4.8,8,"Six seconds in the middle of a B-side: the Amen break, and all of jungle after it.",null,[[353470761,"Color Him Father",1969,"GMx3diVKkcQ",0,"TV"],[353470861,"Amen, Brother",1969,"HrrWhCbZAyY",0,"studio recording"],[353470871,"Love of the Common People",1969,"35RweYSsZIQ",0,"studio recording"]]],
+["Sheila E.","Solo, Prince","fun",6.6,8,7.9,9,"Percussion as a party, with sticks flying.",null,[[678388,"The Glamorous Life",1984,"efkS7NUFPDI",0,"live, 1985"],[678356,"A Love Bizarre",1985,"hU0WhdxpBAs",0,"live"],[78909919,"Koo Koo",1987,"rWYn1ffT3Bo",0,"live, 2013"]]],
+["Steve Gadd","Paul Simon, Steely Dan","fun",3,7,8.9,6.9,"A marching snare turned into the smoothest groove on the radio.",null,[[6581143,"50 Ways to Leave Your Lover",1975,"Ou70vvjE8k4",0,"live, 1980"],[6599449,"Late in the Evening",1980,"plkWWJeNfyU",0,"live, 1980"],[2466017595,"Aja",1977,"XqLVQuzpAok",0,"live"]]],
+["Elvin Jones","John Coltrane Quartet","jaz",1.9,9.2,1.2,4.8,"Waves rather than beats, rolling round and round under Coltrane.",null,[[679548,"My Favorite Things",1961,"zH3JpqhpkXg",0,"live, 1961"],[1540469962,"A Love Supreme, Pt. 1",1965,"lWuhPVb175Y",0,"live, 1965"],[1238863202,"Impressions",1963,"03juO5oS2gg",0,"live"]]],
+["Tony Williams","Miles Davis, Lifetime","jaz",9.5,9,4.4,5,"Joined Miles at 17 and set the cymbals on fire.",null,[[955648,"Footprints",1967,"Pxb7pNXJvng",0,"live, 1967"],[957698,"Seven Steps to Heaven",1963,"4h-sC9wFTv0",0,"live, 1964"],[2269442,"Emergency",1969,"Aq3LEC0T3Fw",0,"studio recording"]]],
+["Buddy Rich","Buddy Rich Big Band","jaz",8.2,9.9,9.2,8.1,"Speed, power, showbiz and a rather famous temper.",null,[[3406420,"West Side Story Medley",1966,"keKrzgskvtw",0,"live, 1982"],[3132554,"Love for Sale",1967,"32olHvp9npo",0,"live, 1982"],[3132551,"Big Swing Face",1967,"UcJOpHb_oNM",0,"live, 1978"]]],
+["Gene Krupa","Benny Goodman","jaz",7.4,7.4,4.6,9.1,"The first drummer to be the star, tom-toms thundering.",null,[[103639538,"Sing, Sing, Sing",1937,"3mJ4dpNal_k",0,"film, 1937"],[283284,"Drum Boogie",1941,"FUqd6-11lsQ",0,"film, 1941"],[65056965,"Let Me Off Uptown",1941,"GHCaxVCXNIc",0,"film"]]],
+["Art Blakey","The Jazz Messengers","jaz",6.2,7.7,3,7.5,"Press rolls that push the soloist off the diving board.",null,[[3105360,"Moanin’",1959,"uKOoxgI_xfQ",0,"live"],[3387158,"A Night in Tunisia",1961,"CxfmBqT7uoU",0,"live, 1958"],[3105364,"Blues March",1959,"LCwS6AG7Ezg",0,"live, 1958"]]],
+["Max Roach","Solo, Sonny Rollins","jaz",6.9,8.3,7,6.6,"Tunes played on drums. He made the kit a solo instrument.",null,[[3085764,"The Drum Also Waltzes",1966,"xh5haGtQOSI",0,"live"],[1165887,"St. Thomas",1956,"fdakJqKPRDE",0,"studio recording"],[1761496307,"Garvey’s Ghost",1961,"uJbBrID50AY",0,"studio recording"]]],
+["Joe Morello","The Dave Brubeck Quartet","jaz",5,5.2,8.6,7.6,"Five beats in a bar, made to feel like the easiest thing in the world.",null,[[1031007,"Take Five",1959,"JXi3rHqnAIU",0,"live, 1964"],[71859811,"Castilian Drums",1962,"ULLvIlgl20Q",0,"live, 1961"],[1028027,"Unsquare Dance",1961,"lbdEzRfbeH4",0,"studio recording"]]],
+["Paul Motian","Bill Evans Trio","jaz",3.7,2.1,0.7,6.3,"Brushes, breath and silence. Suggests the beat and lets you find it.",null,[[6974753,"It Should’ve Happened a Long Time Ago",1985,"7e5pmvYcYzY",0,"live"],[7146251,"My Foolish Heart",1961,"cSH2L4G-Y6c",0,"live, 1961"],[3510506561,"Waltz for Debby",1961,"wCINvavqFXk",0,"live, 1961"]]],
+["Billy Cobham","Solo, Mahavishnu Orchestra","jaz",6.2,9.5,8.4,4.7,"Fusion at full tilt. The Stratus groove went on to power Massive Attack.",null,[[729830,"Stratus",1973,"JdjDFW3IDaU",0,"live"],[729853,"Red Baron",1973,"bN9Vaml0dZE",0,"live"],[729783,"Quadrant 4",1973,"m9i6AWCtIAI",0,"studio recording"]]],
+["Tony Allen","Fela Kuti, solo","wor",3.2,7.4,3.8,7.6,"Afrobeat: four limbs having four different conversations.",null,[[3783096902,"Secret Agent",2009,"dw2ZggmKdms",0,"live, 2010"],[72367278,"Water No Get Enemy",1975,"biRPOv3fMKk",0,"live, 2015"],[59693491,"Zombie",1976,"Qj5x6pbJMyU",0,"studio recording"]]],
+["Carlton Barrett","Bob Marley & the Wailers","wor",1.2,2.7,5.6,7.4,"One drop: leave out the first beat and the whole world leans back.",null,[[530300741,"Exodus",1977,"43cfPgZ8cU8",0,"live, 1977"],[2502155,"One Drop",1979,"KOsLeFw6YkM",0,"live, 1979"],[530300661,"Get Up, Stand Up",1973,"RhJ0q7X3DLM",0,"live, 1980"]]],
+["Sly Dunbar","Sly & Robbie","wor",2.4,3.9,9.2,6.9,"Reggae with a robot’s precision and a dancer’s hips.",null,[[543129712,"Guess Who’s Coming to Dinner",1979,"wmQp7XnjpfM",0,"live, 1981"],[132397334,"Shine Eye Gal (live)",1981,"zsBZX8g0pGk",0,"live, 1981"],[1359256402,"Pull Up to the Bumper",1981,"Tc1IphRx1pk",0,"official video"]]],
+["Airto Moreira","Solo","wor",5.9,8.1,2.4,8.6,"Brazilian percussion as a one-person carnival.",null,[[1040527,"Tombo in 7/4",1973,"5Z0RN8xAvJQ",0,"live"],[2433197,"Spain",1973,"GUNhGYiOn4o",0,"live, 1972"],[15931158,"Celebration Suite",1977,"65iA--73Hao",0,"studio recording"]]]];
+const START={"Buddy Rich":1939,"Max Roach":1944,"Art Blakey":1947,"Elvin Jones":1953,"Paul Motian":1956,"Billy Cobham":1969,"Steve Gadd":1970,"Tony Allen":1965,"Airto Moreira":1970,"Sly Dunbar":1976,"Bernard Purdie":1965,"J Dilla":1995,"Questlove":1993,"Joe Morello":1956,"Ringo Starr":1962,"Mick Fleetwood":1968,"Phil Collins":1971,"Hal Blaine":1961,"Charlie Watts":1963,"Jeff Porcaro":1975,"Neil Peart":1975,"Janet Weiss":1997,"Chad Smith":1989,"Lars Ulrich":1983,"Dave Lombardo":1983,"Danny Carey":1992,"Joey Jordison":1999,"Meg White":1999,"Jimmy Chamberlin":1991,"Philip Selway":1992,"Larry Mullen Jr.":1980,"Carlton Barrett":1970,"Budgie":1979,"Jaki Liebezeit":1969,"Sheila E.":1984,"Topper Headon":1977,"Keith Moon":1964,"Ginger Baker":1966,"Stewart Copeland":1978,"Tony Williams":1963,"Clyde Stubblefield":1965};
+const INF={"Ringo Starr":[[["Jim Keltner","Cozy Cole","Gene Autry"],"https://en.wikipedia.org/wiki/Ringo_Starr","Wikipedia",1]],
+"John Bonham":[[["Max Roach","Gene Krupa","Buddy Rich"],"https://en.wikipedia.org/wiki/John_Bonham","Wikipedia",1]],
+"Keith Moon":[[["Gene Krupa","Hal Blaine","DJ Fontana","Tony Meehan","Viv Prince"],"https://en.wikipedia.org/wiki/Keith_Moon","Wikipedia",1]],
+"Charlie Watts":[[["Chico Hamilton"],"https://www.musicradar.com/news/charlie-watts-rolling-stones-classic-interview","MusicRadar",1],[["Art Blakey"],"https://www.musicradar.com/news/charlie-watts-rolling-stones-classic-interview","MusicRadar",0]],
+"Ginger Baker":[[["Phil Seamen","Art Blakey","Max Roach","Elvin Jones","Philly Joe Jones","Baby Dodds"],"https://en.wikipedia.org/wiki/Ginger_Baker","Wikipedia",1]],
+"Mitch Mitchell":[[["Elvin Jones","Tony Williams","Max Roach","Joe Morello","Philly Joe Jones","Ronnie Stephenson"],"https://en.wikipedia.org/wiki/Mitch_Mitchell","Wikipedia",1]],
+"Neil Peart":[[["Keith Moon","Ginger Baker","John Bonham","Gene Krupa","Buddy Rich","Stewart Copeland"],"https://en.wikipedia.org/wiki/Neil_Peart","Wikipedia",1]],
+"Phil Collins":[[["Ringo Starr","Buddy Rich","Billy Cobham","Keith Moon","John Bonham","Tony Williams"],"https://en.wikipedia.org/wiki/Phil_Collins","Wikipedia",1]],
+"Mick Fleetwood":[[["Tony Meehan","The Everly Brothers"],"https://en.wikipedia.org/wiki/Mick_Fleetwood","Wikipedia",1]],
+"Jeff Porcaro":[[["Jim Keltner","Jim Gordon"],"https://en.wikipedia.org/wiki/Jeff_Porcaro","Wikipedia",1]],
+"Bill Ward":[[["Gene Krupa","Buddy Rich","Bernard Purdie","Joe Morello","John Bonham","Ringo Starr"],"https://en.wikipedia.org/wiki/Bill_Ward_(musician)","Wikipedia",1]],
+"Lars Ulrich":[[["John Bonham","Neil Peart","Phil Rudd","Ian Paice","Dave Lombardo"],"https://www.metalcastle.net/?p=29984","Metal Castle, on his Howard Stern interview",1],[["Charlie Watts"],"https://www.rollingstone.com/music/music-news/metallica-lars-ulrich-charlie-watts-1217400","Rolling Stone",1]],
+"Dave Lombardo":[[["Bill Ward","Mitch Mitchell","John Bonham","Ginger Baker","Ian Paice"],"https://en.wikipedia.org/wiki/Dave_Lombardo","Wikipedia",1]],
+"Danny Carey":[[["Tony Williams","Billy Cobham","Lenny White"],"https://loudwire.com/danny-carey-debut-volto-album-how-music-differs-from-tool-more/","Loudwire",0]],
+"Joey Jordison":[[["Keith Moon","John Bonham","Neil Peart","Gene Krupa","Buddy Rich","Lars Ulrich"],"https://en.wikipedia.org/wiki/Joey_Jordison","Wikipedia",1]],
+"Stewart Copeland":[[["Buddy Rich"],"https://www.moderndrummer.com/article/october-1982-stewart-copeland","Modern Drummer, 1982",0]],
+"Reni":[[["Keith Moon"],"https://en.wikipedia.org/wiki/Reni_(musician)","Wikipedia",1]],
+"Stephen Morris":[[["Jaki Liebezeit"],"https://www.attackmagazine.com/features/long-read/stephen-morris-a-career-in-gear/","Attack Magazine",0],[["Klaus Dinger","Moe Tucker","John French","Kenny Morris"],"https://en.wikipedia.org/wiki/Stephen_Morris_(musician)","Wikipedia",1]],
+"Topper Headon":[[["Billy Cobham"],"https://en.wikipedia.org/wiki/Topper_Headon","Wikipedia",1]],
+"Tommy Ramone":[[["Al Jackson Jr.","Charlie Watts"],"https://tapeop.com/interviews/46/tommy-ramone","Tape Op",0]],
+"Dave Grohl":[[["John Bonham","Neil Peart"],"https://en.wikipedia.org/wiki/Dave_Grohl","Wikipedia",1]],
+"Jimmy Chamberlin":[[["Keith Moon","John Bonham","Tony Williams","Elvin Jones","Gene Krupa","Billy Cobham"],"https://en.wikipedia.org/wiki/Jimmy_Chamberlin","Wikipedia",1]],
+"Chad Smith":[[["John Bonham","Keith Moon","Mitch Mitchell","Bill Ward","Buddy Rich","Stewart Copeland"],"https://en.wikipedia.org/wiki/Chad_Smith","Wikipedia",1]],
+"Brad Wilk":[[["John Bonham","Keith Moon","Neil Peart","Elvin Jones"],"https://en.wikipedia.org/wiki/Brad_Wilk","Wikipedia",1]],
+"Meg White":[[["Art Blakey","Ringo Starr","Moe Tucker","Peggy O'Neill"],"https://en.wikipedia.org/wiki/Meg_White","Wikipedia",1]],
+"Philip Selway":[[["Clem Burke"],"https://en.wikipedia.org/wiki/Philip_Selway","Wikipedia",1]],
+"Moe Tucker":[[["Babatunde Olatunji","Bo Diddley"],"https://en.wikipedia.org/wiki/Moe_Tucker","Wikipedia",1]],
+"Jaki Liebezeit":[[["Elvin Jones","Kenny Clarke"],"https://en.wikipedia.org/wiki/Jaki_Liebezeit","Wikipedia",1]],
+"Janet Weiss":[[["John Bonham","Mitch Mitchell","Topper Headon","Elvin Jones","Mick Avory","Melanie Clarin"],"https://drummerszone.com/artists/janet-weiss/10806/profile/","Drummerszone",1]],
+"Matt Helders":[[["Queens of the Stone Age"],"https://en.wikipedia.org/wiki/Matt_Helders","Wikipedia",1]],
+"Zigaboo Modeliste":[[["Smokey Johnson","Bob French"],"https://en.wikipedia.org/wiki/Zigaboo_Modeliste","Wikipedia",1]],
+"Bernard Purdie":[[["Buddy Rich","Gene Krupa","Art Blakey","Jo Jones","Cozy Cole","Louis Bellson"],"https://en.wikipedia.org/wiki/Bernard_Purdie","Wikipedia",1]],
+"Tony Thompson":[[["Ginger Baker","John Bonham"],"https://www.muzines.co.uk/articles/dr-beat/12670","Dr Beat interview, muzines",0],[["Ringo Starr","Mitch Mitchell","Steve Gadd","Billy Cobham"],"https://en.wikipedia.org/wiki/Tony_Thompson_(drummer)","Wikipedia",1]],
+"Questlove":[[["Steve Ferrone"],"https://www.redbullmusicacademy.com/lectures/questlove-new-york-2013/","Red Bull Music Academy",0],[["Charlie Watts"],"https://www.rollingstone.com/music/music-features/questlove-charlie-watts-1216569/","Rolling Stone",0]],
+"J Dilla":[[["Pete Rock"],"https://en.wikipedia.org/wiki/J_Dilla","Wikipedia",1]],
+"Sheila E.":[[["Pete Escovedo"],"https://www.encyclopedia.com/education/news-wires-white-papers-and-books/sheila-e","Encyclopedia.com",1]],
+"Steve Gadd":[[["Buddy Rich","Elvin Jones","Tony Williams","Rick Marotta"],"https://en.wikipedia.org/wiki/Steve_Gadd","Wikipedia",1]],
+"Elvin Jones":[[["Kenny Clarke","Dave Tough","Sid Catlett","Max Roach"],"https://jazzjournal.co.uk/2021/01/27/jj-01-71-elvin-jones-an-interview/","Jazz Journal, 1971",0]],
+"Tony Williams":[[["Max Roach","Art Blakey","Philly Joe Jones","Roy Haynes","Louis Hayes","Jimmy Cobb"],"https://en.wikipedia.org/wiki/Tony_Williams_(drummer)","Wikipedia",1]],
+"Buddy Rich":[[["Gene Krupa","Jo Jones","Chick Webb","Ray McKinley","Ray Bauduc","Sid Catlett"],"https://en.wikipedia.org/wiki/Buddy_Rich","Wikipedia",1]],
+"Gene Krupa":[[["Tubby Hall","Zutty Singleton","Baby Dodds"],"https://en.wikipedia.org/wiki/Gene_Krupa","Wikipedia",1]],
+"Art Blakey":[[["Chick Webb","Sid Catlett","Ray Bauduc"],"https://en.wikipedia.org/wiki/Art_Blakey","Wikipedia",1]],
+"Max Roach":[[["Jo Jones","Sid Catlett","Baby Dodds"],"https://ca.billboard.com/fyi/greatest-jazz-concert-ever-1992-interview-drummer-max-roach","Billboard Canada, 1992 interview",0]],
+"Joe Morello":[[["Gene Krupa","Buddy Rich"],"https://www.moderndrummer.com/2006/09/joe-morello/","Modern Drummer, 2006",0]],
+"Paul Motian":[[["Max Roach","Kenny Clarke","Philly Joe Jones","Art Blakey"],"https://www.drummingpatterns.com/post/paul-motian-interview","Drumming Patterns",0]],
+"Billy Cobham":[[["Buddy Rich","Tony Williams","Elvin Jones","Max Roach","Art Blakey","Jo Jones"],"https://en.wikipedia.org/wiki/Billy_Cobham","Wikipedia",1]],
+"Tony Allen":[[["Max Roach","Art Blakey"],"https://moderndrummer.com/?p=3250","Modern Drummer",1],[["Guy Warren"],"https://en.wikipedia.org/wiki/Tony_Allen_(musician)","Wikipedia",1]],
+"Carlton Barrett":[[["Lloyd Knibb"],"https://en.wikipedia.org/wiki/Carlton_Barrett","Wikipedia",1]],
+"Sly Dunbar":[[["Lloyd Knibb","Al Jackson Jr.","Carlton Barrett","Santa Davis"],"https://en.wikipedia.org/wiki/Sly_Dunbar","Wikipedia",0]]};
+const GEAR={"Ringo Starr":["Ludwig Black Oyster Pearl kit","https://en.wikipedia.org/wiki/Ringo_Starr","Wikipedia",""],
+"John Bonham":["Ludwig drums for most of his career","https://en.wikipedia.org/wiki/John_Bonham","Wikipedia",""],
+"Keith Moon":["Premier kits that kept growing","https://en.wikipedia.org/wiki/Keith_Moon","Wikipedia",""],
+"Charlie Watts":["Late 1950s Gretsch kit in natural maple","https://en.wikipedia.org/wiki/Charlie_Watts","Wikipedia",""],
+"Ginger Baker":["Ludwig kit with two bass drums","https://en.wikipedia.org/wiki/Ginger_Baker","Wikipedia",""],
+"Mitch Mitchell":["Premier, then Ludwig, then double-bass Gretsch","https://en.wikipedia.org/wiki/Mitch_Mitchell","Wikipedia",""],
+"Neil Peart":["Huge kits, sometimes over 40 drums","https://en.wikipedia.org/wiki/Neil_Peart","Wikipedia",""],
+"Phil Collins":["Gretsch drums, Sabian cymbals","https://en.wikipedia.org/wiki/Phil_Collins","Wikipedia",""],
+"Mick Fleetwood":["Drum Workshop kits since the 1990s","https://en.wikipedia.org/wiki/Mick_Fleetwood","Wikipedia",""],
+"Jeff Porcaro":["Paiste 2002 cymbals","https://www.paiste.com/en/musicians/jeff-porcaro","Paiste",""],
+"Hal Blaine":["Blue sparkle Ludwig with seven added toms","https://moderndrummer.com/article/hal-blaines-ludwig-and-blaemire-1960s-and-70s-studio-kit","Modern Drummer",""],
+"Bill Ward":["Ludwig and Slingerland early on, later Tama","https://en.wikipedia.org/wiki/Bill_Ward_(musician)","Wikipedia",""],
+"Lars Ulrich":["Tama Starclassic Maple","https://en.wikipedia.org/wiki/Lars_Ulrich","Wikipedia",""],
+"Dave Lombardo":["Tama drums, Paiste cymbals","https://en.wikipedia.org/wiki/Dave_Lombardo","Wikipedia",""],
+"Danny Carey":["Sonor drums, and a kit cast from recycled cymbals","https://en.wikipedia.org/wiki/Danny_Carey","Wikipedia",""],
+"Joey Jordison":["Pearl drums, Paiste cymbals","https://en.wikipedia.org/wiki/Joey_Jordison","Wikipedia",""],
+"Stewart Copeland":["Tama kit with Octobans and splash cymbals","https://en.wikipedia.org/wiki/Stewart_Copeland","Wikipedia",""],
+"Reni":["Small Ludwig and Sonor mix, paint-splattered","https://en.wikipedia.org/wiki/Reni_(musician)","Wikipedia",""],
+"Stephen Morris":["Black Rogers kit and Synare 3 drum synth","https://www.attackmagazine.com/features/long-read/stephen-morris-a-career-in-gear/","Attack Magazine",""],
+"Topper Headon":["Silver mirror-finish Pearl kit","https://mixdownmag.com.au/features/gear-rundown-the-clashs-london-calling/","Mixdown",""],
+"Tommy Ramone":["Rogers drums, Paiste 2002 cymbals","https://en.wikipedia.org/wiki/Tommy_Ramone","Wikipedia",""],
+"Dave Grohl":["Drum Workshop kit with five toms","https://en.wikipedia.org/wiki/Dave_Grohl","Wikipedia",""],
+"Jimmy Chamberlin":["Yamaha Maple Custom Absolute, later DW","https://en.wikipedia.org/wiki/Jimmy_Chamberlin","Wikipedia",""],
+"Chad Smith":["DW drums, Paiste cymbals","https://en.wikipedia.org/wiki/Chad_Smith","Wikipedia",""],
+"Brad Wilk":["Gretsch for years, now Ludwig","https://www.musicradar.com/news/rage-against-the-machine-brad-wilk-joins-ludwig-drums-artist-roster","MusicRadar",""],
+"Meg White":["Ludwig drums with a peppermint bass drum","https://en.wikipedia.org/wiki/Meg_White","Wikipedia",""],
+"Larry Mullen Jr.":["Yamaha drums, Paiste cymbals","https://en.wikipedia.org/wiki/Larry_Mullen_Jr.","Wikipedia",""],
+"Moe Tucker":["Stood up at an upturned bass drum, with mallets","https://en.wikipedia.org/wiki/Moe_Tucker","Wikipedia",""],
+"Budgie":["Gretsch shells with Premier fittings","https://www.muzines.co.uk/articles/banshee-beat/6560","Banshee Beat interview, muzines",""],
+"Janet Weiss":["1973 Ludwig kit in natural maple","https://en.wikipedia.org/wiki/Janet_Weiss","Wikipedia",""],
+"Matt Helders":["Union Jack Premier kit","https://www.musicradar.com/news/drums/matt-helders-arctic-monkeys-drum-setup-in-pictures-588230","MusicRadar",""],
+"Zigaboo Modeliste":["DW drums, Sabian cymbals","https://en.wikipedia.org/wiki/Zigaboo_Modeliste","Wikipedia",""],
+"Al Jackson Jr.":["Mixed Ludwig and Rogers studio kits","https://en.wikipedia.org/wiki/Al_Jackson_Jr.","Wikipedia",""],
+"Tony Thompson":["Cherry-red Yamaha Recording kit","https://www.muzines.co.uk/articles/dr-beat/12670","Dr Beat interview, muzines",""],
+"Questlove":["Ludwig Breakbeats, his own compact kit","https://www.sweetwater.com/insync/?p=292856","Sweetwater",""],
+"J Dilla":["Akai MPC3000, played by hand","https://en.wikipedia.org/wiki/J_Dilla","Wikipedia",""],
+"Sheila E.":["LP signature timbales","https://en.wikipedia.org/wiki/Sheila_E.","Wikipedia",""],
+"Steve Gadd":["Yamaha drums, Zildjian cymbals","https://en.wikipedia.org/wiki/Steve_Gadd","Wikipedia",""],
+"Elvin Jones":["Small 18-inch bass drum","https://cruiseshipdrummer.com/2018/10/15/a-minor-rant-elvins-18","Cruise Ship Drummer, quoting Modern Drummer",""],
+"Tony Williams":["Yellow Gretsch kit","https://www.notsomoderndrummer.com/not-so-modern-drummer/2016/8/9/the-gretsch-drum-kit-that-made-olympic-history-tony-williams-yellow-set","Not So Modern Drummer",""],
+"Buddy Rich":["Slingerland, Rogers and Ludwig kits","https://en.wikipedia.org/wiki/Buddy_Rich","Wikipedia",""],
+"Gene Krupa":["Slingerland, as its first endorser","https://en.wikipedia.org/wiki/Gene_Krupa","Wikipedia",""],
+"Art Blakey":["Gretsch, as on Gretsch Drum Night at Birdland","https://www.berklee.edu/news/great-gretsch-sound-iconic-gear-made-music-history","Berklee",""],
+"Max Roach":["Gretsch drums","https://www.berklee.edu/news/great-gretsch-sound-iconic-gear-made-music-history","Berklee",""],
+"Joe Morello":["Silver sparkle Ludwig Super Classic","https://www.moderndrummer.com/?p=459154","Modern Drummer",""],
+"Paul Motian":["Gretsch kit, kept for about 30 years","https://jazz-site.pages.dev/features-and-interviews/2008-11-1-in-conversation-with-paul-motian","Jazz.com interview, 2008",""],
+"Billy Cobham":["Clear Fibes kit with two bass drums","https://en.wikipedia.org/wiki/Billy_Cobham","Wikipedia",""],
+"Tony Allen":["Pearl drums, Zildjian cymbals","https://moderndrummer.com/?p=3250","Modern Drummer",""],
+"Carlton Barrett":["Ludwig, then Yamaha; very high-tuned snare","https://www.bonedo.de/artikel/carlton-barrett-biografie-stil-und-equipment-des-bob-marley-drummers/","Bonedo",""],
+"Sly Dunbar":["Early user of Simmons electronic pads","https://www.xlr8r.com/?p=115758","XLR8R",""],
+"Airto Moreira":["Berimbau, cuica, pandeiro and much more","https://www.wbssmedia.com/artists/detail/1789","WBSS Media",""]};
+const PIC={"Ringo Starr":["ringo-starr","dearMoon","CC BY 3.0","https://commons.wikimedia.org/wiki/File:ARTIST_INTERVIEW_-_Ringo_Starr_(Former_the_Beatles)_exclusive_interview_0-14_screenshot_(portrait_crop).jpg","https://creativecommons.org/licenses/by/3.0","50% 12%"],
+"John Bonham":["john-bonham","Dina Regine (cropped)","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:John_Bonham_1975.jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 50%"],
+"Keith Moon":["keith-moon","Jim Summaria (cropped)","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Keith_Moon_4_-_The_Who_-_1975-2.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 50%"],
+"Charlie Watts":["charlie-watts","Olavi Kaskisuo / Lehtikuva","Public domain","https://commons.wikimedia.org/wiki/File:Charle-Watts-1965_(cropped).jpg","","50% 12%"],
+"Ginger Baker":["ginger-baker","Gorup de Besanez (cropped)","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Ginger_Baker_in_1984.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 50%"],
+"Mitch Mitchell":["mitch-mitchell","A. Vente (cropped)","CC BY-SA 3.0 nl","https://commons.wikimedia.org/wiki/File:Mitch_Mitchell.png","https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en","50% 50%"],
+"Neil Peart":["neil-peart","Matt Becker","CC BY 3.0","https://commons.wikimedia.org/wiki/File:NeilPeart_(cropped2).JPG","https://creativecommons.org/licenses/by/3.0","50% 12%"],
+"Phil Collins":["phil-collins","Will Ireland, Courtesy of Concord","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Phil_Collins,_2025_for_%22Eras%22_(cropped).jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Mick Fleetwood":["mick-fleetwood","Raphael Pour-Hashemi","CC BY 2.0","https://commons.wikimedia.org/wiki/File:FleetMacTulsa031018-33_(31359883398).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Jeff Porcaro":["jeff-porcaro","Denise Marie Luko","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Jeff_Porcaro_Toto_Fahrenheit_World_Tour_1986.jpg","https://creativecommons.org/licenses/by-sa/3.0/","50% 12%"],
+"Hal Blaine":["hal-blaine","Howard Thompson (cropped)","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Hal_Blaine_in_1995.jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 50%"],
+"Bill Ward":["bill-ward","Vertigo Records","Public domain","https://commons.wikimedia.org/wiki/File:Black_Sabbath_(1970)_(cropped).jpg","","50% 12%"],
+"Lars Ulrich":["lars-ulrich","4TheWynne","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Lars_Ulrich_2025_Marvel_Stadium_(5).jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Dave Lombardo":["dave-lombardo","Puppybarf","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Dave_Lombardo_8.5.14.jpeg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Danny Carey":["danny-carey","Selbymay","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Danny_Carey_Hellfest_2019.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Joey Jordison":["joey-jordison","Rezter","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:JoeyJordison.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Stewart Copeland":["stewart-copeland","Duk3L1xon","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Stewart_Copeland_at_SXSW_London_June_2025_(cropped).jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Reni":["reni","mari (cropped)","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Reni_The_Stone_Roses_Fuji_Rock_Festival_2012.jpg","https://creativecommons.org/licenses/by/2.0","50% 50%"],
+"Stephen Morris":["stephen-morris","Paul Hudson from United Kingdom","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Krankenhaus_Day_2_Stephen_Morris_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Topper Headon":["topper-headon","Warrenit","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Topper2018.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Tommy Ramone":["tommy-ramone","Danny Fields","Public domain","https://commons.wikimedia.org/wiki/File:Tommy_Ramone_(cropped).jpg","","50% 12%"],
+"Dave Grohl":["dave-grohl","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:FoosDublin210819-6_(48620330261)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Jimmy Chamberlin":["jimmy-chamberlin","Sven Mandel","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:The_Smashing_Pumpkins_-_2019158212838_2019-06-07_Rock_am_Ring_-_1276_-_B70I8576_(cropped).jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Chad Smith":["chad-smith","Stefan Brending (2eight)","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2016_RiP_Red_Hot_Chili_Peppers_-_Chad_Smith_-_by_2eight_-_DSC0184.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Brad Wilk":["brad-wilk","José Goulão from Lisbon, Portugal","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Brad_Wilk.jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 12%"],
+"Meg White":["meg-white","Michael Morel from Barcelona, Spain; modified by anetode","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Meg_%26_Jack,_The_White_Stripes_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Philip Selway":["philip-selway","Raph_PH","CC BY 4.0","https://commons.wikimedia.org/wiki/File:RadioheadO2211125-152_(54955848039)_(cropped).jpg","https://creativecommons.org/licenses/by/4.0","50% 12%"],
+"Larry Mullen Jr.":["larry-mullen-jr","U2start (cropped)","CC BY 2.0","https://commons.wikimedia.org/wiki/File:U2_in_San_Jose_(41983985982)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 50%"],
+"Moe Tucker":["moe-tucker","Photographer unknown. Published by Verve Records, at that time a subsidiary of MGM Records (cropped)","Public domain","https://commons.wikimedia.org/wiki/File:Maureen_Tucker_circa_1966.jpg","","50% 50%"],
+"Jaki Liebezeit":["jaki-liebezeit","Hpschaefer www.reserv-art.de (cropped)","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Liebezeit-Jaki-Stadtgarten-Koeln-041211.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 50%"],
+"Budgie":["budgie","Andwhatsnext at English Wikipedia","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Siouxsie-budgie-oakland-np.jpg","https://creativecommons.org/licenses/by-sa/3.0/","50% 12%"],
+"Janet Weiss":["janet-weiss","Rock Cousteau","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Janet_Weiss_of_Wild_Flag_-_Coachella_2012.jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 12%"],
+"Matt Helders":["matt-helders","Cryinglightning505 (cropped)","CC0","https://commons.wikimedia.org/wiki/File:HeldersMatt22.jpg","https://creativecommons.org/publicdomain/zero/1.0/deed.en","50% 50%"],
+"Clyde Stubblefield":["clyde-stubblefield","Paul VanDerWerf","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Clyde-Stubblefield-june-24-2005.jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Zigaboo Modeliste":["zigaboo-modeliste","Carnaval.com Studios, https://www.flickr.com/photos/aforum/","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Joseph_%22Zigaboo%22_Modeliste_-_2016_poster_-_New_Orleans.jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Bernard Purdie":["bernard-purdie","The Big Joe Henry Show","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Bernard_Purdie_2020.jpg","https://creativecommons.org/licenses/by/3.0","50% 12%"],
+"Al Jackson Jr.":["al-jackson-jr","Stax Records","Public domain","https://commons.wikimedia.org/wiki/File:Al_Jackson_Jr_1967_press_photo.jpg","","50% 12%"],
+"Tony Thompson":["tony-thompson","Photographer unknown","Public domain","https://commons.wikimedia.org/wiki/File:Tony_thompson_drummer_press_photo.jpg","","50% 12%"],
+"Questlove":["questlove","Bryan Berlin","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Questlove_France_v_Paraguay_4_July_2026-077.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Sheila E.":["sheila-e","Justin Higuchi from Los Angeles, CA, USA","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Sheila_E._2014.jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Steve Gadd":["steve-gadd","Henrik Dvergsdal","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Steve_Gadd_at_Bod%C3%B8_Jazz_Open_2014.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Elvin Jones":["elvin-jones","Thomas Huther","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Elvin_Jones_1979_1.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Tony Williams":["tony-williams","Unknown photographer","Public domain","https://commons.wikimedia.org/wiki/File:Swing-Journal-1965-November-1.png","","50% 12%"],
+"Buddy Rich":["buddy-rich","William P. Gottlieb","Public domain","https://commons.wikimedia.org/wiki/File:Buddy_Rich.jpg","","50% 12%"],
+"Gene Krupa":["gene-krupa","Photographer unknown","Public domain","https://commons.wikimedia.org/wiki/File:Gene_Krupa_Billboard.jpg","","50% 12%"],
+"Art Blakey":["art-blakey","Distributed by Shaw Artists Corporation","Public domain","https://commons.wikimedia.org/wiki/File:Art_blakey_studio_portrait.jpg","","50% 12%"],
+"Max Roach":["max-roach","William P. Gottlieb","Public domain","https://commons.wikimedia.org/wiki/File:Max_Roach,_Three_Deuces,_ca._1947.jpg","","50% 12%"],
+"Joe Morello":["joe-morello","REMO, Inc.","Public domain","https://commons.wikimedia.org/wiki/File:Joe_Morello.jpg","","50% 12%"],
+"Paul Motian":["paul-motian","Marco Tambara (cropped)","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Frisell_lovano_motian_by_MT.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 50%"],
+"Billy Cobham":["billy-cobham","Quejaytee (cropped)","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Billy_Cobham_Time_Machine_at_the_2026_Montreux_Jazz_Festival_05.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 50%"],
+"Tony Allen":["tony-allen","Tore Sætre (cropped)","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tony_Allen_med_band_cropped_(231308).jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 50%"],
+"Sly Dunbar":["sly-dunbar","TimDuncan (cropped)","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:SlyDunbar1979_(cropped).png","https://creativecommons.org/licenses/by-sa/3.0","50% 50%"],
+"Airto Moreira":["airto-moreira","Daniel Shen Taipei, Taiwan","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Airto_Moreira.jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 12%"]};
 const V={beat:[d=>d[3],'← Behind the beat','Ahead of the beat →'],busy:[d=>d[4],'← Sparse','Busy →'],tight:[d=>d[5],'← Loose','Machine-tight →']};
 const SHORT={'Al Jackson Jr.':'Al Jackson','Larry Mullen Jr.':'Mullen','Sheila E.':'Sheila E.','J Dilla':'J Dilla','Tony Thompson':'Thompson','Tony Williams':'T. Williams','Elvin Jones':'Elvin Jones','Chad Smith':'Chad Smith','Meg White':'Meg White'};
 const GR={roc:'Rock and metal',ind:'Punk, indie and alternative',fun:'Funk, soul and hip hop',jaz:'Jazz and fusion',wor:'Reggae, Afrobeat and Brazil'};
-const $=s=>document.querySelector(s),B=$('#board'),S=B.querySelector('svg'),K=$('#card'),TOUCH=matchMedia('(hover:none)').matches,phone=()=>innerWidth<=860;
-let view=V[location.hash.slice(1)]?location.hash.slice(1):'beat',POS=[],X0=0,cur=-1,pin=false,trk=0,timer,next;
-const G=D.map((d,i)=>{const b=document.createElement('button');b.className='g';b.type='button';b.setAttribute('aria-label',d[0]+', '+d[1]);b.innerHTML='<i></i><span></span>';B.append(b);
- b.addEventListener('click',()=>{pin=true;pick(i,true)});
- // hovering plays too, once the visitor has clicked somewhere (browsers block sound before that)
- b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||cur===i)return;clearTimeout(timer);timer=setTimeout(()=>{pin=false;pick(i,navigator.userActivation?.hasBeenActive)},180)});
- b.addEventListener('pointerleave',()=>clearTimeout(timer));return b});
 // sixteen steps. Each bar is a hairline in the light and fills its whole lane in the dark
 const STEPS=16,COUNT='1 e & a 2 e & a 3 e & a 4 e & a'.split(' '),amp=new Float32Array(STEPS),swell=t=>.014+.986*Math.min(1,t/.93)**3.2;
 let BW=0,BH=0;
 const bar=k=>{const L=BW/STEPS,c=(k+.5)*L,a=[],b=[],n=30;for(let j=0;j<=n;j++){const t=j/n,q=Math.min(1.02,swell(t)*(1+amp[k]*1.1)+amp[k]*.16*Math.sin(Math.PI*Math.min(1,t*1.15)))*L/2;a.push((c-q).toFixed(1)+' '+(t*BH).toFixed(1));b.unshift((c+q).toFixed(1)+' '+(t*BH).toFixed(1))}return'M'+a.concat(b).join('L')+'Z'};
 function draw(w,h){BW=w;BH=h;const L=w/STEPS;let s='';for(let k=0;k<STEPS;k++)s+=`<path class="st" d="${bar(k)}" fill="#111211"/>`;
  return s+`<rect width="${w}" height="30" fill="#E9EAE6"/>`+COUNT.map((c,k)=>`<text x="${((k+.5)*L).toFixed(1)}" y="20" text-anchor="middle" fill="${k%4?'#7B7E79':'#111211'}" font-size="${phone()?13:15}" font-weight="${k%4?500:700}" font-family="Familjen Grotesk">${c}</text>`).join('')}
-function layout(){const w=B.clientWidth,h=B.clientHeight,low=phone()||h<900,f0=V[view][0],pl=phone()?16:34,x0=0;
- let s=draw(w,h);
- S.innerHTML=s;S.setAttribute('viewBox',`0 0 ${w} ${h}`);
- // dots sit at their scores, nudged only as far as it takes for every name to have a clear spot
- const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
- const T=G.map((g,i)=>{const t=g.querySelector('span');t.textContent=w<900||w*h<6e5?SHORT[D[i][0]]||D[i][0].split(' ').pop():D[i][0];return t}),Z=T.map(t=>[t.offsetWidth,t.offsetHeight]);
- const place=(gap,seed=7)=>{const P=D.map(d=>[x0+pl+f0(d)/10*(w-x0-pl*2),h-26-d[6]/10*(h-52)]);
-  for(let n=0;n<80;n++){for(let a=0;a<P.length;a++)for(let b=0;b<a;b++){const dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],q=Math.hypot(dx,dy)||.1;if(q<gap){const m=(gap-q)/2/q;P[a][0]+=dx*m;P[b][0]-=dx*m;P[a][1]+=dy*m;P[b][1]-=dy*m}}
-   for(const p of P){p[0]=Math.max(x0+14,Math.min(w-12,p[0]));p[1]=Math.max(12,Math.min(h-12,p[1]))}}
-  const dr=low?7:9,R=P.map(p=>[p[0]-dr,p[1]-dr,dr*2,dr*2]),LB=[];let order=P.map((p,i)=>i).sort((a,b)=>P[a][1]-P[b][1]),clash=0,stuck=[];
-  for(let pass=0;pass<12;pass++){stuck=[];clash=0;for(const i of order){const [x,y]=P[i],[lw,lh]=Z[i];
-    const C=[[13,-lh/2],[-13-lw,-lh/2],[-lw/2,-lh-9],[-lw/2,9],[9,-lh-4],[9,4],[-lw-9,-lh-4],[-lw-9,4],[-lw*.25,-lh-9],[-lw*.75,-lh-9],[-lw*.25,9],[-lw*.75,9]];
-    let m=1e9,best;C.forEach((c,ci)=>{const q=[x+c[0],y+c[1],lw,lh];let v=ci*.001+(q[0]<x0+2||q[0]+lw>w-4||q[1]<32||q[1]+lh>h-2?20:0);for(let j=0;j<P.length;j++)if(j!==i){if(hit(q,R[j]))v+=2;if(LB[j]&&hit(q,LB[j]))v++}if(v<m){m=v;best=q}});
-    LB[i]=best;if(m>=1){clash++;stuck.push(i)}}
-   if(!clash)break;order=[...stuck,...order.filter(i=>!stuck.includes(i))]}
-  // still stuck: let clashing names and their neighbours shuffle, keeping the best arrangement seen
-  if(clash){let sd=seed;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,N=P.length;
-   const opts=P.map(([x,y],i)=>{const [lw,lh]=Z[i],o=[];for(const dy of [-lh/2,-lh-4,4,-lh-9,9,-lh-15,15])for(const dx of [13,-13-lw,9,-lw-9,-lw/2,-lw*.25,-lw*.75]){const q=[x+dx,y+dy,lw,lh];if(q[0]<x0+2||q[0]+lw>w-4||q[1]<32||q[1]+lh>h-2||R.some(d=>hit(q,d)))continue;o.push(q)}return o});
-   const bad=(q,i)=>{let c=0;for(let j=0;j<N;j++)if(j!==i&&hit(q,LB[j]))c++;return c};
-   // cnt: names each one overlaps; dot: sitting on someone's dot. Only the moved name is recounted
-   const cnt=LB.map(bad),dot=LB.map((q,i)=>R.some((d,j)=>j!==i&&hit(q,d)));let best=clash=cnt.filter((c,i)=>c||dot[i]).length,keep=LB.slice();
-   for(let n=0;n<700&&best;n++){const C=[];for(let i=0;i<N;i++)if(opts[i].length&&(cnt[i]||dot[i]))C.push(i);if(!C.length)break;
-    let i=C[rnd()*C.length|0];if(rnd()<.3){const nb=[];for(let j=0;j<N;j++)if(j!==i&&hit(LB[i],LB[j])&&opts[j].length)nb.push(j);if(nb.length)i=nb[rnd()*nb.length|0]}
-    let m=1e9,q;for(const o of opts[i]){const v=bad(o,i)+rnd()*(rnd()<.12?2:.5);if(v<m){m=v;q=o}}
-    for(let j=0;j<N;j++)if(j!==i)cnt[j]+=hit(q,LB[j])-hit(LB[i],LB[j]);LB[i]=q;cnt[i]=bad(q,i);dot[i]=false;
-    let t=0;for(let j=0;j<N;j++)if(cnt[j]||dot[j])t++;if(t<best){best=t;keep=LB.slice()}}
-   for(let i=0;i<N;i++)LB[i]=keep[i];clash=best;stuck=[];for(let i=0;i<N;i++){const o=LB.map((q,j)=>j!==i&&hit(q,LB[i])?j:-1).filter(j=>j>=0);if(o.length||!opts[i].length||R.some((d,j)=>j!==i&&hit(LB[i],d)))stuck.push(i,...o)}}
-  return{P,LB,clash,stuck}};
- let L;const fit=()=>{L=null;for(let gap=low?15:25;gap<=(low?33:40);gap+=3){const t=place(gap);if(!L||t.clash<L.clash)L=t;if(!L.clash)break}};fit();
- // no room for a full name there: use the surname
- for(let n=0;n<4&&L.clash;n++){let c=0;for(const i of new Set(L.stuck)){const k=SHORT[D[i][0]]||D[i][0].split(' ').pop();if(T[i].textContent!==k){T[i].textContent=k;Z[i]=[T[i].offsetWidth,T[i].offsetHeight];c++}}if(!c)break;fit()}
- for(let n=1;n<5&&L.clash;n++)for(const gap of low?[15,19,23,29]:[25,31,37]){const t=place(gap,n*7919);if(t.clash<L.clash)L=t;if(!L.clash)break}
- POS=L.P;X0=x0;L.P.forEach(([x,y],i)=>{const t=T[i],b=L.LB[i];G[i].classList.toggle('inv',y/h>.76);
-  t.style.left=b[0]-x+'px';t.style.top=b[1]-y+'px';G[i].style.transform=`translate(${x}px,${y}px)`});
- B.dataset.clash=L.clash}
-function setView(v){view=v;$('#lo').textContent=V[v][1];$('#hi').textContent=V[v][2];document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));layout()}
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // a struck bar thickens and rings out; its neighbours catch a little of it
 let raf=0,last=0;const vel=new Float32Array(STEPS);
 function ringOut(n){const dt=Math.min(.03,(n-last)/1000);last=n;let live=false;const P=S.querySelectorAll('.st');for(let k=0;k<STEPS;k++){if(!amp[k]&&!vel[k])continue;vel[k]+=(-420*amp[k]-9*vel[k])*dt;amp[k]+=vel[k]*dt;if(Math.abs(amp[k])<.004&&Math.abs(vel[k])<.08)amp[k]=vel[k]=0;else live=true;P[k]?.setAttribute('d',bar(k))}raf=live?requestAnimationFrame(ringOut):0}
@@ -188,21 +248,9 @@ function strike(k,v=1){if(still||k<0||k>=STEPS)return;vel[k]+=13*v;if(k)vel[k-1]
 // picking someone plays one bar of them across the page: busy players hit more steps, loose ones land unevenly, late ones land late
 const ORDER=[0,8,4,12,10,2,6,14,7,3,11,15,5,13,1,9];let hits=[];
 function groove(d){hits.forEach(clearTimeout);const n=Math.round(2+d[4]*1.4),step=118;hits=ORDER.slice(0,n).map(k=>setTimeout(()=>strike(k,k%4?.7:1.15),60+k*step+(5-d[3])*7+(10-d[5])*8*Math.sin(k*12.9)))}
+const LOOK={one:'drummer',gear:'Kit',room:30,line:'#FF4B1F',draw,name:(i,x,y,b,w,h)=>G[i].classList.toggle('inv',y/h>.76),play:groove};
+</script>
+<script src="../players.js"></script>
+<script>
 let on=-1;B.addEventListener('pointermove',e=>{const b=B.getBoundingClientRect(),i=Math.floor((e.clientX-b.left)/b.width*STEPS);if(i!==on&&on>=0&&e.pointerType==='mouse')strike(i,.55);on=i});B.addEventListener('pointerleave',()=>on=-1);
-function pick(i,play){cur=i;trk=0;B.classList.add('some');G.forEach((g,j)=>g.classList.toggle('on',j===i));groove(D[i]);card(play);K.classList.add('up')}
-function card(play){clearTimeout(next);if(cur<0){K.innerHTML='<h2>Pick a drummer</h2><p>Click a name to hear 30 seconds of them. After that, hovering plays them too.</p><p class="how">Start with J Dilla, as far behind the beat as it goes, then Tony Williams at the other end.</p>';return}
- const d=D[cur],T=d[9];K.innerHTML=`<button id="shut" type="button" aria-label="Close">×</button><h2>${d[0]}</h2><p class="band">${d[1]}</p><p>${d[7]}</p><div class="pl"></div><ul class="tr">${T.map((t,j)=>`<li><button type="button" data-j="${j}" aria-current="${j===trk}">${t[1]}<small>${t[2]}</small></button></li>`).join('')}</ul><p class="how">${d[8]?`${d[8][0]} <a href="${d[8][1]}" target="_blank" rel="noopener">${d[8][2]}</a>`:'No source for this one yet. The position is our ear.'}</p>`;
- $('#shut').onclick=()=>{cur=-1;K.classList.remove('up');B.classList.remove('some');G.forEach(g=>g.classList.remove('on'));setTimeout(()=>cur<0&&card(),300)};
- K.querySelectorAll('.tr button').forEach(b=>b.onclick=()=>{trk=+b.dataset.j;pin=true;card(true)});
- const box=K.querySelector('.pl');
- if(!play){const b=document.createElement('button');b.className='play';b.type='button';b.textContent='Play 30 seconds';b.onclick=()=>card(true);box.append(b);return}
- // Deezer's own player; phones need one tap on it, because they will not start sound inside another site's frame
- const f=document.createElement('iframe');f.title=T[trk][1]+' on Deezer';f.allow='autoplay; encrypted-media; clipboard-write';f.src=`https://widget.deezer.com/widget/light/track/${T[trk][0]}?tracklist=false&autoplay=${TOUCH?0:1}&radius=true`;box.append(f);
- if(!TOUCH&&trk<T.length-1)next=setTimeout(()=>{trk++;card(true)},31500)}
-document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.v);setView(b.dataset.v)}));
-// the key doubles as a filter
-const KEY=document.querySelector('.key');let only=null;for(const [k,t] of Object.entries(GR)){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
- b.onclick=()=>{only=only===k?null:k;KEY.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',only!==null&&x===b));G.forEach((g,i)=>{g.classList.toggle('off',only!==null&&D[i][2]!==only);g.classList.toggle('hot',D[i][2]===only)})};KEY.append(b)}
-let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(layout);
-requestAnimationFrame(()=>requestAnimationFrame(()=>B.classList.add('go')));
 </script></body></html>
