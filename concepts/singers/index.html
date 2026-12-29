@@ -1,151 +1,259 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><title>Light or dark? A field guide to singers</title>
-<meta name="description" content="66 singers from light to dark. Pick one to hear them.">
-<meta property="og:type" content="website"><meta property="og:title" content="Light or dark? A field guide to singers"><meta property="og:description" content="66 singers from light to dark. Pick one to hear them."><meta property="og:url" content="https://lightordark.co.uk/concepts/singers/">
+<meta name="description" content="66 singers from light to dark. Pick one to hear them."><meta property="og:type" content="website"><meta property="og:title" content="Light or dark? A field guide to singers"><meta property="og:description" content="66 singers from light to dark. Pick one to hear them."><meta property="og:url" content="https://lightordark.co.uk/concepts/singers/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="../players.css" rel="stylesheet">
 <style>
 /* The voice as waves: flat layers from blush to near-black, quick ripples at the light end and long slow swells at the dark end. */
-:root{color-scheme:light;--paper:#FBF2EE;--ink:#1A0A10;--mid:#6E5259;--hot:#E4FF3C}
-*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 'Familjen Grotesk',system-ui,sans-serif}
-body{min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 28px 28px}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border-radius:0}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
-header,main,footer{max-width:1500px;margin:0 auto}
-.back{font-size:15px;text-decoration:none}.back:hover{text-decoration:underline}
-h1{font-weight:500;font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:-.045em;margin:26px 0 14px -.04em;text-wrap:balance}
-.lede{margin:0 0 26px;max-width:46ch;font-size:18px}
-.bar{display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1.5px solid var(--ink);padding:8px 0}
-.views,.key{display:flex;flex-wrap:wrap;gap:0 20px}
-.views button,.key button{min-height:44px;padding:0;border:0;background:none;color:var(--mid)}
-.views button{font-weight:600;font-size:18px}.views button:hover,.key button:hover{color:var(--ink)}
-.views button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:7px}
-.key{margin-left:auto}.key button{font-size:15px}.key button[aria-pressed=true]{color:var(--ink);background:var(--hot);box-shadow:-6px 0 0 var(--hot),6px 0 0 var(--hot)}
-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-#board{position:relative;height:1000px;overflow:hidden;background:var(--paper)}
-#board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.end,.ylab{font-weight:600;font-size:16px;line-height:1.2;margin:0}.end{display:flex;justify-content:space-between;gap:12px;padding-top:10px}
-.ylab{padding:0 0 8px}.ylab.lo{padding:8px 0 0}
-.g{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
-#board:not(.go) .g{transition:none}.g::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px}
-.g i{position:absolute;left:-5.5px;top:-5.5px;width:11px;height:11px;border-radius:50%;background:var(--c)}
-.g span{position:absolute;white-space:nowrap;font-weight:600;font-size:15px;line-height:19px;padding:0 3px;color:var(--c)}
-.g:focus-visible{outline:none}.g:focus-visible i{outline:2px solid var(--hot);outline-offset:4px}
-.g.hot i,.g.on i{background:var(--hot);box-shadow:0 0 0 2px var(--ink)}.g.off i{opacity:.18}.g.on i{opacity:1!important}.g.off:not(.on):not(:hover) span{visibility:hidden}
-.g.on{z-index:3;opacity:1}.g.on span{background:var(--hot);color:var(--ink)!important;text-shadow:none!important}.g:hover{z-index:4}
-#card{position:sticky;top:20px;border-top:1.5px solid var(--ink);padding:14px 0 0}
-#card h2{font-weight:500;font-size:34px;line-height:1;letter-spacing:-.035em;margin:0 0 6px}#card p{margin:0 0 14px}.band{color:var(--mid)}
-.how{border-top:1px solid #DBC5C1;padding-top:10px;font-size:14px;color:var(--mid)}
-.pl iframe{display:block;width:100%;height:92px;border:0;border-radius:10px}
-.tr{list-style:none;margin:8px 0 16px;padding:0}.tr button{display:flex;gap:10px;width:100%;min-height:42px;align-items:center;text-align:left;border:0;border-bottom:1px solid #E3D1CC;background:none;padding:4px 0;line-height:1.25}
-.tr li:last-child button{border-bottom:0}.tr button:hover{text-decoration:underline}.tr button[aria-current=true]{font-weight:700}.tr small{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums}
-.play{width:100%;min-height:48px;border:0;background:var(--ink);color:var(--paper);font-weight:600}
-#shut{display:none}footer{margin-top:28px;border-top:1.5px solid var(--ink);padding-top:12px;font-size:15px;color:var(--mid)}footer p{max-width:75ch;margin:0 0 6px}
-@media(max-width:1240px){#board{height:1150px}.key{margin-left:0}}@media(max-width:1150px){#board{height:1350px}main{grid-template-columns:minmax(0,1fr) 250px;gap:20px}.g span{font-size:14px}}
-@media(max-width:860px){body{padding:16px 16px 28px}main{display:block}h1{margin-top:18px}.lede{font-size:17px;margin-bottom:18px}#board{height:1200px;margin:0 -16px}h1 span{display:block}.bar{display:block}.views{justify-content:space-between;gap:0 8px}.views button{font-size:15px}.key{flex-wrap:nowrap;gap:0 18px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.key button{font-size:14px;white-space:nowrap}
-.g span{font-size:13px;line-height:16px;padding:0 3px}.g i{width:10px;height:10px;left:-5px;top:-5px}
-#card{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9;background:var(--paper);max-height:62vh;overflow:auto;padding:16px 16px max(16px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;visibility:hidden}
-#card.up{transform:none;visibility:visible}#shut{display:block;position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px}}
-/* desktop: the whole page is one window tall. The chart takes whatever height the title and switches leave */
-@media(min-width:861px){body{height:100vh;height:100dvh;min-height:560px;padding:14px max(24px,calc((100vw - 1760px)/2)) 12px;display:grid;grid-template-columns:22px minmax(0,1fr) clamp(250px,22vw,320px);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:0}
-main,section{display:contents}#board{grid-area:3/2;height:auto;min-height:0}.end{grid-area:4/2;padding:5px 0 0;font-size:16px}
-.ylab{grid-area:3/1;writing-mode:vertical-rl;transform:rotate(180deg);align-self:start;justify-self:start;margin:0!important;padding:0!important;font-size:16px}.ylab.lo{align-self:end}.ylab span{display:none}
-#card{grid-area:3/3;position:static;align-self:start;margin-left:20px;max-height:calc(100% - 128px);overflow:auto}#card h2{font-size:28px}#card p{margin-bottom:10px}#card .how{margin-bottom:0}
-footer{grid-area:3/3/5/4;align-self:end;margin:0 0 0 20px;padding:8px 0 0;font-size:12.5px;line-height:1.35}footer p{margin:0 0 4px}
-.views button,.key button{min-height:36px;font-size:15px}.key button{font-size:14px}.g span{font-size:14px;line-height:17px}
-header{grid-area:1/1/2/4;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;max-width:none;margin:0 0 8px;width:100%}.back{order:3;margin-left:auto;font-size:14px;white-space:nowrap}h1{font-size:38px;margin:0;white-space:nowrap}.lede{order:2;font-size:14px;line-height:1.3;margin:0;max-width:62ch;flex:0 1 auto}.bar{order:4;width:100%;padding:3px 0 0}.key{margin-left:auto}#card{padding-top:10px}}
-@media(min-width:861px) and (max-height:820px){.g span{font-size:13px;line-height:15px}.g i{width:10px;height:10px;left:-5px;top:-5px}#card{max-height:calc(100% - 72px)}footer p+p{display:none}.tr button{min-height:34px}}
-@media(min-width:861px) and (max-width:1090px){.g span{font-size:12px;line-height:14px}}
-@media(min-width:861px) and (max-height:700px){.g span{font-size:12px;line-height:14px}#card{font-size:14px;line-height:1.35}#card h2{font-size:24px}#card p{margin-bottom:7px}#card .how{font-size:13px;padding-top:7px}.tr{margin:4px 0 8px}.tr button{min-height:30px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:light;--paper:#FBF2EE;--ink:#1A0A10;--mid:#6E5259;--hot:#E4FF3C;--hair:#DBC5C1}
+
 </style></head><body>
-<header><a class="back" href="/menu/">All field guides</a><h1>Light or dark? <span>Singers</span></h1>
-<p class="lede">Light at the top, dark at the bottom. Pick a singer to hear them, then change what runs left to right.</p>
-<div class="bar"><div class="views" role="group" aria-label="Left to right"><button data-v="power">Whisper or roar</button><button data-v="rough">Smooth or rough</button><button data-v="show">Plain or showy</button></div><div class="key" role="group" aria-label="Pick out one group"></div></div></header>
+<header><h1>Light or dark? <span>Singers</span></h1><div class="find" role="search"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Singer, band or song" aria-label="Find a singer, band or song" aria-describedby="qn"><output id="qn" for="q"></output><button id="qx" type="button" aria-label="Clear search" hidden>×</button></div><a class="back" href="/menu/">All field guides</a>
+<div class="bar"><div class="views" role="group" aria-label="Left to right"><button data-v="power">Whisper or roar</button><button data-v="rough">Smooth or rough</button><button data-v="show">Plain or showy</button><button data-v="era">Era</button></div><div class="key" role="group" aria-label="Pick out one group"></div></div></header>
 <main><section aria-label="Chart">
-<p class="ylab">Light</p><div id="board"><svg aria-hidden="true"></svg></div><p class="ylab lo">Dark</p>
+<p class="ylab">Light</p><div id="board"><svg aria-hidden="true"></svg><svg class="inf" aria-hidden="true"></svg></div><p class="ylab lo">Dark</p>
 <div class="end"><span id="lo"></span><span id="hi"></span></div></section>
 <aside id="card" aria-live="polite"></aside></main>
-<footer><p>Every position is a judgement, made to be argued with. Where someone has explained how a singer does it, the card links to it.</p><p>Clips are 30-second previews from Deezer, which chooses the 30 seconds, so a clip may miss the best line.</p></footer>
 <script>
+// see ../players.js for what each list holds
 const D=[
-['Aretha Franklin','Solo','sou',8.8,4.2,8.0,8.0,'Church power with total control, and she always knows when to hold back.',null,[[904732,'Respect',1967],[904784,'Think',1968],[2133626,'I Say a Little Prayer',1968]]],
-['Marvin Gaye','Solo','sou',4.4,2.6,5.8,6.4,'Silk on top, worry underneath, often singing with himself.',null,[[1133408852,'What’s Going On',1971],[906616,'Let’s Get It On',1973],[132196486,'I Heard It Through the Grapevine',1968]]],
-['Otis Redding','Solo','sou',8.0,7.4,5.2,6.2,'Pleading that builds until he runs out of words.',null,[[722642,'Try a Little Tenderness',1966],[722656,'(Sittin’ On) The Dock of the Bay',1968],[86490065,'I’ve Been Loving You Too Long',1965]]],
-['Al Green','Solo','sou',3.0,2.2,6.4,8.2,'A smile, a sigh and a falsetto that floats off.',null,[[97095572,'Let’s Stay Together',1971],[140302333,'Tired of Being Alone',1971],[141688205,'Love and Happiness',1972]]],
-['Stevie Wonder','Solo','sou',7.2,3.0,8.4,9.0,'Joy with runs that never lose the tune.',null,[[596034702,'Superstition',1972],[4382370331,'Sir Duke',1976],[788643242,'Signed, Sealed, Delivered',1970]]],
-['Sam Cooke','Solo','sou',5.2,1.6,5.0,7.8,'Smooth as it gets, with gospel just under the surface.',null,[[9938661,'A Change Is Gonna Come',1964],[71190943,'Bring It On Home to Me',1962],[71190918,'Cupid',1961]]],
-['Tina Turner','Ike & Tina Turner, solo','sou',9.4,8.2,5.6,7.0,'A rasp with an engine behind it.',null,[[3120266,'What’s Love Got to Do with It',1984],[3142379,'The Best',1989],[102271954,'Private Dancer',1984]]],
-['Nina Simone','Solo','sou',6.0,5.6,4.2,3.4,'Deep, stern and completely sure of herself.',null,[[709830092,'Feeling Good',1965],[709830252,'Sinnerman',1965],[593690882,'I Put a Spell on You',1965]]],
-['D’Angelo','Solo','sou',2.8,4.4,7.0,5.2,'A mumble, stacked up until it becomes a choir.',null,[[139103999,'Brown Sugar',1995],[139102925,'Untitled',2000],[92298790,'Really Love',2014]]],
-['Sade','Sade','sou',1.8,1.2,2.0,5.8,'Never raises her voice, never needs to.',null,[[10686127,'Smooth Operator',1984],[10686142,'By Your Side',2000],[1030652032,'No Ordinary Love',1992]]],
-['Whitney Houston','Solo','pop',9.6,1.0,9.4,8.6,'The big note, held until the room gives in.',null,[[7675403,'I Will Always Love You',1992],[75981528,'I Wanna Dance with Somebody',1987],[1131192,'How Will I Know',1985]]],
-['Beyoncé','Destiny’s Child, solo','pop',8.6,3.2,9.0,7.6,'Runs, growls and raps, all placed to the millimetre.',null,[[609244,'Crazy in Love',2003],[2485108,'Halo',2008],[66190255,'Love On Top',2011]]],
-['Michael Jackson','The Jackson 5, solo','pop',6.2,3.8,7.4,8.2,'Sings like a drummer: gasps, clicks and hiccups.',null,[[4603408,'Billie Jean',1982],[15586286,'Rock with You',1979],[831196,'Human Nature',1982]]],
-['Prince','Solo','pop',7.0,4.6,8.6,7.2,'Falsetto, growl and scream, sometimes in one line.',null,[[664178,'Kiss',1986],[775455,'Adore',1987],[2806039642,'The Beautiful Ones',1984]]],
-['Kate Bush','Solo','pop',6.4,2.4,8.2,5.4,'Plays every part in the story, ghosts included.',null,[[3128004,'Wuthering Heights',1978],[2173954687,'Running Up That Hill',1985],[2173954667,'This Woman’s Work',1989]]],
-['Björk','The Sugarcubes, solo','pop',7.8,6.0,8.0,5.6,'A whisper that turns into weather.',null,[[2629694172,'Hyperballad',1995],[2629693852,'Jóga',1997],[2629694192,'It’s Oh So Quiet',1995]]],
-['Karen Carpenter','Carpenters','pop',2.4,0.6,1.6,6.0,'Low, close and perfectly plain. Sad even when it is sunny.',null,[[529915681,'Superstar',1971],[74790480,'Close to You',1970],[538507592,'Rainy Days and Mondays',1971]]],
-['Dusty Springfield','Solo','pop',4.6,3.4,4.6,6.6,'Smoke and heartbreak, with every breath left in.',null,[[1104538,'Son of a Preacher Man',1968],[906558,'I Only Want to Be with You',1963],[2524166,'The Look of Love',1967]]],
-['Billie Eilish','Solo','pop',0.6,2.0,2.6,2.6,'So close to the microphone it feels like a secret.',['Made in a bedroom at the family home. Finneas said the room was quiet and close, and that he loved what it did to vocals.','https://www.mixonline.com/recording/finneas-on-producing-billie-eilishs-number-one-album-in-his-bedroom','Mix'],[[655095912,'bad guy',2019],[655095962,'when the party’s over',2018],[2366043655,'What Was I Made For?',2023]]],
-['Adele','Solo','pop',8.4,4.8,5.0,4.6,'A chat that breaks into a storm.',null,[[8086126,'Rolling in the Deep',2010],[8086136,'Someone Like You',2011],[138545995,'Hello',2015]]],
-['Amy Winehouse','Solo','sou',5.4,6.2,6.6,4.4,'Jazz phrasing, north London vowels, no filter.',null,[[2176856,'Back to Black',2006],[2176852,'Rehab',2006],[2176857,'Love Is a Losing Game',2006]]],
-['Freddie Mercury','Queen','roc',9.4,4.0,9.2,8.0,'Opera, rock and cabaret, often before the second chorus.',['Researchers measured an unusually fast, irregular vibrato, and traced the growl to a second set of folds in the throat.','https://pubmed.ncbi.nlm.nih.gov/27079680/','2016 study'],[[4091937401,'Bohemian Rhapsody',1975],[4091936611,'Somebody to Love',1976],[4092329741,'Don’t Stop Me Now',1978]]],
-['Robert Plant','Led Zeppelin','roc',9.5,6.8,8.4,5.0,'A wail that treats the voice as a second guitar.',null,[[4159768742,'Whole Lotta Love',1969],[110485640,'Immigrant Song',1970],[78631087,'Since I’ve Been Loving You',1970]]],
-['Janis Joplin','Big Brother, solo','roc',9.7,9.4,6.4,5.4,'Everything, all at once, as if there is no tomorrow.',null,[[15613151,'Piece of My Heart',1968],[830254,'Cry Baby',1971],[101216338,'Me and Bobby McGee',1971]]],
-['Mick Jagger','The Rolling Stones','roc',6.8,7.0,5.8,6.0,'More attitude than notes, and he knows it.',null,[[9914834,'Gimme Shelter',1969],[9956063,'Sympathy for the Devil',1968],[16702530,'Wild Horses',1971]]],
-['David Bowie','Solo','roc',6.4,3.6,7.2,5.0,'A new voice for every character.',null,[[461043312,'Heroes',1977],[3155539,'Life on Mars?',1971],[461045162,'Ashes to Ashes',1980]]],
-['Kurt Cobain','Nirvana','roc',8.6,9.2,1.8,2.2,'A mutter, then a tear right down the middle.',null,[[13791930,'Smells Like Teen Spirit',1991],[13791934,'Lithium',1991],[70466227,'Heart-Shaped Box',1993]]],
-['Chris Cornell','Soundgarden, Audioslave','roc',9.6,7.2,7.8,2.8,'Starts in the cellar, ends on the roof, with a blowtorch.',null,[[78631539,'Black Hole Sun',1994],[136340400,'Rusty Cage',1991],[7087587,'Fell on Black Days',1994]]],
-['Ozzy Osbourne','Black Sabbath, solo','roc',7.4,5.4,1.4,1.8,'A plain, flat wail that sounds like bad news.',null,[[3788156052,'Paranoid',1970],[3788156042,'War Pigs',1970],[3788156072,'Iron Man',1970]]],
-['Bruce Dickinson','Iron Maiden','roc',9.8,4.6,7.4,3.2,'The air raid siren.',null,[[585704632,'The Number of the Beast',1982],[3158433,'Run to the Hills',1982],[585704662,'Hallowed Be Thy Name',1982]]],
-['Chino Moreno','Deftones','roc',7.6,7.8,4.4,1.6,'Whispers and screams, with very little in between.',null,[[846705,'Change (In the House of Flies)',2000],[778452,'My Own Summer',1997],[846697,'Digital Bath',2000]]],
-['Paul McCartney','The Beatles, Wings, solo','roc',6.6,4.4,5.4,8.4,'Choirboy or shouter, depending on the song.',null,[[640073442,'Maybe I’m Amazed',1970],[126368823,'Live and Let Die',1973],[7340167,'Let Me Roll It',1973]]],
-['Ian Brown','The Stone Roses, solo','ind',1.6,4.8,0.4,7.4,'Barely above a whisper, and completely certain.',null,[[3960791,'I Wanna Be Adored',1989],[3960793,'Waterfall',1989],[3960802,'Fools Gold',1989]]],
-['Liam Gallagher','Oasis','ind',7.8,8.0,1.0,6.8,'One gear, all sneer, vowels stretched to the horizon.',null,[[987064552,'Live Forever',1994],[985979472,'Slide Away',1994],[985979382,'Rock ’n’ Roll Star',1994]]],
-['Richard Ashcroft','The Verve, solo','ind',6.0,4.2,3.0,4.8,'Preaches quietly until it carries him off.',null,[[398570642,'Bitter Sweet Symphony',1997],[398570672,'The Drugs Don’t Work',1997],[131738788,'History',1995]]],
-['Morrissey','The Smiths, solo','ind',4.8,1.8,5.6,5.2,'Croons, sighs and yodels his way round the tune.',null,[[5093604,'This Charming Man',1983],[5093617,'There Is a Light That Never Goes Out',1986],[5093609,'How Soon Is Now?',1985]]],
-['Ian Curtis','Joy Division','ind',5.0,5.0,0.6,1.0,'A low, level voice from the bottom of a well.',null,[[797434,'Love Will Tear Us Apart',1980],[797409,'Atmosphere',1980],[741235352,'Disorder',1979]]],
-['Shaun Ryder','Happy Mondays, Black Grape','ind',5.8,9.0,0.2,7.0,'Half singing, half heckling.',null,[[428849902,'Step On',1990],[428849932,'Kinky Afro',1990],[428850012,'24 Hour Party People',1987]]],
-['Mark E. Smith','The Fall','ind',4.6,9.6,0.1,2.4,'Rants with a full stop he adds himself-ah.',null,[[900629462,'Totally Wired',1980],[105436780,'Hit the North',1987],[105098974,'Big New Prinz',1988]]],
-['Thom Yorke','Radiohead','ind',4.0,2.8,5.4,2.8,'A falsetto that sounds half asleep and wide awake.',null,[[138539981,'Karma Police',1997],[138540337,'Pyramid Song',2001],[138546807,'Nude',2007]]],
-['Elizabeth Fraser','Cocteau Twins','ind',5.0,0.9,9.6,6.2,'No clear words, and no need for them.',['Took words from books in languages she did not understand, so she could concentrate on the sound.','https://cocteautwins.com/cocteau-twins-lyrics.html','cocteautwins.com'],[[942505,'Heaven or Las Vegas',1990],[942495,'Cherry-Coloured Funk',1990],[105292190,'Lorelei',1984]]],
-['Jeff Buckley','Solo','ind',7.0,2.0,9.0,3.6,'Drifts from a breath to a shriek without a join.',null,[[108733464,'Hallelujah',1994],[108733456,'Grace',1994],[108733466,'Lover, You Should’ve Come Over',1994]]],
-['PJ Harvey','Solo','ind',7.4,7.6,4.8,2.4,'Blues at the bottom, a howl at the top.',null,[[1169910,'Down by the Water',1995],[1161109,'Rid of Me',1993],[620493072,'Sheela-Na-Gig',1992]]],
-['Patti Smith','Patti Smith Group','ind',7.2,8.4,2.4,4.2,'Poetry that starts to run, then shouts.',null,[[107278734,'Gloria',1975],[13438425,'Because the Night',1978],[1047366,'Dancing Barefoot',1979]]],
-['Siouxsie Sioux','Siouxsie and the Banshees','ind',7.2,4.6,3.4,2.6,'Cold, commanding and slightly above you.',null,[[1148491,'Spellbound',1981],[527823711,'Hong Kong Garden',1978],[624844682,'Cities in Dust',1986]]],
-['Robert Smith','The Cure','ind',5.2,5.2,3.6,3.8,'A wobble between a sob and a grin.',null,[[1143636,'Just Like Heaven',1987],[6904530,'Pictures of You',1989],[2498167,'A Forest',1980]]],
-['Beth Gibbons','Portishead','ind',2.6,5.0,3.8,1.4,'A torch song from a very dark room.',null,[[982678,'Glory Box',1994],[982668,'Roads',1994],[982648,'Sour Times',1994]]],
-['Billie Holiday','Solo','jaz',2.2,5.8,4.0,3.0,'A tiny range, and every word lands late and true.',['Took her phrasing from Louis Armstrong, and reshaped tunes to suit a fairly narrow range.','https://www.npr.org/2010/11/19/131451449/billie-holiday-emotional-power-through-song','NPR'],[[542807362,'Strange Fruit',1939],[10865771,'God Bless the Child',1941],[10865780,'Gloomy Sunday',1941]]],
-['Ella Fitzgerald','Solo','jaz',5.6,0.4,9.8,9.2,'Perfect pitch at play, and scat as light as air.',null,[[540203402,'Summertime',1957],[837132832,'Mack the Knife',1960],[13112083,'Dream a Little Dream of Me',1950]]],
-['Frank Sinatra','Solo','jaz',5.8,1.4,3.2,7.4,'Makes the hard part sound like conversation.',null,[[3105125,'I’ve Got You Under My Skin',1956],[71483067,'Fly Me to the Moon',1964],[3105467,'In the Wee Small Hours of the Morning',1955]]],
-['Louis Armstrong','Solo','jaz',5.0,9.8,6.8,9.0,'Gravel and sunshine.',null,[[906625,'What a Wonderful World',1967],[2524742,'Hello, Dolly!',1964],[86542983,'La vie en rose',1950]]],
-['Chet Baker','Solo','jaz',0.4,0.8,1.2,4.6,'Hardly there, which is the point.',null,[[3147914,'My Funny Valentine',1954],[3363462,'I Fall in Love Too Easily',1954],[684573392,'Almost Blue',1987]]],
-['Joni Mitchell','Solo','jaz',3.6,1.4,7.6,5.8,'Leaps up mid-thought, then lands on the exact word.',null,[[2607675,'A Case of You',1971],[3957786,'Both Sides, Now',1969],[2607674,'River',1971]]],
-['Bob Dylan','Solo','jaz',4.2,8.8,1.6,5.2,'Bends the line to fit the words, not the tune.',null,[[14477354,'Like a Rolling Stone',1965],[15188933,'Tangled Up in Blue',1975],[65186420,'Don’t Think Twice, It’s All Right',1963]]],
-['Nick Drake','Solo','jaz',0.9,1.4,0.8,3.4,'Quiet enough to hear the room.',null,[[1379123002,'Pink Moon',1972],[2282995,'River Man',1969],[2435239275,'Northern Sky',1971]]],
-['Leonard Cohen','Solo','jaz',1.4,7.0,0.3,2.0,'Goes lower every decade, and says more.',null,[[830880,'Suzanne',1967],[15218992,'Famous Blue Raincoat',1971],[134523602,'You Want It Darker',2016]]],
-['Johnny Cash','Solo','jaz',4.0,6.6,0.5,3.6,'A plain, deep line, steady as a train.',null,[[3870797051,'I Walk the Line',1956],[128846783,'Hurt',2002],[856630,'Ring of Fire',1963]]],
-['Dolly Parton','Solo','jaz',5.4,1.8,5.2,8.8,'Bright, quick and trembling at the edges.',null,[[114422238,'Jolene',1973],[989303,'I Will Always Love You',1974],[15641218,'Coat of Many Colors',1971]]],
-['Tom Waits','Solo','jaz',6.6,10,3.0,2.0,'A junkyard with perfect timing.',null,[[466833072,'Tom Traubert’s Blues',1976],[2960493,'Downtown Train',1985],[2354531035,'Clap Hands',1985]]],
-['Bob Marley','Bob Marley and the Wailers','wor',4.8,4.8,3.4,8.4,'Easy on the ear, firm underneath.',null,[[1583148,'No Woman, No Cry',1974],[2542705,'Redemption Song',1980],[2293791,'Is This Love',1978]]],
-['Nusrat Fateh Ali Khan','Qawwali','wor',9.6,5.2,10,6.0,'Climbs, circles and climbs again, for as long as it takes.',null,[[99268858,'Mustt Mustt',1990],[99268860,'Nothing Without You',1990],[99280678,'Kali Kali Zulfon Ke Phande Nah Dalo',1989]]],
-['Fela Kuti','Africa 70','wor',6.2,7.4,2.2,5.4,'Calls, waits for the answer, then makes his point.',null,[[59693491,'Zombie',1976],[72367278,'Water No Get Enemy',1975],[3125255561,'Lady',1972]]],
-['João Gilberto','Bossa nova','wor',0.2,0.5,2.8,7.0,'Sings as if someone is asleep in the next room.',['Practised for hours in his sister’s bathroom, learning to sing softly and without vibrato.','https://uk.news.yahoo.com/joao-gilberto-bossa-nova-master-155346561.html','Yahoo News'],[[73008876,'Chega de Saudade',1959],[66262163,'Desafinado',1959],[73008887,'Corcovado',1960]]],
-['Edith Piaf','Chanson','wor',8.2,6.4,4.4,4.8,'A small person with a very large tremble.',null,[[3156614,'Non, je ne regrette rien',1960],[73693857,'La vie en rose',1947],[3156607,'Milord',1959]]],
-['Umm Kulthum','Egyptian song','wor',7.6,2.6,9.4,4.2,'One line, sung many ways, until the crowd is on its feet.',null,[[2139800067,'Enta Omri',1964],[1541686042,'Alf Leila Wa Leila',1969],[3330264501,'Al Atlal',1966]]],
-['Miriam Makeba','South Africa','wor',6.4,3.2,6.2,8.6,'Clicks, swing and a wide-open smile.',null,[[103006776,'Pata Pata',1967],[91835746,'The Click Song',1960],[103006778,'Malaika',1965]]]];
+["Aretha Franklin","Solo","sou",8.8,4.2,8,8,"Church power with total control, and she always knows when to hold back.",null,[[2133626,"I Say a Little Prayer",1968,"7Ifw8JhDBvs",150,"live, 1970"],[904732,"Respect",1967,"faAUQ9BY8Mw",0,"live, 1968"],[904784,"Think",1968,"Gstq-79y9ko",106,"live, 2009"]]],
+["Marvin Gaye","Solo","sou",4.4,2.6,5.8,6.4,"Silk on top, worry underneath, often singing with himself.",null,[[1133408852,"What’s Going On",1971,"TpGPBoS5nTE",130,"live, 1980"],[132196486,"I Heard It Through the Grapevine",1968,"5ZnrZnFSlWU",95,"live, 1980"],[906616,"Let’s Get It On",1973,"mODyLsyhSOs",0,"live, 1974"]]],
+["Otis Redding","Solo","sou",8,7.4,5.2,6.2,"Pleading that builds until he runs out of words.",null,[[722642,"Try a Little Tenderness",1966,"IQ9n2_5mbig",317,"live, 1967"],[86490065,"I’ve Been Loving You Too Long",1965,"iJHD9SiI5YU",0,"live, 1967"],[722656,"(Sittin’ On) The Dock of the Bay",1968,"rTVjnBo96Ug",0,"official video"]]],
+["Al Green","Solo","sou",3,2.2,6.4,8.2,"A smile, a sigh and a falsetto that floats off.",null,[[141688205,"Love and Happiness",1972,"Ig7yLiOVpy0",64,"live, 1972"],[97095572,"Let’s Stay Together",1971,"SGGsHJ0aXnM",179,"live, 1973"],[140302333,"Tired of Being Alone",1971,"gcf35wtnyvo",130,"live, 1973"]]],
+["Stevie Wonder","Solo","sou",7.2,3,8.4,9,"Joy with runs that never lose the tune.",null,[[596034702,"Superstition",1972,"_ul7X5js1vE",0,"live, 1973"],[4382370331,"Sir Duke",1976,"ArgHvssVfF8",0,"live"],[788643242,"Signed, Sealed, Delivered",1970,"JkrRqnk-6aA",0,"live, 2009"]]],
+["Sam Cooke","Solo","sou",5.2,1.6,5,7.8,"Smooth as it gets, with gospel just under the surface.",null,[[71190932,"Twistin’ the Night Away",1962,"7yIMt-aZjCo",0,"live, 1963"],[71190943,"Bring It On Home to Me",1962,"54aG0c1Bk-4",83,"live, 1963"],[9938661,"A Change Is Gonna Come",1964,"wEBlaMOmKV4",0,"studio recording"]]],
+["Tina Turner","Ike & Tina Turner, solo","sou",9.4,8.2,5.6,7,"A rasp with an engine behind it.",null,[[3142379,"The Best",1989,"An05IjJn2CY",76,"live, 1990"],[102271954,"Private Dancer",1984,"VvBjZC_BrFE",160,"live, 1985"],[3120266,"What’s Love Got to Do with It",1984,"Qfn1ZFfPxbU",0,"live, 2009"]]],
+["Nina Simone","Solo","sou",6,5.6,4.2,3.4,"Deep, stern and completely sure of herself.",null,[[593690882,"I Put a Spell on You",1965,"LldCulL6sJE",0,"live, 1968"],[709830092,"Feeling Good",1965,"oHRNrgDIJfo",0,"official video"],[709830252,"Sinnerman",1965,"4IACZdwwJI4",0,"studio recording"]]],
+["D’Angelo","Solo","sou",2.8,4.4,7,5.2,"A mumble, stacked up until it becomes a choir.",null,[[139102925,"Untitled",2000,"uv6ZaVtyeHw",75,"live, 2012"],[139103999,"Brown Sugar",1995,"BBeqKg9hVsk",0,"live, 1995"],[92298790,"Really Love",2014,"CEph_2Qx-7Q",155,"live, 2015"]]],
+["Sade","Sade","sou",1.8,1.2,2,5.8,"Never raises her voice, never needs to.",null,[[1030652032,"No Ordinary Love",1992,"hudgfkOm6Fk",179,"live"],[10686127,"Smooth Operator",1984,"JFyPPZRst5Q",180,"live, 1984"],[10686142,"By Your Side",2000,"lloVQPM8TOY",63,"live, 2011"]]],
+["Whitney Houston","Solo","pop",9.6,1,9.4,8.6,"The big note, held until the room gives in.",null,[[7675403,"I Will Always Love You",1992,"mK4hweZRU0k",188,"live, 1994"],[75981528,"I Wanna Dance with Somebody",1987,"XSzmOKg1WIY",210,"live, 1990"],[1131192,"How Will I Know",1985,"7XuJDDxJlMo",0,"live, 1991"]]],
+["Beyoncé","Destiny’s Child, solo","pop",8.6,3.2,9,7.6,"Runs, growls and raps, all placed to the millimetre.",null,[[66190255,"Love On Top",2011,"ByLJstEo0fo",200,"live, 2011"],[2485108,"Halo",2008,"T2Dk0HRcen4",131,"live, 2009"],[609244,"Crazy in Love",2003,"JCddJ4msdb4",84,"live, 2011"]]],
+["Michael Jackson","The Jackson 5, solo","pop",6.2,3.8,7.4,8.2,"Sings like a drummer: gasps, clicks and hiccups.",null,[[831196,"Human Nature",1982,"zN0_6zjba9c",0,"live, 1988"],[4603408,"Billie Jean",1982,"BMZogxtiTis",200,"live, 1988"],[15586286,"Rock with You",1979,"hMuOcRZgREY",0,"live, 1988"]]],
+["Prince","Solo","pop",7,4.6,8.6,7.2,"Falsetto, growl and scream, sometimes in one line.",null,[[2806039642,"The Beautiful Ones",1984,"QYAdCi2eKSg",0,"live, 1985"],[664178,"Kiss",1986,"CkrT9u7ms1c",80,"live, 1999"],[775455,"Adore",1987,"ZV0AtRvRERA",101,"live, 2002"]]],
+["Kate Bush","Solo","pop",6.4,2.4,8.2,5.4,"Plays every part in the story, ghosts included.",null,[[2173954687,"Running Up That Hill",1985,"Lk7AVm0Ome0",160,"live, 1987"],[3128004,"Wuthering Heights",1978,"6H4rXunn0XM",214,"live, 1979"],[2173954667,"This Woman’s Work",1989,"VEMal2eJx88",180,"TV, 1989"]]],
+["Björk","The Sugarcubes, solo","pop",7.8,6,8,5.6,"A whisper that turns into weather.",null,[[2629693852,"Jóga",1997,"QcJj9lBqjuY",100,"live, 1997"],[2629694172,"Hyperballad",1995,"O0BvgbnGTM4",187,"live, 1995"],[2629694192,"It’s Oh So Quiet",1995,"V-58I81gySE",0,"live, 1995"]]],
+["Karen Carpenter","Carpenters","pop",2.4,0.6,1.6,6,"Low, close and perfectly plain. Sad even when it is sunny.",null,[[529915681,"Superstar",1971,"TGZxmWxi6Hw",0,"live, 1971"],[74790480,"Close to You",1970,"aTWy4Ti9erw",0,"live, 1971"],[538507592,"Rainy Days and Mondays",1971,"WLDTCJEFh5s",60,"live, 1971"]]],
+["Dusty Springfield","Solo","pop",4.6,3.4,4.6,6.6,"Smoke and heartbreak, with every breath left in.",null,[[1104538,"Son of a Preacher Man",1968,"hthiLHVAMho",112,"live, 1979"],[906558,"I Only Want to Be with You",1963,"HeZDgZqVd64",130,"TV, 1964"],[2524166,"The Look of Love",1967,"jj8CIL5tx4w",0,"TV, 1970"]]],
+["Billie Eilish","Solo","pop",0.6,2,2.6,2.6,"So close to the microphone it feels like a secret.",["Made in a bedroom at the family home. Finneas said the room was quiet and close, and that he loved what it did to vocals.","https://www.mixonline.com/recording/finneas-on-producing-billie-eilishs-number-one-album-in-his-bedroom","Mix"],[[2366043655,"What Was I Made For?",2023,"1rL1EHELPAk",105,"live, 2024"],[655095962,"when the party’s over",2018,"72BhejMSRFc",125,"live"],[655095912,"bad guy",2019,"9THdV8gBLYk",148,"live"]]],
+["Adele","Solo","pop",8.4,4.8,5,4.6,"A chat that breaks into a storm.",null,[[8086136,"Someone Like You",2011,"qemWRToNYJY",240,"live, 2011"],[8086126,"Rolling in the Deep",2010,"PaEhQ51BvSw",0,"live, 2011"],[138545995,"Hello",2015,"DfG6VKnjrVw",210,"live, 2015"]]],
+["Amy Winehouse","Solo","sou",5.4,6.2,6.6,4.4,"Jazz phrasing, north London vowels, no filter.",null,[[2176857,"Love Is a Losing Game",2006,"aatZ9VSF7Mc",130,"live, 2006"],[2176856,"Back to Black",2006,"AL-nv-7TIws",0,"live, 2006"],[2176852,"Rehab",2006,"ZqiI7EGCzLs",114,"live, 2006"]]],
+["Freddie Mercury","Queen","roc",9.4,4,9.2,8,"Opera, rock and cabaret, often before the second chorus.",["Researchers measured an unusually fast, irregular vibrato, and traced the growl to a second set of folds in the throat.","https://pubmed.ncbi.nlm.nih.gov/27079680/","2016 study"],[[4091936611,"Somebody to Love",1976,"aA2IRoPFIn0",45,"live, 1981"],[4091937401,"Bohemian Rhapsody",1975,"PadKCVBIN94",0,"live, 1981"],[4092329741,"Don’t Stop Me Now",1978,"BH9Rc7EdckA",0,"live, 1979"]]],
+["Robert Plant","Led Zeppelin","roc",9.5,6.8,8.4,5,"A wail that treats the voice as a second guitar.",null,[[78631087,"Since I’ve Been Loving You",1970,"4gT63xovuWE",312,"live, 1973"],[4159768742,"Whole Lotta Love",1969,"fIQMktyP90s",199,"live, 1970"],[110485640,"Immigrant Song",1970,"RlNhD0oS5pk",17,"live, 1972"]]],
+["Janis Joplin","Big Brother, solo","roc",9.7,9.4,6.4,5.4,"Everything, all at once, as if there is no tomorrow.",null,[[15613151,"Piece of My Heart",1968,"I2x1yo8Ztdw",0,"live, 1969"],[830254,"Cry Baby",1971,"8oXKq_XDRZc",0,"live, 1970"],[101216338,"Me and Bobby McGee",1971,"BXBNlYs8SUg",0,"live, 1970"]]],
+["Mick Jagger","The Rolling Stones","roc",6.8,7,5.8,6,"More attitude than notes, and he knows it.",null,[[9914834,"Gimme Shelter",1969,"8kl6q_9qZOs",154,"live"],[9956063,"Sympathy for the Devil",1968,"ZRXGsPBUV5g",92,"live"],[16702530,"Wild Horses",1971,"Xb3fZmkzy84",10,"live"]]],
+["David Bowie","Solo","roc",6.4,3.6,7.2,5,"A new voice for every character.",null,[[461043312,"Heroes",1977,"JFHC6t13hi0",101,"live, 1985"],[3155539,"Life on Mars?",1971,"sJB24LVx6fw",178,"live, 2000"],[461045162,"Ashes to Ashes",1980,"Ybj2PwUKZvg",81,"live, 1999"]]],
+["Kurt Cobain","Nirvana","roc",8.6,9.2,1.8,2.2,"A mutter, then a tear right down the middle.",null,[[13791930,"Smells Like Teen Spirit",1991,"R3XIGon2RjY",38,"live, 1992"],[70466227,"Heart-Shaped Box",1993,"92fK3K8nagk",38,"live, 1993"],[13791934,"Lithium",1991,"YQfkm4Vp-1o",104,"live, 1991"]]],
+["Chris Cornell","Soundgarden, Audioslave","roc",9.6,7.2,7.8,2.8,"Starts in the cellar, ends on the roof, with a blowtorch.",null,[[78631539,"Black Hole Sun",1994,"u78Bo-u_pEc",0,"live"],[7087587,"Fell on Black Days",1994,"gwNdwoTwBgY",0,"live, 1994"],[136340400,"Rusty Cage",1991,"3JfiAUnUIq8",0,"live, 2012"]]],
+["Ozzy Osbourne","Black Sabbath, solo","roc",7.4,5.4,1.4,1.8,"A plain, flat wail that sounds like bad news.",null,[[3788156042,"War Pigs",1970,"K3b6SGoN6dA",365,"live, 1970"],[3788156052,"Paranoid",1970,"mYpJAqX662M",0,"live, 1970"],[3788156072,"Iron Man",1970,"qS2cCyx7nM0",234,"live, 1970"]]],
+["Bruce Dickinson","Iron Maiden","roc",9.8,4.6,7.4,3.2,"The air raid siren.",null,[[585704662,"Hallowed Be Thy Name",1982,"_BFXCgm5270",65,"live, 1985"],[585704632,"The Number of the Beast",1982,"TmhMHH6si_Q",0,"live, 1985"],[3158433,"Run to the Hills",1982,"7viY-K4Twlg",0,"live, 1982"]]],
+["Chino Moreno","Deftones","roc",7.6,7.8,4.4,1.6,"Whispers and screams, with very little in between.",null,[[846705,"Change (In the House of Flies)",2000,"tdaFMFQIkDQ",231,"live, 2000"],[778452,"My Own Summer",1997,"LMXF317DIPA",0,"live, 1997"],[846697,"Digital Bath",2000,"-J5BVtabMFU",173,"live, 2000"]]],
+["Paul McCartney","The Beatles, Wings, solo","roc",6.6,4.4,5.4,8.4,"Choirboy or shouter, depending on the song.",null,[[640073442,"Maybe I’m Amazed",1970,"x_FiIilTwIA",64,"live, 1976"],[126368823,"Live and Let Die",1973,"mh-TC7w8vrU",14,"live, 1976"],[7340167,"Let Me Roll It",1973,"S_Gp_iW29ME",0,"live, 1976"]]],
+["Ian Brown","The Stone Roses, solo","ind",1.6,4.8,0.4,7.4,"Barely above a whisper, and completely certain.",null,[[3960791,"I Wanna Be Adored",1989,"fh1kaHVt-lA",89,"live, 1989"],[3960793,"Waterfall",1989,"3QLMS0QsPF0",0,"TV, 1989"],[3960802,"Fools Gold",1989,"KqlGOrDGZE4",0,"live, 1990"]]],
+["Liam Gallagher","Oasis","ind",7.8,8,1,6.8,"One gear, all sneer, vowels stretched to the horizon.",null,[[985979472,"Slide Away",1994,"E4oR7bv9kF0",0,"live, 1995"],[987064552,"Live Forever",1994,"B68aE8tDZZ8",214,"live, 1996"],[985979382,"Rock ’n’ Roll Star",1994,"wjx8wSc2cTQ",0,"live, 1995"]]],
+["Richard Ashcroft","The Verve, solo","ind",6,4.2,3,4.8,"Preaches quietly until it carries him off.",null,[[398570672,"The Drugs Don’t Work",1997,"GCeHLdilnls",0,"live, 1997"],[398570642,"Bitter Sweet Symphony",1997,"U1XDFek4axw",125,"live, 1998"],[131738788,"History",1995,"LiVe3WTOB4o",229,"live, 1998"]]],
+["Morrissey","The Smiths, solo","ind",4.8,1.8,5.6,5.2,"Croons, sighs and yodels his way round the tune.",null,[[5093604,"This Charming Man",1983,"71M2zS1u9G8",0,"live, 1984"],[5093609,"How Soon Is Now?",1984,"Q7koFYADfV0",0,"live, 1985"],[5093617,"There Is a Light That Never Goes Out",1986,"56KEwU-IcVM",0,"live, 2004"]]],
+["Ian Curtis","Joy Division","ind",5,5,0.6,1,"A low, level voice from the bottom of a well.",null,[[797403,"Transmission",1979,"xPlULk86oWQ",0,"live, 1979"],[797434,"Love Will Tear Us Apart",1980,"674KGKRQBPE",0,"official video"],[797409,"Atmosphere",1980,"QUm6ponclS8",0,"live, 1979"]]],
+["Shaun Ryder","Happy Mondays, Black Grape","ind",5.8,9,0.2,7,"Half singing, half heckling.",null,[[428849932,"Kinky Afro",1990,"k5E0udWxkSQ",0,"live, 1991"],[428849902,"Step On",1990,"RTRvMWE8j_0",0,"live, 1990"],[428850012,"24 Hour Party People",1987,"-p-Qkovc1hE",0,"live, 1990"]]],
+["Mark E. Smith","The Fall","ind",4.6,9.6,0.1,2.4,"Rants with a full stop he adds himself-ah.",null,[[900629462,"Totally Wired",1980,"wpWVk3h2SA8",116,"live, 1981"],[105098974,"Big New Prinz",1988,"fx7x8km8d-c",0,"live, 1988"],[105436780,"Hit the North",1987,"SSTedCXZvf0",0,"TV, 1987"]]],
+["Thom Yorke","Radiohead","ind",4,2.8,5.4,2.8,"A falsetto that sounds half asleep and wide awake.",null,[[138546807,"Nude",2007,"9cBUrIw2sQk",61,"live, 2008"],[138540337,"Pyramid Song",2001,"lcmbLpCXUGk",113,"live, 2001"],[138539981,"Karma Police",1997,"uEk_mtJ_ssM",144,"live, 1997"]]],
+["Elizabeth Fraser","Cocteau Twins","ind",5,0.9,9.6,6.2,"No clear words, and no need for them.",["Took words from books in languages she did not understand, so she could concentrate on the sound.","https://cocteautwins.com/cocteau-twins-lyrics.html","cocteautwins.com"],[[105292190,"Lorelei",1984,"zV_nrTH5jOc",0,"live"],[942505,"Heaven or Las Vegas",1990,"wy4cbOCRy34",0,"live, 1990"],[942495,"Cherry-Coloured Funk",1990,"QXyc_NFYRvQ",0,"live, 1990"]]],
+["Jeff Buckley","Solo","ind",7,2,9,3.6,"Drifts from a breath to a shriek without a join.",null,[[108733466,"Lover, You Should’ve Come Over",1994,"vLHcHWDvgfQ",290,"live, 1995"],[108733464,"Hallelujah",1994,"BNwUCLbbUZo",384,"live, 1995"],[108733456,"Grace",1994,"KOjP1d8WzIg",283,"live, 1995"]]],
+["PJ Harvey","Solo","ind",7.4,7.6,4.8,2.4,"Blues at the bottom, a howl at the top.",null,[[1161109,"Rid of Me",1993,"KBZoL8wpZzU",0,"live, 1993"],[620493072,"Sheela-Na-Gig",1992,"xkS_R7RDuMc",0,"live, 1992"],[1169910,"Down by the Water",1995,"T--cMMPz6yY",0,"live, 1995"]]],
+["Patti Smith","Patti Smith Group","ind",7.2,8.4,2.4,4.2,"Poetry that starts to run, then shouts.",null,[[107278734,"Gloria",1975,"45wZ0zUum7E",102,"live, 1976"],[13438425,"Because the Night",1978,"6OjW1TDANxk",0,"live, 1978"],[1047366,"Dancing Barefoot",1979,"jC6sLQg3gkk",0,"live, 1979"]]],
+["Siouxsie Sioux","Siouxsie and the Banshees","ind",7.2,4.6,3.4,2.6,"Cold, commanding and slightly above you.",null,[[1148491,"Spellbound",1981,"4W7COZEhmeA",0,"live, 1981"],[527823711,"Hong Kong Garden",1978,"tyA-G_zYuKA",0,"live, 1981"],[624844682,"Cities in Dust",1985,"eEUCaWzrLI0",0,"live, 1985"]]],
+["Robert Smith","The Cure","ind",5.2,5.2,3.6,3.8,"A wobble between a sob and a grin.",null,[[6904530,"Pictures of You",1989,"pjb4EyEjdoY",42,"live, 2019"],[1143636,"Just Like Heaven",1987,"7ZtH4PQPwD0",16,"live, 2018"],[2498167,"A Forest",1980,"SXgN-7A1MXM",0,"live, 1981"]]],
+["Beth Gibbons","Portishead","ind",2.6,5,3.8,1.4,"A torch song from a very dark room.",null,[[982668,"Roads",1994,"qj3QPx089g4",41,"live, 1997"],[982678,"Glory Box",1994,"C3LK5ELvZwI",0,"live, 1997"],[982648,"Sour Times",1994,"CZ_Z0Zfvsj0",0,"live, 1997"]]],
+["Billie Holiday","Solo","jaz",2.2,5.8,4,3,"A tiny range, and every word lands late and true.",["Took her phrasing from Louis Armstrong, and reshaped tunes to suit a fairly narrow range.","https://www.npr.org/2010/11/19/131451449/billie-holiday-emotional-power-through-song","NPR"],[[542807362,"Strange Fruit",1939,"-DGY9HvChXk",14,"live, 1959"],[5087425,"Fine and Mellow",1939,"dU9MngCuL5s",0,"live, 1957"],[10865771,"God Bless the Child",1941,"Wc4JvGfRLpA",0,"TV, 1950"]]],
+["Ella Fitzgerald","Solo","jaz",5.6,0.4,9.8,9.2,"Perfect pitch at play, and scat as light as air.",null,[[540203402,"Summertime",1957,"u2bigf337aU",124,"live, 1968"],[837132832,"Mack the Knife",1960,"etp1mkFlEsY",135,"live, 1960"],[13112083,"Dream a Little Dream of Me",1950,"XbAoECrmz-k",0,"live, 1964"]]],
+["Frank Sinatra","Solo","jaz",5.8,1.4,3.2,7.4,"Makes the hard part sound like conversation.",null,[[3105125,"I’ve Got You Under My Skin",1956,"OqH7VwpSwBo",100,"live, 1965"],[71483067,"Fly Me to the Moon",1964,"Y2rDb4Ur2dw",0,"live, 1965"],[3105467,"In the Wee Small Hours of the Morning",1955,"E8FYiwq6rAg",0,"live, 1975"]]],
+["Louis Armstrong","Solo","jaz",5,9.8,6.8,9,"Gravel and sunshine.",null,[[906625,"What a Wonderful World",1967,"CaCSuzR4DwM",0,"live, 1968"],[2524742,"Hello, Dolly!",1964,"elJb_Inyazk",124,"live, 1968"],[86542983,"La vie en rose",1950,"EfNWAboguJQ",0,"live, 1959"]]],
+["Chet Baker","Solo","jaz",0.4,0.8,1.2,4.6,"Hardly there, which is the point.",null,[[684573392,"Almost Blue",1987,"Kjf6gb8hjW8",289,"live, 1987"],[3147914,"My Funny Valentine",1954,"8SGAcP7Zh6U",0,"live, 1959"],[3363462,"I Fall in Love Too Easily",1954,"y6qfgwy77ms",0,"studio recording"]]],
+["Joni Mitchell","Solo","jaz",3.6,1.4,7.6,5.8,"Leaps up mid-thought, then lands on the exact word.",null,[[3957786,"Both Sides, Now",1969,"bcrEqIpi6sg",0,"live, 1970"],[2607675,"A Case of You",1971,"mBINT1aCzR0",0,"live, 1983"],[2607674,"River",1971,"xCov0TYXBp8",0,"live, 1970"]]],
+["Bob Dylan","Solo","jaz",4.2,8.8,1.6,5.2,"Bends the line to fit the words, not the tune.",null,[[14477354,"Like a Rolling Stone",1965,"MtHwRcn8J2c",12,"live, 1965"],[15188933,"Tangled Up in Blue",1975,"YwSZvHqf9qM",5,"live, 1975"],[65186420,"Don’t Think Twice, It’s All Right",1963,"DiV_AAdf2eI",0,"live, 1965"]]],
+["Nick Drake","Solo","jaz",0.9,1.4,0.8,3.4,"Quiet enough to hear the room.",null,[[1379123002,"Pink Moon",1972,"xqe6TF2y8i4",0,"studio recording"],[2282995,"River Man",1969,"idcaRTg4-fM",100,"official video"],[2435239275,"Northern Sky",1971,"BBBkFWXiL9Q",33,"studio recording"]]],
+["Leonard Cohen","Solo","jaz",1.4,7,0.3,2,"Goes lower every decade, and says more.",null,[[830880,"Suzanne",1967,"n_56ep729TE",0,"live, 1970"],[15218992,"Famous Blue Raincoat",1971,"DHqqlm9yf7M",81,"live, 2013"],[134523602,"You Want It Darker",2016,"v0nmHymgM7Y",69,"studio recording"]]],
+["Johnny Cash","Solo","jaz",4,6.6,0.5,3.6,"A plain, deep line, steady as a train.",null,[[3870797051,"I Walk the Line",1956,"jh169rVMveA",0,"live"],[856630,"Ring of Fire",1963,"b-zNQA5Xi4Q",12,"live, 1994"],[128846783,"Hurt",2002,"8AHCfZTRGiI",164,"official video"]]],
+["Dolly Parton","Solo","jaz",5.4,1.8,5.2,8.8,"Bright, quick and trembling at the edges.",null,[[989303,"I Will Always Love You",1974,"x0bEZH6ZqG4",125,"live, 1974"],[114422238,"Jolene",1973,"L0eeSoU35wM",0,"live, 1988"],[15641218,"Coat of Many Colors",1971,"0KpD2nPSHGo",84,"TV, 1970"]]],
+["Tom Waits","Solo","jaz",6.6,10,3,2,"A junkyard with perfect timing.",null,[[466833072,"Tom Traubert’s Blues",1976,"hvFyt2kmrZk",133,"live, 1977"],[2960493,"Downtown Train",1985,"lSCxpidDO9c",0,"live, 1986"],[2354531035,"Clap Hands",1985,"3f_geZmhvJE",8,"live, 1988"]]],
+["Bob Marley","Bob Marley and the Wailers","wor",4.8,4.8,3.4,8.4,"Easy on the ear, firm underneath.",null,[[1583148,"No Woman, No Cry",1974,"mZ6VezKMoRY",73,"live, 1977"],[2542705,"Redemption Song",1980,"MJHgMD1S0bg",0,"live, 1980"],[2293791,"Is This Love",1978,"X2SJkEDw1E8",170,"live, 1980"]]],
+["Nusrat Fateh Ali Khan","Qawwali","wor",9.6,5.2,10,6,"Climbs, circles and climbs again, for as long as it takes.",null,[[99280678,"Kali Kali Zulfon Ke Phande Nah Dalo",1989,"QPA0HToz3oU",381,"live, 1988"],[99268858,"Mustt Mustt",1990,"SDfELfpumEE",253,"live, 1992"],[99268860,"Nothing Without You",1990,"TaPGOuAmuQk",19,"studio recording"]]],
+["Fela Kuti","Africa 70","wor",6.2,7.4,2.2,5.4,"Calls, waits for the answer, then makes his point.",null,[[55906711,"Teacher Don’t Teach Me Nonsense",1986,"Ts9y5-nfoQ8",0,"live, 1984"],[59693491,"Zombie",1976,"Qj5x6pbJMyU",318,"studio recording"],[72367278,"Water No Get Enemy",1975,"kisTH3SFegc",325,"studio recording"]]],
+["João Gilberto","Bossa nova","wor",0.2,0.5,2.8,7,"Sings as if someone is asleep in the next room.",["Practised for hours in his sister’s bathroom, learning to sing softly and without vibrato.","https://uk.news.yahoo.com/joao-gilberto-bossa-nova-master-155346561.html","Yahoo News"],[[73008876,"Chega de Saudade",1958,"neUfhgHfHVM",0,"live, 1994"],[66262163,"Desafinado",1959,"C_JzKSqu8ic",0,"live, 1994"],[73008887,"Corcovado",1960,"WAmNGrZQw2w",0,"live, 1994"]]],
+["Edith Piaf","Chanson","wor",8.2,6.4,4.4,4.8,"A small person with a very large tremble.",null,[[3156614,"Non, je ne regrette rien",1960,"rzy2wZSg5ZM",61,"live, 1960"],[73693857,"La vie en rose",1947,"rzeLynj1GYM",0,"live, 1954"],[3156607,"Milord",1959,"kLH5xBbIBnY",0,"live, 1959"]]],
+["Umm Kulthum","Egyptian song","wor",7.6,2.6,9.4,4.2,"One line, sung many ways, until the crowd is on its feet.",null,[[2139800067,"Enta Omri",1964,"xswVfjxtKmc",1516,"live, 1964"],[3330264501,"Al Atlal",1966,"GUqrVL1lMn0",1047,"live, 1968"],[1541686042,"Alf Leila Wa Leila",1969,"kfyF5lg7LIc",228,"live, 1969"]]],
+["Miriam Makeba","South Africa","wor",6.4,3.2,6.2,8.6,"Clicks, swing and a wide-open smile.",null,[[103006776,"Pata Pata",1967,"lNeP3hrm__k",77,"live, 1967"],[103006778,"Malaika",1965,"Q1UID0vEeqI",94,"live, 1969"],[91835746,"The Click Song",1960,"vhgb60Qsjrs",28,"live"]]]];
+const START={"Tina Turner":1960,"Michael Jackson":1969,"Paul McCartney":1962,"Beyoncé":1997,"Stevie Wonder":1962,"Marvin Gaye":1962,"Umm Kulthum":1926,"Edith Piaf":1936,"Frank Sinatra":1940,"Billie Holiday":1933,"Ella Fitzgerald":1935,"Louis Armstrong":1925,"Nina Simone":1958,"Johnny Cash":1955,"Björk":1987,"Thom Yorke":1992,"Fela Kuti":1969,"Nusrat Fateh Ali Khan":1985,"Miriam Makeba":1953,"Robert Smith":1978,"Mark E. Smith":1978,"Mick Jagger":1963,"Chris Cornell":1987,"Kurt Cobain":1988,"Bruce Dickinson":1979,"Patti Smith":1974,"Tom Waits":1973,"Freddie Mercury":1973,"Prince":1978,"Bob Marley":1965,"Joni Mitchell":1968,"Elizabeth Fraser":1982,"Siouxsie Sioux":1978,"Dolly Parton":1967,"Richard Ashcroft":1992,"Chino Moreno":1995,"Al Green":1967,"David Bowie":1967,"Bob Dylan":1962,"Shaun Ryder":1987,"Sam Cooke":1957,"Aretha Franklin":1961,"Otis Redding":1962,"Billie Eilish":2015,"Adele":2008,"Amy Winehouse":2003,"Ian Curtis":1978,"Robert Plant":1969,"Ian Brown":1987};
+const INF={"Aretha Franklin":[[["Sam Cooke","Ray Charles"],"https://en.wikipedia.org/wiki/Aretha_Franklin","Wikipedia",1]],
+"Marvin Gaye":[[["Frank Sinatra","Ray Charles","Billie Holiday","Nat King Cole","Clyde McPhatter"],"https://en.wikipedia.org/wiki/Marvin_Gaye","Wikipedia",1],[["Sam Cooke"],"https://en.wikipedia.org/wiki/Sam_Cooke","Wikipedia",1]],
+"Otis Redding":[[["Little Richard"],"https://en.wikipedia.org/wiki/Otis_Redding","Wikipedia",0],[["Sam Cooke"],"https://en.wikipedia.org/wiki/Otis_Redding","Wikipedia",1]],
+"Al Green":[[["Elvis Presley","Wilson Pickett","Mahalia Jackson"],"https://en.wikipedia.org/wiki/Al_Green","Wikipedia",0],[["Sam Cooke","Jackie Wilson"],"https://www.encyclopedia.com/people/literature-and-arts/music-popular-and-jazz-biographies/al-green","Encyclopedia.com",1]],
+"Stevie Wonder":[[["Ray Charles"],"https://www.encyclopedia.com/people/literature-and-arts/music-popular-and-jazz-biographies/ray-charles","Encyclopedia.com",1],[["Sam Cooke"],"https://en.wikipedia.org/wiki/Sam_Cooke","Wikipedia",1],[["Marvin Gaye"],"https://en.wikipedia.org/wiki/Marvin_Gaye","Wikipedia",1]],
+"Tina Turner":[[["Sam Cooke"],"https://en.wikipedia.org/wiki/Sam_Cooke","Wikipedia",1],[["Mahalia Jackson","Sister Rosetta Tharpe","Ray Charles"],"https://impact89fm.org/122006/music/matriarchs-of-music-tina-turner/","Impact 89FM",1]],
+"Nina Simone":[[["Billie Holiday"],"https://www.encyclopedia.com/books/culture-magazines/simone-nina","Encyclopedia.com",1]],
+"D’Angelo":[[["Prince"],"https://en.wikipedia.org/wiki/D'Angelo","Wikipedia",0],[["Al Green","Fela Kuti","George Clinton"],"https://en.wikipedia.org/wiki/D'Angelo","Wikipedia",1]],
+"Sade":[[["Donny Hathaway","Marvin Gaye","Sly Stone","Gil Scott-Heron","Billie Holiday"],"https://daily.redbullmusicacademy.com/2015/07/sade-interview/","Red Bull Music Academy",0]],
+"Whitney Houston":[[["Cissy Houston","Dionne Warwick","Aretha Franklin","Karen Carpenter","Chaka Khan","Gladys Knight"],"https://en.wikipedia.org/wiki/Whitney_Houston","Wikipedia",1]],
+"Beyoncé":[[["Michael Jackson","Tina Turner","Whitney Houston","Prince","Sade","Diana Ross"],"https://en.wikipedia.org/wiki/Beyonc%C3%A9","Wikipedia",1]],
+"Michael Jackson":[[["James Brown","Diana Ross","Jackie Wilson","Little Richard"],"https://en.wikipedia.org/wiki/Michael_Jackson","Wikipedia",1]],
+"Prince":[[["Joni Mitchell","James Brown","David Bowie","Mick Jagger","Little Richard","Curtis Mayfield"],"https://en.wikipedia.org/wiki/Prince_(musician)","Wikipedia",1]],
+"Kate Bush":[[["David Bowie","Billie Holiday","Elton John"],"https://www.loudersound.com/features/kate-bush-the-long-road-to-hounds-of-love","Louder",1],[["Nick Drake"],"https://en.wikipedia.org/wiki/Nick_Drake","Wikipedia",1]],
+"Björk":[[["Kate Bush","Joni Mitchell","Chaka Khan","Abida Parveen"],"https://en.wikipedia.org/wiki/Bj%C3%B6rk","Wikipedia",1]],
+"Dusty Springfield":[[["Aretha Franklin","Peggy Lee","Jo Stafford"],"https://en.wikipedia.org/wiki/Dusty_Springfield","Wikipedia",1]],
+"Billie Eilish":[[["Lana Del Rey","Tyler, the Creator","Avril Lavigne","Amy Winehouse","Adele"],"https://en.wikipedia.org/wiki/Billie_Eilish","Wikipedia",1]],
+"Adele":[[["Ella Fitzgerald","Etta James","Roberta Flack"],"https://en.wikipedia.org/wiki/Adele","Wikipedia",0],[["Amy Winehouse","Beyoncé"],"https://en.wikipedia.org/wiki/Adele","Wikipedia",0],[["Jeff Buckley"],"https://en.wikipedia.org/wiki/Jeff_Buckley","Wikipedia",1]],
+"Amy Winehouse":[[["Dinah Washington","Sarah Vaughan","Ray Charles"],"https://smoothradio.com/artists/amy-winehouse/biggest-influences-voices-singers","Smooth Radio",0]],
+"Freddie Mercury":[[["David Bowie","Jimi Hendrix"],"https://en.wikipedia.org/wiki/Freddie_Mercury","Wikipedia",1],[["Robert Plant"],"https://en.wikipedia.org/wiki/Robert_Plant","Wikipedia",1]],
+"Robert Plant":[[["Elvis Presley","Howlin’ Wolf","Sonny Boy Williamson II"],"https://en.wikipedia.org/wiki/Robert_Plant","Wikipedia",0],[["Umm Kulthum"],"https://en.wikipedia.org/wiki/Robert_Plant","Wikipedia",0],[["Robert Johnson"],"https://en.wikipedia.org/wiki/Robert_Plant","Wikipedia",1]],
+"Janis Joplin":[[["Bessie Smith","Ma Rainey","Lead Belly"],"https://en.wikipedia.org/wiki/Janis_Joplin","Wikipedia",1],[["Otis Redding"],"https://en.wikipedia.org/wiki/Otis_Redding","Wikipedia",1]],
+"Mick Jagger":[[["James Brown"],"https://time.com/3028047/moves-like-jagger/","Time",0],[["Sam Cooke"],"https://en.wikipedia.org/wiki/Sam_Cooke","Wikipedia",1]],
+"David Bowie":[[["Little Richard","Elvis Presley"],"https://en.wikipedia.org/wiki/David_Bowie","Wikipedia",1],[["Bob Dylan"],"https://en.wikipedia.org/wiki/Bob_Dylan","Wikipedia",1]],
+"Kurt Cobain":[[["John Lennon"],"https://en.wikipedia.org/wiki/Kurt_Cobain","Wikipedia",0],[["Buzz Osborne"],"https://en.wikipedia.org/wiki/Kurt_Cobain","Wikipedia",1]],
+"Chris Cornell":[[["Paul McCartney","Siouxsie Sioux","Jeff Buckley","Ann Wilson","Little Richard"],"https://en.wikipedia.org/wiki/Chris_Cornell","Wikipedia",1]],
+"Ozzy Osbourne":[[["Paul McCartney"],"https://www.loudersound.com/features/tenacious-d-ozzy-osbourne-interview","Louder",0],[["John Lennon","David Bowie"],"https://en.wikipedia.org/wiki/Ozzy_Osbourne","Wikipedia",1]],
+"Bruce Dickinson":[[["Ian Gillan","Arthur Brown","Ian Anderson","Peter Hammill"],"https://blabbermouth.net/news/bruce-dickinson-picks-ian-gillan-as-his-rock-god-deep-purples-speed-king-got-me-started","Blabbermouth",0]],
+"Chino Moreno":[[["Morrissey","Prince","Mike Patton","H.R."],"https://en.wikipedia.org/wiki/Chino_Moreno","Wikipedia",1],[["Sade"],"https://en.wikipedia.org/wiki/Sade_(singer)","Wikipedia",1]],
+"Paul McCartney":[[["Little Richard","Elvis Presley","Buddy Holly"],"https://en.wikipedia.org/wiki/Paul_McCartney","Wikipedia",1],[["Sam Cooke"],"https://en.wikipedia.org/wiki/Sam_Cooke","Wikipedia",1],[["Bob Dylan"],"https://en.wikipedia.org/wiki/Bob_Dylan","Wikipedia",1]],
+"Ian Brown":[[["Bob Marley","Michael Jackson"],"https://www.thenationalnews.com/arts/shades-of-brown-1.509905","The National",1]],
+"Liam Gallagher":[[["John Lennon"],"https://en.wikipedia.org/wiki/Liam_Gallagher","Wikipedia",1]],
+"Richard Ashcroft":[[["The Beatles","The Smiths"],"https://en.wikipedia.org/wiki/Richard_Ashcroft","Wikipedia",1]],
+"Morrissey":[[["Cilla Black","Sandie Shaw","Lulu","Dusty Springfield"],"https://en.wikipedia.org/wiki/Morrissey","Wikipedia",1]],
+"Ian Curtis":[[["Jim Morrison","David Bowie"],"https://en.wikipedia.org/wiki/Ian_Curtis","Wikipedia",1]],
+"Shaun Ryder":[[["David Essex"],"https://postpunk.co.uk/?p=1699","Post-Punk",0]],
+"Mark E. Smith":[[["Damo Suzuki"],"https://thequietus.com/?p=8568","The Quietus",0]],
+"Thom Yorke":[[["Michael Stipe","Jeff Buckley","Björk","PJ Harvey"],"https://en.wikipedia.org/wiki/Thom_Yorke","Wikipedia",1],[["Siouxsie Sioux"],"https://en.wikipedia.org/wiki/Siouxsie_Sioux","Wikipedia",0],[["Morrissey"],"https://en.wikipedia.org/wiki/Morrissey","Wikipedia",1]],
+"Elizabeth Fraser":[[["Siouxsie Sioux","Nina Simone"],"https://en.wikipedia.org/wiki/Elizabeth_Fraser","Wikipedia",1]],
+"Jeff Buckley":[[["Nina Simone","Billie Holiday","Joni Mitchell","Patti Smith","Siouxsie Sioux"],"https://en.wikipedia.org/wiki/Jeff_Buckley","Wikipedia",1],[["Nusrat Fateh Ali Khan"],"https://en.wikipedia.org/wiki/Nusrat_Fateh_Ali_Khan","Wikipedia",0]],
+"PJ Harvey":[[["Nina Simone","Howlin’ Wolf","Captain Beefheart"],"https://en.wikipedia.org/wiki/PJ_Harvey","Wikipedia",0],[["Bob Dylan","Neil Young","Siouxsie Sioux"],"https://en.wikipedia.org/wiki/PJ_Harvey","Wikipedia",1]],
+"Patti Smith":[[["Bob Dylan","Edith Piaf","Jim Morrison"],"https://www.rollingstone.com/music/music-lists/best-singers-all-time-1234642307/chet-baker-1234643007/","Rolling Stone",1]],
+"Robert Smith":[[["Alex Harvey"],"https://en.wikipedia.org/wiki/Robert_Smith_(musician)","Wikipedia",0],[["Jimi Hendrix","Elvis Costello"],"https://en.wikipedia.org/wiki/Robert_Smith_(musician)","Wikipedia",1],[["Nick Drake"],"https://en.wikipedia.org/wiki/Nick_Drake","Wikipedia",1]],
+"Beth Gibbons":[[["Edith Piaf","Billie Holiday","Nina Simone","Otis Redding","Bono","Jimmy Cliff"],"https://en.wikipedia.org/wiki/Beth_Gibbons","Wikipedia",1]],
+"Billie Holiday":[[["Louis Armstrong","Bessie Smith"],"https://en.wikipedia.org/wiki/Billie_Holiday","Wikipedia",1]],
+"Ella Fitzgerald":[[["Connee Boswell"],"https://en.wikipedia.org/wiki/Ella_Fitzgerald","Wikipedia",0],[["Louis Armstrong","Bing Crosby"],"https://en.wikipedia.org/wiki/Ella_Fitzgerald","Wikipedia",1]],
+"Frank Sinatra":[[["Billie Holiday"],"https://en.wikipedia.org/wiki/Billie_Holiday","Wikipedia",0],[["Bing Crosby"],"https://en.wikipedia.org/wiki/Frank_Sinatra","Wikipedia",1]],
+"Louis Armstrong":[[["King Oliver"],"https://en.wikipedia.org/wiki/Louis_Armstrong","Wikipedia",1]],
+"Joni Mitchell":[[["Edith Piaf"],"https://en.wikipedia.org/wiki/Joni_Mitchell","Wikipedia",1],[["Bob Dylan"],"https://en.wikipedia.org/wiki/Bob_Dylan","Wikipedia",1]],
+"Bob Dylan":[[["Woody Guthrie","Johnnie Ray","Buddy Holly"],"https://en.wikipedia.org/wiki/Bob_Dylan","Wikipedia",0],[["Little Richard","Hank Williams","Elvis Presley"],"https://www.encyclopedia.com/people/literature-and-arts/music-popular-and-jazz-biographies/bob-dylan","Encyclopedia.com",1]],
+"Nick Drake":[[["Bob Dylan","Donovan","Van Morrison","Josh White","Phil Ochs"],"https://en.wikipedia.org/wiki/Nick_Drake","Wikipedia",1]],
+"Leonard Cohen":[[["Bob Dylan"],"https://en.wikipedia.org/wiki/Bob_Dylan","Wikipedia",1]],
+"Johnny Cash":[[["Dennis Day","Gus Cannon"],"https://en.wikipedia.org/wiki/Johnny_Cash","Wikipedia",1]],
+"Dolly Parton":[[["Aunt Dorothy Jo","Rose Maddox","Brenda Lee"],"https://www.wmot.org/roots-radio-news/2026-08-27/smoky-mountain-memories-dolly-partons-roots-music-journey","WMOT Roots Radio",1]],
+"Tom Waits":[[["Bob Dylan","Frank Sinatra","Captain Beefheart","Ray Charles","Wilson Pickett"],"https://en.wikipedia.org/wiki/Tom_Waits","Wikipedia",1]],
+"Bob Marley":[[["James Brown"],"https://en.wikipedia.org/wiki/Bob_Marley","Wikipedia",1]],
+"João Gilberto":[[["Orlando Silva"],"https://www.encyclopedia.com/education/news-wires-white-papers-and-books/gilberto-joao","Encyclopedia.com",1],[["Chet Baker"],"https://www.rollingstone.com/music/music-lists/best-singers-all-time-1234642307/chet-baker-1234643007/","Rolling Stone",1]],
+"Edith Piaf":[[["Marie Dubas"],"https://en.wikipedia.org/wiki/%C3%89dith_Piaf","Wikipedia",1]],
+"Umm Kulthum":[[["Abu al-Ila Muhammad"],"https://en.wikipedia.org/wiki/Umm_Kulthum","Wikipedia",1]],
+"Miriam Makeba":[[["Dolly Rathebe","Ella Fitzgerald","Billie Holiday"],"https://mg.co.za/friday/2008-11-14-the-long-goodbye/","Mail & Guardian",1]]};
+const GEAR={"Aretha Franklin":["Powerful mezzo-soprano","https://en.wikipedia.org/wiki/Aretha_Franklin","Wikipedia",""],
+"Marvin Gaye":["Baritone and tenor, said to span four octaves","https://en.wikipedia.org/wiki/Marvin_Gaye","Wikipedia",""],
+"Otis Redding":["Gruff, emotional voice with a limited range","https://en.wikipedia.org/wiki/Otis_Redding","Wikipedia",""],
+"Al Green":["Growls, croons and a rising falsetto","https://www.encyclopedia.com/people/literature-and-arts/music-popular-and-jazz-biographies/al-green","Encyclopedia.com",""],
+"Sam Cooke":["Tenor, big and velvety","https://en.wikipedia.org/wiki/Sam_Cooke","Wikipedia",""],
+"Nina Simone":["Contralto","https://en.wikipedia.org/wiki/Nina_Simone","Wikipedia",""],
+"Sade":["Grainy contralto","https://en.wikipedia.org/wiki/Sade_(singer)","Wikipedia",""],
+"Whitney Houston":["Soprano or mezzo-soprano, said to span four octaves","https://en.wikipedia.org/wiki/Whitney_Houston","Wikipedia",""],
+"Beyoncé":["Mezzo-soprano","https://en.wikipedia.org/wiki/Beyonc%C3%A9","Wikipedia",""],
+"Michael Jackson":["Lyric tenor with a falsetto","https://en.wikipedia.org/wiki/Michael_Jackson","Wikipedia",""],
+"Prince":["Falsetto to baritone","https://en.wikipedia.org/wiki/Prince_(musician)","Wikipedia",""],
+"Kate Bush":["Soprano, said to span four octaves","https://en.wikipedia.org/wiki/Kate_Bush","Wikipedia",""],
+"Björk":["Soprano, about three octaves","https://en.wikipedia.org/wiki/Bj%C3%B6rk","Wikipedia",""],
+"Karen Carpenter":["Contralto, about three octaves","https://en.wikipedia.org/wiki/Karen_Carpenter","Wikipedia",""],
+"Dusty Springfield":["Mezzo-soprano","https://en.wikipedia.org/wiki/Dusty_Springfield","Wikipedia",""],
+"Billie Eilish":["Soprano","https://en.wikipedia.org/wiki/Billie_Eilish","Wikipedia",""],
+"Adele":["Mezzo-soprano, B2 to C6","https://en.wikipedia.org/wiki/Adele","Wikipedia",""],
+"Amy Winehouse":["Contralto","https://en.wikipedia.org/wiki/Amy_Winehouse","Wikipedia",""],
+"Freddie Mercury":["Baritone speaking voice, sang mostly as a tenor","https://en.wikipedia.org/wiki/Freddie_Mercury","Wikipedia",""],
+"Janis Joplin":["Mezzo-soprano with a rock and roll rasp","https://en.wikipedia.org/wiki/Janis_Joplin","Wikipedia",""],
+"David Bowie":["Usually called a baritone, over three octaves","https://www.classicfm.com/discover-music/david-bowie-isolated-vocal-life-on-mars-vocal-range/","Classic FM",""],
+"Chris Cornell":["Baritone, nearly four octaves","https://en.wikipedia.org/wiki/Chris_Cornell","Wikipedia",""],
+"Bruce Dickinson":["Quasi-operatic tenor","https://en.wikipedia.org/wiki/Bruce_Dickinson","Wikipedia",""],
+"Chino Moreno":["Dramatic tenor, and screams","https://en.wikipedia.org/wiki/Chino_Moreno","Wikipedia",""],
+"Paul McCartney":["Tenor, said to span over four octaves","https://en.wikipedia.org/wiki/Paul_McCartney","Wikipedia",""],
+"Morrissey":["Baritone, sometimes falsetto","https://en.wikipedia.org/wiki/Morrissey","Wikipedia",""],
+"Thom Yorke":["Wide range, known for his falsetto","https://en.wikipedia.org/wiki/Thom_Yorke","Wikipedia",""],
+"Elizabeth Fraser":["Soprano","https://en.wikipedia.org/wiki/Elizabeth_Fraser","Wikipedia",""],
+"Jeff Buckley":["Tenor, up to a high G, plus falsetto","https://en.wikipedia.org/wiki/Jeff_Buckley","Wikipedia",""],
+"PJ Harvey":["Contralto","https://en.wikipedia.org/wiki/PJ_Harvey","Wikipedia",""],
+"Billie Holiday":["Warm, feathery voice with a limited range","https://www.encyclopedia.com/people/literature-and-arts/music-popular-and-jazz-biographies/billie-holiday","Encyclopedia.com",""],
+"Ella Fitzgerald":["Pure tone and “horn-like” scat singing","https://en.wikipedia.org/wiki/Ella_Fitzgerald","Wikipedia",""],
+"Frank Sinatra":["Baritone","https://en.wikipedia.org/wiki/Frank_Sinatra","Wikipedia",""],
+"Louis Armstrong":["Rich, gravelly voice and scat singing","https://en.wikipedia.org/wiki/Louis_Armstrong","Wikipedia",""],
+"Joni Mitchell":["Mezzo-soprano who became a contralto","https://en.wikipedia.org/wiki/Joni_Mitchell","Wikipedia",""],
+"Nick Drake":["Quiet baritone","https://en.wikipedia.org/wiki/Nick_Drake","Wikipedia",""],
+"Leonard Cohen":["Mournful baritone, grittier with age","https://www.encyclopedia.com/people/literature-and-arts/music-popular-and-jazz-biographies/leonard-cohen","Encyclopedia.com",""],
+"Johnny Cash":["Bass-baritone","https://en.wikipedia.org/wiki/Johnny_Cash","Wikipedia",""],
+"Dolly Parton":["High soprano","https://en.wikipedia.org/wiki/Dolly_Parton","Wikipedia",""],
+"João Gilberto":["Close to the volume of ordinary speech","https://en.wikipedia.org/wiki/Jo%C3%A3o_Gilberto","Wikipedia",""],
+"Edith Piaf":["Powerful, with a wide, rapid vibrato","https://en.wikipedia.org/wiki/%C3%89dith_Piaf","Wikipedia",""],
+"Umm Kulthum":["Contralto","https://en.wikipedia.org/wiki/Umm_Kulthum","Wikipedia",""]};
+const PIC={"Aretha Franklin":["aretha-franklin","Atlantic Records (Life time: Published before 1978 without a copyright notice)","Public domain","https://commons.wikimedia.org/wiki/File:Aretha_Franklin_1968.jpg","","50% 12%"],
+"Marvin Gaye":["marvin-gaye","Photographer unknown","Public domain","https://commons.wikimedia.org/wiki/File:Marvin_Gaye_in_1973.jpg","","50% 12%"],
+"Otis Redding":["otis-redding","Stax Records","Public domain","https://commons.wikimedia.org/wiki/File:Otis_Redding_1967.JPG","","50% 12%"],
+"Al Green":["al-green","Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Al_Green_in_Washington_D.C_(cropped).jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 12%"],
+"Stevie Wonder":["stevie-wonder","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:SWonderBSTHyde060719-72_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Sam Cooke":["sam-cooke","RCA Victor Records","Public domain","https://commons.wikimedia.org/wiki/File:Sam_Cooke_2.jpg","","50% 12%"],
+"Tina Turner":["tina-turner","HBO","Public domain","https://commons.wikimedia.org/wiki/File:Tina_Turner_Breaks_All_the_Rules.png","","50% 12%"],
+"Nina Simone":["nina-simone","Gerrit de Bruin","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Nina_Simone_-1969.jpg","https://creativecommons.org/licenses/by/4.0","50% 12%"],
+"D’Angelo":["dangelo","Roquai","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:D%27Angelo_Pori_Jazz_2012_(cropped).jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Sade":["sade","Thilo Parg","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Sade_Adu_1_(cropped).jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Whitney Houston":["whitney-houston","PH2 Mark Kettenhofen","Public domain","https://commons.wikimedia.org/wiki/File:Whitney_Houston_(cropped3).JPEG","","50% 12%"],
+"Beyoncé":["beyonce","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_(10_of_118)_(52946364598)_(best_crop).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Michael Jackson":["michael-jackson","Matthew Rolston; Distributed by Epic Records","Public domain","https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg","","50% 12%"],
+"Prince":["prince","Photographer unknown, based on File:Prince promo picture (1988; cropped).png","Public domain","https://commons.wikimedia.org/wiki/File:Prince_promo_picture_(1988;_cropped_and_retouched).png","","50% 12%"],
+"Kate Bush":["kate-bush","Guido Harari","Public domain","https://commons.wikimedia.org/wiki/File:Kate_Bush_Hounds_of_Love_(1985_EMI_publicity_photo)_02_(cropped).jpg","","50% 12%"],
+"Björk":["bjork","Frédéric Vicomte","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bjork_Orkestral_Paris_(cropped).png","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Karen Carpenter":["karen-carpenter","White House photo by Knudsen, Robert L.","Public domain","https://commons.wikimedia.org/wiki/File:Karen_Carpenter_in_1972_White_House.png","","50% 12%"],
+"Dusty Springfield":["dusty-springfield","Philips Records","Public domain","https://commons.wikimedia.org/wiki/File:Dusty_Springfield.png","","50% 12%"],
+"Billie Eilish":["billie-eilish","Raph_PH","CC BY 4.0","https://commons.wikimedia.org/wiki/File:BillieEilishO2140725-39_-_54665577407_(cropped).jpg","https://creativecommons.org/licenses/by/4.0","50% 12%"],
+"Adele":["adele","Marc E.","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Adele_2016.jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Amy Winehouse":["amy-winehouse","Rama","CC BY-SA 2.0 fr","https://commons.wikimedia.org/wiki/File:Amy_Winehouse_f4962007_crop.jpg","https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en","50% 12%"],
+"Freddie Mercury":["freddie-mercury","Carl Lender","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Freddie_Mercury_performing_in_New_Haven,_CT,_November_1977.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Robert Plant":["robert-plant","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:RPlantSavGraceIpswich140324_(5_of_12)_(53589044022)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Janis Joplin":["janis-joplin","Grossman Glotzer Management Corporation","Public domain","https://commons.wikimedia.org/wiki/File:Janis_Joplin_1970.JPG","","50% 12%"],
+"Mick Jagger":["mick-jagger","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:RStonesHydePark030722_(49_of_125)_(52193656268)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"David Bowie":["david-bowie","Adam Bielawski","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:David-Bowie_Chicago_2002-08-08_photoby_Adam-Bielawski-cropped.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Kurt Cobain":["kurt-cobain","P.B. Rage from USA","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Nirvana_around_1992_(cropped).jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 12%"],
+"Chris Cornell":["chris-cornell","gdcgraphics","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:ChrisCornellTIFFSept2011.jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 12%"],
+"Ozzy Osbourne":["ozzy-osbourne","Warner Bros. Records","Public domain","https://commons.wikimedia.org/wiki/File:Ozzy_Osbourne_in_1970_(medium-sized_crop).jpg","","50% 12%"],
+"Bruce Dickinson":["bruce-dickinson","Birgit Fostervold","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bruce_Dickinson_%E2%80%93_Iron_Maiden_%E2%80%93_Tons_of_Rock_2026_05.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Chino Moreno":["chino-moreno","Ralph Arvesen","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Chino_Moreno_2014.jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Paul McCartney":["paul-mccartney","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:MaccaLyricsRFH051121_(15_of_18)_(updated)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Ian Brown":["ian-brown","Sean Reynolds from Liverpool, United Kingdom","CC BY 2.0","https://commons.wikimedia.org/wiki/File:The_Stone_Roses_(7849721524)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Liam Gallagher":["liam-gallagher","Raph_PH","CC BY 4.0","https://commons.wikimedia.org/wiki/File:OasisCardiff040725-88_-_54640244776_(landscape_crop)_(cropped).jpg","https://creativecommons.org/licenses/by/4.0","50% 12%"],
+"Richard Ashcroft":["richard-ashcroft","Edwardrhodes06","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Richard_Ashcroft,_2026.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Morrissey":["morrissey","Man Alive!","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Morrissey_Hop_Farm_Music_Festival_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Shaun Ryder":["shaun-ryder","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:GorillazO2100821_(102_of_144)_(51387659817)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Mark E. Smith":["mark-e-smith","samsaundersleeds","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Mark_E._Smith_in_2006.jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 12%"],
+"Thom Yorke":["thom-yorke","Raph_PH","CC BY 4.0","https://commons.wikimedia.org/wiki/File:RadioheadO2241125-12_(54952217862)_(cropped).jpg","https://creativecommons.org/licenses/by/4.0","50% 12%"],
+"Elizabeth Fraser":["elizabeth-fraser","Photographer unknown","Public domain","https://commons.wikimedia.org/wiki/File:Cocteau_Twins,_The_Moon_and_the_Melodies_1986_(cropped).jpg","","50% 12%"],
+"PJ Harvey":["pj-harvey","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Glasto24_28_300624_(184_of_545)_(53838002779)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Patti Smith":["patti-smith","Harald Krichel","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Patti_Smith_at_the_81st_Venice_International_Film_Festival_in_2024.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Siouxsie Sioux":["siouxsie-sioux","Original uploader was Mantaray100 at en.wikipedia","Public domain","https://commons.wikimedia.org/wiki/File:Sioux-edinburgh80.jpg","","50% 12%"],
+"Robert Smith":["robert-smith","Bill Ebbesen","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Robert_Smith_(musician)_crop.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Beth Gibbons":["beth-gibbons","Bill Ebbesen","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Beth_Gibbons_-_Portishead_-_Roskilde_Festival_2011_-_Orange_Scene_(cropped_1).jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Billie Holiday":["billie-holiday","William P. Gottlieb","Public domain","https://commons.wikimedia.org/wiki/File:Portrait_of_Billie_Holiday_and_Mister,_Downbeat,_New_York,_N.Y.,_ca._Feb._1947_(LOC,_5020400274,_cropped).jpg","","50% 12%"],
+"Ella Fitzgerald":["ella-fitzgerald","Carl Van Vechten","Public domain","https://commons.wikimedia.org/wiki/File:Ella_Fitzgerald_6_(cropped).jpg","","50% 12%"],
+"Frank Sinatra":["frank-sinatra","Photograph by Capitol Records, per a credit found in the 1959 edition of the International","Public domain","https://commons.wikimedia.org/wiki/File:Frank_Sinatra_(1957_studio_portrait_close-up).jpg","","50% 12%"],
+"Louis Armstrong":["louis-armstrong","Harry Warnecke / Gus Schoenbaechler","Public domain","https://commons.wikimedia.org/wiki/File:Louis_Armstrong_in_Color_(restored).jpg","","50% 12%"],
+"Chet Baker":["chet-baker","Distributed by Joe Glaser's Associated Booking Corporation. Photographer uncredited and un","Public domain","https://commons.wikimedia.org/wiki/File:Chet_Baker_(1955_portrait).jpg","","50% 12%"],
+"Joni Mitchell":["joni-mitchell","Library of Congress Life","CC0","https://commons.wikimedia.org/wiki/File:Joni_Mitchell_2021_Kennedy_Center_Honors_(cropped).jpg","https://creativecommons.org/publicdomain/zero/1.0/deed.en","50% 12%"],
+"Bob Dylan":["bob-dylan","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:DylanYoungKilkenny140719v2_(50_of_52)_(52246124397)_(cropped)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Leonard Cohen":["leonard-cohen","Gorupdebesanez","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Leonard_Cohen,_1988_01.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"],
+"Johnny Cash":["johnny-cash","CBS Television","Public domain","https://commons.wikimedia.org/wiki/File:Johnny_Cash_1977.jpg","","50% 12%"],
+"Dolly Parton":["dolly-parton","David Gahr","Public domain","https://commons.wikimedia.org/wiki/File:Young-Dolly-Parton_(higher_quality_scan)_(cropped).jpg","","50% 12%"],
+"Tom Waits":["tom-waits","PhilipRomanoPhoto","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:TomWaits-byPhilipRomano2.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+"Bob Marley":["bob-marley","Not credited","Public domain","https://commons.wikimedia.org/wiki/File:Bob_Marley_circa_1976_(cropped).jpg","","50% 12%"],
+"Nusrat Fateh Ali Khan":["nusrat-fateh-ali-khan","Thomas Rome","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Nusrat_Fateh_Ali_Khan_(1948-1997).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
+"Fela Kuti":["fela-kuti","Distributed by Celluloid Records","Public domain","https://commons.wikimedia.org/wiki/File:Fela_Kuti_circa_1986.jpg","","50% 12%"],
+"João Gilberto":["joao-gilberto","Tuca Vieira from São Paulo, Brazil","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Gilberto.jpg","https://creativecommons.org/licenses/by-sa/2.0","50% 12%"],
+"Edith Piaf":["edith-piaf","Studio Harcourt","Public domain","https://commons.wikimedia.org/wiki/File:Piaf_Harcourt_1946_2.jpg","","50% 12%"],
+"Umm Kulthum":["umm-kulthum","Production company","Public domain","https://commons.wikimedia.org/wiki/File:Umm_Kulthum_as_Fatimah.jpg","","50% 12%"],
+"Miriam Makeba":["miriam-makeba","Paul Weinberg","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Miriam_makeba_01.jpg","https://creativecommons.org/licenses/by-sa/3.0","50% 12%"]};
 const V={power:[d=>d[3],'← Whisper','Roar →'],rough:[d=>d[4],'← Smooth','Rough →'],show:[d=>d[5],'← Plain','Showy →']};
 const SHORT={"D’Angelo":"D’Angelo",'Sade':'Sade','Billie Eilish':'Eilish','Billie Holiday':'Holiday','Bob Marley':'Marley','Nusrat Fateh Ali Khan':'Nusrat','Fela Kuti':'Fela','Umm Kulthum':'Umm Kulthum','Sam Cooke':'Cooke','Kate Bush':'Kate Bush','Al Green':'Al Green','Ian Brown':'Ian Brown','Mark E. Smith':'M. E. Smith','Patti Smith':'Patti Smith','Robert Smith':'Robert Smith','Tina Turner':'Tina','Nick Drake':'Nick Drake','Siouxsie Sioux':'Siouxsie','Karen Carpenter':'Carpenter'};
 const GR={sou:'Soul and R&B',pop:'Pop',roc:'Rock and metal',ind:'Punk, indie and alternative',jaz:'Jazz, folk and country',wor:'Around the world'};
-const $=s=>document.querySelector(s),B=$('#board'),S=B.querySelector('svg'),K=$('#card'),TOUCH=matchMedia('(hover:none)').matches,phone=()=>innerWidth<=860;
-let view=V[location.hash.slice(1)]?location.hash.slice(1):'power',POS=[],X0=0,cur=-1,pin=false,trk=0,timer,next;
-const G=D.map((d,i)=>{const b=document.createElement('button');b.className='g';b.type='button';b.setAttribute('aria-label',d[0]+', '+d[1]);b.innerHTML='<i></i><span></span>';B.append(b);
- b.addEventListener('click',()=>{pin=true;pick(i,true)});
- // hovering plays too, once the visitor has clicked somewhere (browsers block sound before that)
- b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||cur===i)return;clearTimeout(timer);timer=setTimeout(()=>{pin=false;pick(i,navigator.userActivation?.hasBeenActive)},180)});
- b.addEventListener('pointerleave',()=>clearTimeout(timer));return b});
 // the layers. High voices are short waves and low voices long ones, so each edge stretches and swells on the way down
 const LY=11,PAL=[[0,[250,226,218]],[.2,[245,190,176]],[.4,[232,118,100]],[.56,[196,52,62]],[.72,[118,22,52]],[.86,[56,13,34]],[1,[20,6,13]]];
 const tint=t=>{let k=1;while(k<PAL.length-1&&t>PAL[k][0])k++;const [a,p]=PAL[k-1],[b,q]=PAL[k],u=Math.max(0,Math.min(1,(t-a)/(b-a)));return p.map((v,i)=>v+(q[i]-v)*u)};
@@ -157,43 +265,6 @@ const edge=(j,x,t)=>{let y=rest(j,x);const s=song[j];if(s){const e=Math.exp(-(((
 const wave=(j,t=0)=>{const a=[],n=Math.max(80,Math.round(BW/4));for(let i=0;i<=n;i++){const x=i/n*BW;a.push(x.toFixed(1)+' '+edge(j,x,t).toFixed(1))}return`M0 ${BH}L${a.join('L')}L${BW} ${BH}Z`};
 const under=(x,y)=>{let k=0;for(let j=1;j<LY;j++)if(y>=rest(j,x))k=j;return tint(k/(LY-1))};
 function draw(w,h){BW=w;BH=h;let s=`<rect width="${w}" height="${h}" fill="rgb(${tint(0)})"/>`;for(let j=1;j<LY;j++)s+=`<path class="st" d="${wave(j)}" fill="rgb(${tint(j/(LY-1)).map(Math.round)})"/>`;return s}
-function layout(){const w=B.clientWidth,h=B.clientHeight,low=phone()||h<900,f0=V[view][0],pl=phone()?16:34,x0=0;
- let s=draw(w,h);
- S.innerHTML=s;S.setAttribute('viewBox',`0 0 ${w} ${h}`);
- // dots sit at their scores, nudged only as far as it takes for every name to have a clear spot
- const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
- const T=G.map((g,i)=>{const t=g.querySelector('span');t.textContent=w<900||w*h<6e5?SHORT[D[i][0]]||D[i][0].split(' ').pop():D[i][0];return t}),Z=T.map(t=>[t.offsetWidth,t.offsetHeight]);
- const place=(gap,seed=7)=>{const P=D.map(d=>[x0+pl+f0(d)/10*(w-x0-pl*2),h-26-d[6]/10*(h-52)]);
-  for(let n=0;n<80;n++){for(let a=0;a<P.length;a++)for(let b=0;b<a;b++){const dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],q=Math.hypot(dx,dy)||.1;if(q<gap){const m=(gap-q)/2/q;P[a][0]+=dx*m;P[b][0]-=dx*m;P[a][1]+=dy*m;P[b][1]-=dy*m}}
-   for(const p of P){p[0]=Math.max(x0+14,Math.min(w-12,p[0]));p[1]=Math.max(12,Math.min(h-12,p[1]))}}
-  const dr=low?7:9,R=P.map(p=>[p[0]-dr,p[1]-dr,dr*2,dr*2]),LB=[];let order=P.map((p,i)=>i).sort((a,b)=>P[a][1]-P[b][1]),clash=0,stuck=[];
-  for(let pass=0;pass<12;pass++){stuck=[];clash=0;for(const i of order){const [x,y]=P[i],[lw,lh]=Z[i];
-    const C=[[13,-lh/2],[-13-lw,-lh/2],[-lw/2,-lh-9],[-lw/2,9],[9,-lh-4],[9,4],[-lw-9,-lh-4],[-lw-9,4],[-lw*.25,-lh-9],[-lw*.75,-lh-9],[-lw*.25,9],[-lw*.75,9]];
-    let m=1e9,best;C.forEach((c,ci)=>{const q=[x+c[0],y+c[1],lw,lh];let v=ci*.001+(q[0]<x0+2||q[0]+lw>w-4||q[1]<2||q[1]+lh>h-2?20:0);for(let j=0;j<P.length;j++)if(j!==i){if(hit(q,R[j]))v+=2;if(LB[j]&&hit(q,LB[j]))v++}if(v<m){m=v;best=q}});
-    LB[i]=best;if(m>=1){clash++;stuck.push(i)}}
-   if(!clash)break;order=[...stuck,...order.filter(i=>!stuck.includes(i))]}
-  // still stuck: let clashing names and their neighbours shuffle, keeping the best arrangement seen
-  if(clash){let sd=seed;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,N=P.length;
-   const opts=P.map(([x,y],i)=>{const [lw,lh]=Z[i],o=[];for(const dy of [-lh/2,-lh-4,4,-lh-9,9,-lh-15,15])for(const dx of [13,-13-lw,9,-lw-9,-lw/2,-lw*.25,-lw*.75]){const q=[x+dx,y+dy,lw,lh];if(q[0]<x0+2||q[0]+lw>w-4||q[1]<2||q[1]+lh>h-2||R.some(d=>hit(q,d)))continue;o.push(q)}return o});
-   const bad=(q,i)=>{let c=0;for(let j=0;j<N;j++)if(j!==i&&hit(q,LB[j]))c++;return c};
-   // cnt: names each one overlaps; dot: sitting on someone's dot. Only the moved name is recounted
-   const cnt=LB.map(bad),dot=LB.map((q,i)=>R.some((d,j)=>j!==i&&hit(q,d)));let best=clash=cnt.filter((c,i)=>c||dot[i]).length,keep=LB.slice();
-   for(let n=0;n<700&&best;n++){const C=[];for(let i=0;i<N;i++)if(opts[i].length&&(cnt[i]||dot[i]))C.push(i);if(!C.length)break;
-    let i=C[rnd()*C.length|0];if(rnd()<.3){const nb=[];for(let j=0;j<N;j++)if(j!==i&&hit(LB[i],LB[j])&&opts[j].length)nb.push(j);if(nb.length)i=nb[rnd()*nb.length|0]}
-    let m=1e9,q;for(const o of opts[i]){const v=bad(o,i)+rnd()*(rnd()<.12?2:.5);if(v<m){m=v;q=o}}
-    for(let j=0;j<N;j++)if(j!==i)cnt[j]+=hit(q,LB[j])-hit(LB[i],LB[j]);LB[i]=q;cnt[i]=bad(q,i);dot[i]=false;
-    let t=0;for(let j=0;j<N;j++)if(cnt[j]||dot[j])t++;if(t<best){best=t;keep=LB.slice()}}
-   for(let i=0;i<N;i++)LB[i]=keep[i];clash=best;stuck=[];for(let i=0;i<N;i++){const o=LB.map((q,j)=>j!==i&&hit(q,LB[i])?j:-1).filter(j=>j>=0);if(o.length||!opts[i].length||R.some((d,j)=>j!==i&&hit(LB[i],d)))stuck.push(i,...o)}}
-  return{P,LB,clash,stuck}};
- let L;const fit=()=>{L=null;for(let gap=low?15:25;gap<=(low?33:40);gap+=3){const t=place(gap);if(!L||t.clash<L.clash)L=t;if(!L.clash)break}};fit();
- // no room for a full name there: use the surname
- for(let n=0;n<4&&L.clash;n++){let c=0;for(const i of new Set(L.stuck)){const k=SHORT[D[i][0]]||D[i][0].split(' ').pop();if(T[i].textContent!==k){T[i].textContent=k;Z[i]=[T[i].offsetWidth,T[i].offsetHeight];c++}}if(!c)break;fit()}
- for(let n=1;n<5&&L.clash;n++)for(const gap of low?[15,19,23,29]:[25,31,37]){const t=place(gap,n*7919);if(t.clash<L.clash)L=t;if(!L.clash)break}
- POS=L.P;X0=x0;L.P.forEach(([x,y],i)=>{const t=T[i],b=L.LB[i],bg=under(b[0]+b[2]/2,b[1]+b[3]/2),ink=c=>(lum(c)+.05)/.055>(.9+.05)/(lum(c)+.05)?'#1A0A10':'#FBF2EE';G[i].style.setProperty('--c',ink(under(x,y)));t.style.color=ink(bg);t.style.textShadow=[2,4].map(n=>`0 0 ${n}px rgb(${bg.map(Math.round)})`).join();
-  t.style.left=b[0]-x+'px';t.style.top=b[1]-y+'px';G[i].style.transform=`translate(${x}px,${y}px)`});
- B.dataset.clash=L.clash}
-function setView(v){view=v;$('#lo').textContent=V[v][1];$('#hi').textContent=V[v][2];document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));layout()}
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // an edge sings: a burst of waves where the singer stands, dying away as the breath runs out
 let raf=0,t0=0;
 function breathe(n){const t=(n-t0)/1000,P=S.querySelectorAll('.st');let live=false;for(let j=1;j<LY;j++){const s=song[j];if(!s)continue;const u=(n-s.at)/1000;if(u<0){live=true;s.now=0;continue}s.now=s.a*Math.min(1,u/.14)*Math.exp(-u*s.d);if(u>.2&&s.now<.35)song[j]=null;else live=true;P[j-1]?.setAttribute('d',wave(j,song[j]?t:0))}raf=live?requestAnimationFrame(breathe):0}
@@ -201,21 +272,9 @@ function sing(j,x,o){if(still||j<1||j>=LY)return;song[j]={x,now:0,at:performance
 const near=(x,y)=>{let k=1,m=1e9;for(let j=1;j<LY;j++){const q=Math.abs(y-rest(j,x));if(q<m){m=q;k=j}}return k};
 // power is how far it swells and how many layers join in, roughness is grit on the line, showy singers ripple faster and hold on longer
 function voice(d,[x,y]){const j=near(x,y),[p,r,v]=[d[3]/10,d[4]/10,d[5]/10],o={a:BH*(.006+.05*p),w:BW*(.07+.2*p),l:BW*(.075-.045*v),f:9+17*v,r:r*r*1.1,d:2-1.1*v};sing(j,x,o);if(p>.45)for(const e of p>.8?[-2,-1,1,2]:[-1,1])sing(j+e,x,{...o,a:o.a*(Math.abs(e)>1?.3:.55),late:Math.abs(e)*90})}
+const LOOK={one:'singer',gear:'Voice',draw,play:voice,name(i,x,y,b){const bg=under(b[0]+b[2]/2,b[1]+b[3]/2),ink=c=>(lum(c)+.05)/.055>(.9+.05)/(lum(c)+.05)?'#1A0A10':'#FBF2EE',t=G[i].querySelector('span');G[i].style.setProperty('--c',ink(under(x,y)));t.style.color=ink(bg);t.style.textShadow=[2,4].map(n=>`0 0 ${n}px rgb(${bg.map(Math.round)})`).join()}};
+</script>
+<script src="../players.js"></script>
+<script>
 let py=null;B.addEventListener('pointermove',e=>{const b=B.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(py!==null&&e.pointerType==='mouse')for(let j=1;j<LY;j++){const q=rest(j,x);if((py-q)*(y-q)<0&&!song[j])sing(j,x,{a:Math.min(9,3+Math.abs(y-py)*.2),w:BW*.09,l:BW*.05,f:14,r:0,d:3})}py=y});B.addEventListener('pointerleave',()=>py=null);
-function pick(i,play){cur=i;trk=0;B.classList.add('some');G.forEach((g,j)=>g.classList.toggle('on',j===i));voice(D[i],POS[i]);card(play);K.classList.add('up')}
-function card(play){clearTimeout(next);if(cur<0){K.innerHTML='<h2>Pick a singer</h2><p>Click a name to hear 30 seconds of them. After that, hovering plays them too.</p><p class="how">Start with João Gilberto, who sings as if someone is asleep next door, then Janis Joplin at the other end.</p>';return}
- const d=D[cur],T=d[9];K.innerHTML=`<button id="shut" type="button" aria-label="Close">×</button><h2>${d[0]}</h2><p class="band">${d[1]}</p><p>${d[7]}</p><div class="pl"></div><ul class="tr">${T.map((t,j)=>`<li><button type="button" data-j="${j}" aria-current="${j===trk}">${t[1]}<small>${t[2]}</small></button></li>`).join('')}</ul><p class="how">${d[8]?`${d[8][0]} <a href="${d[8][1]}" target="_blank" rel="noopener">${d[8][2]}</a>`:'No source for this one yet. The position is our ear.'}</p>`;
- $('#shut').onclick=()=>{cur=-1;K.classList.remove('up');B.classList.remove('some');G.forEach(g=>g.classList.remove('on'));setTimeout(()=>cur<0&&card(),300)};
- K.querySelectorAll('.tr button').forEach(b=>b.onclick=()=>{trk=+b.dataset.j;pin=true;card(true)});
- const box=K.querySelector('.pl');
- if(!play){const b=document.createElement('button');b.className='play';b.type='button';b.textContent='Play 30 seconds';b.onclick=()=>card(true);box.append(b);return}
- // Deezer's own player; phones need one tap on it, because they will not start sound inside another site's frame
- const f=document.createElement('iframe');f.title=T[trk][1]+' on Deezer';f.allow='autoplay; encrypted-media; clipboard-write';f.src=`https://widget.deezer.com/widget/light/track/${T[trk][0]}?tracklist=false&autoplay=${TOUCH?0:1}&radius=true`;box.append(f);
- if(!TOUCH&&trk<T.length-1)next=setTimeout(()=>{trk++;card(true)},31500)}
-document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.v);setView(b.dataset.v)}));
-// the key doubles as a filter
-const KEY=document.querySelector('.key');let only=null;for(const [k,t] of Object.entries(GR)){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
- b.onclick=()=>{only=only===k?null:k;KEY.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',only!==null&&x===b));G.forEach((g,i)=>{g.classList.toggle('off',only!==null&&D[i][2]!==only);g.classList.toggle('hot',D[i][2]===only)})};KEY.append(b)}
-let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(layout);
-requestAnimationFrame(()=>requestAnimationFrame(()=>B.classList.add('go')));
 </script></body></html>
