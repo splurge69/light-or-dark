@@ -53,7 +53,7 @@ function layout(){const w=B.clientWidth,h=B.clientHeight,low=phone()||h<900,f0=V
  for(let n=1;n<5&&!old&&L.clash;n++)for(const gap of low?[15,19,23,29]:[25,31,37]){if(performance.now()-began>300)break;const t=place(gap,n*7919);if(t.clash<L.clash)L=t;if(!L.clash)break}
  KEPT.set(id,{L,N:T.map(t=>t.textContent)});
  // the few names that still have nowhere to go wait for a hover, a search or their group
- const HID=new Set();for(;;){let w0=0,wi=-1;L.LB.forEach((q,i)=>{if(HID.has(i))return;let c=0;L.LB.forEach((o,j)=>{if(j!==i&&!HID.has(j)&&hit(q,o))c+=2});L.P.forEach(([x,y],j)=>{if(j!==i&&hit(q,[x-6,y-6,12,12]))c+=1});if(c>w0){w0=c;wi=i}});if(wi<0)break;HID.add(wi)}
+ const HID=new Set();for(;;){let w0=0,wi=-1;L.LB.forEach((q,i)=>{if(HID.has(i))return;let c=0;L.LB.forEach((o,j)=>{if(j!==i&&!HID.has(j)&&hit(q,o))c+=2});L.P.forEach(([x,y],j)=>{if(j!==i&&hit(q,[x-6,y-6,12,12]))c+=1});if(c&&c>=w0){w0=c;wi=i}});if(wi<0)break;HID.add(wi)}
  G.forEach((g,i)=>g.classList.toggle('hid',HID.has(i)));B.dataset.hid=HID.size;
  POS=L.P;L.P.forEach(([x,y],i)=>{const t=T[i],b=L.LB[i];LOOK.name(i,x,y,b,w,h);t.style.left=b[0]-x+'px';t.style.top=b[1]-y+'px';G[i].style.transform=`translate(${x}px,${y}px)`});
  links()}
@@ -104,7 +104,7 @@ addEventListener('message',e=>{if(!YT||!YT.f.isConnected||e.source!==YT.f.conten
 document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{setBig(false);history.replaceState(null,'','#'+b.dataset.v);setView(b.dataset.v)}));
 // the key doubles as a filter
 const KEY=$('.key');let only=null;for(const [k,t] of Object.entries(GR)){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{only=only===k?null:k;Q.value='';paint()};KEY.append(b)}
-const Q=$('#q'),fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const Q=$('#q'),fold=t=>t.replace(/ø/gi,'o').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const WORDS=D.map(d=>[fold(d[0]),fold(d[1]),...d[9].map(t=>fold(t[1]))]);let found=[],at=-1;
 // names first, then bands, then songs; every match starts at the start of a word
 function look(){const q=fold(Q.value);at=-1;if(!q)return found=[];const s=WORDS.map((w,i)=>[i,w.findIndex(t=>t.split(' ').some((_,k,a)=>a.slice(k).join('').startsWith(q.replace(/ /g,''))))]).filter(m=>m[1]>=0);return found=s.sort((a,b)=>Math.min(a[1],2)-Math.min(b[1],2)||a[0]-b[0])}
@@ -116,5 +116,5 @@ $('#qx').onclick=()=>{Q.value='';paint();Q.focus()};addEventListener('keydown',e
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(()=>{fonts=1;layout()});
 requestAnimationFrame(()=>requestAnimationFrame(()=>B.classList.add('go')));
 // arriving from the menu's search: ?who=jimi-hendrix opens that person
-{const who=new URLSearchParams(location.search).get('who'),ws=n=>n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+{const who=new URLSearchParams(location.search).get('who'),ws=n=>n.replace(/ø/gi,'o').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  if(who){const i=D.findIndex(d=>ws(d[0])===who),open=()=>{pin=true;pick(i,false)};if(i>=0){if(document.readyState==='complete')open();else addEventListener('load',open)}}}

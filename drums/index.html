@@ -466,7 +466,7 @@ const ORDER=[0,8,4,12,10,2,6,14,7,3,11,15,5,13,1,9];let hits=[];
 function groove(d){hits.forEach(clearTimeout);const n=Math.round(2+d[4]*1.4),step=118;hits=ORDER.slice(0,n).map(k=>setTimeout(()=>strike(k,k%4?.7:1.15),60+k*step+(5-d[3])*7+(10-d[5])*8*Math.sin(k*12.9)))}
 const LOOK={one:'drummer',gear:'Kit',room:30,line:'#FF4B1F',draw,name:(i,x,y,b,w,h)=>G[i].classList.toggle('inv',y/h>.76),play:groove};
 </script>
-<script src="../players.js?v=14d20972"></script>
+<script src="../players.js?v=49e67c7c"></script>
 <script>
 let on=-1;B.addEventListener('pointermove',e=>{const b=B.getBoundingClientRect(),i=Math.floor((e.clientX-b.left)/b.width*STEPS);if(i!==on&&on>=0&&e.pointerType==='mouse')strike(i,.55);on=i});B.addEventListener('pointerleave',()=>on=-1);
 </script></body></html>

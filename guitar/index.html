@@ -732,7 +732,7 @@ document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click'
 // the key doubles as a filter
 const KEY=document.querySelector('.key');let only=null;for(const [k,t] of Object.entries(GR)){const b=document.createElement('button');b.type='button';b.style.setProperty('--c',`var(--${k})`);b.innerHTML='<i></i>'+t;b.setAttribute('aria-pressed','false');
  b.onclick=()=>{only=only===k?null:k;Q.value='';paint()};KEY.append(b)}
-const Q=$('#q'),fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const Q=$('#q'),fold=t=>t.replace(/ø/gi,'o').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const WORDS=D.map(d=>[fold(d[0]),fold(d[1]),...d[9].map(t=>fold(t[1]))]);let found=[],at=-1;
 // names first, then bands, then songs; every match starts at the start of a word
 function look(){const q=fold(Q.value);at=-1;if(!q)return found=[];const s=WORDS.map((w,i)=>[i,w.findIndex(t=>t.split(' ').some((_,k,a)=>a.slice(k).join('').startsWith(q.replace(/ /g,''))))]).filter(m=>m[1]>=0);return found=s.sort((a,b)=>Math.min(a[1],2)-Math.min(b[1],2)||a[0]-b[0])}
@@ -744,6 +744,6 @@ $('#qx').onclick=()=>{Q.value='';paint();Q.focus()};addEventListener('keydown',e
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});card();setView(view);document.fonts.ready.then(()=>{fonts=1;layout()});
 requestAnimationFrame(()=>requestAnimationFrame(()=>B.classList.add('go')));
 // arriving from the menu's search: ?who=jimi-hendrix opens that person
-{const who=new URLSearchParams(location.search).get('who'),ws=n=>n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+{const who=new URLSearchParams(location.search).get('who'),ws=n=>n.replace(/ø/gi,'o').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  if(who){const i=D.findIndex(d=>ws(d[0])===who),open=()=>{pin=true;pick(i,false)};if(i>=0){if(document.readyState==='complete')open();else addEventListener('load',open)}}}
 </script></body></html>

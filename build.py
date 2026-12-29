@@ -1540,7 +1540,7 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 </main>
 <script>
 (()=>{{const IX={idx_js},PI={player_index()},up={json.dumps(up)};
-const nm=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+const nm=t=>t.replace(/ø/gi,'o').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`ʻ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 const sl=n=>n.toLowerCase().replace(/’/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const mood=l=>l>=9?'Pure joy':l>=8?'Bright':l>=7?'Light':l>=6?'Mellow':l>=5?'In between':l>=4?'Moody':l>=3?'Dark':l>=2?'Very dark':'Extreme';
 const q=document.getElementById('q'),res=document.getElementById('res'),all=document.getElementById('all');
