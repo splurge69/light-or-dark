@@ -10,6 +10,9 @@ export default {
     // the map, fusion and chart pages started as concepts; keep their first addresses working
     const moved = /^\/concepts\/(map|fusion|chart)\/?$/.exec(url.pathname);
     if (moved) return Response.redirect(url.origin + '/' + moved[1] + '/' + url.search, 301);
+    // the guitar, drums, voice and bass pages moved out of concepts on 29 Dec; ?who= and photos come along
+    const inst = /^\/concepts\/((?:guitar|drums|singers|bass)(?:\/.*)?|players\.(?:js|css))$/.exec(url.pathname);
+    if (inst) return Response.redirect(url.origin + '/' + inst[1] + (/[./]/.test(inst[1]) ? '' : '/') + url.search, 301);
     // the menu's trial versions (29 Dec); the last one became the menu
     if (/^\/concepts\/menu(-2)?(\/|$)/.test(url.pathname)) return Response.redirect(url.origin + '/menu/', 301);
     if (/^\/concepts\/spectrum\/?$/.test(url.pathname)) return Response.redirect(url.origin + '/scale/', 301);

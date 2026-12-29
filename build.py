@@ -820,7 +820,7 @@ def og_url(img):
     return f"{SITE}/og/{img}.png" + (f"?h={hashlib.md5(f.read_bytes()).hexdigest()[:8]}" if f.exists() else '')
 
 
-def head_meta(title, desc, path, img):
+def head_meta(title, desc, path, img, alt='genres plotted by tempo against how light or dark they feel'):
     e = lambda t: html.escape(t, quote=True)
     url = SITE + path
     if not (ROOT / 'og' / f'{img}.png').exists():
@@ -838,7 +838,7 @@ def head_meta(title, desc, path, img):
 <meta property="og:image" content="{og_url(img)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(title)}: genres plotted by tempo against how light or dark they feel">
+<meta property="og:image:alt" content="{e(title)}: {e(alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
@@ -1308,7 +1308,7 @@ h.querySelector('.x').addEventListener('click',()=>{show(false);try{localStorage
 o.addEventListener('click',()=>{show(true);try{localStorage.removeItem('lod-how')}catch(e){}h.querySelector('.x').focus()});})();</script>"""
 
 
-# the four player pages (built by hand in concepts/): their own menu group, each card a small copy of its page's look, light at the top
+# the four player pages (built by hand in guitar/, drums/, singers/ and bass/): their own menu group, each card a small copy of its page's look, light at the top
 PLAYERS = [('guitar', 'Guitar', 'guitarists'), ('drums', 'Drums', 'drummers'), ('singers', 'Voice', 'singers'), ('bass', 'Bass', 'bass players')]
 _svg = lambda body: "url(\"data:image/svg+xml," + f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130' preserveAspectRatio='none'>{body}</svg>".replace('<', '%3C').replace('>', '%3E').replace('#', '%23') + "\")"
 _wave = lambda y, c: f"<path fill='{c}' d='M0 {y}q30 -9 60 0t60 0 60 0 60 0V130H0z'/>"
@@ -1324,8 +1324,8 @@ PLAYER_CSS = (              '.cards.pls{grid-template-columns:repeat(4,minmax(0,
 def players_group(up):
     tiles = ''
     for p, title, many in PLAYERS:
-        n = re.search(r'name="description" content="(\d+) ', (ROOT / 'concepts' / p / 'index.html').read_text()).group(1)
-        tiles += f'<a class="card p-{p}" href="{up}concepts/{p}/"><h2>{title}</h2><span class="go">{n} {many} →</span></a>'
+        n = re.search(r'name="description" content="(\d+) ', (ROOT / p / 'index.html').read_text()).group(1)
+        tiles += f'<a class="card p-{p}" href="{up}{p}/"><h2>{title}</h2><span class="go">{n} {many} →</span></a>'
     return f'<section class="grp" id="instruments"><h3>Instruments<span>{len(PLAYERS)} guides</span></h3><div class="cards pls">{tiles}</div></section>\n'
 
 # the menu's mood picker: five moods over the shared 0 to 10 scale (George, 29 Dec). Name, examples, score range, well-known styles
@@ -1341,9 +1341,14 @@ WHAT = {'Pop': 'Pop, easy listening, European song', 'Roots': 'Rock, indie, meta
 
 def stamp_players():
     for p, _, _ in PLAYERS:
-        f = ROOT / 'concepts' / p / 'index.html'
+        f = ROOT / p / 'index.html'
         s = f.read_text()
-        n = re.sub(r'\.\./players\.(js|css)(\?v=\w+)?"', lambda m: f'../players.{m[1]}?v=' + hashlib.md5((ROOT / 'concepts' / f'players.{m[1]}').read_bytes()).hexdigest()[:8] + '"', s)
+        n = re.sub(r'\.\./players\.(js|css)(\?v=\w+)?"', lambda m: f'../players.{m[1]}?v=' + hashlib.md5((ROOT / f'players.{m[1]}').read_bytes()).hexdigest()[:8] + '"', s)
+        # what Google and shared links read, from the page's own title and description
+        title, desc = (html.unescape(re.search(x, n).group(1)) for x in (r'<title>(.*?)</title>', r'<meta name="description" content="(.*?)">'))
+        meta = head_meta(title, desc, f'/{p}/', p, 'names plotted by how light or dark they sound')
+        n = re.sub(r'<!--meta-->.*?<!--/meta-->', lambda m: f'<!--meta-->{meta}<!--/meta-->', n, flags=re.S)
+        assert f'{SITE}/{p}/' in n and 'noindex' not in n, f'{p}: head not stamped'
         if n != s: f.write_text(n)
 
 def player_index():
@@ -1351,7 +1356,7 @@ def player_index():
     row = re.compile(r"""(?m)^\s*\[(['"])(.+?)\1,\s*(['"])(.*?)\3,\s*(['"])\w+\5,\s*[\d.]+,\s*[\d.]+,\s*[\d.]+,\s*([\d.]+),""")
     out = []
     for p, title, many in PLAYERS:
-        s = (ROOT / 'concepts' / p / 'index.html').read_text()
+        s = (ROOT / p / 'index.html').read_text()
         people = [[m[1], '' if m[3] == 'Solo' else m[3], float(m[5])] for m in row.findall(s)]
         want = int(re.search(r'name="description" content="(\d+) ', s).group(1))
         assert len(people) == want, f'{p}: found {len(people)} people for search, the page says {want}'
@@ -1535,7 +1540,7 @@ function people(raw,genre,loose){{const w=nm(raw);if(w.length<3)return[];const w
     return{{p,t,top:PW[p].test(w)||hit.some(([n])=>ws.every(x=>(' '+nm(n)).includes(' '+x))),hit:hit.sort((a,b)=>(nm(b[0])===w)-(nm(a[0])===w)),page:PW[p].test(w)}}}}).filter(x=>x.hit.length||x.page);
   return L.length||!loose||w.length<5?L:PI.map(([p,t,P])=>({{p,t,top:true,hit:P.filter(([n])=>{{const k=nm(n).split(' ');return ws.every(x=>k.some(y=>near(x,y,ws.length>1)))}}),page:false}})).filter(x=>x.hit.length)}}
 const prow=x=>{{const row=el('div','row ppl'),bx=el('div','cards pls one'),c=document.querySelector('#all .card.p-'+x.p);if(c)bx.append(c.cloneNode(true));row.append(bx);const hs=el('div','hits');
-  x.hit.slice(0,6).forEach(([n,b,l])=>{{const a=el('a','hit');a.href=up+'concepts/'+x.p+'/?who='+nm(n).replace(/ /g,'-');a.append(el('b',null,n));if(b)a.append(el('span','who',b));
+  x.hit.slice(0,6).forEach(([n,b,l])=>{{const a=el('a','hit');a.href=up+x.p+'/?who='+nm(n).replace(/ /g,'-');a.append(el('b',null,n));if(b)a.append(el('span','who',b));
     const m=el('div','mt'),d=el('i');d.style.left=Math.max(2,Math.min(98,(10-l)*10))+'%';m.append(d);const ml=el('div','ml');ml.append(el('span',null,'Light'),el('span',null,'Dark'));a.append(m,ml);hs.append(a)}});
   if(x.hit.length>6)hs.append(el('span','more','+'+(x.hit.length-6)+' more on the page'));if(x.hit.length)row.append(hs);return row}};
 // every artist in the guides, for matching Deezer's related artists
@@ -1592,7 +1597,7 @@ const sid=Math.random().toString(36).slice(2,10),dev=matchMedia('(max-width:600p
 const send=o=>{{try{{const b=JSON.stringify(Object.assign({{sid,d:dev}},o));if(!(navigator.sendBeacon&&navigator.sendBeacon('/e',b)))fetch('/e',{{method:'POST',body:b,keepalive:true}})}}catch(e){{}}}};
 const logS=()=>{{clearTimeout(pend);if(!cur||cur.q.length<2||cur.q.toLowerCase()===lastQ)return;lastQ=cur.q.toLowerCase();send({{k:'search',q:cur.q,a:cur.a||null,n:cur.n}})}};
 addEventListener('pagehide',logS);
-res.addEventListener('click',e=>{{const a=e.target.closest('a[href]');if(!a||!cur)return;logS();const u=new URL(a.href,location.href),g=u.pathname.split('/').filter(x=>x&&x!=='concepts')[0]||'';
+res.addEventListener('click',e=>{{const a=e.target.closest('a[href]');if(!a||!cur)return;logS();const u=new URL(a.href,location.href),g=u.pathname.split('/').filter(Boolean)[0]||'';
   const via=a.classList.contains('card')?'guide':a.classList.contains('hasp')?'similar':'style';const st=a.classList.contains('hit')?(a.querySelector('b')||{{}}).textContent:null;
   send({{k:'pick',q:cur.q,a:cur.a||null,g,s:st,v:via}})}});
 function draw(){{tok++;let v=q.value;const r=find(v);try{{history.replaceState(null,'',v.trim()?'?q='+encodeURIComponent(v.trim()):location.pathname)}}catch(e){{}}
