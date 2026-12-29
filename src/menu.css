@@ -43,7 +43,9 @@ html.light .try{color:#5E5B54}html.light .try button,html.light .hj{color:#14141
 html.light .tabs a{color:#141416;border-color:#CFCBBF;background:#FBFAF6}html.light .tabs a[aria-current]{background:#141416;border-color:#141416;color:#F3F1EA}
 @media(max-width:900px){.gts{grid-template-columns:repeat(2,minmax(0,1fr))}#mp .hits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.md{min-height:62px;padding:10px 6px;text-align:center}.md b{font-size:clamp(11px,2.95vw,16px)}.md span{display:none}}
-@media(max-width:600px){main{padding-top:26px}main>.lede{display:block;font-size:16px}h1{font-size:clamp(28px,8.6vw,40px)}h2.ask{font-size:17px;margin:24px 0 10px}.sr .srch{flex-basis:100%;max-width:none}.hj{margin:0;flex-basis:100%;padding:2px 0}.br{margin:24px 0 12px}.tabs a{padding:8px 13px}
+/* phones get the short introduction */
+@media(max-width:600px){main .wide,main>.lede.wide{display:none}main>.lede.say{margin-bottom:14px}}
+@media(max-width:600px){main{padding-top:26px}main>.lede:not(.wide){display:block;font-size:16px}h1{font-size:clamp(28px,8.6vw,40px)}h2.ask{font-size:17px;margin:24px 0 10px}.sr .srch{flex-basis:100%;max-width:none}.hj{margin:0;flex-basis:100%;padding:2px 0}.br{margin:24px 0 12px}.tabs a{padding:8px 13px}
 .gts{gap:10px}.gt{padding:11px 12px 9px;min-height:156px}.gt b{font-size:16px}.f-pop b,.f-groove b,.f-world b{font-size:22px}.f-roots b,.f-concert b{font-size:20px}.f-dance b{font-size:14px}.gt span{font-size:13px}.xp{grid-template-columns:1fr}.xp a{padding:14px}.xp b{font-size:18px}.xp span{font-size:14px}#mp .hits{grid-template-columns:1fr 1fr;gap:8px}#mp .hit{padding:10px}#mp .hit .at:last-child{display:none}}
 /* until the script has picked a view, show no guide cards, so the page does not flash all 42 */
 .js #all:not(.ready) .grp{display:none}

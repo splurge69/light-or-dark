@@ -296,7 +296,9 @@ html.light .try{color:#5E5B54}html.light .try button,html.light .hj{color:#14141
 html.light .tabs a{color:#141416;border-color:#CFCBBF;background:#FBFAF6}html.light .tabs a[aria-current]{background:#141416;border-color:#141416;color:#F3F1EA}
 @media(max-width:900px){.gts{grid-template-columns:repeat(2,minmax(0,1fr))}#mp .hits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.md{min-height:62px;padding:10px 6px;text-align:center}.md b{font-size:clamp(11px,2.95vw,16px)}.md span{display:none}}
-@media(max-width:600px){main{padding-top:26px}main>.lede{display:block;font-size:16px}h1{font-size:clamp(28px,8.6vw,40px)}h2.ask{font-size:17px;margin:24px 0 10px}.sr .srch{flex-basis:100%;max-width:none}.hj{margin:0;flex-basis:100%;padding:2px 0}.br{margin:24px 0 12px}.tabs a{padding:8px 13px}
+/* phones get the short introduction */
+@media(max-width:600px){main .wide,main>.lede.wide{display:none}main>.lede.say{margin-bottom:14px}}
+@media(max-width:600px){main{padding-top:26px}main>.lede:not(.wide){display:block;font-size:16px}h1{font-size:clamp(28px,8.6vw,40px)}h2.ask{font-size:17px;margin:24px 0 10px}.sr .srch{flex-basis:100%;max-width:none}.hj{margin:0;flex-basis:100%;padding:2px 0}.br{margin:24px 0 12px}.tabs a{padding:8px 13px}
 .gts{gap:10px}.gt{padding:11px 12px 9px;min-height:156px}.gt b{font-size:16px}.f-pop b,.f-groove b,.f-world b{font-size:22px}.f-roots b,.f-concert b{font-size:20px}.f-dance b{font-size:14px}.gt span{font-size:13px}.xp{grid-template-columns:1fr}.xp a{padding:14px}.xp b{font-size:18px}.xp span{font-size:14px}#mp .hits{grid-template-columns:1fr 1fr;gap:8px}#mp .hit{padding:10px}#mp .hit .at:last-child{display:none}}
 /* until the script has picked a view, show no guide cards, so the page does not flash all 42 */
 .js #all:not(.ready) .grp{display:none}
@@ -307,9 +309,9 @@ html.light .tabs a{color:#141416;border-color:#CFCBBF;background:#FBFAF6}html.li
 <script>(()=>{const R=document.documentElement,b=document.getElementById('mode'),tip=b.querySelector('.tip');let turns=R.classList.contains('light')?1:0;b.style.setProperty('--r',turns*180+'deg');const label=()=>{const l=R.classList.contains('light');b.setAttribute('aria-label',l?'Switch to dark':'Switch to light');tip.textContent=l?'Go dark':'Go light'};const flip=()=>{const m=R.classList.contains('light')?'dark':'light';R.classList.toggle('light',m==='light');try{localStorage.setItem('lod-mode',m)}catch(e){}label()};label();b.addEventListener('click',()=>{turns++;b.style.setProperty('--r',turns*180+'deg');const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!document.startViewTransition||calm){flip();return}const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,e=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(flip).ready.then(()=>{R.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+e+'px at '+x+'px '+y+'px)']},{duration:900,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'})})})})();</script>
 <div class="kick">Field guides to music</div>
 <div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
-<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear.</p>
-<p class="lede say"><b>Streaming apps feed you more of what you already listen to.</b> Start with an artist you love or a mood you’re in, and find music you didn’t know you were looking for.</p>
-<p class="lede">Best on a computer with headphones.</p>
+<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad.<span class="wide"> Every style here has a place between the two, with real records to hear.</span></p>
+<p class="lede say"><b>Streaming apps feed you more of what you already listen to.</b> Start with an artist<span class="wide"> you love</span> or a mood<span class="wide"> you’re in</span>, and find music you didn’t know you were looking for.</p>
+<p class="lede wide">Best on a computer with headphones.</p>
 <div class="hows"><button id="howo" type="button" aria-expanded="false" aria-controls="how">How it works</button><button id="sco" type="button" aria-expanded="false" aria-controls="score">How it’s scored</button></div>
 <section class="how" id="how" aria-labelledby="howh" hidden>
 <h2 id="howh">How it works</h2><button class="x" type="button" aria-label="Close how it works">×</button>
