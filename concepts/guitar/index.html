@@ -171,6 +171,7 @@ const D=[
 ['Nick Zinner','Yeah Yeah Yeahs','ind',2.8,6.4,2.2,4.2,'One guitar making enough noise for three people.',null,[[417368992,'Maps',2003,'xULSzgcMxrM',0,'live, 2023'],[4308589,'Gold Lion',2006,'VV4TIf0ltwY',121,'live, 2006'],[417369002,'Y Control',2003,'tRyyr0k3Af0',57,'live, 2003']]],
 ['Memphis Minnie','Solo','blu',4.8,6,2,5.4,'Tough, quick fingers and a beat you could walk down the road to.',null,[[570415882,'Bumble Bee',1930,'ZXwG1q1erBo',0],[1547765,'Me and My Chauffeur Blues',1941,'icFCN6QsRd8',0],[1798936447,'When the Levee Breaks',1929,'WSlt8-fmvas',0]]],
 ['Elizabeth Cotten','Solo','jaz',1.8,7.6,2.5,7.3,'Played a right-handed guitar upside down, so her thumb took the tune.',['Left-handed and self-taught, she played a right-handed guitar upside down: tune with the thumb, bass with the fingers.','https://en.wikipedia.org/wiki/Elizabeth_Cotten','Wikipedia'],[[4332676,'Freight Train',1958,'R2DCWfBkMSI',0,'live'],[4332601,'Shake Sugaree',1967,'AcqRex6vs-Y',0],[4332682,'Vastopol',1958,'4NVNbxRQFgg',0]]],
+['Nels Cline','Wilco, solo','ind',8.3,2.9,7,5.4,'Sweet, patient melodies that wind themselves up into a storm.',null,[[738631,'Impossible Germany',2007,'7I79m7_kAnA',180,'live, 2008'],[3339481021,'Art of Almost',2011,'Cpe_AYaIDSc',300,'live, 2011'],[3632065062,'Blues, Too',2014,'_Jc5HnaME0M',0,'live, 2015']]],
 ['Adrianne Lenker','Big Thief, solo','ind',3.0,3.9,3.4,4.6,'Fingerpicking that circles, then a solo that falls apart on purpose.',['She says more than half her songs are in open tunings.','https://www.premierguitar.com/artists/big-thiefs-adventures-in-alchemy','Premier Guitar'],[[766306422,'Not',2019,'WKmD6-piK2A',185,'live'],[1043215902,'anything',2020,'3CV1qykq678',148,'live'],[1627955162,'Simulation Swarm',2022,'T0jzqIwrhIs',142,'live']]],
 ['Brittany Howard','Alabama Shakes, solo','blu',3.8,6.4,2.0,6.7,'Fuzz and soul in big, simple shapes.',null,[[98182096,'Don’t Wanna Fight',2015,'t3Lu1WbImPE',154,'live'],[2484093301,'Stay High',2019,'kVjIGALoaY0',82,'live'],[98182102,'Gimme All Your Love',2015,'_sNNTpORtDQ',172,'live']]],
 ['Maybelle Carter','The Carter Family','jaz',1.6,8.9,4.8,7.7,'Tune on the thumb, rhythm on the fingers. Generations of country players copied it.',null,[[72388991,'Wildwood Flower',1928,'fUbaqzTzy6E',0,'live, 1961'],[72388982,'Keep on the Sunny Side',1928,'V2uni8BaQlM',0,'live, 1965'],[854279,'Can the Circle Be Unbroken',1935,'pEFTdmk9g1c',0]]],
@@ -219,6 +220,7 @@ const START={"John McGeoch":1978,"Duane Allman":1969,"Ali Farka Touré":1988,"Er
 const eraOf=y=>ERA.find(e=>y<e[2])||ERA.at(-1),eraBox=(y,w)=>{const e=eraOf(y),k=CUT()/12;return[colX(e[3]*k,w)+10,colX(e[4]*k,w)-10]},eraX=(y,w)=>{const e=eraOf(y),[a,b]=eraBox(y,w);return a+(b-a)*(y-e[1])/(e[2]-1-e[1])};
 // who they looked up to: [names, source url, source name, 1 if it comes from a biography and not the player's own words]. Names without a card are shown as plain text
 const INF={
+"Nels Cline":[[["Jimi Hendrix","Jeff Beck","Duane Allman","Tom Verlaine"],"https://www.guitarworld.com/features/nels-cline-share-the-wealth","Guitar World"]],
 "Nick McCabe":[[["John McGeoch","Keith Levene"],"https://www.musicradar.com/artists/guitarists/in-the-early-days-it-was-actually-oasis-supporting-us-but-that-changed-very-quickly-i-suppose-it-was-easy-to-look-at-what-was-happening-to-oasis-and-think-i-want-a-bit-of-that-former-verve-guitarist-nick-mccabe-on-britpop-and-musical-inspiration","MusicRadar"]],
 "John Squire":[[["Jimi Hendrix","Steve Jones"],"https://www.guitarworld.com/features/john-squire-stone-roses","Guitar World"],[["Jimmy Page"],"https://www.nme.com/news/music/the-stone-roses-89-1253076","NME"]],
 "Noel Gallagher":[[["Johnny Marr"],"https://www.nme.com/news/music/oasis-605-1346514","NME"]],
@@ -426,7 +428,8 @@ const who=a=>a.map(i=>typeof i==='string'?i:`<button type="button" data-g="${i}"
 const heroes=n=>{const L=INF[n]||[],say=b=>L.filter(x=>!!x[3]===b).map(x=>`${who(x[0].map(n=>AT[n]??n))} (<a href="${x[1]}" target="_blank" rel="noopener">${x[2]}</a>)`).join('; '),o=say(false),b=say(true);return o||b?`<p class="how who">${o?'Looked up to '+o:''}${o&&b?'. Biographies add ':b?'Biographies say they looked up to ':''}${b}</p>`:''};
 function pick(i,play){cur=i;trk=Math.max(0,D[i][9].findIndex(t=>t[3]));B.classList.add('some');G.forEach((g,j)=>g.classList.toggle('on',j===i));twang(near(POS[i][1]),POS[i][0],11);links();card(play);K.classList.add('up')}
 // GEAR: main guitar, its source, Equipboard page. PIC: free photos from Wikimedia Commons with author, licence and crop
-const GEAR={"Nick McCabe":["","","","nick-mccabe"],
+const GEAR={"Nels Cline":["1960 Fender Jazzmaster, “the Watt”","https://www.guitarworld.com/features/nels-cline-share-the-wealth","Guitar World","nels-cline"],
+"Nick McCabe":["","","","nick-mccabe"],
 "John Squire":["1960 Fender Stratocaster in shell pink","https://mixdownmag.com.au/features/gear-rundown-stone-roses/","Mixdown","john-squire"],
 "Noel Gallagher":["Gibson ES-355","https://en.wikipedia.org/wiki/Noel_Gallagher","Wikipedia","noel-gallagher"],
 "Johnny Marr":["Fender Jaguar; Rickenbackers in the Smiths","https://en.wikipedia.org/wiki/Johnny_Marr","Wikipedia","johnny-marr"],
@@ -554,7 +557,8 @@ const GEAR={"Nick McCabe":["","","","nick-mccabe"],
 "Nick Drake":["","","","nick-drake"],
 "Bert Jansch":["","","","bert-jansch"],
 "Baden Powell":["","","",""]};
-const PIC={"Nick McCabe":["nick-mccabe","Nick McCabe","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Nickmccabe.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
+const PIC={"Nels Cline":["nels-cline","neonwar (cropped)","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Nels_cline.jpg","https://creativecommons.org/licenses/by/2.0","50% 50%"],
+"Nick McCabe":["nick-mccabe","Nick McCabe","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Nickmccabe.jpg","https://creativecommons.org/licenses/by-sa/4.0","50% 12%"],
 "John Squire":["john-squire","Man Alive!","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Johnsquire.jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
 "Noel Gallagher":["noel-gallagher","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Noel_Gallagher_Glastonbury_2022_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
 "Johnny Marr":["johnny-marr","Raph_PH","CC BY 2.0","https://commons.wikimedia.org/wiki/File:SuedeAudleyEnd010824_(35_of_122)_(53898504675)_(cropped).jpg","https://creativecommons.org/licenses/by/2.0","50% 12%"],
