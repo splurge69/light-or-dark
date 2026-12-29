@@ -1533,7 +1533,7 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 </div></section></div>
 <section class="moods" aria-labelledby="mh"><h2 class="ask" id="mh">Not sure where to start? Pick a mood</h2>
 <div class="ends" aria-hidden="true"><span>Light</span><i></i><span>Dark</span></div><div class="mds">{mood_cells}</div><div id="mp" hidden aria-live="polite"></div></section>
-<p class="foot">Every chart plays 30-second previews of real records from Deezer. Tempos and moods are a typical reading, not a rule; <a href="../scale/">here is how light and dark are scored</a>. Best on a computer with headphones.</p>
+<p class="foot">Best on a computer with headphones.</p>
 </main>
 <script>
 (()=>{{const IX={idx_js},PI={player_index()},up={json.dumps(up)};
