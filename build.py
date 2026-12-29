@@ -1273,7 +1273,7 @@ def fusion_concept(data):
 # first-visit "how it works" on /menu: search (how), read the chart (what), discover (why). Closed once, it stays closed; "How it works" reopens it.
 HOW_CSS = """
 .how{position:relative;margin:4px 0 22px;border:1px solid #26262B;border-radius:14px;background:#111114;padding:18px 20px 20px}
-.how[hidden],.howo[hidden]{display:none}
+.how[hidden]{display:none}
 .how h2{margin:0 0 14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#77756E;font-weight:600}
 .how .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:99px;background:none;color:#77756E;font-size:22px;line-height:1;cursor:pointer}
 .how .x:hover{color:#F2F0EA;background:#1C1C21}
@@ -1285,8 +1285,14 @@ HOW_CSS = """
 .steps p{margin:0;font-size:15px;line-height:1.4;color:#B9B7AE}
 .steps a,.steps button.lk{font:inherit;font-size:14px;font-weight:600;color:#E3FF4A;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .steps a:hover,.steps button.lk:hover{text-decoration:underline}
-.howo{display:block;font:inherit;font-size:14px;font-weight:600;color:#77756E;background:none;border:0;padding:0;margin:-6px 0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.howo:hover{color:#F2F0EA}
+.hows{display:flex;gap:8px;margin:0 0 18px}.hows button{font:600 15px 'Space Grotesk',sans-serif;color:#B9B7AE;background:none;border:0;padding:6px 0;margin-right:14px;cursor:pointer}.hows button::after{content:'';display:inline-block;width:6px;height:6px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .15s}
+.hows button[aria-expanded=true]{color:#F2F0EA}.hows button[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:0}.hows button:hover{color:#F2F0EA}
+.sct{margin:0 0 16px;font-size:16px;line-height:1.5;color:#B9B7AE}.sct b{color:#F2F0EA}
+.bands{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:0;padding:0;list-style:none}.bands li{padding:11px 10px 12px}.bands i,.bands b,.bands span{display:block;font-style:normal}.bands i{font-size:13px;font-weight:600}.bands b{margin:3px 0 6px;font:400 15px/1.15 'Archivo Black',sans-serif}.bands span{font-size:13px;line-height:1.3}
+.bands li:nth-child(1){background:#F2F0EA;color:#141416}.bands li:nth-child(2){background:#DAD7CE;color:#141416}.bands li:nth-child(3){background:#BDBAB1;color:#141416}.bands li:nth-child(4){background:#9F9C94;color:#141416}.bands li:nth-child(5){background:#6A6862;color:#FFFFFF}.bands li:nth-child(6){background:#504E4A;color:#FFFFFF}.bands li:nth-child(7){background:#38373A;color:#FFFFFF}.bands li:nth-child(8){background:#232327;color:#FFFFFF}.bands li:nth-child(9){background:#08080A;color:#FFFFFF}
+.scl{margin:14px 0 0;font-size:15px;font-weight:600}.scl a{color:#E3FF4A;text-decoration:none}.scl a:hover{text-decoration:underline}
+@media(max-width:1000px){.bands{grid-template-columns:1fr}.bands li{display:grid;grid-template-columns:62px 104px 1fr;align-items:baseline;gap:8px;padding:8px 12px}.bands b{margin:0}}
+html.light .hows button,html.light .sct{color:#4A4842}html.light .hows button[aria-expanded=true],html.light .hows button:hover,html.light .sct b{color:#141416}html.light .scl a{color:#5A6A00}html.light .bands li{box-shadow:inset 0 0 0 1px #D8D4C9}
 .s1 .cur{animation:blink 1s steps(1) infinite}.s1 .typ{animation:typ 3.2s steps(6) infinite}
 .s2 .d1{animation:bob 3s ease-in-out infinite}.s2 .d2{animation:bob 3s ease-in-out .6s infinite}.s2 .d3{animation:bob 3s ease-in-out 1.2s infinite}
 .s3 .w1{animation:ring 2s ease-out infinite}.s3 .w2{animation:ring 2s ease-out .7s infinite}
@@ -1296,7 +1302,7 @@ HOW_CSS = """
 @media (prefers-reduced-motion:reduce){.how *{animation:none!important}}
 @media(max-width:900px){.steps{grid-template-columns:1fr;gap:12px}.steps svg{width:56px;height:56px}.how{padding:16px 16px 16px}}
 html.light .how{background:#FFFFFF;border-color:#D8D4C9}html.light .steps svg{background:#F3F1EA;border-color:#D8D4C9}
-html.light .steps p{color:#4A4842}html.light .steps a,html.light .steps button.lk{color:#5A6A00}html.light .how h2,html.light .howo,html.light .how .x{color:#6E6B63}
+html.light .steps p{color:#4A4842}html.light .steps a,html.light .steps button.lk{color:#5A6A00}html.light .how h2,html.light .how .x{color:#6E6B63}
 html.light .steps b::before{background:#141416;color:#F3F1EA}html.light .how .x:hover{background:#ECE9E0;color:#141416}
 """
 HOW_HTML = """<section class="how" id="how" aria-labelledby="howh" hidden>
@@ -1309,10 +1315,27 @@ HOW_HTML = """<section class="how" id="how" aria-labelledby="howh" hidden>
 <li class="s3"><svg viewBox="0 0 74 74" aria-hidden="true"><circle class="w2" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle class="w1" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle cx="37" cy="37" r="11" fill="#FF7A52"/><path d="M34 32v10l8-5z" fill="#0E0E10"/></svg>
 <div><b>Discover</b><p>Tap a dot to hear real record samples, with links to Spotify playlists.</p></div></li>
 </ol></section>"""
-HOW_JS = """<script>(()=>{const h=document.getElementById('how'),o=document.getElementById('howo');let seen=0;try{seen=localStorage.getItem('lod-how')==='0'}catch(e){}
-const show=v=>{h.hidden=!v;o.hidden=v};show(!seen);
-h.querySelector('.x').addEventListener('click',()=>{show(false);try{localStorage.setItem('lod-how','0')}catch(e){}o.focus()});
-o.addEventListener('click',()=>{show(true);try{localStorage.removeItem('lod-how')}catch(e){}h.querySelector('.x').focus()});})();</script>"""
+HOW_JS = """<script>(()=>{const P=[['howo','how'],['sco','score']].map(p=>p.map(i=>document.getElementById(i)));let seen=0;try{seen=localStorage.getItem('lod-how')==='0'}catch(e){}
+const show=k=>P.forEach(([b,p],i)=>{p.hidden=i!==k;b.setAttribute('aria-expanded',i===k)}),done=()=>{try{localStorage.setItem('lod-how','0')}catch(e){}};
+P.forEach(([b,p],i)=>{b.addEventListener('click',()=>{const o=p.hidden;done();show(o?i:-1)});p.querySelector('.x').addEventListener('click',()=>{done();show(-1);b.focus()})});show(seen?-1:0)})()</script>"""
+
+
+# "How it's scored" on /menu: the short version of /scale/, with each band's name and example styles read from LIGHT_SCALE.md
+def score_panel():
+    md = (ROOT / 'LIGHT_SCALE.md').read_text()
+    rows = [[c.strip() for c in l.strip('|').split('|')] for l in md.split('\n') if re.match(r'\|\s*\d+ to \d+', l)]
+    assert len(rows) == 9, len(rows)
+    known = ['Disco', 'Tropical house', 'Britpop', 'UK garage', 'Folk rock', 'Chicago house', 'Bossa nova', 'Deep house', 'Dream pop', 'Indie folk', 'Shoegaze', 'Synthwave', 'Heavy metal', 'Post-rock', 'Grunge', 'Post-punk', 'Death metal', 'Dark ambient']
+    def eg(t):
+        a = [re.sub(r'[*`]|\s[\d.]+$', '', x.strip()) for x in t.split(',')]
+        got = [x for x in known if x in a]
+        assert len(got) == 2, (t, got)
+        return ', '.join(got)
+    li = ''.join(f'<li><i>{html.escape(s)}</i><b>{html.escape(n)}</b><span>{html.escape(eg(anchors))}</span></li>' for s, n, _, anchors in rows)
+    return f'''<section class="how" id="score" aria-labelledby="scoh" hidden>
+<h2 id="scoh">How it’s scored</h2><button class="x" type="button" aria-label="Close how it’s scored">×</button>
+<p class="sct">Every style gets a score from 10, the lightest, to 0, the darkest. It goes by how the music feels to a casual listener: its <b>mood</b>, its <b>sound</b> and its <b>subject</b>. Speed does not count, so a fast style can be dark and a slow one light. Every guide shares the same scale.</p>
+<ol class="bands">{li}</ol><p class="scl"><a href="../scale/">See every guide on the scale →</a></p></section>'''
 
 
 # the four player pages (built by hand in guitar/, drums/, singers/ and bass/): their own menu group, each card a small copy of its page's look, light at the top
@@ -1495,8 +1518,9 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 <script>(()=>{{const R=document.documentElement,b=document.getElementById('mode'),tip=b.querySelector('.tip');let turns=R.classList.contains('light')?1:0;b.style.setProperty('--r',turns*180+'deg');const label=()=>{{const l=R.classList.contains('light');b.setAttribute('aria-label',l?'Switch to dark':'Switch to light');tip.textContent=l?'Go dark':'Go light'}};const flip=()=>{{const m=R.classList.contains('light')?'dark':'light';R.classList.toggle('light',m==='light');try{{localStorage.setItem('lod-mode',m)}}catch(e){{}}label()}};label();b.addEventListener('click',()=>{{turns++;b.style.setProperty('--r',turns*180+'deg');const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!document.startViewTransition||calm){{flip();return}}const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,e=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(flip).ready.then(()=>{{R.animate({{clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+e+'px at '+x+'px '+y+'px)']}},{{duration:900,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'}})}})}})}})();</script>
 <div class="kick">Field guides to music</div>
 <div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
-<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear. <a href="../scale/">How it’s scored</a></p>
-{HOW_HTML}<button class="howo" id="howo" type="button" hidden>How it works</button>
+<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear.</p>
+<div class="hows"><button id="howo" type="button" aria-expanded="false" aria-controls="how">How it works</button><button id="sco" type="button" aria-expanded="false" aria-controls="score">How it’s scored</button></div>
+{HOW_HTML}{score_panel()}
 <div class="sr"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>
 <span class="try">Try <button type="button">Radiohead</button><button type="button">Sade</button><button type="button">Afrobeat</button></span><a class="hj" href="../hearts/">{HEART_SVG}<span>Favourite artists and genres</span></a></div>
 <section id="res" hidden aria-live="polite"></section>

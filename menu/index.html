@@ -173,7 +173,7 @@ h3 span{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px
 .t-flamenco .go{font-family:'Alegreya SC',sans-serif;font-weight:400;font-size:15px;color:#F0464E}
 .cards .go{margin-top:auto;padding-top:14px;align-self:flex-end}
 .how{position:relative;margin:4px 0 22px;border:1px solid #26262B;border-radius:14px;background:#111114;padding:18px 20px 20px}
-.how[hidden],.howo[hidden]{display:none}
+.how[hidden]{display:none}
 .how h2{margin:0 0 14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#77756E;font-weight:600}
 .how .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:99px;background:none;color:#77756E;font-size:22px;line-height:1;cursor:pointer}
 .how .x:hover{color:#F2F0EA;background:#1C1C21}
@@ -185,8 +185,14 @@ h3 span{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px
 .steps p{margin:0;font-size:15px;line-height:1.4;color:#B9B7AE}
 .steps a,.steps button.lk{font:inherit;font-size:14px;font-weight:600;color:#E3FF4A;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .steps a:hover,.steps button.lk:hover{text-decoration:underline}
-.howo{display:block;font:inherit;font-size:14px;font-weight:600;color:#77756E;background:none;border:0;padding:0;margin:-6px 0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.howo:hover{color:#F2F0EA}
+.hows{display:flex;gap:8px;margin:0 0 18px}.hows button{font:600 15px 'Space Grotesk',sans-serif;color:#B9B7AE;background:none;border:0;padding:6px 0;margin-right:14px;cursor:pointer}.hows button::after{content:'';display:inline-block;width:6px;height:6px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .15s}
+.hows button[aria-expanded=true]{color:#F2F0EA}.hows button[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:0}.hows button:hover{color:#F2F0EA}
+.sct{margin:0 0 16px;font-size:16px;line-height:1.5;color:#B9B7AE}.sct b{color:#F2F0EA}
+.bands{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:0;padding:0;list-style:none}.bands li{padding:11px 10px 12px}.bands i,.bands b,.bands span{display:block;font-style:normal}.bands i{font-size:13px;font-weight:600}.bands b{margin:3px 0 6px;font:400 15px/1.15 'Archivo Black',sans-serif}.bands span{font-size:13px;line-height:1.3}
+.bands li:nth-child(1){background:#F2F0EA;color:#141416}.bands li:nth-child(2){background:#DAD7CE;color:#141416}.bands li:nth-child(3){background:#BDBAB1;color:#141416}.bands li:nth-child(4){background:#9F9C94;color:#141416}.bands li:nth-child(5){background:#6A6862;color:#FFFFFF}.bands li:nth-child(6){background:#504E4A;color:#FFFFFF}.bands li:nth-child(7){background:#38373A;color:#FFFFFF}.bands li:nth-child(8){background:#232327;color:#FFFFFF}.bands li:nth-child(9){background:#08080A;color:#FFFFFF}
+.scl{margin:14px 0 0;font-size:15px;font-weight:600}.scl a{color:#E3FF4A;text-decoration:none}.scl a:hover{text-decoration:underline}
+@media(max-width:1000px){.bands{grid-template-columns:1fr}.bands li{display:grid;grid-template-columns:62px 104px 1fr;align-items:baseline;gap:8px;padding:8px 12px}.bands b{margin:0}}
+html.light .hows button,html.light .sct{color:#4A4842}html.light .hows button[aria-expanded=true],html.light .hows button:hover,html.light .sct b{color:#141416}html.light .scl a{color:#5A6A00}html.light .bands li{box-shadow:inset 0 0 0 1px #D8D4C9}
 .s1 .cur{animation:blink 1s steps(1) infinite}.s1 .typ{animation:typ 3.2s steps(6) infinite}
 .s2 .d1{animation:bob 3s ease-in-out infinite}.s2 .d2{animation:bob 3s ease-in-out .6s infinite}.s2 .d3{animation:bob 3s ease-in-out 1.2s infinite}
 .s3 .w1{animation:ring 2s ease-out infinite}.s3 .w2{animation:ring 2s ease-out .7s infinite}
@@ -196,7 +202,7 @@ h3 span{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:14px
 @media (prefers-reduced-motion:reduce){.how *{animation:none!important}}
 @media(max-width:900px){.steps{grid-template-columns:1fr;gap:12px}.steps svg{width:56px;height:56px}.how{padding:16px 16px 16px}}
 html.light .how{background:#FFFFFF;border-color:#D8D4C9}html.light .steps svg{background:#F3F1EA;border-color:#D8D4C9}
-html.light .steps p{color:#4A4842}html.light .steps a,html.light .steps button.lk{color:#5A6A00}html.light .how h2,html.light .howo,html.light .how .x{color:#6E6B63}
+html.light .steps p{color:#4A4842}html.light .steps a,html.light .steps button.lk{color:#5A6A00}html.light .how h2,html.light .how .x{color:#6E6B63}
 html.light .steps b::before{background:#141416;color:#F3F1EA}html.light .how .x:hover{background:#ECE9E0;color:#141416}
 .cards .t-rock h2{font-size:28px;padding:0 10px;align-self:flex-start}.cards .t-rock p{font-size:16px;color:#2A2724}
 .cards .t-soul{margin-top:18px}.cards .t-hiphop h2{font-size:30px;margin-bottom:10px}.cards .t-jazz h2{font-size:30px}
@@ -246,7 +252,7 @@ html.light #mode rect,html.light .vg rect:not(.vf){fill:#141416}
 @media (max-width:600px){.cards{grid-template-columns:1fr}main{padding:40px 18px 64px;position:relative}#mode{top:10px;right:18px;width:46px}.kick{padding-right:64px}h1{font-size:clamp(28px,9.4vw,44px)}main>.lede{display:none}.brand{margin-bottom:18px}}
 .cards.pls{grid-template-columns:repeat(4,minmax(0,1fr))}.pls .card{min-height:132px;border:0;border-radius:4px;padding:13px 16px 12px;font-family:"Familjen Grotesk",sans-serif;background-size:100% 100%}.cards.pls .card h2{font:600 25px/1.1 "Familjen Grotesk",sans-serif;letter-spacing:-.035em;text-transform:none;color:#111211}.pls .card .go{font-weight:600;font-size:15px;color:#fff}.cards.pls .p-guitar h2{font:800 28px/1 "Barlow Condensed",sans-serif;letter-spacing:0;color:#1B1210}.pls .p-guitar .go{font:700 18px/1.2 "Barlow Condensed",sans-serif;color:#F1EADB}.pls .p-guitar{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130' preserveAspectRatio='none'%3E%3Cpath d='M66 0V130' stroke='%23cfc8bd' stroke-opacity='.55' stroke-width='1.6'/%3E%3Cpath d='M124 0V130' stroke='%23cfc8bd' stroke-opacity='.55' stroke-width='1.6'/%3E%3Cpath d='M175 0V130' stroke='%23cfc8bd' stroke-opacity='.55' stroke-width='1.6'/%3E%3Cpath d='M218 0V130' stroke='%23cfc8bd' stroke-opacity='.55' stroke-width='1.6'/%3E%3C/svg%3E"),linear-gradient(#E9CD95,#B98650 45%,#3A241B 72%,#1B1210)}.pls .p-drums{background-color:#E9EAE6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130' preserveAspectRatio='none'%3E%3Cpath fill='%23111211' d='M0 130V100L15 42 30 100L45 42 60 100L75 42 90 100L105 42 120 100L135 42 150 100L165 42 180 100L195 42 210 100L225 42 240 100V130z'/%3E%3C/svg%3E")}.pls .p-singers{background-color:#FBF2EE;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130' preserveAspectRatio='none'%3E%3Cpath fill='%23F0C6BA' d='M0 38q30 -9 60 0t60 0 60 0 60 0V130H0z'/%3E%3Cpath fill='%23D9705F' d='M0 58q30 -9 60 0t60 0 60 0 60 0V130H0z'/%3E%3Cpath fill='%23A32F3C' d='M0 76q30 -9 60 0t60 0 60 0 60 0V130H0z'/%3E%3Cpath fill='%234A1326' d='M0 92q30 -9 60 0t60 0 60 0 60 0V130H0z'/%3E%3C/svg%3E")}.pls .p-bass{background:linear-gradient(#D6E0E6 0 34%,#E8EDEE 34% 35.5%,#A5B8E2 35.5% 52%,#E8EDEE 52% 54%,#4E72D8 54% 68%,#E8EDEE 68% 71%,#080D2B 71%)}@media(max-width:1000px){.cards.pls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards.pls{gap:12px}.pls .card{padding:11px 12px 10px}.cards.pls .card h2{font-size:21px}.cards.pls .p-guitar h2{font-size:25px}}
 main{padding-top:36px}.brand{margin:14px 0 12px}h1{font-size:clamp(32px,5.3vw,62px)}
-.lede{max-width:780px;margin:0;font-size:18px}.lede b{color:#F2F0EA}.lede a{white-space:nowrap}
+.lede{margin:0;font-size:18px}.lede b{color:#F2F0EA}
 .cards .card h2{text-transform:uppercase}h2.ask{margin:30px 0 12px;font:400 19px/1.25 'Archivo Black',sans-serif;letter-spacing:0;text-transform:none}
 .ends{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#9A988F}.ends i{flex:1;height:1px;background:#34343A}
 .mds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:12px;box-shadow:0 0 0 1px #34343A}
@@ -254,7 +260,7 @@ main{padding-top:36px}.brand{margin:14px 0 12px}h1{font-size:clamp(32px,5.3vw,62
 .md:first-child{border-radius:12px 0 0 12px}.md:last-child{border-radius:0 12px 12px 0}
 .md b{display:block;font:400 19px/1.2 'Archivo Black',sans-serif}.md span{display:block;margin-top:5px;font-size:14px;line-height:1.3}
 .md:hover,.md[aria-pressed=true],.md:focus-visible{position:relative;z-index:1;outline:3px solid #E3FF4A;outline-offset:0}.md:hover{transform:translateY(-3px)}
-#res{margin-top:24px}.sug[hidden]{display:none}main>.lede{margin-bottom:18px}.howo{margin:0 0 18px;padding:4px 0}.srch-on .moods{display:none}.moods h2.ask{margin-top:34px}#mp{padding:18px 0 4px}#mp .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 12px;font-size:16px;color:#B9B7AE}#mp .hd b{color:#F2F0EA}
+#res{margin-top:24px}.sug[hidden]{display:none}main>.lede{margin-bottom:12px}.srch-on .moods{display:none}.moods h2.ask{margin-top:34px}#mp{padding:18px 0 4px}#mp .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 12px;font-size:16px;color:#B9B7AE}#mp .hd b{color:#F2F0EA}
 #mp button.mo{margin-left:auto;font:600 14px 'Space Grotesk',sans-serif;color:#E3FF4A;background:none;border:0;padding:6px 0;cursor:pointer}#mp button.mo:hover{text-decoration:underline}
 #mp .hits{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sr{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}.sr .srch{flex:1 1 340px;max-width:560px;min-height:50px;padding:0 18px}.sr .srch input{font-size:17px}
@@ -262,6 +268,8 @@ main{padding-top:36px}.brand{margin:14px 0 12px}h1{font-size:clamp(32px,5.3vw,62
 .hj{margin-left:auto;display:flex;align-items:center;gap:8px;padding:8px 0;color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px}.hj svg{width:19px;height:19px;fill:none;stroke:#FF5A7A;stroke-width:2}.hj.has svg{fill:#FF5A7A}.hj:hover span{text-decoration:underline;text-underline-offset:4px}
 .br{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:30px 0 14px}.br h2.ask{margin:0}.tabs{display:flex;gap:6px}
 .tabs a{color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #34343A;border-radius:99px;padding:8px 16px}.tabs a:hover{border-color:#E3FF4A}.tabs a[aria-current]{background:#E3FF4A;border-color:#E3FF4A;color:#0E0E10}
+/* the opening sentence sits on one line, edge to edge, from laptop width up */
+@media(min-width:1040px){main>.lede{font-size:min(16.15px,calc((100vw - 74px)/69.6));margin-bottom:10px}}
 /* the designed cards: a genre family each (.gt), a chart each (.xp a). Colours are the card's own, so they do not change in light mode */
 .gts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .gt,.xp a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;border-radius:4px;color:var(--i);background:var(--b);text-decoration:none;transition:transform .15s}
@@ -298,7 +306,8 @@ html.light .tabs a{color:#141416;border-color:#CFCBBF;background:#FBFAF6}html.li
 <script>(()=>{const R=document.documentElement,b=document.getElementById('mode'),tip=b.querySelector('.tip');let turns=R.classList.contains('light')?1:0;b.style.setProperty('--r',turns*180+'deg');const label=()=>{const l=R.classList.contains('light');b.setAttribute('aria-label',l?'Switch to dark':'Switch to light');tip.textContent=l?'Go dark':'Go light'};const flip=()=>{const m=R.classList.contains('light')?'dark':'light';R.classList.toggle('light',m==='light');try{localStorage.setItem('lod-mode',m)}catch(e){}label()};label();b.addEventListener('click',()=>{turns++;b.style.setProperty('--r',turns*180+'deg');const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!document.startViewTransition||calm){flip();return}const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,e=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(flip).ready.then(()=>{R.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+e+'px at '+x+'px '+y+'px)']},{duration:900,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'})})})})();</script>
 <div class="kick">Field guides to music</div>
 <div class="brand"><h1>Every artist, every genre, light to dark</h1></div>
-<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear. <a href="../scale/">How it’s scored</a></p>
+<p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad. Every style here has a place between the two, with real records to hear.</p>
+<div class="hows"><button id="howo" type="button" aria-expanded="false" aria-controls="how">How it works</button><button id="sco" type="button" aria-expanded="false" aria-controls="score">How it’s scored</button></div>
 <section class="how" id="how" aria-labelledby="howh" hidden>
 <h2 id="howh">How it works</h2><button class="x" type="button" aria-label="Close how it works">×</button>
 <ol class="steps">
@@ -308,7 +317,10 @@ html.light .tabs a{color:#141416;border-color:#CFCBBF;background:#FBFAF6}html.li
 <div><b>Explore</b><p>Light styles rise, dark ones sink. Lay them out by tempo or by era.</p></div></li>
 <li class="s3"><svg viewBox="0 0 74 74" aria-hidden="true"><circle class="w2" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle class="w1" cx="37" cy="37" r="22" fill="none" stroke="#E3FF4A" stroke-width="2"/><circle cx="37" cy="37" r="11" fill="#FF7A52"/><path d="M34 32v10l8-5z" fill="#0E0E10"/></svg>
 <div><b>Discover</b><p>Tap a dot to hear real record samples, with links to Spotify playlists.</p></div></li>
-</ol></section><button class="howo" id="howo" type="button" hidden>How it works</button>
+</ol></section><section class="how" id="score" aria-labelledby="scoh" hidden>
+<h2 id="scoh">How it’s scored</h2><button class="x" type="button" aria-label="Close how it’s scored">×</button>
+<p class="sct">Every style gets a score from 10, the lightest, to 0, the darkest. It goes by how the music feels to a casual listener: its <b>mood</b>, its <b>sound</b> and its <b>subject</b>. Speed does not count, so a fast style can be dark and a slow one light. Every guide shares the same scale.</p>
+<ol class="bands"><li><i>9 to 10</i><b>Pure joy</b><span>Disco, Tropical house</span></li><li><i>8 to 9</i><b>Bright</b><span>Britpop, UK garage</span></li><li><i>7 to 8</i><b>Light</b><span>Folk rock, Chicago house</span></li><li><i>6 to 7</i><b>Mellow</b><span>Bossa nova, Deep house</span></li><li><i>5 to 6</i><b>In between</b><span>Dream pop, Indie folk</span></li><li><i>4 to 5</i><b>Moody</b><span>Shoegaze, Synthwave</span></li><li><i>3 to 4</i><b>Dark</b><span>Heavy metal, Post-rock</span></li><li><i>2 to 3</i><b>Very dark</b><span>Grunge, Post-punk</span></li><li><i>0 to 2</i><b>Extreme</b><span>Death metal, Dark ambient</span></li></ol><p class="scl"><a href="../scale/">See every guide on the scale →</a></p></section>
 <div class="sr"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>
 <span class="try">Try <button type="button">Radiohead</button><button type="button">Sade</button><button type="button">Afrobeat</button></span><a class="hj" href="../hearts/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.2 7-2 4.5-9.3 9-9.3 9z"/></svg><span>Favourite artists and genres</span></a></div>
 <section id="res" hidden aria-live="polite"></section>
@@ -480,7 +492,6 @@ G.forEach(x=>x.dataset.id=x.id);addEventListener('hashchange',()=>view(true));vi
 /* the groups are shown here, not scrolled to */
 document.addEventListener('click',e=>{const a=e.target.closest('#all a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();history.pushState(null,'',location.pathname+a.hash);view(true)});addEventListener('popstate',()=>view(false));sync()}
 const q0=new URLSearchParams(location.search).get('q');if(q0){q.value=q0;draw()}})();
-</script><script>(()=>{const h=document.getElementById('how'),o=document.getElementById('howo');let seen=0;try{seen=localStorage.getItem('lod-how')==='0'}catch(e){}
-const show=v=>{h.hidden=!v;o.hidden=v};show(!seen);
-h.querySelector('.x').addEventListener('click',()=>{show(false);try{localStorage.setItem('lod-how','0')}catch(e){}o.focus()});
-o.addEventListener('click',()=>{show(true);try{localStorage.removeItem('lod-how')}catch(e){}h.querySelector('.x').focus()});})();</script></body></html>
+</script><script>(()=>{const P=[['howo','how'],['sco','score']].map(p=>p.map(i=>document.getElementById(i)));let seen=0;try{seen=localStorage.getItem('lod-how')==='0'}catch(e){}
+const show=k=>P.forEach(([b,p],i)=>{p.hidden=i!==k;b.setAttribute('aria-expanded',i===k)}),done=()=>{try{localStorage.setItem('lod-how','0')}catch(e){}};
+P.forEach(([b,p],i)=>{b.addEventListener('click',()=>{const o=p.hidden;done();show(o?i:-1)});p.querySelector('.x').addEventListener('click',()=>{done();show(-1);b.focus()})});show(seen?-1:0)})()</script></body></html>
