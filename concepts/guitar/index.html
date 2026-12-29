@@ -346,9 +346,10 @@ const strY=(k,h)=>h*(k+.5)/6;
 const KEPT=new Map();let fonts=0;function layout(){const w=B.clientWidth,h=B.clientHeight,low=phone()||h<900,f0=V[view][0],pl=phone()?16:34,x0=NUT();
  let s='<defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1">'+[...Array(21)].map((_,i)=>`<stop offset="${i/20}" stop-color="rgb(${wood(i/20).map(Math.round)})"/>`).join('')+'</linearGradient><linearGradient id="fw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5E5850"/><stop offset=".35" stop-color="#EFEAE0"/><stop offset=".6" stop-color="#BDB6AA"/><stop offset="1" stop-color="#3A342E"/></linearGradient><linearGradient id="in" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="'+h+'">'+[...Array(21)].map((_,i)=>`<stop offset="${i/20}" stop-color="rgb(${inlay(i/20).map(Math.round)})"/>`).join('')+'</linearGradient></defs><rect width="'+w+'" height="'+h+'" fill="url(#wd)"/>';
  // markers inlaid in a paler cut of the same wood, then the fret wires, then the nut. They are quiet enough for names to sit on
- const mark=(n,y,k=1)=>{const a=colX(n-1,w),b=colX(n,w),x=(a+b)/2,W=(b-a)*.27*k,H=h*.17*k,c=y*h,d=[[x-W,c-H],[x+W,c-H*.8],[x+W,c+H*.8],[x-W,c+H]].map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');
-  s+=`<path class="mk" d="M${d}Z" fill="url(#in)" stroke="#1A100C" stroke-opacity=".28"/>`};
- for(const n of [3,5,7,9])if(n<=CUT())mark(n,.5);if(CUT()>=12){mark(12,.27,.8);mark(12,.73,.8)}
+ const MR=Math.min(h*.034,(colX(CUT(),w)-colX(CUT()-1,w))*.34); // one size for every marker, set by the narrowest fret
+ const mark=(n,y)=>{const a=colX(n-1,w),b=colX(n,w),r=MR;
+  s+=`<circle class="mk" cx="${((a+b)/2).toFixed(1)}" cy="${(y*h).toFixed(1)}" r="${r.toFixed(1)}" fill="url(#in)" stroke="#1A100C" stroke-opacity=".28"/>`};
+ for(const n of [3,5,7,9])if(n<=CUT())mark(n,.5);if(CUT()>=12){mark(12,.25);mark(12,.75)}
  s+='<g mask="url(#gapf)">';for(let n=1;n<CUT();n++){const x=colX(n,w);s+=`<rect x="${(x+1).toFixed(1)}" width="5" height="${h}" fill="#000" opacity=".22"/><rect class="fr" x="${(x-1.75).toFixed(1)}" width="3.5" height="${h}" fill="url(#fw)"/>`}
  s+=`</g><rect width="${NUT()}" height="${h}" fill="#EFE6D2"/><rect x="${NUT()}" width="4" height="${h}" fill="#000" opacity=".3"/>`;
 s+='<mask id="gapf" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'"></mask><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'"></mask><g mask="url(#gap)">';for(let k=0;k<6;k++)s+=`<path class="st" d="M0 ${strY(k,h)}H${w}" fill="none" stroke="${k<3?'#1A100C':'#F1EADB'}" stroke-width="${1+k*.6}"/>`;
