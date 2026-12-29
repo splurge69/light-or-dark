@@ -369,7 +369,8 @@ REC_CSS = '''
 # Phones: the chart turned on its side. Tempo runs down the page so you scroll through it, dark to light runs across,
 # and the panel is a sheet that slides up from the bottom. The desktop poster is hidden, not rebuilt: taps go to its buttons.
 MOBILE_CSS = '''
-#m{display:none;position:relative;z-index:1;padding:76px 16px 46vh}
+#m{display:none;position:relative;z-index:1;padding:22px 16px 46vh}
+.mhint{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:16px;font-weight:700;line-height:1.3}.mhint svg{width:22px;height:22px;flex:none}
 body.phone #m{display:block}body.phone #wrap{display:none}
 #m .top{display:block}
 #m h1{font-size:clamp(44px,14vw,64px)!important;line-height:1!important;margin:10px 0 14px!important}
@@ -444,6 +445,7 @@ function build(){built=true;
   const top=document.querySelector('#poster .top').cloneNode(true);
   const ld=top.querySelector('.lede');if(ld)ld.textContent='Tempo runs down the page, dark to light across. Tap a genre to hear its loop and see where it came from.';
   MP.append(top);
+  const hint=document.createElement('p');hint.className='mhint';hint.innerHTML='<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.7 6.6v8.8l7-4.4z" fill="currentColor"/></svg>Tap a style to hear it';MP.append(hint);
   const band=document.createElement('div');band.className='mband';const a=document.createElement('span'),z=document.createElement('span');
   a.textContent='Dark';z.textContent='Light';band.append(a,document.createElement('i'),z);MP.append(band);
   MPL=document.createElement('div');MPL.id='mplot';MPL.innerHTML='<svg class="ml" width="100%"></svg>';
@@ -1521,11 +1523,11 @@ html.light #mode rect,html.light .vg rect:not(.vf){{fill:#141416}}
 <p class="lede"><b>Light</b> music feels warm and joyful. <b>Dark</b> music feels heavy, tense or sad.<span class="wide"> Every style here has a place between the two, with real records to hear.</span></p>
 <p class="lede say"><b>Streaming apps feed you more of what you already listen to.</b> Start with an artist or a genre<span class="wide"> you love</span>, and find music you didn’t know you were looking for.</p>
 <p class="lede wide">Best on a computer with headphones.</p>
-<div class="hows"><button id="howo" type="button" aria-expanded="false" aria-controls="how">How it works</button><button id="sco" type="button" aria-expanded="false" aria-controls="score">How it’s scored</button></div>
-{HOW_HTML}{score_panel()}
 <div class="sr"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search an artist or genre" aria-label="Search an artist or genre" autocomplete="off" spellcheck="false"></label>
 <span class="try">Try <button type="button">Radiohead</button><button type="button">Sade</button><button type="button">Afrobeat</button></span><a class="hj" href="../hearts/">{HEART_SVG}<span>Favourite artists and genres</span></a></div>
 <section id="res" hidden aria-live="polite"></section>
+<div class="hows"><button id="howo" type="button" aria-expanded="false" aria-controls="how">How it works</button><button id="sco" type="button" aria-expanded="false" aria-controls="score">How it’s scored</button></div>
+{HOW_HTML}{score_panel()}
 <div id="all"><div class="br"><h2 class="ask" id="bh">Browse by</h2><nav class="tabs" aria-label="Browse by"><a href="#genres">Genre</a><a href="#instruments">Instrument</a><a href="#charts">Chart</a></nav></div>
 <div class="gts">{family}<a class="gt f-all" href="#all-guides">{menu_art.everything(MENU_GROUPS, GROUP_COL)}<b>Show me everything</b><span>Every guide on one page</span><i>{len(PAGES)} guides</i></a></div><div class="in" hidden><a href="#genres">← All genres</a></div>{cards}{players_group(up)}<section class="grp" id="charts"><h3>Every style at once<span>4 charts</span></h3><div class="xp">
 <a class="c-chart" href="../chart/">{menu_art.CHART["chart"]()}<b>Every genre on one chart</b><span>Each guide as a bubble, by how light its styles feel and when they took shape. Open one to see its styles.</span><i>Open the chart →</i></a>

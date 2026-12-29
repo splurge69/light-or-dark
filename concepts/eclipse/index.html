@@ -25,6 +25,13 @@ h1{left:50%;translate:-50% 0;bottom:max(22px,env(safe-area-inset-bottom));white-
 .cup{opacity:0;animation:fade 1.2s 1.2s forwards}@keyframes fade{to{opacity:1}}
 .orbit{fill:none;stroke:#fff;stroke-opacity:.18;stroke-width:1;stroke-dasharray:2 7}
 @media (max-width:600px){.lg{width:92vw;top:42%}.k{top:max(76px,calc(env(safe-area-inset-top) + 62px))}}
+/* the way in: one quiet line and a link under the title */
+.in{position:absolute;left:0;right:0;justify-content:center;bottom:max(30px,calc(env(safe-area-inset-bottom) + 12px));display:flex;align-items:center;gap:20px;font:500 15px/1.3 'DM Mono',monospace;opacity:0;animation:inup .9s 1.7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes inup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.in a{flex:none;color:inherit;text-decoration:none;pointer-events:auto;border:1.5px solid;border-radius:99px;padding:9px 17px}.in a i{font-style:normal;display:inline-block;transition:transform .15s}.in a:hover i{transform:translateX(4px)}.in a:focus-visible{outline:2px solid;outline-offset:3px}
+h1{bottom:max(100px,calc(env(safe-area-inset-bottom) + 82px))!important}
+@media (max-width:600px){.in{align-items:center;bottom:max(24px,calc(env(safe-area-inset-bottom) + 10px));flex-direction:column;gap:14px;font-size:13px}.in a{font-size:15px;padding:11px 20px}h1{bottom:max(118px,calc(env(safe-area-inset-bottom) + 104px))!important}}
+@media (min-width:601px){.lg{top:40%;width:min(63vmin,600px)}}
 </style><script>if(location.hash==='#home')history.replaceState(null,'','/')</script></head><body>
 <div class="bg"></div>
 <div class="ink">
@@ -36,7 +43,7 @@ h1{left:50%;translate:-50% 0;bottom:max(22px,env(safe-area-inset-bottom));white-
 <g class="moon"><path class="lit" d="M320 186a164 164 0 0 1 0 328z" fill="#fff"/><ellipse class="term" cx="320" cy="350" rx="164" ry="164" fill="#000"/></g>
 <circle class="dot" r="9" fill="#fff"/>
 </svg>
-<div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1></div><div class="grain"></div>
+<div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1><div class="in"><span>Every style of music, from joyful to bleak</span><a href="/menu/">Explore <i>→</i></a></div></div><div class="grain"></div>
 <script src="/concepts/sound.js"></script>
 <script>/* eclipse: no drums, a tide. New moon = low detuned minor drone, wind and sub; full moon = high shimmering major pad.
    The orbiting dot rings a bell at each quarter turn, the pitch set by the phase; reaching full moon (the light flip) sets off a cascade. */

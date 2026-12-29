@@ -16,8 +16,8 @@ main{padding-top:36px}.brand{margin:14px 0 12px}h1{font-size:clamp(32px,5.3vw,62
 .br{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:30px 0 14px}.br h2.ask{margin:0}.tabs{display:flex;gap:6px}
 .tabs a{color:#F2F0EA;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #34343A;border-radius:99px;padding:8px 16px}.tabs a:hover{border-color:#E3FF4A}.tabs a[aria-current]{background:#E3FF4A;border-color:#E3FF4A;color:#0E0E10}
 /* the opening sentence sits on one line, edge to edge, from laptop width up */
-@media(min-width:1040px){main>.lede{font-size:min(16.15px,calc((100vw - 74px)/69.6));margin-bottom:10px}}
-main>.lede.say{text-wrap:pretty}main>.lede.say+.lede{margin-bottom:16px}
+@media(min-width:1140px){main>.lede{font-size:min(15.1px,calc((100vw - 74px)/74.4));margin-bottom:10px}}
+main>.lede.say{text-wrap:pretty}main>.lede.say+.lede{margin-bottom:18px}/* Favourites shows once something is saved */.hj:not(.has){display:none}.hows{margin:16px 0 0}.how{margin:14px 0 0}.srch-on .hows,.srch-on .how{display:none}.sr .srch{border-color:#7A786F}
 /* the designed cards: a genre family each (.gt), a chart each (.xp a). Colours are the card's own, so they do not change in light mode */
 .gts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .gt,.xp a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;border-radius:4px;color:var(--i);background:var(--b);text-decoration:none;transition:transform .15s}

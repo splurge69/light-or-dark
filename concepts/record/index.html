@@ -30,6 +30,13 @@ body .snd{mix-blend-mode:normal;color:var(--ink)}
 .cup{opacity:0;animation:fade .6s .8s forwards}@keyframes fade{to{opacity:1}}
 .hint{position:absolute;left:50%;top:calc(45% + min(36vmin,300px));translate:-50% 0;font:500 11px 'DM Mono',monospace;letter-spacing:.2em;opacity:.0}
 @media (max-width:600px){.lg{width:90vw;top:42%}.k{left:20px}h1{right:16px}}
+/* the way in: one quiet line and a link under the title */
+.in{position:absolute;right:28px;bottom:max(30px,calc(env(safe-area-inset-bottom) + 12px));display:flex;align-items:center;gap:20px;font:500 15px/1.3 'DM Mono',monospace;opacity:0;animation:inup .9s 1.7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes inup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.in a{flex:none;color:inherit;text-decoration:none;pointer-events:auto;border:1.5px solid;border-radius:99px;padding:9px 17px}.in a i{font-style:normal;display:inline-block;transition:transform .15s}.in a:hover i{transform:translateX(4px)}.in a:focus-visible{outline:2px solid;outline-offset:3px}
+h1{bottom:max(100px,calc(env(safe-area-inset-bottom) + 82px))!important}
+@media (max-width:600px){.in{right:18px;align-items:flex-end;bottom:max(24px,calc(env(safe-area-inset-bottom) + 10px));flex-direction:column;gap:14px;font-size:13px}.in a{font-size:15px;padding:11px 20px}h1{bottom:max(118px,calc(env(safe-area-inset-bottom) + 104px))!important}}
+@media (min-width:601px){h1{font-size:min(clamp(54px,11vw,170px),18vh)}.lg{top:40%;width:min(63vmin,600px)}}
 </style><script>if(location.hash==='#home')history.replaceState(null,'','/')</script></head><body>
 <div class="bg"></div>
 <div class="ink">
@@ -42,7 +49,7 @@ body .snd{mix-blend-mode:normal;color:var(--ink)}
 <circle cx="320" cy="350" r="160"/><circle cx="320" cy="350" r="150"/><circle cx="320" cy="350" r="141"/><circle cx="320" cy="350" r="133"/><circle cx="320" cy="350" r="124"/><circle cx="320" cy="350" r="116" stroke-opacity=".4"/><circle cx="320" cy="350" r="107"/><circle cx="320" cy="350" r="99"/><circle cx="320" cy="350" r="90"/><circle cx="320" cy="350" r="82"/></g>
 <circle cx="320" cy="350" r="64" class="fb"/><path d="M320 286a64 64 0 0 0 0 128z" class="fi"/><circle cx="320" cy="350" r="5" class="fb"/><circle cx="320" cy="350" r="5" class="fi" transform="translate(0 0)" opacity="0"/>
 </g></g></svg>
-<div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1></div><div class="grain"></div>
+<div class="k">Field guides to music</div><h1><a href="/menu/"><span class="w">Light</span> <span class="w">or</span> <span class="w">dark?</span></a></h1><div class="in"><span>Every style of music, from joyful to bleak</span><a href="/menu/">Explore <i>→</i></a></div></div><div class="grain"></div>
 <script src="/concepts/sound.js"></script>
 <script>/* record: a two-bar loop pressed in the browser, played at the platter's real speed. Drag to scratch;
    spin it backwards and the loop runs in reverse, filtered and driven dark like the page. */
